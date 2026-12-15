@@ -1,5 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:recetas/data/repositorio_recetas.dart';
+import 'package:recetas/logic/ajustador_receta.dart';
 import 'package:recetas/logic/analisis_dia.dart';
+import 'package:recetas/logic/calculo_calorico.dart';
 import 'package:recetas/logic/nutrientes.dart';
 import 'package:recetas/models/perfil.dart';
 
@@ -10,6 +15,28 @@ ResultadoNutriente _de(List<ResultadoNutriente> r, String clave) =>
 
 void main() {
   final catalogo = catalogoDelArchivo();
+
+  test('las recetas nutritivas cubren su parte de casi todas las vitaminas y minerales', () {
+    final catalogo = catalogoDelArchivo();
+    final recetas = parsearRecetas(File('assets/recetas.json').readAsStringSync(), catalogo);
+    const perfil = Perfil(gastoBase: 2200, sexo: Sexo.hombre, edad: 30, pesoKg: 75, alturaCm: 178);
+    final nutritivas = recetas.where((r) => r.etiquetas.contains('nutritiva')).toList();
+    expect(nutritivas.length, greaterThanOrEqualTo(7));
+    for (final r in nutritivas) {
+      final a = ajustarReceta(r, metaPorComida(perfil, r.tipoComida));
+      // La parte del día que le toca a esta comida.
+      final parte = a.kcal / metaDiaria(perfil);
+      final micros = analizarDia([for (final i in a.ingredientes) Consumo(i.ingrediente.alimento, i.cantidad)], perfil)
+          .where((x) =>
+              (x.nutriente.seccion == Seccion.vitaminas || x.nutriente.seccion == Seccion.minerales) &&
+              x.meta.tipo == TipoMeta.alcanzar &&
+              x.fraccion != null)
+          .toList();
+      final cobertura =
+          micros.fold<double>(0, (s, x) => s + (x.fraccion! / parte).clamp(0, 1)) / micros.length;
+      expect(cobertura, greaterThanOrEqualTo(0.85), reason: r.id);
+    }
+  });
 
   test('todos los alimentos tienen datos USDA de los nutrientes principales', () {
     for (final a in catalogo.todos) {
