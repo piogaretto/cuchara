@@ -118,7 +118,11 @@ menos se aleja de la receta (muslo antes que soja); si no, el que más ahorra.
 Las proteínas se cambian por la cantidad que da la misma proteína (150 g de
 pollo pasan a 65 g de soja texturizada seca); el resto conserva la cantidad,
 y nunca por algo un 25 % más calórico. Lo que no entra igual queda al final
-de su comida, marcado.
+de su comida, marcado. El presupuesto se cambia desde Para vos (el botón con
+el monto) o en Perfil, y se aplica al instante.
+
+Explorar muestra el precio por porción de cada receta, también las de la
+gente: sale solo de sus ingredientes, que son del catálogo.
 
 ## Estructura
 

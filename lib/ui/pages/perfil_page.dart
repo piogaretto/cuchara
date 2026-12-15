@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,6 +34,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
   Objetivo _objetivo = Objetivo.mantener;
   Sexo? _sexo;
   bool _cargado = false;
+  Timer? _guardarPresupuesto;
 
   @override
   void dispose() {
@@ -41,6 +44,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
     _peso.dispose();
     _altura.dispose();
     _presupuesto.dispose();
+    _guardarPresupuesto?.cancel();
     super.dispose();
   }
 
@@ -109,6 +113,20 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
     );
   }
 
+  /// El presupuesto se aplica solo, sin tocar "Guardar": así Para vos cambia
+  /// apenas se escribe un número válido (o se borra).
+  void _presupuestoCambio(String texto) {
+    _guardarPresupuesto?.cancel();
+    _guardarPresupuesto = Timer(const Duration(milliseconds: 600), () {
+      final guardado = ref.read(perfilProvider).value;
+      if (guardado == null || !mounted) return;
+      final valor = _numero(_presupuesto);
+      if (valor != null && (valor < 1500 || valor > 200000)) return;
+      if (valor == guardado.presupuestoMensual) return;
+      ref.read(perfilProvider.notifier).guardar(guardado.conPresupuesto(valor));
+    });
+  }
+
   Future<void> _guardar() async {
     if (!_form.currentState!.validate()) return;
     await ref.read(perfilProvider.notifier).guardar(_perfilActual()!);
@@ -124,6 +142,14 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
     final perfil = ref.watch(perfilProvider);
     final tema = Theme.of(context);
     final esquema = tema.colorScheme;
+
+    // Si el presupuesto cambia desde Para vos, el campo lo sigue.
+    ref.listen(perfilProvider, (_, nuevo) {
+      final p = nuevo.value?.presupuestoMensual;
+      if (_cargado && p != _numero(_presupuesto)) {
+        _presupuesto.text = p?.round().toString() ?? '';
+      }
+    });
 
     if (perfil.isLoading) return const Center(child: CircularProgressIndicator());
     _completarDesde(perfil.value);
@@ -246,13 +272,14 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                 const SizedBox(height: 12),
                 TextFormField(
                   controller: _presupuesto,
+                  onChanged: _presupuestoCambio,
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                   decoration: const InputDecoration(
                     labelText: 'Para comida, por mes (opcional)',
                     prefixText: '\$ ',
-                    helperText: 'Lo que querés gastar vos, en pesos. Si es poco, cambiamos lo caro '
-                        'por soja, gluten, arroz, avena o legumbres.',
+                    helperText: 'Lo que querés gastar vos, en pesos. Se aplica al instante: si es poco, '
+                        'cambiamos lo caro por soja, gluten, arroz, avena o legumbres.',
                     helperMaxLines: 3,
                   ),
                   validator: _rango(1500, 200000, 'pesos'),

@@ -16,6 +16,7 @@ class Alimento {
     this.grasaPor100 = 0,
     this.nutrientes = const {},
     this.precioPorKg,
+    this.fuentePrecio,
   });
 
   final String id;
@@ -35,10 +36,13 @@ class Alimento {
   /// en ml). Sale de `assets/precios.json`; null si no hay dato.
   final double? precioPorKg;
 
+  /// De dónde sale el precio, para mostrarlo: "Disco, 15/12/2026".
+  final String? fuentePrecio;
+
   /// Pesos que cuesta [cantidad] g o ml. 0 si no hay precio.
   double costoPara(double cantidad) => cantidad * (precioPorKg ?? 0) / 1000;
 
-  Alimento conPrecio(double? precio) => Alimento(
+  Alimento conPrecio(double? precio, [String? fuente]) => Alimento(
         id: id,
         nombre: nombre,
         grupo: grupo,
@@ -49,6 +53,7 @@ class Alimento {
         grasaPor100: grasaPor100,
         nutrientes: nutrientes,
         precioPorKg: precio,
+        fuentePrecio: fuente,
       );
 
   factory Alimento.fromJson(Map<String, dynamic> json) => Alimento(

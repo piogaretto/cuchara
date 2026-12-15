@@ -10,6 +10,7 @@ import '../../models/receta.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import '../widgets/comunes.dart';
+import '../widgets/hoja_presupuesto.dart';
 import 'detalle_receta_page.dart';
 
 class ParaVosPage extends ConsumerWidget {
@@ -149,11 +150,19 @@ class _ResumenDia extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  [perfil.objetivo.etiqueta, if (diario != null) '${pesos(diario)} por día'].join(' · '),
-                  style: tema.textTheme.bodyMedium?.copyWith(
-                    color: esquema.onSurfaceVariant,
-                    fontFeatures: cifras,
+                  perfil.objetivo.etiqueta,
+                  style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant),
+                ),
+                const SizedBox(height: 4),
+                ActionChip(
+                  avatar: const Icon(Icons.savings_outlined, size: 18),
+                  label: Text(
+                    diario == null
+                        ? 'Sin límite de presupuesto'
+                        : '${pesos(perfil.presupuestoMensual!)} al mes · ${pesos(diario)} por día',
+                    style: const TextStyle(fontFeatures: cifras),
                   ),
+                  onPressed: () => mostrarHojaPresupuesto(context),
                 ),
               ],
             ),
@@ -287,7 +296,8 @@ class _FilaParaVos extends StatelessWidget {
     final tema = Theme.of(context);
     final esquema = tema.colorScheme;
     final marcas = [
-      if (a.personalizacion?.fuePersonalizada ?? false) 'Con reemplazo',
+      if (a.personalizacion?.cambios.any((c) => !c.porPrecio) ?? false) 'Con reemplazo',
+      if (a.personalizacion?.fueAbaratada ?? false) 'Más barata',
       if (a.fueAjustada) 'Ajustada',
     ];
     return InkWell(

@@ -36,7 +36,8 @@ void main() {
 
   testWidgets('el detalle compara la versión para vos con la original', (tester) async {
     await _iniciar(tester, perfilEjemplo);
-    await tester.ensureVisible(find.text('Bowl de pollo con arroz integral'));
+    await tester.scrollUntilVisible(find.text('Bowl de pollo con arroz integral'), 200,
+        scrollable: find.byType(Scrollable).first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Bowl de pollo con arroz integral'));
     await tester.pumpAndSettle();
@@ -146,5 +147,33 @@ void main() {
     expect(find.text('80 g'), findsOneWidget); // proteína de soja, como en la receta
     await tester.scrollUntilVisible(find.text('9 g'), 100);
     expect(find.text('9 g'), findsOneWidget); // cacao en vez de 20 g de chocolatada
+  });
+
+  testWidgets('cambiar el presupuesto desde Para vos cambia las recetas al momento', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    expect(find.text('Más barata'), findsNothing);
+    await tester.tap(find.text('Sin límite de presupuesto'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('\$\u00A04.000'));
+    await tester.pumpAndSettle();
+    Navigator.of(tester.element(find.text('Otro monto'))).pop();
+    await tester.pumpAndSettle();
+    expect(find.textContaining('\$\u00A04.000 al mes'), findsOneWidget);
+    expect(find.text('Más barata'), findsWidgets);
+  });
+
+  testWidgets('el presupuesto del perfil se aplica sin tocar Guardar', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    await tester.tap(find.text('Perfil'));
+    await tester.pumpAndSettle();
+    final campo = find.widgetWithText(TextFormField, 'Para comida, por mes (opcional)');
+    await tester.scrollUntilVisible(campo, 200, scrollable: find.byType(Scrollable).first);
+    await tester.enterText(campo, '4000');
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Para vos'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('\$\u00A04.000 al mes'), findsOneWidget);
+    expect(find.text('Más barata'), findsWidgets);
   });
 }

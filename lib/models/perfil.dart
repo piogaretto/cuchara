@@ -48,6 +48,18 @@ class Perfil {
   /// solo para ella. null: sin límite, las recetas quedan como son.
   final double? presupuestoMensual;
 
+  /// El mismo perfil con otro presupuesto (null: sin límite).
+  Perfil conPresupuesto(double? mensual) => Perfil(
+        gastoBase: gastoBase,
+        gastoExtra: gastoExtra,
+        objetivo: objetivo,
+        sexo: sexo,
+        edad: edad,
+        pesoKg: pesoKg,
+        alturaCm: alturaCm,
+        presupuestoMensual: mensual,
+      );
+
   /// Alcanza para calcular requerimientos de nutrientes.
   bool get tieneDatosCorporales => sexo != null && edad != null && pesoKg != null;
 
