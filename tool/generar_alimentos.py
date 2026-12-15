@@ -131,6 +131,7 @@ ALIMENTOS = [
     ('mani', 'Maní tostado sin sal', 'fruto-seco', 'g', 1, '16390'),
     ('pan-blanco', 'Pan blanco (flauta)', 'pan', 'g', 1, '18069'),
     ('requeson', 'Requesón', 'queso', 'g', 1, '01016'),
+    ('pan-rallado', 'Pan rallado', 'pan', 'g', 1, '18079'),
 ]
 
 def main(carpeta):

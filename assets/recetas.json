@@ -552,5 +552,52 @@
       "Agregar la manzana rallada y canela a gusto y cocinar 1 minuto más.",
       "Servir con el maní picado arriba."
     ]
+  },
+  {
+    "id": "nuggets-caseros",
+    "titulo": "Nuggets caseros",
+    "descripcion": "Pollo procesado con un rebozado crocante de soja texturizada, en air fryer.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 30,
+    "rinde": 2,
+    "etiquetas": [
+      "alto en proteína",
+      "air fryer"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pechuga-pollo",
+        "cantidad": 300,
+        "ajustable": true,
+        "minimo": 200,
+        "maximo": 400
+      },
+      {
+        "alimento": "claras",
+        "cantidad": 33
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 20
+      },
+      {
+        "alimento": "pan-rallado",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 25
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 2,
+        "opcional": true
+      }
+    ],
+    "pasos": [
+      "Procesar el pollo hasta hacer una pasta. Mezclar con la clara, la mitad del ajo y la cebolla en polvo, un poco de pimentón, orégano, comino, sal y pimienta. Formar los nuggets.",
+      "Triturar bien fina la soja texturizada y mezclarla con el pan rallado, el resto del ajo y la cebolla en polvo, pimentón dulce y ahumado, sal y pimienta (y ají molido si querés picante).",
+      "Pasar cada nugget por el rebozado, apretando para que se pegue, y rociar apenas con aceite en spray.",
+      "Air fryer a 190 °C de 10 a 14 minutos, dándolos vuelta a la mitad (u horno a 200 °C de 15 a 20 minutos), hasta que el centro llegue a 74 °C."
+    ]
   }
 ]

@@ -142,6 +142,7 @@
     "mandarina": {"porKg": 69, "fuente": "disco", "detalle": "Mandarina Avana, $69/kg"},
     "mani": {"porKg": 358, "fuente": "disco", "detalle": "Maní repelado tostado sin sal 500 g, $179"},
     "pan-blanco": {"porKg": 180, "fuente": "estimado", "detalle": "Supuesto: flauta de panadería"},
-    "requeson": {"porKg": 648, "fuente": "disco", "detalle": "Requesón Conaprole 250 g, $162"}
+    "requeson": {"porKg": 648, "fuente": "disco", "detalle": "Requesón Conaprole 250 g, $162"},
+    "pan-rallado": {"porKg": 200, "fuente": "estimado", "detalle": "Supuesto: paquete de 500 g a unos $100"}
   }
 }
