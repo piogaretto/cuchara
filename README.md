@@ -1,4 +1,6 @@
-# Recetas
+# Cuchara
+
+![Cuchara](marca/cuchara-claro.png)
 
 App Flutter (Android primero) de recetas saludables que se adaptan al objetivo
 calórico de cada persona.
@@ -122,9 +124,18 @@ Pensado para usarse en la cocina, con el celular apoyado en la mesada:
 listas que se leen de un vistazo en lugar de grillas de tarjetas, y
 cantidades en columna con cifras tabulares.
 
-- **Color:** el acento es remolacha (`#8C2155`) en lugar del verde
-  "saludable" de siempre. Todo sale de los roles de color de Material 3,
-  así que el tema oscuro funciona solo y sigue la configuración del sistema.
+- **Marca:** una cuchara en diagonal con una yema en el cuenco, sobre
+  cobalto. Los originales están en `marca/` (SVG): `cuchara.svg` es el
+  frente del ícono adaptativo de Android (dibujo dentro de la zona segura
+  de 66 dp), `monocromo.svg` el ícono temático de Android 13+ e `icono.svg`
+  el ícono completo. Los PNG de `android/app/src/main/res/mipmap-*` salen
+  de esos SVG con cairosvg.
+- **Color:** azul cobalto (`#2346A8`, el de las ollas enlozadas) como
+  semilla, y amarillo yema (`#FFE08A` claro / `#5A4500` oscuro) en
+  `secondaryContainer`, que marca lo elegido: la pestaña activa, los
+  segmentos y los botones tonales. Nada de verde "saludable" ni terracota.
+  Todo sale de los roles de color de Material 3, así que el tema oscuro
+  funciona solo y sigue la configuración del sistema.
 - **Tipografía:** Figtree, incluida en la app (`assets/fonts`, licencia OFL),
   aplicada sobre la escala tipográfica de Material.
 - **Movimiento:** hay uno solo. Al pasar de "Original" a "Para vos" o al

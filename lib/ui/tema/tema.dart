@@ -1,17 +1,27 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Remolacha: el acento sale de la verdulería, no del verde "saludable"
-/// de siempre. Las superficies quedan apenas teñidas de ese tono.
-const _remolacha = Color(0xFF8C2155);
+/// Cuchara: azul cobalto de olla enlozada y amarillo yema. Se aleja del
+/// verde "saludable" y del terracota de siempre. El azul manda (botones,
+/// enlaces); la yema marca lo elegido (pestaña activa, segmentos, tonales).
+const _cobalto = Color(0xFF2346A8);
+
+const _yemaClaro = Color(0xFFFFE08A);
+const _sobreYemaClaro = Color(0xFF3A2C00);
+const _yemaOscuro = Color(0xFF5A4500);
+const _sobreYemaOscuro = Color(0xFFFFE08A);
 
 /// Cifras tabulares: las cantidades y las kcal se alinean en columna.
 const cifras = [FontFeature.tabularFigures()];
 
 ThemeData construirTema(Brightness brillo) {
+  final oscuro = brillo == Brightness.dark;
   final esquema = ColorScheme.fromSeed(
-    seedColor: _remolacha,
+    seedColor: _cobalto,
     brightness: brillo,
     dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
+  ).copyWith(
+    secondaryContainer: oscuro ? _yemaOscuro : _yemaClaro,
+    onSecondaryContainer: oscuro ? _sobreYemaOscuro : _sobreYemaClaro,
   );
   final base = ThemeData(
     colorScheme: esquema,

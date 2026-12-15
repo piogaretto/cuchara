@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><rect width="108" height="108" rx="24" fill="#2346A8"/><g transform="translate(54 54) rotate(-38) scale(1.12) translate(-54 -52.5)">
+    <!-- mango: cuello angosto que se ensancha hacia la punta redondeada -->
+    <path d="M51.6 54 L56.4 54 L58.2 84 A4.2 4.2 0 0 1 49.8 84 Z" fill="#FFF6E0"/>
+    <!-- cuenco -->
+    <ellipse cx="54" cy="37" rx="15.5" ry="20" fill="#FFF6E0"/>
+    <!-- yema -->
+    <circle cx="54" cy="39" r="9" fill="#FFC93C"/>
+  </g></svg>

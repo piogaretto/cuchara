@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <!-- Cuchara: cuchara en diagonal con una yema en el cuenco. Lienzo de ícono adaptativo (108), dibujo dentro de la zona segura (66). -->
+  <g transform="translate(54 54) rotate(-38) scale(0.88) translate(-54 -52.5)">
+    <!-- mango: cuello angosto que se ensancha hacia la punta redondeada -->
+    <path d="M51.6 54 L56.4 54 L58.2 84 A4.2 4.2 0 0 1 49.8 84 Z" fill="#000"/>
+    <!-- cuenco -->
+    <path fill-rule="evenodd" fill="#000" d="M38.5 37 a15.5 20 0 1 0 31 0 a15.5 20 0 1 0 -31 0 Z M45 39 a9 9 0 1 1 18 0 a9 9 0 1 1 -18 0 Z"/>
+    <!-- yema -->
+    
+  </g>
+</svg>
