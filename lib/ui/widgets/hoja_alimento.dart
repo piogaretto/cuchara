@@ -18,15 +18,20 @@ Future<void> mostrarHojaAlimento(BuildContext context, Alimento alimento) {
   );
 }
 
-/// Abre un buscador del catálogo y, al elegir, la hoja de ese alimento.
-Future<void> mostrarBuscadorAlimentos(BuildContext context) async {
-  final elegido = await showModalBottomSheet<Alimento>(
+/// Buscador del catálogo. Devuelve el alimento elegido, o null.
+Future<Alimento?> elegirAlimento(BuildContext context, {bool ocultarEvitados = false}) {
+  return showModalBottomSheet<Alimento>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
     useSafeArea: true,
-    builder: (_) => const _BuscadorAlimentos(),
+    builder: (_) => _BuscadorAlimentos(ocultarEvitados: ocultarEvitados),
   );
+}
+
+/// Abre un buscador del catálogo y, al elegir, la hoja de ese alimento.
+Future<void> mostrarBuscadorAlimentos(BuildContext context) async {
+  final elegido = await elegirAlimento(context, ocultarEvitados: true);
   if (elegido != null && context.mounted) {
     await mostrarHojaAlimento(context, elegido);
   }
@@ -183,7 +188,9 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
 }
 
 class _BuscadorAlimentos extends ConsumerStatefulWidget {
-  const _BuscadorAlimentos();
+  const _BuscadorAlimentos({required this.ocultarEvitados});
+
+  final bool ocultarEvitados;
 
   @override
   ConsumerState<_BuscadorAlimentos> createState() => _BuscadorAlimentosState();
@@ -198,7 +205,7 @@ class _BuscadorAlimentosState extends ConsumerState<_BuscadorAlimentos> {
     final preferencias = ref.watch(preferenciasProvider).value ?? const {};
     final q = normalizar(_q);
     final lista = (catalogo?.todos ?? const <Alimento>[])
-        .where((a) => !preferencias.containsKey(a.id))
+        .where((a) => !widget.ocultarEvitados || !preferencias.containsKey(a.id))
         .where((a) => q.isEmpty || normalizar(a.nombre).contains(q))
         .toList()
       ..sort((a, b) => a.nombre.compareTo(b.nombre));
@@ -222,6 +229,10 @@ class _BuscadorAlimentosState extends ConsumerState<_BuscadorAlimentos> {
               itemCount: lista.length,
               itemBuilder: (context, i) => ListTile(
                 title: Text(lista[i].nombre),
+                trailing: Text(
+                  '${lista[i].kcalPor100.round()} kcal / 100 ${lista[i].unidad}',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(fontFeatures: cifras),
+                ),
                 onTap: () => Navigator.of(context).pop(lista[i]),
               ),
             ),

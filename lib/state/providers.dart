@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/repositorio_perfil.dart';
 import '../data/repositorio_recetas.dart';
 import '../logic/ajustador_receta.dart';
+import '../logic/analisis_dia.dart';
 import '../logic/calculo_calorico.dart';
 import '../logic/personalizador.dart';
 import '../models/alimento.dart';
+import '../models/dia.dart';
 import '../models/perfil.dart';
 import '../models/preferencias.dart';
 import '../models/receta.dart';
@@ -97,4 +99,48 @@ final paraVosProvider = FutureProvider<ResultadoParaVos?>((ref) async {
     recetas: recetas,
     ocultas: personalizadas.where((p) => !p.disponible).toList(),
   );
+});
+
+/// Lo que la persona come hoy, en el orden en que lo cargó.
+class DiaNotifier extends AsyncNotifier<List<EntradaDia>> {
+  @override
+  Future<List<EntradaDia>> build() => ref.read(repositorioPerfilProvider).cargarDia();
+
+  Future<void> agregar(EntradaDia e) => _guardar([...?state.value, e]);
+
+  Future<void> reemplazar(int i, EntradaDia e) => _guardar([...?state.value]..[i] = e);
+
+  Future<void> quitar(int i) => _guardar([...?state.value]..removeAt(i));
+
+  Future<void> vaciar() => _guardar([]);
+
+  Future<void> _guardar(List<EntradaDia> nuevo) async {
+    state = AsyncData(nuevo);
+    await ref.read(repositorioPerfilProvider).guardarDia(nuevo);
+  }
+}
+
+final diaProvider = AsyncNotifierProvider<DiaNotifier, List<EntradaDia>>(DiaNotifier.new);
+
+/// Cada entrada del día resuelta a alimentos y cantidades.
+final consumosDelDiaProvider = FutureProvider<List<List<Consumo>>>((ref) async {
+  final dia = await ref.watch(diaProvider.future);
+  final catalogo = await ref.watch(catalogoProvider.future);
+  final recetas = await ref.watch(recetasProvider.future);
+  final preferencias = await ref.watch(preferenciasProvider.future);
+  final perfil = await ref.watch(perfilProvider.future);
+  final porId = {for (final r in recetas) r.id: r};
+  return [
+    for (final e in dia)
+      consumosDe(e, recetas: porId, catalogo: catalogo, preferencias: preferencias, perfil: perfil),
+  ];
+});
+
+/// Nutrientes del día contra lo que el cuerpo necesita. null si faltan datos
+/// del cuerpo en el perfil.
+final analisisDiaProvider = FutureProvider<List<ResultadoNutriente>?>((ref) async {
+  final perfil = await ref.watch(perfilProvider.future);
+  if (perfil == null || !perfil.tieneDatosCorporales) return null;
+  final consumos = await ref.watch(consumosDelDiaProvider.future);
+  return analizarDia([for (final c in consumos) ...c], perfil);
 });

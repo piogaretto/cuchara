@@ -77,6 +77,26 @@ qué hacer con él:
 La lógica está en `lib/logic/personalizador.dart` y corre antes del ajuste
 calórico.
 
+## Mi día: todos los nutrientes
+
+La pestaña **Mi día** junta lo que comés (recetas con sus porciones, en su
+versión para vos u original, y alimentos sueltos por gramos) y muestra una
+barra por nutriente con el % de lo que necesitás: energía, macros, fibra,
+grasas (saturadas, omega-3, omega-6…), 13 vitaminas, 10 minerales y los 9
+aminoácidos esenciales.
+
+- **Lo que necesitás** sale de las Ingestas Dietéticas de Referencia (DRI) de
+  las Academias Nacionales de EE. UU., según sexo, edad y peso del perfil
+  (`lib/logic/nutrientes.dart`). Proteína: 0,8 g/kg (el mínimo, RDA).
+  Carbohidratos y grasas: 50 % y 30 % de tu meta de calorías. Sodio y grasas
+  saturadas se muestran como límite. Si pasás una ingesta máxima tolerable
+  (UL), la barra se pone roja.
+- **La composición de los alimentos** viene de USDA SR28, de dominio público.
+  `assets/alimentos.json` se genera con `tool/generar_alimentos.py`, que dice
+  qué alimento de USDA corresponde a cada uno. Si falta un dato, el nutriente
+  aparece con un asterisco.
+- Las tablas son para mayores de 14 años, sin embarazo ni lactancia.
+
 ## Estructura
 
 ```

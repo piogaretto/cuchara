@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:recetas/models/perfil.dart';
+import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/preferencias.dart';
 import 'package:material_ui/material_ui.dart' show CustomScrollView;
 
@@ -26,18 +27,25 @@ Future<void> _fuentes() async {
   await iconos.load();
 }
 
-Future<void> _app(WidgetTester t, Perfil? p, Brightness b, [Preferencias? prefs]) async {
+Future<void> _app(WidgetTester t, Perfil? p, Brightness b, [Preferencias? prefs, List<EntradaDia>? dia]) async {
   t.view.physicalSize = const Size(1080, 2340);
   t.view.devicePixelRatio = 2.625;
   t.platformDispatcher.platformBrightnessTestValue = b;
   await t.pumpWidget(ProviderScope(
-    overrides: datosDePrueba(p, prefs),
+    overrides: datosDePrueba(p, prefs, dia),
     child: const RecetasApp(),
   ));
   await t.pumpAndSettle();
 }
 
 const _perfil = perfilEjemplo;
+const _dia = [
+  EntradaAlimento(alimentoId: 'banana', cantidad: 120),
+  EntradaAlimento(alimentoId: 'leche-descremada', cantidad: 250),
+  EntradaAlimento(alimentoId: 'tofu-firme', cantidad: 300),
+  EntradaAlimento(alimentoId: 'pechuga-pollo', cantidad: 200),
+  EntradaReceta(recetaId: 'avena-banana'),
+];
 const _prefs = {
   'leche-descremada': PreferenciaAlimento(motivo: Motivo.meCaeMal, reemplazoId: 'bebida-almendras'),
   'miel': PreferenciaAlimento(motivo: Motivo.noMeGusta),
@@ -95,6 +103,18 @@ void main() {
       await t.drag(find.byType(CustomScrollView).last, const Offset(0, -1400));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/8_perfil_alimentos_$n.png'));
+    });
+    testWidgets('mi dia $n', (t) async {
+      await _app(t, _perfil, b, null, _dia);
+      await t.tap(find.text('Mi día'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/9_mi_dia_$n.png'));
+      await t.drag(find.byType(CustomScrollView).first, const Offset(0, -1500));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/9b_mi_dia_vitaminas_$n.png'));
+      await t.drag(find.byType(CustomScrollView).first, const Offset(0, -1500));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/9c_mi_dia_minerales_$n.png'));
     });
     testWidgets('sin perfil $n', (t) async {
       await _app(t, null, b);

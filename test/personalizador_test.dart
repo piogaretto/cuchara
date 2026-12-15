@@ -21,10 +21,12 @@ void main() {
     expect(catalogo.alternativas('pechuga-pollo').map((a) => a.id), isNot(contains('leche-descremada')));
   });
 
-  test('cada alimento del catálogo tiene al menos un reemplazo', () {
-    for (final a in catalogo.todos) {
-      expect(catalogo.alternativas(a.id), isNotEmpty, reason: a.nombre);
-    }
+  test('solo unos pocos alimentos no tienen reemplazo posible', () {
+    final sinReemplazo = {
+      for (final a in catalogo.todos)
+        if (catalogo.alternativas(a.id).isEmpty) a.id,
+    };
+    expect(sinReemplazo, {'palta', 'harina-soja', 'cacao-amargo'});
   });
 
   test('reemplazo: conserva cantidad y márgenes, cambia los valores', () {

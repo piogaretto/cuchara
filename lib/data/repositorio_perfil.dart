@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/dia.dart';
 import '../models/perfil.dart';
 import '../models/preferencias.dart';
 
@@ -9,6 +10,7 @@ import '../models/preferencias.dart';
 class RepositorioPerfil {
   static const _clavePerfil = 'perfil';
   static const _clavePreferencias = 'preferencias';
+  static const _claveDia = 'dia';
 
   Future<Perfil?> cargar() async {
     final prefs = await SharedPreferences.getInstance();
@@ -39,5 +41,19 @@ class RepositorioPerfil {
       _clavePreferencias,
       jsonEncode({for (final e in preferencias.entries) e.key: e.value.toJson()}),
     );
+  }
+
+  Future<List<EntradaDia>> cargarDia() async {
+    final prefs = await SharedPreferences.getInstance();
+    final texto = prefs.getString(_claveDia);
+    if (texto == null) return [];
+    return [
+      for (final e in jsonDecode(texto) as List) EntradaDia.fromJson(e as Map<String, dynamic>),
+    ];
+  }
+
+  Future<void> guardarDia(List<EntradaDia> dia) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_claveDia, jsonEncode([for (final e in dia) e.toJson()]));
   }
 }

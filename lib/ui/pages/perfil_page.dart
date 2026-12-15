@@ -23,13 +23,20 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
   final _form = GlobalKey<FormState>();
   final _base = TextEditingController();
   final _extra = TextEditingController();
+  final _edad = TextEditingController();
+  final _peso = TextEditingController();
+  final _altura = TextEditingController();
   Objetivo _objetivo = Objetivo.mantener;
+  Sexo? _sexo;
   bool _cargado = false;
 
   @override
   void dispose() {
     _base.dispose();
     _extra.dispose();
+    _edad.dispose();
+    _peso.dispose();
+    _altura.dispose();
     super.dispose();
   }
 
@@ -40,7 +47,31 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
     _base.text = p.gastoBase.round().toString();
     _extra.text = p.gastoExtra == 0 ? '' : p.gastoExtra.round().toString();
     _objetivo = p.objetivo;
+    _sexo = p.sexo;
+    _edad.text = p.edad?.toString() ?? '';
+    _peso.text = p.pesoKg == null ? '' : cantidadLegible(p.pesoKg!);
+    _altura.text = p.alturaCm?.round().toString() ?? '';
   }
+
+  double? _numero(TextEditingController c) => double.tryParse(c.text.replaceAll(',', '.'));
+
+  String? Function(String?) _rango(double min, double max, String unidad) => (v) {
+        if (v == null || v.isEmpty) return null;
+        final n = double.tryParse(v.replaceAll(',', '.'));
+        if (n == null || n < min || n > max) {
+          return 'Tiene que estar entre ${cantidadLegible(min)} y ${cantidadLegible(max)} $unidad';
+        }
+        return null;
+      };
+
+  /// Perfil sin el gasto, solo para estimarlo a partir del cuerpo.
+  Perfil get _cuerpo => Perfil(
+        gastoBase: 0,
+        sexo: _sexo,
+        edad: _numero(_edad)?.round(),
+        pesoKg: _numero(_peso),
+        alturaCm: _numero(_altura),
+      );
 
   String? _validarBase(String? v) {
     final n = int.tryParse(v ?? '');
@@ -60,10 +91,15 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
     final base = int.tryParse(_base.text);
     if (base == null || base < 800) return null;
     final extra = int.tryParse(_extra.text) ?? 0;
+    final cuerpo = _cuerpo;
     return Perfil(
       gastoBase: base.toDouble(),
       gastoExtra: extra.toDouble(),
       objetivo: _objetivo,
+      sexo: cuerpo.sexo,
+      edad: cuerpo.edad,
+      pesoKg: cuerpo.pesoKg,
+      alturaCm: cuerpo.alturaCm,
     );
   }
 
@@ -99,10 +135,65 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
             sliver: SliverList.list(
               children: [
                 Text(
-                  'Con esto calculamos cuánto te conviene comer en cada comida.',
+                  'Con esto calculamos cuánto te conviene comer en cada comida y '
+                  'qué nutrientes necesita tu cuerpo por día.',
                   style: tema.textTheme.bodyLarge?.copyWith(color: esquema.onSurfaceVariant),
                 ),
                 const SizedBox(height: 24),
+                Text('Tu cuerpo', style: tema.textTheme.titleMedium),
+                const SizedBox(height: 12),
+                SegmentedButton<Sexo>(
+                  showSelectedIcon: false,
+                  emptySelectionAllowed: true,
+                  segments: [
+                    for (final x in Sexo.values) ButtonSegment(value: x, label: Text(x.etiqueta)),
+                  ],
+                  selected: {?_sexo},
+                  onSelectionChanged: (s) => setState(() => _sexo = s.isEmpty ? null : s.first),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: TextFormField(
+                        controller: _edad,
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                        decoration: const InputDecoration(labelText: 'Edad', suffixText: 'años'),
+                        validator: _rango(14, 100, 'años'),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: TextFormField(
+                        controller: _peso,
+                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
+                        decoration: const InputDecoration(labelText: 'Peso', suffixText: 'kg'),
+                        validator: _rango(30, 300, 'kg'),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: TextFormField(
+                        controller: _altura,
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                        decoration: const InputDecoration(labelText: 'Altura', suffixText: 'cm'),
+                        validator: _rango(120, 230, 'cm'),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Las tablas de requerimientos son para mayores de 14 años, sin embarazo ni lactancia.',
+                  style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
+                ),
+                const SizedBox(height: 28),
+                Text('Tu gasto', style: tema.textTheme.titleMedium),
+                const SizedBox(height: 12),
                 TextFormField(
                   controller: _base,
                   keyboardType: TextInputType.number,
@@ -115,6 +206,11 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                   ),
                   validator: _validarBase,
                 ),
+                if (_cuerpo.metabolismoBasal case final basal?)
+                  _Estimacion(
+                    basal: basal,
+                    onUsar: (v) => setState(() => _base.text = v.round().toString()),
+                  ),
                 const SizedBox(height: 16),
                 TextFormField(
                   controller: _extra,
@@ -266,4 +362,38 @@ class _AlimentosEvitados extends ConsumerWidget {
 
   String _que(String? reemplazo, String motivo) =>
       reemplazo == null ? '$motivo · sin reemplazo' : '$motivo · cambiado por ${minuscula(reemplazo)}';
+}
+
+/// Sugiere un gasto diario a partir del cuerpo, para quien no lo sabe.
+class _Estimacion extends StatelessWidget {
+  const _Estimacion({required this.basal, required this.onUsar});
+
+  final double basal;
+  final ValueChanged<double> onUsar;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    // Mifflin-St Jeor × 1,2: actividad baja, sin contar el entrenamiento,
+    // que va aparte en "gasto extra".
+    final diario = basal * 1.2;
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              '¿No lo sabés? Con tus datos, unas ${diario.round()} kcal '
+              '(fórmula de Mifflin-St Jeor, día sin entrenar).',
+              style: tema.textTheme.bodySmall?.copyWith(
+                color: tema.colorScheme.onSurfaceVariant,
+                fontFeatures: cifras,
+              ),
+            ),
+          ),
+          TextButton(onPressed: () => onUsar(diario), child: const Text('Usar')),
+        ],
+      ),
+    );
+  }
 }

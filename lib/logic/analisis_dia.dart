@@ -1,0 +1,92 @@
+import '../models/alimento.dart';
+import '../models/dia.dart';
+import '../models/perfil.dart';
+import '../models/preferencias.dart';
+import '../models/receta.dart';
+import 'ajustador_receta.dart';
+import 'calculo_calorico.dart';
+import 'nutrientes.dart';
+import 'personalizador.dart';
+
+/// Una cantidad de un alimento que efectivamente se come.
+class Consumo {
+  const Consumo(this.alimento, this.cantidad);
+
+  final Alimento alimento;
+  final double cantidad;
+}
+
+/// Lo que se come en una entrada del día, ya resuelto a alimentos y cantidades.
+/// Vacío si la receta o el alimento ya no existen.
+List<Consumo> consumosDe(
+  EntradaDia entrada, {
+  required Map<String, Receta> recetas,
+  required Catalogo catalogo,
+  required Preferencias preferencias,
+  Perfil? perfil,
+}) {
+  switch (entrada) {
+    case EntradaAlimento(:final alimentoId, :final cantidad):
+      final a = catalogo.buscar(alimentoId);
+      return a == null ? const [] : [Consumo(a, cantidad)];
+    case EntradaReceta(:final recetaId, :final porciones, :final paraVos):
+      final receta = recetas[recetaId];
+      if (receta == null) return const [];
+      if (paraVos) {
+        final p = personalizar(receta, preferencias, catalogo);
+        if (p.disponible) {
+          final ingredientes = perfil == null
+              ? [for (final i in p.receta.ingredientes) Consumo(i.alimento, i.cantidad)]
+              : [
+                  for (final i in ajustarReceta(p.receta, metaPorComida(perfil, receta.tipoComida)).ingredientes)
+                    Consumo(i.ingrediente.alimento, i.cantidad),
+                ];
+          return [for (final c in ingredientes) Consumo(c.alimento, c.cantidad * porciones)];
+        }
+      }
+      return [for (final i in receta.ingredientes) Consumo(i.alimento, i.cantidad * porciones)];
+  }
+}
+
+class ResultadoNutriente {
+  const ResultadoNutriente({required this.nutriente, required this.total, required this.meta, required this.sinDato});
+
+  final Nutriente nutriente;
+  final double total;
+  final Meta meta;
+
+  /// Alimentos del día para los que la base de datos no tiene este nutriente:
+  /// el total real puede ser algo mayor.
+  final Set<String> sinDato;
+
+  /// total / meta. null si no hay valor de referencia.
+  double? get fraccion =>
+      (meta.valor == null || meta.valor == 0) ? null : total / meta.valor!;
+
+  bool get pasaMaximo => meta.maximo != null && total > meta.maximo!;
+  bool get pasaLimite => meta.tipo == TipoMeta.limitar && meta.valor != null && total > meta.valor!;
+}
+
+/// Suma todos los nutrientes de lo que se come y los compara con lo que la
+/// persona necesita. [perfil] debe tener datos corporales.
+List<ResultadoNutriente> analizarDia(List<Consumo> consumos, Perfil perfil) {
+  return [
+    for (final n in nutrientes)
+      () {
+        var total = 0.0;
+        final sinDato = <String>{};
+        for (final c in consumos) {
+          if (c.cantidad <= 0) continue;
+          for (final clave in n.claves) {
+            final v = c.alimento.nutrientes[clave];
+            if (v == null) {
+              sinDato.add(c.alimento.nombre);
+            } else {
+              total += v * c.cantidad / 100;
+            }
+          }
+        }
+        return ResultadoNutriente(nutriente: n, total: total, meta: n.meta(perfil), sinDato: sinDato);
+      }(),
+  ];
+}

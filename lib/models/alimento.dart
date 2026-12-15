@@ -14,6 +14,7 @@ class Alimento {
     this.proteinaPor100 = 0,
     this.carbohidratosPor100 = 0,
     this.grasaPor100 = 0,
+    this.nutrientes = const {},
   });
 
   final String id;
@@ -25,6 +26,10 @@ class Alimento {
   final double carbohidratosPor100;
   final double grasaPor100;
 
+  /// Todos los nutrientes cada 100 g/ml, por clave (ver `logic/nutrientes.dart`).
+  /// Si una clave no está, la base de datos no tiene ese dato para el alimento.
+  final Map<String, double> nutrientes;
+
   factory Alimento.fromJson(Map<String, dynamic> json) => Alimento(
         id: json['id'] as String,
         nombre: json['nombre'] as String,
@@ -34,6 +39,10 @@ class Alimento {
         proteinaPor100: (json['proteinaPor100'] as num?)?.toDouble() ?? 0,
         carbohidratosPor100: (json['carbohidratosPor100'] as num?)?.toDouble() ?? 0,
         grasaPor100: (json['grasaPor100'] as num?)?.toDouble() ?? 0,
+        nutrientes: {
+          for (final e in (json['nutrientes'] as Map<String, dynamic>? ?? const {}).entries)
+            e.key: (e.value as num).toDouble(),
+        },
       );
 }
 

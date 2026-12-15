@@ -2,14 +2,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:recetas/main.dart';
+import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/preferencias.dart';
 
 import 'ayuda.dart';
 
-Future<void> _iniciar(WidgetTester tester, Perfil? perfil, [Preferencias? prefs]) async {
+Future<void> _iniciar(WidgetTester tester, Perfil? perfil, [Preferencias? prefs, List<EntradaDia>? dia]) async {
   await tester.pumpWidget(ProviderScope(
-    overrides: datosDePrueba(perfil, prefs),
+    overrides: datosDePrueba(perfil, prefs, dia),
     child: const RecetasApp(),
   ));
   await tester.pumpAndSettle();
@@ -85,5 +86,36 @@ void main() {
     await tester.scrollUntilVisible(find.text('Arándanos'), 100);
     expect(find.text('Arándanos'), findsOneWidget);
     expect(find.text('En vez de frutillas'), findsOneWidget);
+  });
+
+  testWidgets('Mi día: suma recetas y alimentos y muestra el % de cada nutriente', (tester) async {
+    await _iniciar(tester, perfilEjemplo, null, const [
+      EntradaAlimento(alimentoId: 'pechuga-pollo', cantidad: 200),
+      EntradaReceta(recetaId: 'avena-banana', porciones: 1),
+    ]);
+    await tester.tap(find.text('Mi día'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pechuga de pollo'), findsOneWidget);
+    expect(find.text('200 g'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Magnesio'), 300);
+    expect(find.text('Magnesio'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Leucina'), 300);
+    expect(find.text('Leucina'), findsOneWidget);
+  });
+
+  testWidgets('Mi día sin datos del cuerpo pide completar el perfil', (tester) async {
+    await _iniciar(tester, const Perfil(gastoBase: 2000));
+    await tester.tap(find.text('Mi día'));
+    await tester.pumpAndSettle();
+    expect(find.text('Completar perfil'), findsOneWidget);
+  });
+
+  testWidgets('desde una receta se suma a Mi día', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    await tester.tap(find.text('Yogur con granola y frutillas'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Sumar a Mi día'));
+    await tester.pumpAndSettle();
+    expect(find.text('Una porción sumada a Mi día'), findsOneWidget);
   });
 }

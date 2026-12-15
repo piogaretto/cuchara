@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:recetas/data/repositorio_perfil.dart';
 import 'package:recetas/data/repositorio_recetas.dart';
 import 'package:recetas/models/alimento.dart';
+import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/preferencias.dart';
 import 'package:recetas/models/receta.dart';
@@ -21,10 +22,19 @@ class RecetasDelArchivo implements RepositorioRecetas {
 }
 
 class PerfilEnMemoria extends RepositorioPerfil {
-  PerfilEnMemoria(this.perfil, [Preferencias? preferencias]) : preferencias = preferencias ?? {};
+  PerfilEnMemoria(this.perfil, [Preferencias? preferencias, List<EntradaDia>? dia])
+      : preferencias = preferencias ?? {},
+        dia = dia ?? [];
 
   Perfil? perfil;
   Preferencias preferencias;
+  List<EntradaDia> dia;
+
+  @override
+  Future<List<EntradaDia>> cargarDia() async => dia;
+
+  @override
+  Future<void> guardarDia(List<EntradaDia> d) async => dia = d;
 
   @override
   Future<Perfil?> cargar() async => perfil;
@@ -39,11 +49,19 @@ class PerfilEnMemoria extends RepositorioPerfil {
   Future<void> guardarPreferencias(Preferencias p) async => preferencias = p;
 }
 
-List<Override> datosDePrueba(Perfil? perfil, [Preferencias? preferencias]) => [
-      repositorioPerfilProvider.overrideWithValue(PerfilEnMemoria(perfil, preferencias)),
+List<Override> datosDePrueba(Perfil? perfil, [Preferencias? preferencias, List<EntradaDia>? dia]) => [
+      repositorioPerfilProvider.overrideWithValue(PerfilEnMemoria(perfil, preferencias, dia)),
       repositorioRecetasProvider.overrideWithValue(RecetasDelArchivo()),
     ];
 
 Catalogo catalogoDelArchivo() => parsearCatalogo(File('assets/alimentos.json').readAsStringSync());
 
-const perfilEjemplo = Perfil(gastoBase: 2000, gastoExtra: 500, objetivo: Objetivo.bajar);
+const perfilEjemplo = Perfil(
+  gastoBase: 2000,
+  gastoExtra: 500,
+  objetivo: Objetivo.bajar,
+  sexo: Sexo.hombre,
+  edad: 30,
+  pesoKg: 75,
+  alturaCm: 178,
+);

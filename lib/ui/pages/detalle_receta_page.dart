@@ -5,6 +5,7 @@ import '../../logic/ajustador_receta.dart';
 import '../../logic/calculo_calorico.dart';
 import '../../logic/personalizador.dart';
 import '../../logic/texto.dart';
+import '../../models/dia.dart';
 import '../../models/ingrediente.dart';
 import '../../models/preferencias.dart';
 import '../../models/receta.dart';
@@ -83,7 +84,28 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          SliverAppBar.large(title: Text(receta.titulo)),
+          SliverAppBar.large(
+            title: Text(receta.titulo),
+            actions: [
+              IconButton(
+                tooltip: 'Sumar a Mi día',
+                icon: const Icon(Icons.playlist_add),
+                onPressed: () async {
+                  await ref.read(diaProvider.notifier).agregar(EntradaReceta(
+                        recetaId: receta.id,
+                        porciones: _porciones.toDouble(),
+                        paraVos: paraVos,
+                      ));
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                    content: Text(
+                      '${_porciones == 1 ? 'Una porción sumada' : '$_porciones porciones sumadas'} a Mi día',
+                    ),
+                  ));
+                },
+              ),
+            ],
+          ),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
             sliver: SliverList.list(

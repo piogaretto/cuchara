@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'actualizacion/verificador_actualizacion.dart';
 import 'ui/pages/explorar_page.dart';
+import 'ui/pages/mi_dia_page.dart';
 import 'ui/pages/para_vos_page.dart';
 import 'ui/pages/perfil_page.dart';
 import 'ui/tema/tema.dart';
@@ -42,14 +43,16 @@ class _InicioState extends State<Inicio> {
   static const _destinos = [
     (Icons.restaurant_outlined, Icons.restaurant, 'Para vos'),
     (Icons.search_outlined, Icons.search, 'Explorar'),
+    (Icons.donut_large_outlined, Icons.donut_large, 'Mi día'),
     (Icons.person_outline, Icons.person, 'Perfil'),
   ];
 
   @override
   Widget build(BuildContext context) {
     final paginas = [
-      ParaVosPage(alIrAPerfil: () => _irA(2)),
+      ParaVosPage(alIrAPerfil: () => _irA(3)),
       const ExplorarPage(),
+      MiDiaPage(alIrAPerfil: () => _irA(3)),
       PerfilPage(alGuardar: () => _irA(0)),
     ];
     final contenido = IndexedStack(index: _indice, children: paginas);
