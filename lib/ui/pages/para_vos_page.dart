@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../logic/ajustador_receta.dart';
 import '../../logic/calculo_calorico.dart';
+import '../../logic/presupuesto.dart';
 import '../../logic/texto.dart';
 import '../../models/perfil.dart';
 import '../../models/receta.dart';
@@ -77,6 +78,11 @@ class _Lista extends StatelessWidget {
                     style: const TextStyle(fontWeight: FontWeight.w600, fontFeatures: cifras),
                   ),
                   TextSpan(text: ' · ${perfil.objetivo.etiqueta.toLowerCase()}'),
+                  if (presupuestoDiario(perfil) case final d?)
+                    TextSpan(
+                      text: ' · ${pesos(d)} por día',
+                      style: const TextStyle(fontFeatures: cifras),
+                    ),
                 ]),
                 style: tema.textTheme.bodyLarge,
               ),
@@ -147,9 +153,12 @@ class _Lista extends StatelessWidget {
       if (a.personalizacion?.fuePersonalizada ?? false) a.personalizacion!.resumen,
       if (a.fueAjustada) a.resumenCambios,
     ];
-    if (partes.isEmpty) return 'Tal cual la receta original';
+    final costo = a.excedePresupuesto
+        ? '${pesos(a.costo)}, más de lo que querés gastar'
+        : pesos(a.costo);
+    if (partes.isEmpty) return '$costo · Tal cual la receta original';
     final cambios = partes.join('; ');
-    final texto = cambios[0].toUpperCase() + cambios.substring(1);
+    final texto = '$costo · ${cambios[0].toUpperCase()}${cambios.substring(1)}';
     return a.alcanzoMeta ? texto : '$texto. Es lo más cerca que llega de tu meta.';
   }
 }

@@ -31,6 +31,8 @@ void main() {
 
   testWidgets('el detalle compara la versión para vos con la original', (tester) async {
     await _iniciar(tester, perfilEjemplo);
+    await tester.ensureVisible(find.text('Bowl de pollo con arroz integral'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Bowl de pollo con arroz integral'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.textContaining('Original: 70 g'), 200);
@@ -48,7 +50,8 @@ void main() {
     await _iniciar(tester, perfilEjemplo, {
       'leche-descremada': const PreferenciaAlimento(motivo: Motivo.meCaeMal, reemplazoId: 'bebida-almendras'),
     });
-    expect(find.textContaining('en vez de leche descremada'), findsOneWidget);
+    // La avena con banana y la avena con manzana llevan leche.
+    expect(find.textContaining('en vez de leche descremada'), findsNWidgets(2));
     await tester.tap(find.text('Avena con banana y mantequilla de maní'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('En vez de leche descremada'), 200);

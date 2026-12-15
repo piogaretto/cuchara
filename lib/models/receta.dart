@@ -56,6 +56,9 @@ class Receta {
 
   double get kcal => ingredientes.fold(0, (s, i) => s + i.kcal);
 
+  /// Pesos que cuesta una porción, con los precios del catálogo.
+  double get costo => ingredientes.fold(0, (s, i) => s + i.costo);
+
   Receta conIngredientes(List<Ingrediente> nuevos) => Receta(
         id: id,
         titulo: titulo,

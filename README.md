@@ -34,13 +34,18 @@ reemplaza a `package:flutter/material.dart` desde Flutter 3.47.
 
 ## Cargar tus recetas
 
-Hay dos archivos:
+Hay tres archivos:
 
 - `assets/alimentos.json`: el catálogo. Cada alimento tiene sus valores
   **cada 100 g/ml** y un `grupo` que dice qué papel cumple en una receta
   (`leche`, `cereal`, `proteina-principal`, `fruta`, `aceite`…).
 - `assets/recetas.json`: las recetas, que nombran alimentos del catálogo.
   Las cantidades son **por porción**.
+- `assets/precios.json`: el precio aproximado de cada alimento en Uruguay,
+  en pesos por kg (o por litro si se mide en ml), con su fuente: Disco, Ta-Ta,
+  El Naranjo o la Lista Inteligente del MEF, con fecha. Los que dicen
+  `"fuente": "estimado"` son supuestos a revisar. Un alimento nuevo necesita
+  su precio (hay un test que lo controla).
 
 ```json
 {
@@ -98,6 +103,18 @@ aminoácidos esenciales.
   qué alimento de USDA corresponde a cada uno. Si falta un dato, el nutriente
   aparece con un asterisco.
 - Las tablas son para mayores de 14 años, sin embarazo ni lactancia.
+
+## Presupuesto
+
+En Perfil se puede poner cuánto querés gastar en comida por mes. Se reparte
+por día (÷ 30,4) y por comida igual que las calorías. Si una receta sale más
+cara que lo de esa comida, se cambian ingredientes por otros del mismo grupo
+más baratos, de a uno, hasta que entre: si un solo cambio alcanza, el que
+menos se aleja de la receta (muslo antes que soja); si no, el que más ahorra.
+Las proteínas se cambian por la cantidad que da la misma proteína (150 g de
+pollo pasan a 65 g de soja texturizada seca); el resto conserva la cantidad,
+y nunca por algo un 25 % más calórico. Lo que no entra igual queda al final
+de su comida, marcado.
 
 ## Estructura
 

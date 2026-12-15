@@ -14,7 +14,10 @@ import 'package:recetas/state/providers.dart';
 class RecetasDelArchivo implements RepositorioRecetas {
   @override
   Future<Catalogo> catalogo() async =>
-      parsearCatalogo(File('assets/alimentos.json').readAsStringSync());
+      parsearCatalogo(
+      File('assets/alimentos.json').readAsStringSync(),
+      File('assets/precios.json').readAsStringSync(),
+    );
 
   @override
   Future<List<Receta>> todas(Catalogo catalogo) async =>
@@ -54,7 +57,10 @@ List<Override> datosDePrueba(Perfil? perfil, [Preferencias? preferencias, List<E
       repositorioRecetasProvider.overrideWithValue(RecetasDelArchivo()),
     ];
 
-Catalogo catalogoDelArchivo() => parsearCatalogo(File('assets/alimentos.json').readAsStringSync());
+Catalogo catalogoDelArchivo() => parsearCatalogo(
+      File('assets/alimentos.json').readAsStringSync(),
+      File('assets/precios.json').readAsStringSync(),
+    );
 
 const perfilEjemplo = Perfil(
   gastoBase: 2000,

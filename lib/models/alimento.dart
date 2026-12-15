@@ -15,6 +15,7 @@ class Alimento {
     this.carbohidratosPor100 = 0,
     this.grasaPor100 = 0,
     this.nutrientes = const {},
+    this.precioPorKg,
   });
 
   final String id;
@@ -29,6 +30,26 @@ class Alimento {
   /// Todos los nutrientes cada 100 g/ml, por clave (ver `logic/nutrientes.dart`).
   /// Si una clave no está, la base de datos no tiene ese dato para el alimento.
   final Map<String, double> nutrientes;
+
+  /// Precio aproximado en Uruguay, en pesos por kg (o por litro si se mide
+  /// en ml). Sale de `assets/precios.json`; null si no hay dato.
+  final double? precioPorKg;
+
+  /// Pesos que cuesta [cantidad] g o ml. 0 si no hay precio.
+  double costoPara(double cantidad) => cantidad * (precioPorKg ?? 0) / 1000;
+
+  Alimento conPrecio(double? precio) => Alimento(
+        id: id,
+        nombre: nombre,
+        grupo: grupo,
+        unidad: unidad,
+        kcalPor100: kcalPor100,
+        proteinaPor100: proteinaPor100,
+        carbohidratosPor100: carbohidratosPor100,
+        grasaPor100: grasaPor100,
+        nutrientes: nutrientes,
+        precioPorKg: precio,
+      );
 
   factory Alimento.fromJson(Map<String, dynamic> json) => Alimento(
         id: json['id'] as String,

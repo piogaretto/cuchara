@@ -109,6 +109,28 @@ ALIMENTOS = [
     ('esencia-vainilla', 'Esencia de vainilla', 'saborizante', 'ml', 0.88, '02050'),
     ('agua', 'Agua', 'agua', 'ml', 1, '14411'),
     ('cacao-amargo', 'Cacao amargo en polvo', 'cacao', 'g', 1, '19165'),
+    # Comunes y baratos en Uruguay (pedido de j, 2026-12-15).
+    ('soja-texturizada', 'Soja texturizada (seca)', 'proteina-principal', 'g', 1, '16117'),
+    ('gluten-trigo', 'Gluten de trigo (para seitán)', 'proteina-principal', 'g', 1, '48052'),
+    ('muslo-pollo', 'Muslo de pollo sin piel', 'proteina-principal', 'g', 1, '05096'),
+    ('pollo-entero', 'Pollo entero con piel', 'proteina-principal', 'g', 1, '05006'),
+    ('carne-picada-comun', 'Carne picada común (80/20)', 'proteina-principal', 'g', 1, '23572'),
+    ('lomo-cerdo', 'Lomo de cerdo', 'proteina-principal', 'g', 1, '10024'),
+    ('arroz-parboiled', 'Arroz parboiled (crudo)', 'cereal', 'g', 1, '20046'),
+    ('fideos-secos', 'Fideos secos comunes (crudos)', 'cereal', 'g', 1, '20120'),
+    ('polenta', 'Polenta (harina de maíz)', 'cereal', 'g', 1, '20022'),
+    ('porotos-colorados', 'Porotos colorados (secos)', 'legumbre', 'g', 1, '16027'),
+    ('porotos-alubia', 'Porotos alubia (secos)', 'legumbre', 'g', 1, '16024'),
+    ('arvejas-partidas', 'Arvejas partidas (secas)', 'legumbre', 'g', 1, '16085'),
+    ('harina-trigo', 'Harina de trigo 0000', 'harina', 'g', 1, '20581'),
+    ('harina-integral', 'Harina integral', 'harina', 'g', 1, '20080'),
+    ('repollo', 'Repollo', 'verdura-acompanamiento', 'g', 1, '11109'),
+    ('choclo', 'Choclo', 'verdura-acompanamiento', 'g', 1, '11167'),
+    ('remolacha', 'Remolacha', 'verdura-acompanamiento', 'g', 1, '11080'),
+    ('mandarina', 'Mandarina', 'fruta', 'g', 1, '09218'),
+    ('mani', 'Maní tostado sin sal', 'fruto-seco', 'g', 1, '16390'),
+    ('pan-blanco', 'Pan blanco (flauta)', 'pan', 'g', 1, '18069'),
+    ('requeson', 'Requesón', 'queso', 'g', 1, '01016'),
 ]
 
 def main(carpeta):

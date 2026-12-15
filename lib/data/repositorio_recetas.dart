@@ -15,17 +15,30 @@ abstract class RepositorioRecetas {
 
 class RepositorioRecetasAsset implements RepositorioRecetas {
   @override
-  Future<Catalogo> catalogo() async =>
-      parsearCatalogo(await rootBundle.loadString('assets/alimentos.json'));
+  Future<Catalogo> catalogo() async => parsearCatalogo(
+        await rootBundle.loadString('assets/alimentos.json'),
+        await rootBundle.loadString('assets/precios.json'),
+      );
 
   @override
   Future<List<Receta>> todas(Catalogo catalogo) async =>
       parsearRecetas(await rootBundle.loadString('assets/recetas.json'), catalogo);
 }
 
-Catalogo parsearCatalogo(String texto) => Catalogo(
-      (jsonDecode(texto) as List).map((e) => Alimento.fromJson(e as Map<String, dynamic>)),
-    );
+/// [precios] es el contenido de `assets/precios.json`: pesos uruguayos por kg
+/// (o litro) de cada alimento, con su fuente y fecha.
+Catalogo parsearCatalogo(String texto, [String? precios]) {
+  final porId = precios == null
+      ? const <String, dynamic>{}
+      : (jsonDecode(precios) as Map<String, dynamic>)['precios'] as Map<String, dynamic>;
+  return Catalogo(
+    (jsonDecode(texto) as List).map((e) {
+      final a = Alimento.fromJson(e as Map<String, dynamic>);
+      final p = porId[a.id] as Map<String, dynamic>?;
+      return p == null ? a : a.conPrecio((p['porKg'] as num).toDouble());
+    }),
+  );
+}
 
 List<Receta> parsearRecetas(String texto, Catalogo catalogo) {
   final lista = jsonDecode(texto) as List;
