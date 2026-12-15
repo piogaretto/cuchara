@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../logic/ajustador_receta.dart';
 import '../../logic/calculo_calorico.dart';
+import '../../logic/presupuesto.dart';
 import '../../logic/texto.dart';
 import '../../models/perfil.dart';
 import '../../models/receta.dart';
@@ -53,7 +54,7 @@ class ParaVosPage extends ConsumerWidget {
   }
 }
 
-class _Lista extends StatelessWidget {
+class _Lista extends ConsumerWidget {
   const _Lista({required this.perfil, required this.resultado, required this.alIrAPerfil});
 
   final Perfil perfil;
@@ -61,54 +62,24 @@ class _Lista extends StatelessWidget {
   final VoidCallback alIrAPerfil;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final tema = Theme.of(context);
+    final guiaVista = ref.watch(guiaParaVosVistaProvider).value ?? true;
+
+    // Las recetas vienen ordenadas por comida: se agrupan en bloques.
+    final grupos = <TipoComida, List<RecetaAjustada>>{};
+    for (final a in resultado.recetas) {
+      grupos.putIfAbsent(a.receta.tipoComida, () => []).add(a);
+    }
+
     final hijos = <Widget>[
-      Padding(
-        padding: const EdgeInsets.fromLTRB(20, 0, 8, 0),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text.rich(
-                TextSpan(children: [
-                  const TextSpan(text: 'Tu día: '),
-                  TextSpan(
-                    text: '${metaDiaria(perfil).round()} kcal',
-                    style: const TextStyle(fontWeight: FontWeight.w600, fontFeatures: cifras),
-                  ),
-                  TextSpan(text: ' · ${perfil.objetivo.etiqueta.toLowerCase()}'),
-                ]),
-                style: tema.textTheme.bodyLarge,
-              ),
-            ),
-            TextButton(onPressed: alIrAPerfil, child: const Text('Cambiar')),
-          ],
-        ),
-      ),
+      _ResumenDia(perfil: perfil, alIrAPerfil: alIrAPerfil),
+      if (!guiaVista && resultado.recetas.isNotEmpty)
+        _Guia(onCerrar: () => ref.read(guiaParaVosVistaProvider.notifier).cerrar()),
+      for (final MapEntry(key: comida, value: recetas) in grupos.entries)
+        _BloqueComida(comida: comida, recetas: recetas),
     ];
 
-    TipoComida? actual;
-    for (final a in resultado.recetas) {
-      if (a.receta.tipoComida != actual) {
-        actual = a.receta.tipoComida;
-        hijos.add(EncabezadoSeccion(
-          actual.etiqueta,
-          extra: 'meta ${a.meta.round()} kcal',
-        ));
-      }
-      hijos.add(FilaReceta(
-        titulo: a.receta.titulo,
-        detalle: _detalle(a),
-        detalleDestacado: a.fueAjustada || (a.personalizacion?.fuePersonalizada ?? false),
-        kcal: a.kcal,
-        onTap: () => Navigator.of(context).push(MaterialPageRoute(
-          builder: (_) => DetalleRecetaPage(
-            receta: a.personalizacion?.original ?? a.receta,
-            desdeParaVos: true,
-          ),
-        )),
-      ));
-    }
     if (resultado.ocultas.isNotEmpty) {
       final n = resultado.ocultas.length;
       final alimentos = <String>{
@@ -116,19 +87,21 @@ class _Lista extends StatelessWidget {
           for (final i in o.bloqueantes) minuscula(i.nombre),
       }.toList();
       hijos.add(Padding(
-        padding: const EdgeInsets.fromLTRB(20, 32, 20, 0),
-        child: Text(
-          n == 1
-              ? 'Una receta no aparece porque lleva ${enumerar(alimentos)}, que no comés.'
-              : '$n recetas no aparecen porque llevan ${enumerar(alimentos)}, que no comés.',
-          style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant),
-        ),
-      ));
-      hijos.add(Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        child: Align(
-          alignment: Alignment.centerLeft,
-          child: TextButton(onPressed: alIrAPerfil, child: const Text('Ver alimentos que evitás')),
+        padding: const EdgeInsets.fromLTRB(20, 24, 8, 0),
+        child: Row(
+          children: [
+            Icon(Icons.visibility_off_outlined, size: 20, color: tema.colorScheme.onSurfaceVariant),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                n == 1
+                    ? 'Una receta no aparece: lleva ${enumerar(alimentos)}.'
+                    : '$n recetas no aparecen: llevan ${enumerar(alimentos)}.',
+                style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant),
+              ),
+            ),
+            TextButton(onPressed: alIrAPerfil, child: const Text('Ver')),
+          ],
         ),
       ));
     }
@@ -141,16 +114,250 @@ class _Lista extends StatelessWidget {
     }
     return SliverList.list(children: hijos);
   }
+}
 
-  String _detalle(RecetaAjustada a) {
-    final partes = [
-      if (a.personalizacion?.fuePersonalizada ?? false) a.personalizacion!.resumen,
-      if (a.fueAjustada) a.resumenCambios,
+/// La meta del día en grande, con lo demás en una línea chica.
+class _ResumenDia extends StatelessWidget {
+  const _ResumenDia({required this.perfil, required this.alIrAPerfil});
+
+  final Perfil perfil;
+  final VoidCallback alIrAPerfil;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final esquema = tema.colorScheme;
+    final diario = presupuestoDiario(perfil);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 0, 12, 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Tu meta de hoy',
+                    style: tema.textTheme.labelLarge?.copyWith(color: esquema.onSurfaceVariant)),
+                Text(
+                  '${metaDiaria(perfil).round()} kcal',
+                  style: tema.textTheme.displaySmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -1,
+                    color: esquema.primary,
+                    fontFeatures: cifras,
+                  ),
+                ),
+                Text(
+                  [perfil.objetivo.etiqueta, if (diario != null) '${pesos(diario)} por día'].join(' · '),
+                  style: tema.textTheme.bodyMedium?.copyWith(
+                    color: esquema.onSurfaceVariant,
+                    fontFeatures: cifras,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          IconButton.filledTonal(
+            onPressed: alIrAPerfil,
+            tooltip: 'Cambiar',
+            icon: const Icon(Icons.tune),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Una sola explicación, la primera vez: después se cierra y no vuelve.
+class _Guia extends StatelessWidget {
+  const _Guia({required this.onCerrar});
+
+  final VoidCallback onCerrar;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final esquema = tema.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      child: Material(
+        color: esquema.secondaryContainer,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 4, 12),
+          child: Row(
+            children: [
+              Icon(Icons.auto_awesome_outlined, color: esquema.onSecondaryContainer),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'Cada receta ya viene con las cantidades para tu meta. Tocá una para cocinarla.',
+                  style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSecondaryContainer),
+                ),
+              ),
+              IconButton(
+                onPressed: onCerrar,
+                tooltip: 'Entendido',
+                icon: Icon(Icons.close, color: esquema.onSecondaryContainer),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+IconData iconoDeComida(TipoComida c) => switch (c) {
+      TipoComida.desayuno => Icons.free_breakfast_outlined,
+      TipoComida.almuerzo => Icons.lunch_dining_outlined,
+      TipoComida.merienda => Icons.bakery_dining_outlined,
+      TipoComida.cena => Icons.dinner_dining_outlined,
+      TipoComida.snack => Icons.cookie_outlined,
+    };
+
+/// Una comida del día: encabezado con ícono y meta, y sus recetas juntas
+/// en un mismo bloque para que se vea dónde empieza y dónde termina.
+class _BloqueComida extends StatelessWidget {
+  const _BloqueComida({required this.comida, required this.recetas});
+
+  final TipoComida comida;
+  final List<RecetaAjustada> recetas;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final esquema = tema.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 28, 16, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 18,
+                  backgroundColor: esquema.primaryContainer,
+                  foregroundColor: esquema.onPrimaryContainer,
+                  child: Icon(iconoDeComida(comida), size: 20),
+                ),
+                const SizedBox(width: 12),
+                Expanded(child: Text(comida.etiqueta, style: tema.textTheme.titleLarge)),
+                Text(
+                  'meta ${recetas.first.meta.round()} kcal',
+                  style: tema.textTheme.bodyMedium?.copyWith(
+                    color: esquema.onSurfaceVariant,
+                    fontFeatures: cifras,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Material(
+            color: esquema.surfaceContainerLow,
+            borderRadius: BorderRadius.circular(20),
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                for (final (i, a) in recetas.indexed) ...[
+                  if (i > 0) const Divider(indent: 16, endIndent: 16),
+                  _FilaParaVos(a),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Nombre, una marca corta si la receta cambió y las kcal. El porqué del
+/// cambio se cuenta en el detalle, no acá.
+class _FilaParaVos extends StatelessWidget {
+  const _FilaParaVos(this.a);
+
+  final RecetaAjustada a;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final esquema = tema.colorScheme;
+    final marcas = [
+      if (a.personalizacion?.fuePersonalizada ?? false) 'Con reemplazo',
+      if (a.fueAjustada) 'Ajustada',
     ];
-    if (partes.isEmpty) return 'Tal cual la receta original';
-    final cambios = partes.join('; ');
-    final texto = cambios[0].toUpperCase() + cambios.substring(1);
-    return a.alcanzoMeta ? texto : '$texto. Es lo más cerca que llega de tu meta.';
+    return InkWell(
+      onTap: () => Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => DetalleRecetaPage(
+          receta: a.personalizacion?.original ?? a.receta,
+          desdeParaVos: true,
+        ),
+      )),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(a.receta.titulo, style: tema.textTheme.titleMedium),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      for (final m in marcas) _Marca(m),
+                      Text(
+                        a.excedePresupuesto ? '${pesos(a.costo)}, pasa tu presupuesto' : pesos(a.costo),
+                        style: tema.textTheme.bodySmall?.copyWith(
+                          color: a.excedePresupuesto ? esquema.error : esquema.onSurfaceVariant,
+                          fontFeatures: cifras,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            Kcal(a.kcal),
+            const SizedBox(width: 4),
+            Icon(Icons.chevron_right, color: esquema.onSurfaceVariant),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Marca extends StatelessWidget {
+  const _Marca(this.texto);
+
+  final String texto;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final esquema = tema.colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: esquema.secondaryContainer,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+        child: Text(
+          texto,
+          style: tema.textTheme.labelSmall?.copyWith(color: esquema.onSecondaryContainer),
+        ),
+      ),
+    );
   }
 }
 
@@ -162,23 +369,33 @@ class _SinPerfil extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
+    final esquema = tema.colorScheme;
+    Widget paso(int n, String texto) => Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 16,
+                backgroundColor: esquema.primaryContainer,
+                foregroundColor: esquema.onPrimaryContainer,
+                child: Text('$n', style: const TextStyle(fontWeight: FontWeight.w700)),
+              ),
+              const SizedBox(width: 16),
+              Expanded(child: Text(texto, style: tema.textTheme.bodyLarge)),
+            ],
+          ),
+        );
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Las recetas se adaptan a cuánto gastás y a tu objetivo.',
-            style: tema.textTheme.titleLarge,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Cargá esos dos datos y acá vas a ver cada receta con las cantidades '
-            'justas para vos: menos arroz si estás bajando de peso, más si estás '
-            'entrenando fuerte.',
-            style: tema.textTheme.bodyLarge?.copyWith(color: tema.colorScheme.onSurfaceVariant),
-          ),
-          const SizedBox(height: 24),
+          Text('Recetas con las cantidades justas para vos.', style: tema.textTheme.headlineSmall),
+          const SizedBox(height: 28),
+          paso(1, 'Contanos cuánto gastás por día y tu objetivo.'),
+          paso(2, 'Te armamos el día: desayuno, almuerzo, merienda y cena.'),
+          paso(3, 'Cada receta llega con las cantidades ya ajustadas.'),
+          const SizedBox(height: 12),
           FilledButton(onPressed: alIrAPerfil, child: const Text('Cargar mis datos')),
         ],
       ),

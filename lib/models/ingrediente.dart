@@ -1,5 +1,8 @@
 import 'alimento.dart';
 
+/// Grupos que están en la receta por la proteína.
+const gruposProteicos = {'proteina-principal', 'proteina-en-polvo', 'harina-proteica'};
+
 /// Un ingrediente de una receta: un [alimento] del catálogo con su cantidad
 /// para UNA porción.
 ///
@@ -40,6 +43,9 @@ class Ingrediente {
   double kcalPara(double cant) => cant * kcalPorUnidad;
   double get kcal => kcalPara(cantidad);
 
+  /// Pesos que cuesta la cantidad base.
+  double get costo => alimento.costoPara(cantidad);
+
   /// El mismo ingrediente con otro alimento del mismo grupo: se conservan
   /// la cantidad y los márgenes, que son culinarios (una taza es una taza).
   Ingrediente conAlimento(Alimento otro) => Ingrediente(
@@ -50,6 +56,28 @@ class Ingrediente {
         minimo: minimo,
         maximo: maximo,
       );
+
+  /// El mismo papel en la receta con otro alimento del grupo. Las proteínas
+  /// se cambian por la cantidad que da la misma proteína: 150 g de pollo
+  /// pasan a 65 g de soja texturizada seca, que hidratada llena el plato
+  /// igual. El resto conserva la cantidad, como [conAlimento].
+  Ingrediente equivalenteCon(Alimento otro) {
+    if (!gruposProteicos.contains(alimento.grupo) ||
+        proteinaPor100 <= 0 ||
+        otro.proteinaPor100 <= 0) {
+      return conAlimento(otro);
+    }
+    final f = (proteinaPor100 / otro.proteinaPor100).clamp(1 / 3, 3.0);
+    double r(double v) => v * f >= 20 ? (v * f / 5).round() * 5.0 : (v * f).roundToDouble();
+    return Ingrediente(
+      alimento: otro,
+      cantidad: r(cantidad),
+      ajustable: ajustable,
+      opcional: opcional,
+      minimo: r(minimo),
+      maximo: r(maximo),
+    );
+  }
 
   /// En el JSON las cantidades son de la receta entera, que da [rinde]
   /// porciones; acá se guardan por porción.

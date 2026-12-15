@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../logic/calculo_calorico.dart';
+import '../../logic/presupuesto.dart';
 import '../../models/perfil.dart';
 import '../../models/receta.dart';
 import '../../state/providers.dart';
@@ -27,6 +28,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
   final _edad = TextEditingController();
   final _peso = TextEditingController();
   final _altura = TextEditingController();
+  final _presupuesto = TextEditingController();
   Objetivo _objetivo = Objetivo.mantener;
   Sexo? _sexo;
   bool _cargado = false;
@@ -38,6 +40,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
     _edad.dispose();
     _peso.dispose();
     _altura.dispose();
+    _presupuesto.dispose();
     super.dispose();
   }
 
@@ -52,6 +55,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
     _edad.text = p.edad?.toString() ?? '';
     _peso.text = p.pesoKg == null ? '' : cantidadLegible(p.pesoKg!);
     _altura.text = p.alturaCm?.round().toString() ?? '';
+    _presupuesto.text = p.presupuestoMensual?.round().toString() ?? '';
   }
 
   double? _numero(TextEditingController c) => double.tryParse(c.text.replaceAll(',', '.'));
@@ -101,6 +105,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
       edad: cuerpo.edad,
       pesoKg: cuerpo.pesoKg,
       alturaCm: cuerpo.alturaCm,
+      presupuestoMensual: _numero(_presupuesto),
     );
   }
 
@@ -237,6 +242,22 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                   onSelectionChanged: (s) => setState(() => _objetivo = s.first),
                 ),
                 const SizedBox(height: 28),
+                Text('Tu presupuesto', style: tema.textTheme.titleMedium),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _presupuesto,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  decoration: const InputDecoration(
+                    labelText: 'Para comida, por mes (opcional)',
+                    prefixText: '\$ ',
+                    helperText: 'Lo que querés gastar vos, en pesos. Si es poco, cambiamos lo caro '
+                        'por soja, gluten, arroz, avena o legumbres.',
+                    helperMaxLines: 3,
+                  ),
+                  validator: _rango(1500, 200000, 'pesos'),
+                ),
+                const SizedBox(height: 28),
                 if (vista != null) _Resumen(perfil: vista),
                 const SizedBox(height: 24),
                 FilledButton(onPressed: _guardar, child: const Text('Guardar y ver mis recetas')),
@@ -291,8 +312,9 @@ class _Resumen extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          'Gastás ${total.round()} kcal$ajuste.',
-          style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant),
+          'Gastás ${total.round()} kcal$ajuste.'
+          '${presupuestoDiario(perfil) == null ? '' : ' Para comer, ${pesos(presupuestoDiario(perfil)!)} por día.'}',
+          style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant, fontFeatures: cifras),
         ),
         const SizedBox(height: 16),
         for (final t in TipoComida.values)
@@ -301,7 +323,13 @@ class _Resumen extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(child: Text(t.etiqueta, style: tema.textTheme.bodyMedium)),
-                Text('${metaPorComida(perfil, t).round()} kcal', style: numeros),
+                Text(
+                  [
+                    '${metaPorComida(perfil, t).round()} kcal',
+                    if (presupuestoPorComida(perfil, t) case final p?) pesos(p),
+                  ].join(' · '),
+                  style: numeros,
+                ),
               ],
             ),
           ),

@@ -358,5 +358,246 @@
       "Cuando esté congelado, cortá en trozos y volvé a licuar.",
       "Serví enseguida o guardá en el freezer."
     ]
+  },
+  {
+    "id": "picadillo-soja-arroz",
+    "titulo": "Picadillo de soja con arroz",
+    "descripcion": "La soja texturizada hace de carne picada: rinde, llena y cuesta poco.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 30,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 50
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 70,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 110
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 60
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 60
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 60
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 12
+      }
+    ],
+    "pasos": [
+      "Hidratar la soja 10 minutos en agua caliente o caldo y escurrirla apretando bien.",
+      "Hervir el arroz unos 15 minutos.",
+      "Rehogar en el aceite la cebolla picada y la zanahoria rallada, 5 minutos.",
+      "Sumar la soja y el tomate picado, condimentar con pimentón y orégano y cocinar 8 minutos.",
+      "Servir el picadillo sobre el arroz."
+    ]
+  },
+  {
+    "id": "guiso-lentejas",
+    "titulo": "Guiso de lentejas",
+    "descripcion": "Lentejas con arroz y verduras de estación. El arroz completa la proteína de la legumbre.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 320
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 360
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 400
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 240
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 240
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 40
+      }
+    ],
+    "pasos": [
+      "Dejar las lentejas en remojo la noche anterior (o al menos 2 horas) y escurrirlas.",
+      "Rehogar en el aceite la cebolla, la zanahoria y el tomate picados, 8 minutos.",
+      "Agregar las lentejas, el zapallo en cubos y 1,5 litros de agua o caldo. Cocinar 25 minutos.",
+      "Sumar el arroz y cocinar 15 minutos más, revolviendo de vez en cuando.",
+      "Condimentar con pimentón, comino y laurel. Rinde 4 porciones y se congela bien."
+    ]
+  },
+  {
+    "id": "seitan-pure",
+    "titulo": "Seitán a la plancha con puré",
+    "descripcion": "Bifes de seitán casero con puré de papa y zapallo.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 50,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 100
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 300,
+        "ajustable": true,
+        "minimo": 150,
+        "maximo": 600
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 60
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 16,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 24
+      }
+    ],
+    "pasos": [
+      "Mezclar el gluten con 100 ml de caldo, la cebolla rallada y un poco de salsa de soja. Amasar 2 minutos.",
+      "Formar un cilindro y hervirlo 30 minutos en caldo. Dejarlo enfriar y cortarlo en bifes.",
+      "Mientras, hervir la papa y el zapallo en cubos 20 minutos y pisarlos con un poco del agua de cocción.",
+      "Dorar los bifes de seitán en la plancha con el aceite, 3 minutos por lado.",
+      "Servir con el puré."
+    ]
+  },
+  {
+    "id": "avena-manzana",
+    "titulo": "Avena cocida con manzana",
+    "descripcion": "Avena con leche, manzana rallada y maní picado arriba.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "económica"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 35,
+        "maximo": 100
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 200
+      },
+      {
+        "alimento": "manzana",
+        "cantidad": 120
+      },
+      {
+        "alimento": "mani",
+        "cantidad": 10,
+        "ajustable": true,
+        "opcional": true,
+        "minimo": 0,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "Calentar la leche con la avena a fuego bajo, 5 minutos, revolviendo.",
+      "Agregar la manzana rallada y canela a gusto y cocinar 1 minuto más.",
+      "Servir con el maní picado arriba."
+    ]
+  },
+  {
+    "id": "nuggets-caseros",
+    "titulo": "Nuggets caseros",
+    "descripcion": "Pollo procesado con un rebozado crocante de soja texturizada, en air fryer.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 30,
+    "rinde": 2,
+    "etiquetas": [
+      "alto en proteína",
+      "air fryer"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pechuga-pollo",
+        "cantidad": 300,
+        "ajustable": true,
+        "minimo": 200,
+        "maximo": 400
+      },
+      {
+        "alimento": "claras",
+        "cantidad": 33
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 20
+      },
+      {
+        "alimento": "pan-rallado",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 25
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 2,
+        "opcional": true
+      }
+    ],
+    "pasos": [
+      "Procesar el pollo hasta hacer una pasta. Mezclar con la clara, la mitad del ajo y la cebolla en polvo, un poco de pimentón, orégano, comino, sal y pimienta. Formar los nuggets.",
+      "Triturar bien fina la soja texturizada y mezclarla con el pan rallado, el resto del ajo y la cebolla en polvo, pimentón dulce y ahumado, sal y pimienta (y ají molido si querés picante).",
+      "Pasar cada nugget por el rebozado, apretando para que se pegue, y rociar apenas con aceite en spray.",
+      "Air fryer a 190 °C de 10 a 14 minutos, dándolos vuelta a la mitad (u horno a 200 °C de 15 a 20 minutos), hasta que el centro llegue a 74 °C."
+    ]
   }
 ]

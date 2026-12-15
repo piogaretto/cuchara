@@ -24,13 +24,20 @@ void main() {
 
   testWidgets('con perfil, Para vos muestra recetas ajustadas', (tester) async {
     await _iniciar(tester, perfilEjemplo);
-    expect(find.textContaining('Tu día: 2000 kcal'), findsOneWidget);
+    expect(find.text('2000 kcal'), findsOneWidget);
     expect(find.text('meta 500 kcal'), findsOneWidget); // desayuno
-    expect(find.textContaining('Más '), findsWidgets);
+    expect(find.text('Ajustada'), findsWidgets);
+    // La explicación de la primera vez se cierra y no vuelve.
+    expect(find.textContaining('Cada receta ya viene'), findsOneWidget);
+    await tester.tap(find.byTooltip('Entendido'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Cada receta ya viene'), findsNothing);
   });
 
   testWidgets('el detalle compara la versión para vos con la original', (tester) async {
     await _iniciar(tester, perfilEjemplo);
+    await tester.ensureVisible(find.text('Bowl de pollo con arroz integral'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Bowl de pollo con arroz integral'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.textContaining('Original: 70 g'), 200);
@@ -48,7 +55,8 @@ void main() {
     await _iniciar(tester, perfilEjemplo, {
       'leche-descremada': const PreferenciaAlimento(motivo: Motivo.meCaeMal, reemplazoId: 'bebida-almendras'),
     });
-    expect(find.textContaining('en vez de leche descremada'), findsOneWidget);
+    // La avena con banana y la avena con manzana llevan leche.
+    expect(find.text('Con reemplazo'), findsNWidgets(2));
     await tester.tap(find.text('Avena con banana y mantequilla de maní'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('En vez de leche descremada'), 200);
@@ -68,6 +76,8 @@ void main() {
   testWidgets('desde el detalle se marca un alimento y se elige reemplazo', (tester) async {
     await _iniciar(tester, perfilEjemplo);
     await tester.scrollUntilVisible(find.text('Yogur con granola y frutillas'), 200);
+    await tester.ensureVisible(find.text('Yogur con granola y frutillas'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Yogur con granola y frutillas'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Frutillas'), 200);
@@ -114,6 +124,8 @@ void main() {
   testWidgets('desde una receta se suma a Mi día', (tester) async {
     await _iniciar(tester, perfilEjemplo);
     await tester.scrollUntilVisible(find.text('Yogur con granola y frutillas'), 200);
+    await tester.ensureVisible(find.text('Yogur con granola y frutillas'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Yogur con granola y frutillas'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Sumar a Mi día'));

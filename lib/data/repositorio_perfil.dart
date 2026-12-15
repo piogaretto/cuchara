@@ -11,6 +11,14 @@ class RepositorioPerfil {
   static const _clavePerfil = 'perfil';
   static const _clavePreferencias = 'preferencias';
   static const _claveDia = 'dia';
+  static const _claveGuiaParaVos = 'guia_para_vos_vista';
+
+  /// Si la persona ya cerró la explicación de Para vos.
+  Future<bool> cargarGuiaVista() async =>
+      (await SharedPreferences.getInstance()).getBool(_claveGuiaParaVos) ?? false;
+
+  Future<void> guardarGuiaVista() async =>
+      (await SharedPreferences.getInstance()).setBool(_claveGuiaParaVos, true);
 
   Future<Perfil?> cargar() async {
     final prefs = await SharedPreferences.getInstance();

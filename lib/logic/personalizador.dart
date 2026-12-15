@@ -4,17 +4,29 @@ import '../models/preferencias.dart';
 import '../models/receta.dart';
 import 'texto.dart';
 
-/// Un ingrediente que se cambió o se sacó por una preferencia.
+/// Un ingrediente que se cambió o se sacó por una preferencia, o que se
+/// cambió por otro más barato para entrar en el presupuesto.
 class CambioPorPreferencia {
   const CambioPorPreferencia({required this.original, required this.nuevo, required this.motivo});
+
+  /// Cambio por precio: [nuevo] es del mismo grupo, en la cantidad que da
+  /// las mismas calorías.
+  const CambioPorPreferencia.porPrecio({required this.original, required Ingrediente this.nuevo})
+      : motivo = null;
 
   final Ingrediente original;
 
   /// null: el ingrediente se sacó.
   final Ingrediente? nuevo;
-  final Motivo motivo;
+
+  /// null si el cambio fue por precio.
+  final Motivo? motivo;
 
   bool get quitado => nuevo == null;
+  bool get porPrecio => motivo == null;
+
+  /// Pesos que se ahorran por porción (solo tiene sentido si es por precio).
+  double get ahorro => original.costo - (nuevo?.costo ?? 0);
 }
 
 /// La receta después de aplicar lo que la persona no come.
@@ -24,9 +36,14 @@ class RecetaPersonalizada {
     required this.receta,
     required this.cambios,
     required this.bloqueantes,
+    this.presupuesto,
   });
 
   final Receta original;
+
+  /// Pesos para una porción de esta comida, si la persona cargó un
+  /// presupuesto.
+  final double? presupuesto;
 
   /// La receta con los reemplazos hechos y los opcionales evitados fuera.
   final Receta receta;
@@ -38,6 +55,7 @@ class RecetaPersonalizada {
 
   bool get disponible => bloqueantes.isEmpty;
   bool get fuePersonalizada => cambios.isNotEmpty;
+  bool get fueAbaratada => cambios.any((c) => c.porPrecio);
 
   /// "bebida de almendras en vez de leche descremada y sin miel".
   String get resumen => enumerar([
@@ -62,11 +80,17 @@ class RecetaPersonalizada {
 ///   persona no lo evita también; si no, se trata como "evitar".
 /// - Al evitar un ingrediente opcional, se saca.
 /// - Al evitar uno que la receta necesita, la receta queda bloqueada.
+///
+/// Con [presupuesto] (pesos por porción), si la receta sale más cara se
+/// cambian ingredientes por otros del mismo grupo más baratos (pollo por soja
+/// texturizada, arroz integral por blanco…) hasta que entre o no haya más
+/// cambios posibles. Con un presupuesto holgado no se toca nada.
 RecetaPersonalizada personalizar(
   Receta receta,
   Preferencias preferencias,
-  Catalogo catalogo,
-) {
+  Catalogo catalogo, {
+  double? presupuesto,
+}) {
   final ingredientes = <Ingrediente>[];
   final cambios = <CambioPorPreferencia>[];
   final bloqueantes = <Ingrediente>[];
@@ -90,12 +114,64 @@ RecetaPersonalizada personalizar(
     }
   }
 
+  if (presupuesto != null && bloqueantes.isEmpty) {
+    _abaratar(ingredientes, cambios, presupuesto, preferencias, catalogo);
+  }
+
   return RecetaPersonalizada(
     original: receta,
     receta: cambios.isEmpty ? receta : receta.conIngredientes(ingredientes),
     cambios: cambios,
     bloqueantes: bloqueantes,
+    presupuesto: presupuesto,
   );
+}
+
+/// Ahorro mínimo, en pesos por porción, para que valga la pena cambiar.
+const _ahorroMinimo = 2.0;
+
+/// Cambia, de a uno, ingredientes por otros más baratos de su grupo hasta
+/// que la porción cueste [presupuesto] o menos. En cada paso, si algún
+/// cambio solo ya alcanza, elige el que menos se aleja de la receta (el de
+/// menor ahorro: con un presupuesto medio, pollo entero antes que soja); si
+/// ninguno alcanza, el que más ahorra. No toca lo que ya cambió una
+/// preferencia ni usa alimentos que la persona evita.
+void _abaratar(
+  List<Ingrediente> ingredientes,
+  List<CambioPorPreferencia> cambios,
+  double presupuesto,
+  Preferencias preferencias,
+  Catalogo catalogo,
+) {
+  final tocados = {for (final c in cambios) c.nuevo?.alimento.id};
+  double costo() => ingredientes.fold(0, (s, i) => s + i.costo);
+
+  while (costo() > presupuesto) {
+    final falta = costo() - presupuesto;
+    (int, Ingrediente, double)? alcanza;
+    (int, Ingrediente, double)? mayor;
+    for (var k = 0; k < ingredientes.length; k++) {
+      final ing = ingredientes[k];
+      if (tocados.contains(ing.alimento.id) || ing.alimento.precioPorKg == null) continue;
+      for (final alt in catalogo.alternativas(ing.alimento.id)) {
+        if (alt.precioPorKg == null || preferencias.containsKey(alt.id)) continue;
+        final nuevo = ing.equivalenteCon(alt);
+        // Más barato, pero no a costa de volver la receta más pesada
+        // (leche entera en vez de descremada).
+        if (nuevo.kcal > ing.kcal * 1.25 + 5) continue;
+        final ahorro = ing.costo - nuevo.costo;
+        if (ahorro < _ahorroMinimo) continue;
+        if (ahorro >= falta && (alcanza == null || ahorro < alcanza.$3)) alcanza = (k, nuevo, ahorro);
+        if (mayor == null || ahorro > mayor.$3) mayor = (k, nuevo, ahorro);
+      }
+    }
+    final elegido = alcanza ?? mayor;
+    if (elegido == null) break;
+    final (k, nuevo, _) = elegido;
+    cambios.add(CambioPorPreferencia.porPrecio(original: ingredientes[k], nuevo: nuevo));
+    tocados.add(nuevo.alimento.id);
+    ingredientes[k] = nuevo;
+  }
 }
 
 /// El reemplazo elegido para [alimento], si todavía tiene sentido usarlo.

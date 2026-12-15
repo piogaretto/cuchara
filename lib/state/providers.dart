@@ -6,6 +6,7 @@ import '../logic/ajustador_receta.dart';
 import '../logic/analisis_dia.dart';
 import '../logic/calculo_calorico.dart';
 import '../logic/personalizador.dart';
+import '../logic/presupuesto.dart';
 import '../models/alimento.dart';
 import '../models/dia.dart';
 import '../models/perfil.dart';
@@ -41,6 +42,20 @@ class PerfilNotifier extends AsyncNotifier<Perfil?> {
 final perfilProvider =
     AsyncNotifierProvider<PerfilNotifier, Perfil?>(PerfilNotifier.new);
 
+/// Si ya se cerró la explicación que aparece arriba de Para vos.
+class GuiaParaVosNotifier extends AsyncNotifier<bool> {
+  @override
+  Future<bool> build() => ref.read(repositorioPerfilProvider).cargarGuiaVista();
+
+  Future<void> cerrar() async {
+    state = const AsyncData(true);
+    await ref.read(repositorioPerfilProvider).guardarGuiaVista();
+  }
+}
+
+final guiaParaVosVistaProvider =
+    AsyncNotifierProvider<GuiaParaVosNotifier, bool>(GuiaParaVosNotifier.new);
+
 /// Alimentos que la persona no quiere comer y qué hacer con cada uno.
 class PreferenciasNotifier extends AsyncNotifier<Preferencias> {
   @override
@@ -61,7 +76,8 @@ class PreferenciasNotifier extends AsyncNotifier<Preferencias> {
 final preferenciasProvider =
     AsyncNotifierProvider<PreferenciasNotifier, Preferencias>(PreferenciasNotifier.new);
 
-/// Recetas personalizadas (sin lo que la persona evita), sin ajustar:
+/// Recetas personalizadas (sin lo que la persona evita y, si cargó un
+/// presupuesto, con lo caro cambiado por algo más barato), sin ajustar:
 /// las oficiales más las guardadas de la comunidad.
 final recetasPersonalizadasProvider = FutureProvider<List<RecetaPersonalizada>>((ref) async {
   final catalogo = await ref.watch(catalogoProvider.future);
@@ -71,14 +87,19 @@ final recetasPersonalizadasProvider = FutureProvider<List<RecetaPersonalizada>>(
     ...await ref.watch(guardadasSegurasProvider.future),
   ];
   final preferencias = await ref.watch(preferenciasProvider.future);
-  return [for (final r in recetas) personalizar(r, preferencias, catalogo)];
+  final perfil = await ref.watch(perfilProvider.future);
+  return [
+    for (final r in recetas)
+      personalizar(r, preferencias, catalogo, presupuesto: presupuestoPorComida(perfil, r.tipoComida)),
+  ];
 });
 
 class ResultadoParaVos {
   const ResultadoParaVos({required this.recetas, required this.ocultas});
 
-  /// En el orden de las comidas del día y, dentro de cada comida, de la que
-  /// mejor encaja a la que menos.
+  /// En el orden de las comidas del día y, dentro de cada comida, primero
+  /// las que entran en el presupuesto y después de la que mejor encaja en
+  /// las calorías a la que menos.
   final List<RecetaAjustada> recetas;
 
   /// Recetas que necesitan algo que la persona evita.
@@ -99,7 +120,9 @@ final paraVosProvider = FutureProvider<ResultadoParaVos?>((ref) async {
       ),
   ]..sort((a, b) {
       final porComida = a.receta.tipoComida.index.compareTo(b.receta.tipoComida.index);
-      return porComida != 0 ? porComida : a.desvio.compareTo(b.desvio);
+      if (porComida != 0) return porComida;
+      if (a.excedePresupuesto != b.excedePresupuesto) return a.excedePresupuesto ? 1 : -1;
+      return a.desvio.compareTo(b.desvio);
     });
   return ResultadoParaVos(
     recetas: recetas,
