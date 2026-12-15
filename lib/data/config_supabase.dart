@@ -22,3 +22,12 @@ const supabaseUrl = _urlCompilada.length > 0 ? _urlCompilada : _urlFija;
 const supabaseClave = _claveCompilada.length > 0 ? _claveCompilada : _claveFija;
 
 bool get supabaseConfigurado => supabaseUrl.isNotEmpty && supabaseClave.isNotEmpty;
+
+/// Entrar con Google: el "ID de cliente web" del proyecto de Google Cloud
+/// (termina en .apps.googleusercontent.com). Tampoco es secreto. Google valida
+/// la app por el nombre del paquete y la huella SHA-1 de la clave de firma,
+/// cargados en un segundo cliente "Android" del mismo proyecto.
+/// Vacío: no aparece el botón de Google.
+const _googleFijo = '';
+const _googleCompilado = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
+const googleWebClientId = _googleCompilado.length > 0 ? _googleCompilado : _googleFijo;

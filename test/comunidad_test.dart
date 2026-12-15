@@ -28,12 +28,13 @@ Receta tostadas({EstadoReceta estado = EstadoReceta.publicada}) {
   );
 }
 
-Future<ComunidadEnMemoria> _iniciar(WidgetTester tester, {Cuenta? cuenta, List<Receta>? recetas}) async {
+Future<ComunidadEnMemoria> _iniciar(WidgetTester tester,
+    {Cuenta? cuenta, List<Receta>? recetas, bool conGoogle = false}) async {
   // Pantalla alta: los formularios entran enteros sin tener que desplazar.
   tester.view.physicalSize = const Size(1080, 4000);
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
-  final comunidad = ComunidadEnMemoria(cuenta: cuenta)..sembrar(recetas ?? [tostadas()]);
+  final comunidad = ComunidadEnMemoria(cuenta: cuenta, conGoogle: conGoogle)..sembrar(recetas ?? [tostadas()]);
   comunidad.puntajesBase['tostadas'] = const Puntaje(16, 4); // 4 votos, promedio 4
   await tester.pumpWidget(ProviderScope(
     overrides: [
@@ -76,6 +77,30 @@ void main() {
     await tester.tap(find.text('De Cuchara'));
     await tester.pumpAndSettle();
     expect(find.text('Tostadas con palta y tomate'), findsNothing);
+  });
+
+  testWidgets('se puede entrar con Google y el voto se cuenta', (tester) async {
+    final comunidad = await _iniciar(tester, conGoogle: true);
+    await _irAComunidad(tester);
+    await tester.tap(find.text('Tostadas con palta y tomate'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('5 estrellas'));
+    await tester.pumpAndSettle();
+    expect(find.text('o con tu email'), findsOneWidget);
+    await tester.tap(find.text('Continuar con Google'));
+    await tester.pumpAndSettle();
+    expect(comunidad.cuenta?.nombre, 'Juan Pérez');
+    expect(comunidad.estrellas, {'tostadas': 5});
+  });
+
+  testWidgets('sin Google configurado no aparece el botón', (tester) async {
+    await _iniciar(tester);
+    await _irAComunidad(tester);
+    await tester.tap(find.text('Tostadas con palta y tomate'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('5 estrellas'));
+    await tester.pumpAndSettle();
+    expect(find.text('Continuar con Google'), findsNothing);
   });
 
   testWidgets('para calificar pide entrar, y después cuenta el voto', (tester) async {
