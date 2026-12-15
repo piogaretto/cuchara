@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/dia.dart';
+import 'package:recetas/models/diario.dart';
 import 'package:recetas/models/preferencias.dart';
 import 'package:material_ui/material_ui.dart' show CustomScrollView, Key, Scrollable, TextFormField, TextInputAction;
 
@@ -15,6 +16,7 @@ import 'package:recetas/data/comunidad.dart';
 import 'package:recetas/models/ingrediente.dart';
 import 'package:recetas/models/receta.dart';
 import 'package:recetas/state/comunidad.dart';
+import 'package:recetas/state/providers.dart';
 
 import '../test/ayuda.dart';
 import '../test/comunidad_en_memoria.dart';
@@ -34,13 +36,14 @@ Future<void> _fuentes() async {
 }
 
 Future<void> _app(WidgetTester t, Perfil? p, Brightness b,
-    [Preferencias? prefs, List<EntradaDia>? dia, RepositorioComunidad? comunidad]) async {
+    [Preferencias? prefs, List<EntradaDia>? dia, RepositorioComunidad? comunidad, Diario? diario]) async {
   t.view.physicalSize = const Size(1080, 2340);
   t.view.devicePixelRatio = 2.625;
   t.platformDispatcher.platformBrightnessTestValue = b;
   await t.pumpWidget(ProviderScope(
     overrides: [
-      ...datosDePrueba(p, prefs, dia),
+      ...datosDePrueba(p, prefs, dia, diario),
+      hoyProvider.overrideWithValue(DateTime(2026, 12, 17)),
       if (comunidad != null) repositorioComunidadProvider.overrideWithValue(comunidad),
     ],
     child: const RecetasApp(),
@@ -116,6 +119,15 @@ const _conPresupuesto = Perfil(
   alturaCm: 178,
   presupuestoMensual: 5000,
 );
+/// Una semana con cinco días anotados (miércoles 17 es "hoy").
+final _diario = <String, List<EntradaDia>>{
+  '2026-12-14': const [EntradaReceta(recetaId: 'avena-banana'), EntradaReceta(recetaId: 'bowl-pollo-arroz'), EntradaReceta(recetaId: 'yogur-granola')],
+  '2026-12-15': const [EntradaReceta(recetaId: 'avena-manzana'), EntradaReceta(recetaId: 'guiso-lentejas'), EntradaAlimento(alimentoId: 'banana', cantidad: 120)],
+  '2026-12-16': const [EntradaReceta(recetaId: 'avena-banana'), EntradaReceta(recetaId: 'nuggets-caseros'), EntradaReceta(recetaId: 'pudding-chocolate'), EntradaAlimento(alimentoId: 'pan-integral', cantidad: 60)],
+  '2026-12-17': const [EntradaReceta(recetaId: 'tortilla-espinaca'), EntradaReceta(recetaId: 'picadillo-soja-arroz'), EntradaAlimento(alimentoId: 'leche-descremada', cantidad: 250)],
+  '2026-12-19': const [EntradaReceta(recetaId: 'seitan-pure'), EntradaReceta(recetaId: 'helado-chocolate')],
+};
+
 const _dia = [
   EntradaAlimento(alimentoId: 'banana', cantidad: 120),
   EntradaAlimento(alimentoId: 'leche-descremada', cantidad: 250),
@@ -265,6 +277,20 @@ void main() {
       await t.drag(find.byType(CustomScrollView).first, const Offset(0, -1500));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/9c_mi_dia_minerales_$n.png'));
+    });
+    testWidgets('diario $n', (t) async {
+      await _app(t, _perfil, b, null, _dia, null, _diario);
+      await t.tap(find.text('Mi día'));
+      await t.pumpAndSettle();
+      await t.tap(find.byTooltip('Diario'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/17_diario_$n.png'));
+      await t.tap(find.text('Informe semanal'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/18_informe_semanal_$n.png'));
+      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -700));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/18b_informe_semanal_$n.png'));
     });
     testWidgets('para vos presupuesto $n', (t) async {
       await _app(t, _conPresupuesto, b);
