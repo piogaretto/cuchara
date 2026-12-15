@@ -7,11 +7,35 @@ import '../../logic/nutrientes.dart';
 import '../../logic/texto.dart';
 import '../../models/alimento.dart';
 import '../../models/dia.dart';
+import '../../models/perfil.dart';
 import '../../models/receta.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import '../widgets/comunes.dart';
 import '../widgets/hoja_alimento.dart';
+import 'diario_page.dart';
+
+/// Cómo se cambia la lista de un día: el plan de Mi día o un día del diario.
+abstract interface class EditorDia {
+  Future<void> agregar(EntradaDia e);
+  Future<void> reemplazar(int i, EntradaDia e);
+  Future<void> quitar(int i);
+}
+
+class _EditorPlan implements EditorDia {
+  const _EditorPlan(this.n);
+
+  final DiaNotifier n;
+
+  @override
+  Future<void> agregar(EntradaDia e) => n.agregar(e);
+
+  @override
+  Future<void> reemplazar(int i, EntradaDia e) => n.reemplazar(i, e);
+
+  @override
+  Future<void> quitar(int i) => n.quitar(i);
+}
 
 /// Lo que la persona come en el día y cuánto cubre de cada nutriente.
 class MiDiaPage extends ConsumerWidget {
@@ -21,16 +45,7 @@ class MiDiaPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tema = Theme.of(context);
     final dia = ref.watch(diaProvider).value ?? const <EntradaDia>[];
-    final consumos = ref.watch(consumosDelDiaProvider).value;
-    final analisis = ref.watch(analisisDiaProvider);
-    final recetas = {for (final r in ref.watch(recetasProvider).value ?? const <Receta>[]) r.id: r};
-    final catalogo = ref.watch(catalogoProvider).value;
-    final perfil = ref.watch(perfilProvider).value;
-
-    final secundario = tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant);
-
     return CustomScrollView(
       slivers: [
         SliverAppBar.large(
@@ -41,167 +56,219 @@ class MiDiaPage extends ConsumerWidget {
                 onPressed: () => ref.read(diaProvider.notifier).vaciar(),
                 child: const Text('Empezar de cero'),
               ),
-          ],
-        ),
-        SliverList.list(
-          children: [
-            if (dia.isEmpty)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-                child: Text(
-                  'Sumá lo que comés hoy, recetas o alimentos sueltos, y mirá qué parte '
-                  'de lo que necesita tu cuerpo cubrís: proteínas, vitaminas, minerales, todo.',
-                  style: secundario,
-                ),
-              ),
-            for (var i = 0; i < dia.length; i++)
-              _FilaEntrada(
-                entrada: dia[i],
-                nombre: _nombre(dia[i], recetas, catalogo),
-                unidad: switch (dia[i]) {
-                  EntradaAlimento(:final alimentoId) => catalogo?.buscar(alimentoId)?.unidad ?? 'g',
-                  _ => '',
-                },
-                kcal: consumos == null || i >= consumos.length
-                    ? 0
-                    : consumos[i].fold<double>(0, (s, c) => s + c.alimento.kcalPor100 * c.cantidad / 100),
-                onTap: () => _editar(context, ref, i, dia[i], catalogo),
-              ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-              child: Wrap(
-                spacing: 12,
-                runSpacing: 8,
-                children: [
-                  FilledButton.tonalIcon(
-                    onPressed: () => _agregarReceta(context, ref),
-                    icon: const Icon(Icons.restaurant_menu),
-                    label: const Text('Agregar receta'),
-                  ),
-                  OutlinedButton.icon(
-                    onPressed: () => _agregarAlimento(context, ref),
-                    icon: const Icon(Icons.add),
-                    label: const Text('Agregar alimento'),
-                  ),
-                ],
+            IconButton(
+              tooltip: 'Diario',
+              icon: const Icon(Icons.event_note_outlined),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => DiarioPage(alIrAPerfil: alIrAPerfil)),
               ),
             ),
           ],
         ),
-        ...switch (analisis) {
-          AsyncData(value: final List<ResultadoNutriente> r) => _secciones(context, r),
-          AsyncData(value: null) => [
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 40, 20, 0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('¿Cuánto necesita tu cuerpo?', style: tema.textTheme.titleLarge),
-                      const SizedBox(height: 8),
-                      Text(
-                        perfil == null
-                            ? 'Completá tu perfil con sexo, edad y peso para ver qué parte de cada nutriente cubrís.'
-                            : 'Falta tu sexo, edad o peso en el perfil. Con eso calculamos lo que necesitás de cada nutriente.',
-                        style: secundario,
-                      ),
-                      const SizedBox(height: 16),
-                      FilledButton(onPressed: alIrAPerfil, child: const Text('Completar perfil')),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          AsyncError() => [
-              const SliverToBoxAdapter(
-                child: Padding(padding: EdgeInsets.all(20), child: Text('No pudimos calcular los nutrientes.')),
-              ),
-            ],
-          _ => [const SliverToBoxAdapter(child: SizedBox.shrink())],
-        },
+        ...contenidoDelDia(
+          context,
+          ref,
+          entradas: dia,
+          consumos: ref.watch(consumosDelDiaProvider).value,
+          analisis: ref.watch(analisisDiaProvider),
+          editor: _EditorPlan(ref.read(diaProvider.notifier)),
+          alIrAPerfil: alIrAPerfil,
+          textoVacio: 'Armá un día con recetas o alimentos sueltos y mirá qué parte de lo que '
+              'necesita tu cuerpo cubrís. Para anotar lo que comiste de verdad, día por día, '
+              'abrí el diario.',
+        ),
         const SliverPadding(padding: EdgeInsets.only(bottom: 32)),
       ],
     );
   }
+}
 
-  List<Widget> _secciones(BuildContext context, List<ResultadoNutriente> resultados) {
-    final tema = Theme.of(context);
-    final incompletos = resultados.where((r) => r.sinDato.isNotEmpty && r.total > 0).length;
-    return [
-      for (final seccion in Seccion.values) ...[
-        SliverToBoxAdapter(child: EncabezadoSeccion(seccion.etiqueta)),
-        SliverList.list(
-          children: [
-            for (final r in resultados.where((r) => r.nutriente.seccion == seccion)) _BarraNutriente(r),
-          ],
-        ),
-      ],
-      SliverToBoxAdapter(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-          child: Text(
-            [
-              'Requerimientos: Ingestas Dietéticas de Referencia (DRI) de las Academias '
-                  'Nacionales de EE. UU. Proteína y aminoácidos según tu peso; carbohidratos '
-                  'y grasas según tu meta de calorías (50 % y 30 %).',
-              'Composición de los alimentos: USDA SR28.',
-              if (incompletos > 0)
-                'El asterisco marca nutrientes sin dato para algún alimento del día: el total real puede ser algo mayor.',
-            ].join(' '),
-            style: tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.onSurfaceVariant),
+/// Las entradas de un día, los botones para sumar y las barras de cada
+/// nutriente. Lo comparten Mi día y el diario.
+List<Widget> contenidoDelDia(
+  BuildContext context,
+  WidgetRef ref, {
+  required List<EntradaDia> entradas,
+  required List<List<Consumo>>? consumos,
+  required AsyncValue<List<ResultadoNutriente>?> analisis,
+  required EditorDia editor,
+  required VoidCallback alIrAPerfil,
+  required String textoVacio,
+}) {
+  final tema = Theme.of(context);
+  final recetas = {for (final r in ref.watch(recetasProvider).value ?? const <Receta>[]) r.id: r};
+  final catalogo = ref.watch(catalogoProvider).value;
+  final perfil = ref.watch(perfilProvider).value;
+  final secundario = tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant);
+
+  return [
+    SliverList.list(
+      children: [
+        if (entradas.isEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+            child: Text(textoVacio, style: secundario),
+          ),
+        for (var i = 0; i < entradas.length; i++)
+          _FilaEntrada(
+            entrada: entradas[i],
+            nombre: _nombre(entradas[i], recetas, catalogo),
+            unidad: switch (entradas[i]) {
+              EntradaAlimento(:final alimentoId) => catalogo?.buscar(alimentoId)?.unidad ?? 'g',
+              _ => '',
+            },
+            kcal: consumos == null || i >= consumos.length
+                ? 0
+                : consumos[i].fold<double>(0, (s, c) => s + c.alimento.kcalPor100 * c.cantidad / 100),
+            onTap: () => _editar(context, editor, i, entradas[i], catalogo),
+          ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+          child: Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            children: [
+              FilledButton.tonalIcon(
+                onPressed: () => _agregarReceta(context, editor),
+                icon: const Icon(Icons.restaurant_menu),
+                label: const Text('Agregar receta'),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => _agregarAlimento(context, editor),
+                icon: const Icon(Icons.add),
+                label: const Text('Agregar alimento'),
+              ),
+            ],
           ),
         ),
+      ],
+    ),
+    ...switch (analisis) {
+      AsyncData(value: final List<ResultadoNutriente> r) => seccionesDeNutrientes(context, r),
+      AsyncData(value: null) => [
+          SliverToBoxAdapter(child: FaltaPerfil(perfil: perfil, alIrAPerfil: alIrAPerfil)),
+        ],
+      AsyncError() => [
+          const SliverToBoxAdapter(
+            child: Padding(padding: EdgeInsets.all(20), child: Text('No pudimos calcular los nutrientes.')),
+          ),
+        ],
+      _ => [const SliverToBoxAdapter(child: SizedBox.shrink())],
+    },
+  ];
+}
+
+/// Pide los datos del cuerpo que hacen falta para calcular los nutrientes.
+class FaltaPerfil extends StatelessWidget {
+  const FaltaPerfil({super.key, required this.perfil, required this.alIrAPerfil});
+
+  final Perfil? perfil;
+  final VoidCallback alIrAPerfil;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 40, 20, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('¿Cuánto necesita tu cuerpo?', style: tema.textTheme.titleLarge),
+          const SizedBox(height: 8),
+          Text(
+            perfil == null
+                ? 'Completá tu perfil con sexo, edad y peso para ver qué parte de cada nutriente cubrís.'
+                : 'Falta tu sexo, edad o peso en el perfil. Con eso calculamos lo que necesitás de cada nutriente.',
+            style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: 16),
+          FilledButton(
+            onPressed: () {
+              Navigator.of(context).popUntil((r) => r.isFirst);
+              alIrAPerfil();
+            },
+            child: const Text('Completar perfil'),
+          ),
+        ],
       ),
-    ];
-  }
-
-  String _nombre(EntradaDia e, Map<String, Receta> recetas, Catalogo? catalogo) => switch (e) {
-        EntradaReceta(:final recetaId) => recetas[recetaId]?.titulo ?? 'Receta que ya no existe',
-        EntradaAlimento(:final alimentoId) => catalogo?.buscar(alimentoId)?.nombre ?? 'Alimento que ya no existe',
-      };
-
-  Future<void> _agregarReceta(BuildContext context, WidgetRef ref) async {
-    final receta = await showModalBottomSheet<Receta>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      useSafeArea: true,
-      builder: (_) => const _ElegirReceta(),
     );
-    if (receta != null) {
-      await ref.read(diaProvider.notifier).agregar(EntradaReceta(recetaId: receta.id));
-    }
   }
+}
 
-  Future<void> _agregarAlimento(BuildContext context, WidgetRef ref) async {
-    final alimento = await elegirAlimento(context);
-    if (alimento == null || !context.mounted) return;
-    final cantidad = await _pedirCantidad(context, alimento, 100);
-    if (cantidad != null) {
-      await ref.read(diaProvider.notifier).agregar(EntradaAlimento(alimentoId: alimento.id, cantidad: cantidad));
-    }
-  }
+/// Las barras de todos los nutrientes, por sección, con las fuentes al pie.
+List<Widget> seccionesDeNutrientes(BuildContext context, List<ResultadoNutriente> resultados, {String? notaExtra}) {
+  final tema = Theme.of(context);
+  final incompletos = resultados.where((r) => r.sinDato.isNotEmpty && r.total > 0).length;
+  return [
+    for (final seccion in Seccion.values) ...[
+      SliverToBoxAdapter(child: EncabezadoSeccion(seccion.etiqueta)),
+      SliverList.list(
+        children: [
+          for (final r in resultados.where((r) => r.nutriente.seccion == seccion)) BarraNutriente(r),
+        ],
+      ),
+    ],
+    SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
+        child: Text(
+          [
+            ?notaExtra,
+            'Requerimientos: Ingestas Dietéticas de Referencia (DRI) de las Academias '
+                'Nacionales de EE. UU. Proteína y aminoácidos según tu peso; carbohidratos '
+                'y grasas según tu meta de calorías (50 % y 30 %).',
+            'Composición de los alimentos: USDA SR28.',
+            if (incompletos > 0)
+              'El asterisco marca nutrientes sin dato para algún alimento: el total real puede ser algo mayor.',
+          ].join(' '),
+          style: tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.onSurfaceVariant),
+        ),
+      ),
+    ),
+  ];
+}
 
-  Future<void> _editar(BuildContext context, WidgetRef ref, int i, EntradaDia e, Catalogo? catalogo) async {
-    final notifier = ref.read(diaProvider.notifier);
-    switch (e) {
-      case EntradaAlimento(:final alimentoId, :final cantidad):
-        final alimento = catalogo?.buscar(alimentoId);
-        if (alimento == null) return notifier.quitar(i);
-        final nueva = await _pedirCantidad(context, alimento, cantidad, permitirQuitar: true);
-        if (nueva == null) return;
-        return nueva == 0
-            ? notifier.quitar(i)
-            : notifier.reemplazar(i, EntradaAlimento(alimentoId: alimentoId, cantidad: nueva));
-      case EntradaReceta():
-        final nueva = await showModalBottomSheet<EntradaReceta?>(
-          context: context,
-          showDragHandle: true,
-          builder: (_) => _EditarReceta(entrada: e),
-        );
-        if (nueva == null) return;
-        return nueva.porciones == 0 ? notifier.quitar(i) : notifier.reemplazar(i, nueva);
-    }
+String _nombre(EntradaDia e, Map<String, Receta> recetas, Catalogo? catalogo) => switch (e) {
+      EntradaReceta(:final recetaId) => recetas[recetaId]?.titulo ?? 'Receta que ya no existe',
+      EntradaAlimento(:final alimentoId) => catalogo?.buscar(alimentoId)?.nombre ?? 'Alimento que ya no existe',
+    };
+
+Future<void> _agregarReceta(BuildContext context, EditorDia editor) async {
+  final receta = await showModalBottomSheet<Receta>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    useSafeArea: true,
+    builder: (_) => const _ElegirReceta(),
+  );
+  if (receta != null) await editor.agregar(EntradaReceta(recetaId: receta.id));
+}
+
+Future<void> _agregarAlimento(BuildContext context, EditorDia editor) async {
+  final alimento = await elegirAlimento(context);
+  if (alimento == null || !context.mounted) return;
+  final cantidad = await _pedirCantidad(context, alimento, 100);
+  if (cantidad != null) await editor.agregar(EntradaAlimento(alimentoId: alimento.id, cantidad: cantidad));
+}
+
+Future<void> _editar(BuildContext context, EditorDia editor, int i, EntradaDia e, Catalogo? catalogo) async {
+  switch (e) {
+    case EntradaAlimento(:final alimentoId, :final cantidad):
+      final alimento = catalogo?.buscar(alimentoId);
+      if (alimento == null) return editor.quitar(i);
+      final nueva = await _pedirCantidad(context, alimento, cantidad, permitirQuitar: true);
+      if (nueva == null) return;
+      return nueva == 0
+          ? editor.quitar(i)
+          : editor.reemplazar(i, EntradaAlimento(alimentoId: alimentoId, cantidad: nueva));
+    case EntradaReceta():
+      final nueva = await showModalBottomSheet<EntradaReceta?>(
+        context: context,
+        showDragHandle: true,
+        builder: (_) => _EditarReceta(entrada: e),
+      );
+      if (nueva == null) return;
+      return nueva.porciones == 0 ? editor.quitar(i) : editor.reemplazar(i, nueva);
   }
 }
 
@@ -375,8 +442,8 @@ class _ElegirReceta extends ConsumerWidget {
 }
 
 /// Una barra por nutriente: cuánto hay, contra cuánto se necesita.
-class _BarraNutriente extends StatelessWidget {
-  const _BarraNutriente(this.r);
+class BarraNutriente extends StatelessWidget {
+  const BarraNutriente(this.r, {super.key});
 
   final ResultadoNutriente r;
 

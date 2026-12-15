@@ -5,10 +5,12 @@ import '../data/repositorio_recetas.dart';
 import '../logic/ajustador_receta.dart';
 import '../logic/analisis_dia.dart';
 import '../logic/calculo_calorico.dart';
+import '../logic/informe_semanal.dart';
 import '../logic/personalizador.dart';
 import '../logic/presupuesto.dart';
 import '../models/alimento.dart';
 import '../models/dia.dart';
+import '../models/diario.dart';
 import '../models/perfil.dart';
 import '../models/preferencias.dart';
 import '../models/receta.dart';
@@ -151,19 +153,23 @@ class DiaNotifier extends AsyncNotifier<List<EntradaDia>> {
 
 final diaProvider = AsyncNotifierProvider<DiaNotifier, List<EntradaDia>>(DiaNotifier.new);
 
-/// Cada entrada del día resuelta a alimentos y cantidades.
-final consumosDelDiaProvider = FutureProvider<List<List<Consumo>>>((ref) async {
-  final dia = await ref.watch(diaProvider.future);
+/// Resuelve las entradas de un día a alimentos y cantidades.
+Future<List<List<Consumo>>> _resolver(Ref ref, List<EntradaDia> entradas) async {
   final catalogo = await ref.watch(catalogoProvider.future);
   final recetas = await ref.watch(recetasProvider.future);
   final preferencias = await ref.watch(preferenciasProvider.future);
   final perfil = await ref.watch(perfilProvider.future);
   final porId = {for (final r in recetas) r.id: r};
   return [
-    for (final e in dia)
+    for (final e in entradas)
       consumosDe(e, recetas: porId, catalogo: catalogo, preferencias: preferencias, perfil: perfil),
   ];
-});
+}
+
+/// Cada entrada del día resuelta a alimentos y cantidades.
+final consumosDelDiaProvider = FutureProvider<List<List<Consumo>>>(
+  (ref) async => _resolver(ref, await ref.watch(diaProvider.future)),
+);
 
 /// Nutrientes del día contra lo que el cuerpo necesita. null si faltan datos
 /// del cuerpo en el perfil.
@@ -172,4 +178,60 @@ final analisisDiaProvider = FutureProvider<List<ResultadoNutriente>?>((ref) asyn
   if (perfil == null || !perfil.tieneDatosCorporales) return null;
   final consumos = await ref.watch(consumosDelDiaProvider.future);
   return analizarDia([for (final c in consumos) ...c], perfil);
+});
+
+/// La fecha de hoy. Se reemplaza en las pruebas para que no dependan del reloj.
+final hoyProvider = Provider<DateTime>((ref) => soloFecha(DateTime.now()));
+
+/// El diario: lo que la persona anotó que comió cada día. Es aparte de
+/// Mi día, que es el plan de un día cualquiera.
+class DiarioNotifier extends AsyncNotifier<Diario> {
+  @override
+  Future<Diario> build() => ref.read(repositorioPerfilProvider).cargarDiario();
+
+  List<EntradaDia> _de(String fecha) => [...?state.value?[fecha]];
+
+  Future<void> agregar(String fecha, EntradaDia e) => _poner(fecha, _de(fecha)..add(e));
+
+  Future<void> agregarVarias(String fecha, List<EntradaDia> es) => _poner(fecha, _de(fecha)..addAll(es));
+
+  Future<void> reemplazar(String fecha, int i, EntradaDia e) => _poner(fecha, _de(fecha)..[i] = e);
+
+  Future<void> quitar(String fecha, int i) => _poner(fecha, _de(fecha)..removeAt(i));
+
+  Future<void> _poner(String fecha, List<EntradaDia> entradas) async {
+    final nuevo = {...?state.value, fecha: entradas};
+    if (entradas.isEmpty) nuevo.remove(fecha);
+    state = AsyncData(nuevo);
+    await ref.read(repositorioPerfilProvider).guardarDiario(nuevo);
+  }
+}
+
+final diarioProvider = AsyncNotifierProvider<DiarioNotifier, Diario>(DiarioNotifier.new);
+
+/// Las entradas del diario de una fecha (`aaaa-mm-dd`) resueltas a alimentos.
+final consumosDelDiarioProvider = FutureProvider.family<List<List<Consumo>>, String>((ref, fecha) async {
+  final diario = await ref.watch(diarioProvider.future);
+  return _resolver(ref, diario[fecha] ?? const []);
+});
+
+/// Nutrientes de un día del diario contra lo que el cuerpo necesita.
+final analisisDiarioProvider = FutureProvider.family<List<ResultadoNutriente>?, String>((ref, fecha) async {
+  final perfil = await ref.watch(perfilProvider.future);
+  if (perfil == null || !perfil.tieneDatosCorporales) return null;
+  final consumos = await ref.watch(consumosDelDiarioProvider(fecha).future);
+  return analizarDia([for (final c in consumos) ...c], perfil);
+});
+
+/// El informe de la semana que empieza el lunes [lunes] (`aaaa-mm-dd`).
+/// null si faltan datos del cuerpo en el perfil.
+final informeSemanalProvider = FutureProvider.family<InformeSemanal?, String>((ref, lunes) async {
+  final perfil = await ref.watch(perfilProvider.future);
+  if (perfil == null || !perfil.tieneDatosCorporales) return null;
+  final fechas = diasDeSemana(fechaDeClave(lunes));
+  final porDia = [
+    for (final f in fechas)
+      [for (final c in await ref.watch(consumosDelDiarioProvider(claveFecha(f)).future)) ...c],
+  ];
+  return armarInforme(fechas, porDia, perfil, metaDiaria(perfil));
 });
