@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'actualizacion/verificador_actualizacion.dart';
 import 'ui/pages/explorar_page.dart';
 import 'ui/pages/para_vos_page.dart';
 import 'ui/pages/perfil_page.dart';
@@ -21,7 +22,7 @@ class RecetasApp extends StatelessWidget {
       theme: construirTema(Brightness.light),
       darkTheme: construirTema(Brightness.dark),
       themeMode: ThemeMode.system,
-      home: const Inicio(),
+      home: const VerificadorActualizacion(child: Inicio()),
     );
   }
 }

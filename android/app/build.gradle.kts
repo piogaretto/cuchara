@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -10,6 +12,8 @@ android {
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // ota_update usa APIs de Java nuevas en Android viejos.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -29,11 +33,34 @@ android {
         versionName = flutter.versionName
     }
 
+    // Firma de las versiones que se reparten. Android solo acepta una
+    // actualización si viene firmada con la MISMA clave que la instalada,
+    // así que esta clave no se puede perder ni cambiar.
+    // Se lee de android/key.properties (local, fuera de git) o de variables
+    // de entorno (GitHub Actions). Sin ninguna de las dos, firma con debug.
+    val propsFirma = Properties().apply {
+        val archivo = rootProject.file("key.properties")
+        if (archivo.exists()) archivo.inputStream().use { load(it) }
+    }
+    fun firma(clave: String, env: String): String? =
+        propsFirma.getProperty(clave) ?: System.getenv(env)
+    val archivoClave = firma("storeFile", "RECETAS_KEYSTORE_PATH")
+
+    signingConfigs {
+        if (archivoClave != null) {
+            create("release") {
+                storeFile = file(archivoClave)
+                storePassword = firma("storePassword", "RECETAS_KEYSTORE_PASSWORD")
+                keyAlias = firma("keyAlias", "RECETAS_KEY_ALIAS")
+                keyPassword = firma("keyPassword", "RECETAS_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
         }
     }
 }
@@ -46,4 +73,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
