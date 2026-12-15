@@ -34,6 +34,13 @@ class PerfilEnMemoria extends RepositorioPerfil {
   List<EntradaDia> dia;
 
   bool guiaVista = false;
+  Map<String, double> misPrecios = {};
+
+  @override
+  Future<Map<String, double>> cargarMisPrecios() async => misPrecios;
+
+  @override
+  Future<void> guardarMisPrecios(Map<String, double> p) async => misPrecios = p;
 
   @override
   Future<bool> cargarGuiaVista() async => guiaVista;

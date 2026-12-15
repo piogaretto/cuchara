@@ -7,6 +7,7 @@ import '../../models/alimento.dart';
 import '../../models/preferencias.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
+import 'mi_precio.dart';
 
 /// Abre la hoja para decir qué pasa con un alimento.
 Future<void> mostrarHojaAlimento(BuildContext context, Alimento alimento) {
@@ -90,15 +91,10 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Text(widget.alimento.nombre, style: tema.textTheme.headlineSmall),
           ),
-          if (widget.alimento.precioPorKg case final precio? when precio > 0)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
-              child: Text(
-                'Unos ${pesos(precio)} el ${widget.alimento.unidad == 'ml' ? 'litro' : 'kilo'}'
-                '${widget.alimento.fuentePrecio == null ? '' : ' (${widget.alimento.fuentePrecio})'}',
-                style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant, fontFeatures: cifras),
-              ),
-            ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 12, 0),
+            child: PrecioDelAlimento(alimentoId: widget.alimento.id),
+          ),
           const SizedBox(height: 20),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),

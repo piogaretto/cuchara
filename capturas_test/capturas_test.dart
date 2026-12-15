@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/preferencias.dart';
-import 'package:material_ui/material_ui.dart' show CustomScrollView, Scrollable, TextFormField, TextInputAction;
+import 'package:material_ui/material_ui.dart' show CustomScrollView, Key, Scrollable, TextFormField, TextInputAction;
 
 import 'package:recetas/main.dart';
 import 'package:recetas/data/comunidad.dart';
@@ -174,6 +174,21 @@ void main() {
       await t.tap(find.text('Frutillas'));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/7_hoja_alimento_$n.png'));
+    });
+    testWidgets('mi precio $n', (t) async {
+      await _app(t, _perfil, b, _prefs);
+      await _ir(t, find.text('Yogur con granola y frutillas'));
+      await t.tap(find.text('Yogur con granola y frutillas'));
+      await t.pumpAndSettle();
+      await t.scrollUntilVisible(find.text('Frutillas'), 200);
+      await t.tap(find.text('Frutillas'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Lo pago distinto'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byKey(const Key('mi-precio')), '120');
+      await t.enterText(find.byKey(const Key('mi-cantidad')), '500');
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/15_mi_precio_$n.png'));
     });
     testWidgets('perfil preferencias $n', (t) async {
       await _app(t, _perfil, b, _prefs);

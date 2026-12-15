@@ -11,6 +11,7 @@ class RepositorioPerfil {
   static const _clavePerfil = 'perfil';
   static const _clavePreferencias = 'preferencias';
   static const _claveDia = 'dia';
+  static const _claveMisPrecios = 'mis_precios';
   static const _claveGuiaParaVos = 'guia_para_vos_vista';
 
   /// Si la persona ya cerró la explicación de Para vos.
@@ -49,6 +50,19 @@ class RepositorioPerfil {
       _clavePreferencias,
       jsonEncode({for (final e in preferencias.entries) e.key: e.value.toJson()}),
     );
+  }
+
+  /// Lo que la persona paga por cada alimento, en pesos el kilo o litro.
+  Future<Map<String, double>> cargarMisPrecios() async {
+    final texto = (await SharedPreferences.getInstance()).getString(_claveMisPrecios);
+    if (texto == null) return {};
+    return {
+      for (final e in (jsonDecode(texto) as Map<String, dynamic>).entries) e.key: (e.value as num).toDouble(),
+    };
+  }
+
+  Future<void> guardarMisPrecios(Map<String, double> precios) async {
+    await (await SharedPreferences.getInstance()).setString(_claveMisPrecios, jsonEncode(precios));
   }
 
   Future<List<EntradaDia>> cargarDia() async {
