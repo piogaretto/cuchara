@@ -12,12 +12,21 @@ enum TipoComida {
   final String etiqueta;
 }
 
-/// De dónde viene la receta. Hoy solo existen las oficiales (del autor);
-/// [usuario] queda reservado para cuando la gente pueda subir las suyas.
+/// De dónde viene la receta: las oficiales vienen con la app; las de
+/// [usuario] las sube la comunidad y se bajan del servidor.
 enum OrigenReceta { oficial, usuario }
 
-/// Estado de publicación. Pensado para moderar recetas de usuarios a futuro.
-enum EstadoReceta { borrador, pendiente, publicada }
+/// Estado de publicación de una receta de la comunidad. Las oficiales están
+/// siempre publicadas.
+enum EstadoReceta {
+  borrador('Borrador'),
+  pendiente('En revisión'),
+  publicada('Publicada'),
+  rechazada('Rechazada');
+
+  const EstadoReceta(this.etiqueta);
+  final String etiqueta;
+}
 
 class Receta {
   const Receta({
@@ -33,6 +42,9 @@ class Receta {
     this.autorId = 'autor',
     this.origen = OrigenReceta.oficial,
     this.estado = EstadoReceta.publicada,
+    this.autorNombre,
+    this.meGusta = 0,
+    this.motivoRechazo,
   });
 
   final String id;
@@ -54,6 +66,13 @@ class Receta {
   final OrigenReceta origen;
   final EstadoReceta estado;
 
+  /// Solo en recetas de la comunidad.
+  final String? autorNombre;
+  final int meGusta;
+  final String? motivoRechazo;
+
+  bool get esDeComunidad => origen == OrigenReceta.usuario;
+
   double get kcal => ingredientes.fold(0, (s, i) => s + i.kcal);
 
   Receta conIngredientes(List<Ingrediente> nuevos) => Receta(
@@ -69,6 +88,28 @@ class Receta {
         autorId: autorId,
         origen: origen,
         estado: estado,
+        autorNombre: autorNombre,
+        meGusta: meGusta,
+        motivoRechazo: motivoRechazo,
+      );
+
+  /// La misma receta con otro contador de me gusta (para mostrar al instante
+  /// el que acaba de dar la persona).
+  Receta conMeGusta(int n) => Receta(
+        id: id,
+        titulo: titulo,
+        descripcion: descripcion,
+        tipoComida: tipoComida,
+        ingredientes: ingredientes,
+        pasos: pasos,
+        etiquetas: etiquetas,
+        tiempoMinutos: tiempoMinutos,
+        autorId: autorId,
+        origen: origen,
+        estado: estado,
+        autorNombre: autorNombre,
+        meGusta: n,
+        motivoRechazo: motivoRechazo,
       );
 
   factory Receta.fromJson(Map<String, dynamic> json, Catalogo catalogo) {

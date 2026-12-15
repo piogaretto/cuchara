@@ -1,0 +1,423 @@
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../data/comunidad.dart';
+import '../../../logic/texto.dart';
+import '../../../models/alimento.dart';
+import '../../../models/ingrediente.dart';
+import '../../../models/receta.dart';
+import '../../../state/comunidad.dart';
+import '../../../state/providers.dart';
+import '../../tema/tema.dart';
+import '../../widgets/comunes.dart';
+import 'cuenta_page.dart';
+
+/// Un ingrediente mientras se edita.
+class _Ing {
+  _Ing(this.alimento, {double? cantidad, this.ajustable = false, this.opcional = false})
+      : cantidad = TextEditingController(text: cantidad == null ? '' : cantidadLegible(cantidad));
+
+  final Alimento alimento;
+  final TextEditingController cantidad;
+  bool ajustable;
+  bool opcional;
+
+  double? get valor => double.tryParse(cantidad.text.replaceAll(',', '.'));
+
+  /// Si se puede ajustar, el ajustador la mueve entre la mitad y una vez y
+  /// media lo que puso el autor.
+  Ingrediente? aIngrediente() {
+    final v = valor;
+    if (v == null || v <= 0) return null;
+    return Ingrediente(
+      alimento: alimento,
+      cantidad: v,
+      ajustable: ajustable,
+      opcional: opcional,
+      minimo: ajustable ? (v * 0.5).roundToDouble() : null,
+      maximo: ajustable ? (v * 1.5).roundToDouble() : null,
+    );
+  }
+}
+
+/// Crear o editar una receta propia de la comunidad.
+class EditorRecetaPage extends ConsumerStatefulWidget {
+  const EditorRecetaPage({super.key, this.receta});
+
+  /// null para una receta nueva.
+  final Receta? receta;
+
+  @override
+  ConsumerState<EditorRecetaPage> createState() => _EditorRecetaPageState();
+}
+
+class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
+  final _form = GlobalKey<FormState>();
+  late final _titulo = TextEditingController(text: widget.receta?.titulo);
+  late final _descripcion = TextEditingController(text: widget.receta?.descripcion);
+  late final _tiempo = TextEditingController(text: widget.receta?.tiempoMinutos?.toString());
+  late final _etiquetas = TextEditingController(text: widget.receta?.etiquetas.join(', '));
+  late TipoComida _tipo = widget.receta?.tipoComida ?? TipoComida.almuerzo;
+  late final List<_Ing> _ingredientes = [
+    for (final i in widget.receta?.ingredientes ?? const <Ingrediente>[])
+      _Ing(i.alimento, cantidad: i.cantidad, ajustable: i.ajustable, opcional: i.opcional),
+  ];
+  late final List<TextEditingController> _pasos = [
+    for (final p in widget.receta?.pasos ?? const ['']) TextEditingController(text: p),
+  ];
+  bool _ocupado = false;
+
+  @override
+  void dispose() {
+    for (final c in [_titulo, _descripcion, _tiempo, _etiquetas, ..._pasos, for (final i in _ingredientes) i.cantidad]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  double get _kcal => _ingredientes.fold(0, (s, i) => s + (i.aIngrediente()?.kcal ?? 0));
+
+  Future<void> _agregarIngrediente() async {
+    final ya = {for (final i in _ingredientes) i.alimento.id};
+    final elegido = await showModalBottomSheet<Alimento>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      useSafeArea: true,
+      builder: (_) => _ElegirAlimento(excluir: ya),
+    );
+    if (elegido != null) setState(() => _ingredientes.add(_Ing(elegido)));
+  }
+
+  Future<void> _guardar({required bool enviar}) async {
+    final valido = _form.currentState!.validate();
+    if (_ingredientes.isEmpty) {
+      avisar(context, const ErrorComunidad('Agregá al menos un ingrediente.'));
+      return;
+    }
+    if (!valido) return;
+    final pasos = [for (final p in _pasos) if (p.text.trim().isNotEmpty) p.text.trim()];
+    if (pasos.isEmpty) {
+      avisar(context, const ErrorComunidad('Escribí al menos un paso.'));
+      return;
+    }
+    final catalogo = await ref.read(catalogoProvider.future);
+    final receta = Receta(
+      id: widget.receta?.id ?? '',
+      titulo: _titulo.text.trim(),
+      descripcion: _descripcion.text.trim(),
+      tipoComida: _tipo,
+      ingredientes: [for (final i in _ingredientes) i.aIngrediente()!],
+      pasos: pasos,
+      etiquetas: [
+        for (final e in _etiquetas.text.split(','))
+          if (e.trim().isNotEmpty) e.trim().toLowerCase(),
+      ].take(8).toList(),
+      tiempoMinutos: int.tryParse(_tiempo.text),
+      origen: OrigenReceta.usuario,
+    );
+    setState(() => _ocupado = true);
+    try {
+      await ref.read(repositorioComunidadProvider).guardarReceta(receta, catalogo, enviar: enviar);
+      refrescarComunidad(ref);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(enviar
+            ? 'Enviada. La revisamos y, cuando esté aprobada, aparece en Explorar.'
+            : 'Guardada como borrador.'),
+      ));
+      Navigator.of(context).pop(true);
+    } catch (e) {
+      if (mounted) avisar(context, e);
+    } finally {
+      if (mounted) setState(() => _ocupado = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final esquema = tema.colorScheme;
+    final secundario = tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant);
+    final rechazo = widget.receta?.estado == EstadoReceta.rechazada ? widget.receta?.motivoRechazo : null;
+
+    return Scaffold(
+      body: Form(
+        key: _form,
+        child: CustomScrollView(
+          slivers: [
+            SliverAppBar.large(title: Text(widget.receta == null ? 'Nueva receta' : 'Editar receta')),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+              sliver: SliverList.list(
+                children: [
+                  if (rechazo != null) ...[
+                    Text('No se aprobó: $rechazo', style: tema.textTheme.bodyMedium?.copyWith(color: esquema.error)),
+                    const SizedBox(height: 16),
+                  ],
+                  Text(
+                    'Escribí las cantidades para UNA porción. La app las adapta a cada persona.',
+                    style: secundario,
+                  ),
+                  const SizedBox(height: 20),
+                  TextFormField(
+                    controller: _titulo,
+                    textCapitalization: TextCapitalization.sentences,
+                    maxLength: 80,
+                    decoration: const InputDecoration(labelText: 'Nombre de la receta'),
+                    validator: (v) => (v?.trim().length ?? 0) < 3 ? 'Ponele un nombre' : null,
+                  ),
+                  const SizedBox(height: 8),
+                  TextFormField(
+                    controller: _descripcion,
+                    textCapitalization: TextCapitalization.sentences,
+                    maxLength: 400,
+                    maxLines: 3,
+                    minLines: 1,
+                    decoration: const InputDecoration(labelText: 'En una frase, ¿qué es?'),
+                  ),
+                  const SizedBox(height: 16),
+                  Text('Comida', style: tema.textTheme.titleMedium),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final t in TipoComida.values)
+                        ChoiceChip(
+                          label: Text(t.etiqueta),
+                          selected: _tipo == t,
+                          onSelected: (_) => setState(() => _tipo = t),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: 120,
+                        child: TextFormField(
+                          controller: _tiempo,
+                          keyboardType: TextInputType.number,
+                          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                          decoration: const InputDecoration(labelText: 'Minutos', suffixText: 'min'),
+                          validator: (v) {
+                            if (v == null || v.isEmpty) return null;
+                            final n = int.tryParse(v) ?? 0;
+                            return n < 1 || n > 600 ? 'Entre 1 y 600' : null;
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: TextFormField(
+                          controller: _etiquetas,
+                          decoration: const InputDecoration(
+                            labelText: 'Etiquetas',
+                            helperText: 'Separadas por coma: sin tacc, vegana',
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 28),
+                  Row(
+                    children: [
+                      Expanded(child: Text('Ingredientes', style: tema.textTheme.titleLarge)),
+                      Kcal(_kcal),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Marcá "se ajusta" en lo que se puede achicar o agrandar (arroz, aceite) '
+                    'y "opcional" en lo que se puede sacar.',
+                    style: secundario,
+                  ),
+                  for (final (n, ing) in _ingredientes.indexed) _filaIngrediente(n, ing),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: _agregarIngrediente,
+                    icon: const Icon(Icons.add),
+                    label: const Text('Agregar ingrediente'),
+                  ),
+                  const SizedBox(height: 28),
+                  Text('Pasos', style: tema.textTheme.titleLarge),
+                  for (final (n, c) in _pasos.indexed)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: TextFormField(
+                        controller: c,
+                        textCapitalization: TextCapitalization.sentences,
+                        maxLines: null,
+                        decoration: InputDecoration(
+                          labelText: 'Paso ${n + 1}',
+                          suffixIcon: _pasos.length > 1
+                              ? IconButton(
+                                  tooltip: 'Quitar paso',
+                                  icon: const Icon(Icons.close),
+                                  onPressed: () => setState(() => _pasos.removeAt(n).dispose()),
+                                )
+                              : null,
+                        ),
+                      ),
+                    ),
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: _pasos.length >= 30 ? null : () => setState(() => _pasos.add(TextEditingController())),
+                      icon: const Icon(Icons.add),
+                      label: const Text('Otro paso'),
+                    ),
+                  ),
+                  const SizedBox(height: 32),
+                  FilledButton(
+                    onPressed: _ocupado ? null : () => _guardar(enviar: true),
+                    child: const Text('Enviar para publicar'),
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton(
+                    onPressed: _ocupado ? null : () => _guardar(enviar: false),
+                    child: const Text('Guardar borrador'),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Antes de aparecer en Explorar, revisamos cada receta.',
+                    style: secundario,
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _filaIngrediente(int n, _Ing ing) {
+    final tema = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 14),
+                  child: Text(ing.alimento.nombre, style: tema.textTheme.titleMedium),
+                ),
+              ),
+              SizedBox(
+                width: 104,
+                child: TextFormField(
+                  controller: ing.cantidad,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  textAlign: TextAlign.end,
+                  style: const TextStyle(fontFeatures: cifras),
+                  decoration: InputDecoration(suffixText: ing.alimento.unidad, isDense: true),
+                  onChanged: (_) => setState(() {}),
+                  validator: (_) {
+                    final v = ing.valor;
+                    return v == null || v <= 0 || v > 3000 ? 'Cantidad' : null;
+                  },
+                ),
+              ),
+              IconButton(
+                tooltip: 'Quitar ${minuscula(ing.alimento.nombre)}',
+                icon: const Icon(Icons.close),
+                onPressed: () => setState(() => _ingredientes.removeAt(n).cantidad.dispose()),
+              ),
+            ],
+          ),
+          Wrap(
+            spacing: 8,
+            children: [
+              FilterChip(
+                label: const Text('Se ajusta'),
+                selected: ing.ajustable,
+                onSelected: (v) => setState(() => ing.ajustable = v),
+              ),
+              FilterChip(
+                label: const Text('Opcional'),
+                selected: ing.opcional,
+                onSelected: (v) => setState(() => ing.opcional = v),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Buscador del catálogo para sumar un ingrediente.
+class _ElegirAlimento extends ConsumerStatefulWidget {
+  const _ElegirAlimento({required this.excluir});
+  final Set<String> excluir;
+
+  @override
+  ConsumerState<_ElegirAlimento> createState() => _ElegirAlimentoState();
+}
+
+class _ElegirAlimentoState extends ConsumerState<_ElegirAlimento> {
+  String _q = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final catalogo = ref.watch(catalogoProvider).value;
+    final q = normalizar(_q);
+    final lista = (catalogo?.todos ?? const <Alimento>[])
+        .where((a) => !widget.excluir.contains(a.id))
+        .where((a) => q.isEmpty || normalizar(a.nombre).contains(q))
+        .toList()
+      ..sort((a, b) => a.nombre.compareTo(b.nombre));
+    final secundario =
+        Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
+
+    return SizedBox(
+      height: MediaQuery.sizeOf(context).height * 0.8,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: SearchBar(
+              autoFocus: true,
+              hintText: '¿Qué ingrediente?',
+              leading: const Icon(Icons.search),
+              elevation: const WidgetStatePropertyAll(0),
+              onChanged: (v) => setState(() => _q = v.trim()),
+            ),
+          ),
+          Expanded(
+            child: ListView.builder(
+              itemCount: lista.length + 1,
+              itemBuilder: (context, i) {
+                if (i == lista.length) {
+                  return Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Text(
+                      '¿No está? Por ahora solo se puede usar lo del catálogo, así calculamos bien las calorías.',
+                      style: secundario,
+                    ),
+                  );
+                }
+                final a = lista[i];
+                return ListTile(
+                  title: Text(a.nombre),
+                  trailing: Text('${a.kcalPor100.round()} kcal / 100 ${a.unidad}', style: secundario),
+                  onTap: () => Navigator.of(context).pop(a),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

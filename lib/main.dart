@@ -1,15 +1,26 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 
 import 'actualizacion/verificador_actualizacion.dart';
+import 'data/comunidad.dart';
+import 'data/config_supabase.dart';
+import 'state/comunidad.dart';
 import 'ui/pages/explorar_page.dart';
 import 'ui/pages/mi_dia_page.dart';
 import 'ui/pages/para_vos_page.dart';
 import 'ui/pages/perfil_page.dart';
 import 'ui/tema/tema.dart';
 
-void main() {
-  runApp(const ProviderScope(child: RecetasApp()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final overrides = <Override>[];
+  if (supabaseConfigurado) {
+    await Supabase.initialize(url: supabaseUrl, publishableKey: supabaseClave);
+    overrides.add(repositorioComunidadProvider.overrideWithValue(ComunidadSupabase(Supabase.instance.client)));
+  }
+  runApp(ProviderScope(overrides: overrides, child: const RecetasApp()));
 }
 
 class RecetasApp extends StatelessWidget {

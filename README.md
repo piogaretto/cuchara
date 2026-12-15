@@ -11,6 +11,10 @@ flutter run        # con un celular Android o un emulador conectado
 flutter test
 ```
 
+Sin configurar nada, la app anda solo con las recetas oficiales. Para la
+comunidad (cuentas, recetas de usuarios, me gusta, guardadas, moderación) hay
+que crear el proyecto gratis de Supabase: ver [supabase/README.md](supabase/README.md).
+
 Hecha con Flutter 3.50 (Dart 3.14). Usa `material_ui`, el paquete que
 reemplaza a `package:flutter/material.dart` desde Flutter 3.47.
 
@@ -108,13 +112,20 @@ lib/
   ui/       pantallas Para vos, Explorar, Perfil y detalle
 ```
 
-## Preparado para recetas de usuarios (no implementado)
+## Comunidad
 
-Cada receta ya tiene `autorId`, `origen` (`oficial` | `usuario`) y `estado`
-(`borrador` | `pendiente` | `publicada`); la app solo muestra las publicadas.
-Las pantallas leen las recetas a través de `RepositorioRecetas`, así que
-cuando haya backend (Firebase o Supabase) alcanza con sumar otra
-implementación de ese repositorio.
+Las recetas de usuarios viven en Supabase (`lib/data/comunidad.dart`,
+reglas en `supabase/migrations/`). Las pantallas hablan con
+`RepositorioComunidad`; en los tests se usa `test/comunidad_en_memoria.dart`.
+
+- **Explorar → Comunidad**: populares o nuevas, con autor y me gusta.
+- **Detalle**: me gusta, guardar (las guardadas se suman a Para vos y se
+  adaptan igual que las oficiales), reportar; el autor edita o borra.
+- **Subir una receta**: ingredientes del catálogo con cantidad por porción,
+  marcando qué se ajusta (entre ½ y 1½ de lo escrito) y qué es opcional.
+  Queda en revisión hasta que moderación la publica.
+- **Perfil → Comunidad**: entrar o crear cuenta, mis recetas, guardadas,
+  para revisar (solo moderación), cerrar sesión y borrar cuenta.
 
 ## Diseño
 

@@ -7,11 +7,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/preferencias.dart';
-import 'package:material_ui/material_ui.dart' show CustomScrollView;
+import 'package:material_ui/material_ui.dart' show CustomScrollView, TextFormField, TextInputAction;
 
 import 'package:recetas/main.dart';
+import 'package:recetas/data/comunidad.dart';
+import 'package:recetas/models/ingrediente.dart';
+import 'package:recetas/models/receta.dart';
+import 'package:recetas/state/comunidad.dart';
 
 import '../test/ayuda.dart';
+import '../test/comunidad_en_memoria.dart';
 
 
 Future<void> _fuentes() async {
@@ -27,15 +32,57 @@ Future<void> _fuentes() async {
   await iconos.load();
 }
 
-Future<void> _app(WidgetTester t, Perfil? p, Brightness b, [Preferencias? prefs, List<EntradaDia>? dia]) async {
+Future<void> _app(WidgetTester t, Perfil? p, Brightness b,
+    [Preferencias? prefs, List<EntradaDia>? dia, RepositorioComunidad? comunidad]) async {
   t.view.physicalSize = const Size(1080, 2340);
   t.view.devicePixelRatio = 2.625;
   t.platformDispatcher.platformBrightnessTestValue = b;
   await t.pumpWidget(ProviderScope(
-    overrides: datosDePrueba(p, prefs, dia),
+    overrides: [
+      ...datosDePrueba(p, prefs, dia),
+      if (comunidad != null) repositorioComunidadProvider.overrideWithValue(comunidad),
+    ],
     child: const RecetasApp(),
   ));
   await t.pumpAndSettle();
+}
+
+/// Algunas recetas de ejemplo de la comunidad, con alimentos del catálogo.
+ComunidadEnMemoria _comunidad({Cuenta? cuenta}) {
+  final c = catalogoDelArchivo();
+  Receta r(String id, String titulo, String autor, TipoComida tipo, int likes, List<(String, double, bool)> ings,
+          {String desc = '', int? min, List<String> etiquetas = const []}) =>
+      Receta(
+        id: id,
+        titulo: titulo,
+        descripcion: desc,
+        tipoComida: tipo,
+        ingredientes: [
+          for (final (a, g, aj) in ings)
+            Ingrediente(alimento: c.obtener(a), cantidad: g, ajustable: aj, minimo: aj ? g / 2 : null, maximo: aj ? g * 1.5 : null),
+        ],
+        pasos: const ['Cocinar los cereales.', 'Saltear el resto y servir.'],
+        tiempoMinutos: min,
+        etiquetas: etiquetas,
+        autorId: autor.toLowerCase(),
+        autorNombre: autor,
+        origen: OrigenReceta.usuario,
+        meGusta: likes,
+      );
+  return ComunidadEnMemoria(cuenta: cuenta)
+    ..sembrar([
+      r('q', 'Quinoa con merluza y rúcula', 'Sofía', TipoComida.cena, 48,
+          [('merluza', 150, false), ('quinoa', 60, true), ('rucula', 40, false), ('aceite-oliva', 8, true)],
+          desc: 'Merluza a la plancha sobre quinoa tibia con rúcula y limón.', min: 25, etiquetas: ['sin tacc']),
+      r('o', 'Overnight oats de arándanos', 'Martín', TipoComida.desayuno, 31,
+          [('avena', 50, true), ('yogur-griego', 120, false), ('arandanos', 80, false), ('miel', 8, false)],
+          desc: 'Se arma a la noche y a la mañana está listo.', min: 5),
+      r('t', 'Tofu salteado con brócoli', 'Lu', TipoComida.almuerzo, 19,
+          [('tofu-firme', 150, false), ('brocoli', 150, false), ('arroz-integral', 60, true), ('aceite-canola', 8, true)],
+          min: 20, etiquetas: ['vegana']),
+      r('p', 'Tostadas de centeno con ricota y durazno', 'Caro', TipoComida.merienda, 12,
+          [('pan-centeno', 50, true), ('ricota-magra', 60, false), ('durazno', 100, false)], min: 5),
+    ]);
 }
 
 const _perfil = perfilEjemplo;
@@ -103,6 +150,49 @@ void main() {
       await t.drag(find.byType(CustomScrollView).last, const Offset(0, -1400));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/8_perfil_alimentos_$n.png'));
+    });
+    testWidgets('explorar comunidad $n', (t) async {
+      await _app(t, _perfil, b, null, null, _comunidad());
+      await t.tap(find.text('Explorar'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Comunidad'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/13_explorar_comunidad_$n.png'));
+    });
+    testWidgets('detalle comunidad $n', (t) async {
+      final com = _comunidad(cuenta: const Cuenta(id: 'yo', nombre: 'Juan'));
+      com.meGusta.add('q');
+      com.guardadasIds.add('q');
+      await _app(t, _perfil, b, null, null, com);
+      await t.tap(find.text('Explorar'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Comunidad'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Quinoa con merluza y rúcula'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/14_detalle_comunidad_$n.png'));
+    });
+    testWidgets('nueva receta $n', (t) async {
+      await _app(t, _perfil, b, null, null, _comunidad(cuenta: const Cuenta(id: 'yo', nombre: 'Juan')));
+      await t.tap(find.text('Explorar'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Comunidad'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Subir una receta'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(TextFormField).first, 'Wok de pollo y chauchas');
+      await t.testTextInput.receiveAction(TextInputAction.done);
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/15_nueva_receta_$n.png'));
+    });
+    testWidgets('perfil cuenta $n', (t) async {
+      await _app(t, _perfil, b, null, null,
+          _comunidad(cuenta: const Cuenta(id: 'yo', nombre: 'Juan', email: 'juan@ejemplo.com', esModerador: true)));
+      await t.tap(find.text('Perfil'));
+      await t.pumpAndSettle();
+      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -2400));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/16_perfil_cuenta_$n.png'));
     });
     testWidgets('mi dia $n', (t) async {
       await _app(t, _perfil, b, null, _dia);

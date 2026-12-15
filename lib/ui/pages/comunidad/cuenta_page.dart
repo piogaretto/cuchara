@@ -1,0 +1,262 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../data/comunidad.dart';
+import '../../../state/comunidad.dart';
+
+/// Muestra el error tal cual se le puede decir a la persona.
+void avisar(BuildContext context, Object error) {
+  final texto = error is ErrorComunidad ? error.mensaje : 'Algo salió mal. Probá de nuevo.';
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(texto)));
+}
+
+/// Si la persona no entró, abre la pantalla de cuenta. Devuelve true si al
+/// final tiene sesión.
+Future<bool> asegurarCuenta(BuildContext context, WidgetRef ref, {String? motivo}) async {
+  if (ref.read(cuentaProvider).value != null) return true;
+  final ok = await Navigator.of(context).push<bool>(
+    MaterialPageRoute(builder: (_) => CuentaPage(motivo: motivo)),
+  );
+  if (ok != true) return false;
+  // Cargar ya la cuenta nueva y lo que tenía marcado, así la acción que
+  // estaba por hacer (me gusta, guardar) parte del estado correcto.
+  ref.invalidate(cuentaProvider);
+  try {
+    await ref.read(interaccionesProvider.future);
+  } catch (_) {}
+  return true;
+}
+
+/// Entrar o crear una cuenta con email y contraseña.
+class CuentaPage extends ConsumerStatefulWidget {
+  const CuentaPage({super.key, this.motivo});
+
+  /// Por qué se le pide entrar ("Para guardar recetas…").
+  final String? motivo;
+
+  @override
+  ConsumerState<CuentaPage> createState() => _CuentaPageState();
+}
+
+class _CuentaPageState extends ConsumerState<CuentaPage> {
+  final _form = GlobalKey<FormState>();
+  final _nombre = TextEditingController();
+  final _email = TextEditingController();
+  final _clave = TextEditingController();
+  bool _nueva = false;
+  bool _ocupado = false;
+  String? _confirmar;
+
+  @override
+  void dispose() {
+    _nombre.dispose();
+    _email.dispose();
+    _clave.dispose();
+    super.dispose();
+  }
+
+  Future<void> _enviar() async {
+    if (!_form.currentState!.validate()) return;
+    setState(() => _ocupado = true);
+    final repo = ref.read(repositorioComunidadProvider);
+    try {
+      if (_nueva) {
+        final falta = await repo.crearCuenta(_nombre.text, _email.text, _clave.text);
+        if (falta) {
+          setState(() {
+            _confirmar = _email.text.trim();
+            _nueva = false;
+          });
+          return;
+        }
+      } else {
+        await repo.ingresar(_email.text, _clave.text);
+      }
+      if (mounted) Navigator.of(context).pop(true);
+    } catch (e) {
+      if (mounted) avisar(context, e);
+    } finally {
+      if (mounted) setState(() => _ocupado = false);
+    }
+  }
+
+  Future<void> _olvide() async {
+    final email = _email.text.trim();
+    if (!email.contains('@')) {
+      avisar(context, const ErrorComunidad('Escribí tu email arriba y volvé a tocar acá.'));
+      return;
+    }
+    try {
+      await ref.read(repositorioComunidadProvider).recuperarClave(email);
+    } catch (e) {
+      if (mounted) avisar(context, e);
+      return;
+    }
+    if (!mounted) return;
+    final ok = await showDialog<bool>(context: context, builder: (_) => _NuevaClave(email: email));
+    if (ok == true && mounted) Navigator.of(context).pop(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final secundario = tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant);
+    return Scaffold(
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar.large(title: Text(_nueva ? 'Crear cuenta' : 'Entrar')),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+            sliver: SliverToBoxAdapter(
+              child: Form(
+                key: _form,
+                child: AutofillGroup(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        widget.motivo ??
+                            'Con una cuenta subís tus recetas, guardás las que te gustan y las ves adaptadas en Para vos.',
+                        style: secundario,
+                      ),
+                      if (_confirmar != null) ...[
+                        const SizedBox(height: 16),
+                        Text(
+                          'Te mandamos un correo a $_confirmar. Abrí el enlace y después entrá acá.',
+                          style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.primary),
+                        ),
+                      ],
+                      const SizedBox(height: 24),
+                      if (_nueva) ...[
+                        TextFormField(
+                          controller: _nombre,
+                          textCapitalization: TextCapitalization.words,
+                          autofillHints: const [AutofillHints.name],
+                          decoration: const InputDecoration(
+                            labelText: 'Tu nombre',
+                            helperText: 'Es lo que ven los demás en tus recetas',
+                          ),
+                          validator: (v) {
+                            final n = v?.trim().length ?? 0;
+                            return n < 2 || n > 40 ? 'Entre 2 y 40 letras' : null;
+                          },
+                        ),
+                        const SizedBox(height: 16),
+                      ],
+                      TextFormField(
+                        controller: _email,
+                        keyboardType: TextInputType.emailAddress,
+                        autofillHints: const [AutofillHints.email],
+                        decoration: const InputDecoration(labelText: 'Email'),
+                        validator: (v) =>
+                            RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v?.trim() ?? '') ? null : 'Revisá el email',
+                      ),
+                      const SizedBox(height: 16),
+                      TextFormField(
+                        controller: _clave,
+                        obscureText: true,
+                        autofillHints: [_nueva ? AutofillHints.newPassword : AutofillHints.password],
+                        decoration: const InputDecoration(labelText: 'Contraseña'),
+                        validator: (v) => (v?.length ?? 0) < 8 ? 'Al menos 8 caracteres' : null,
+                        onFieldSubmitted: (_) => _enviar(),
+                      ),
+                      const SizedBox(height: 24),
+                      FilledButton(
+                        onPressed: _ocupado ? null : _enviar,
+                        child: Text(_nueva ? 'Crear cuenta' : 'Entrar'),
+                      ),
+                      const SizedBox(height: 8),
+                      TextButton(
+                        onPressed: _ocupado ? null : () => setState(() => _nueva = !_nueva),
+                        child: Text(_nueva ? 'Ya tengo cuenta' : 'No tengo cuenta, crear una'),
+                      ),
+                      if (!_nueva)
+                        TextButton(
+                          onPressed: _ocupado ? null : _olvide,
+                          child: const Text('Me olvidé la contraseña'),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Código del correo + contraseña nueva. Al confirmar, la persona queda adentro.
+class _NuevaClave extends ConsumerStatefulWidget {
+  const _NuevaClave({required this.email});
+  final String email;
+
+  @override
+  ConsumerState<_NuevaClave> createState() => _NuevaClaveState();
+}
+
+class _NuevaClaveState extends ConsumerState<_NuevaClave> {
+  final _form = GlobalKey<FormState>();
+  final _codigo = TextEditingController();
+  final _clave = TextEditingController();
+  bool _ocupado = false;
+
+  @override
+  void dispose() {
+    _codigo.dispose();
+    _clave.dispose();
+    super.dispose();
+  }
+
+  Future<void> _confirmar() async {
+    if (!_form.currentState!.validate()) return;
+    setState(() => _ocupado = true);
+    try {
+      await ref.read(repositorioComunidadProvider).cambiarClaveConCodigo(widget.email, _codigo.text, _clave.text);
+      if (mounted) Navigator.of(context).pop(true);
+    } catch (e) {
+      if (mounted) avisar(context, e);
+    } finally {
+      if (mounted) setState(() => _ocupado = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Nueva contraseña'),
+      content: Form(
+        key: _form,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('Te mandamos un código a ${widget.email}.'),
+            const SizedBox(height: 16),
+            TextFormField(
+              controller: _codigo,
+              keyboardType: TextInputType.number,
+              autofillHints: const [AutofillHints.oneTimeCode],
+              decoration: const InputDecoration(labelText: 'Código'),
+              validator: (v) => (v?.trim().length ?? 0) < 6 ? 'Revisá el código' : null,
+            ),
+            const SizedBox(height: 16),
+            TextFormField(
+              controller: _clave,
+              obscureText: true,
+              autofillHints: const [AutofillHints.newPassword],
+              decoration: const InputDecoration(labelText: 'Contraseña nueva'),
+              validator: (v) => (v?.length ?? 0) < 8 ? 'Al menos 8 caracteres' : null,
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Cancelar')),
+        FilledButton(onPressed: _ocupado ? null : _confirmar, child: const Text('Cambiar')),
+      ],
+    );
+  }
+}

@@ -72,10 +72,15 @@ jobs:
           RECETAS_KEYSTORE_PASSWORD: ${{ secrets.RECETAS_KEYSTORE_PASSWORD }}
           RECETAS_KEY_ALIAS: ${{ secrets.RECETAS_KEY_ALIAS }}
           RECETAS_KEY_PASSWORD: ${{ secrets.RECETAS_KEY_PASSWORD }}
+          # Comunidad (Supabase). Si faltan, la app sale sin comunidad.
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
           flutter build apk --release \
             --build-name=${{ steps.version.outputs.nombre }} \
-            --build-number=${{ steps.version.outputs.codigo }}
+            --build-number=${{ steps.version.outputs.codigo }} \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_KEY="$SUPABASE_KEY"
           cp build/app/outputs/flutter-apk/app-release.apk recetas.apk
 
       - name: version.json

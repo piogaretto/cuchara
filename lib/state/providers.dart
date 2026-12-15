@@ -11,6 +11,7 @@ import '../models/dia.dart';
 import '../models/perfil.dart';
 import '../models/preferencias.dart';
 import '../models/receta.dart';
+import 'comunidad.dart';
 
 final repositorioRecetasProvider =
     Provider<RepositorioRecetas>((ref) => RepositorioRecetasAsset());
@@ -60,10 +61,15 @@ class PreferenciasNotifier extends AsyncNotifier<Preferencias> {
 final preferenciasProvider =
     AsyncNotifierProvider<PreferenciasNotifier, Preferencias>(PreferenciasNotifier.new);
 
-/// Recetas personalizadas (sin lo que la persona evita), sin ajustar.
+/// Recetas personalizadas (sin lo que la persona evita), sin ajustar:
+/// las oficiales más las guardadas de la comunidad.
 final recetasPersonalizadasProvider = FutureProvider<List<RecetaPersonalizada>>((ref) async {
   final catalogo = await ref.watch(catalogoProvider.future);
-  final recetas = await ref.watch(recetasProvider.future);
+  final recetas = [
+    ...await ref.watch(recetasProvider.future),
+    // Las de la comunidad que la persona guardó también se adaptan a ella.
+    ...await ref.watch(guardadasSegurasProvider.future),
+  ];
   final preferencias = await ref.watch(preferenciasProvider.future);
   return [for (final r in recetas) personalizar(r, preferencias, catalogo)];
 });

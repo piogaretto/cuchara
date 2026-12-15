@@ -5,7 +5,12 @@ import '../../logic/texto.dart';
 import '../../models/preferencias.dart';
 import '../../models/receta.dart';
 import '../../state/providers.dart';
+import '../../data/comunidad.dart';
+import '../../state/comunidad.dart';
 import '../widgets/comunes.dart';
+import 'comunidad/acciones_comunidad.dart';
+import 'comunidad/cuenta_page.dart';
+import 'comunidad/editor_receta_page.dart';
 import 'detalle_receta_page.dart';
 
 class ExplorarPage extends ConsumerStatefulWidget {
@@ -18,6 +23,10 @@ class ExplorarPage extends ConsumerStatefulWidget {
 class _ExplorarPageState extends ConsumerState<ExplorarPage> {
   String _busqueda = '';
   TipoComida? _tipo;
+
+  /// Oficiales (las que vienen con la app) o de la comunidad.
+  bool _comunidad = false;
+  OrdenComunidad _orden = OrdenComunidad.populares;
 
   bool _coincide(Receta r) {
     if (_tipo != null && r.tipoComida != _tipo) return false;
@@ -36,7 +45,9 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
 
   @override
   Widget build(BuildContext context) {
-    final recetas = ref.watch(recetasProvider);
+    final hayComunidad = ref.watch(comunidadDisponibleProvider);
+    final comunidad = hayComunidad && _comunidad;
+    final recetas = comunidad ? ref.watch(comunidadProvider(_orden)) : ref.watch(recetasProvider);
     final preferencias = ref.watch(preferenciasProvider).value ?? const {};
 
     final Widget cuerpo = switch (recetas) {
@@ -45,7 +56,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
           hasScrollBody: false,
           child: ErrorConReintento(
             mensaje: 'No pudimos cargar las recetas.',
-            onReintentar: () => ref.invalidate(recetasProvider),
+            onReintentar: () => ref.invalidate(comunidad ? comunidadProvider(_orden) : recetasProvider),
           ),
         ),
       _ => const SliverFillRemaining(child: Center(child: CircularProgressIndicator())),
@@ -55,6 +66,21 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       slivers: [
         const SliverAppBar.large(title: Text('Explorar')),
+        if (hayComunidad)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: SegmentedButton<bool>(
+                showSelectedIcon: false,
+                segments: const [
+                  ButtonSegment(value: false, label: Text('Oficiales')),
+                  ButtonSegment(value: true, label: Text('Comunidad')),
+                ],
+                selected: {_comunidad},
+                onSelectionChanged: (v) => setState(() => _comunidad = v.first),
+              ),
+            ),
+          ),
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
@@ -72,6 +98,18 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               children: [
+                if (comunidad) ...[
+                  for (final o in OrdenComunidad.values)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ChoiceChip(
+                        label: Text(o.etiqueta),
+                        selected: _orden == o,
+                        onSelected: (_) => setState(() => _orden = o),
+                      ),
+                    ),
+                  const SizedBox(height: 24, child: VerticalDivider(width: 16)),
+                ],
                 for (final t in TipoComida.values)
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
@@ -85,10 +123,24 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
             ),
           ),
         ),
+        if (comunidad)
+          SliverToBoxAdapter(
+            child: ListTile(
+              leading: const Icon(Icons.add),
+              title: const Text('Subir una receta'),
+              onTap: _subir,
+            ),
+          ),
         cuerpo,
         const SliverPadding(padding: EdgeInsets.only(bottom: 24)),
       ],
     );
+  }
+
+  Future<void> _subir() async {
+    if (!await asegurarCuenta(context, ref, motivo: 'Entrá para subir tus recetas.')) return;
+    if (!mounted) return;
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EditorRecetaPage()));
   }
 
   Widget _resultados(List<Receta> lista, Preferencias preferencias) {
@@ -103,7 +155,9 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
               Text('Nada con eso todavía.', style: tema.textTheme.titleMedium),
               const SizedBox(height: 4),
               Text(
-                _tipo == null
+                _comunidad && _tipo == null && _busqueda.isEmpty
+                    ? 'La comunidad recién arranca. Subí la primera receta.'
+                    : _tipo == null
                     ? 'Probá con otro ingrediente o con el nombre de la receta.'
                     : 'Probá sacando el filtro de ${_tipo!.etiqueta.toLowerCase()}.',
                 style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant),
@@ -123,9 +177,10 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
             for (final ing in r.ingredientes)
               if (preferencias.containsKey(ing.alimento.id)) minuscula(ing.nombre),
           ];
+          final normal = r.esDeComunidad ? detalleComunidad(r, ref.watch(interaccionesProvider).value) : _detalle(r);
           return FilaReceta(
             titulo: r.titulo,
-            detalle: evitados.isEmpty ? _detalle(r) : 'Lleva ${enumerar(evitados)}, que no comés',
+            detalle: evitados.isEmpty ? normal : 'Lleva ${enumerar(evitados)}, que no comés',
             detalleDestacado: evitados.isNotEmpty,
             kcal: r.kcal,
             onTap: () => Navigator.of(context).push(MaterialPageRoute(

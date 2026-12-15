@@ -1,0 +1,112 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../state/comunidad.dart';
+import 'cuenta_page.dart';
+import 'lista_recetas_page.dart';
+
+/// Al pie del perfil: entrar, o mis recetas, guardadas, moderación y salir.
+/// No se muestra si la app no tiene comunidad.
+class SeccionCuenta extends ConsumerWidget {
+  const SeccionCuenta({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(comunidadDisponibleProvider)) return const SizedBox.shrink();
+    final tema = Theme.of(context);
+    final secundario = tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant);
+    final cuenta = ref.watch(cuentaProvider).value;
+    final pendientes = ref.watch(pendientesProvider).value?.length ?? 0;
+
+    void abrir(ListaComunidad l) =>
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => ListaRecetasPage(lista: l)));
+
+    final hijos = <Widget>[
+      const SizedBox(height: 48),
+      Text('Comunidad', style: tema.textTheme.titleLarge),
+      const SizedBox(height: 4),
+    ];
+
+    if (cuenta == null) {
+      hijos.addAll([
+        Text('Entrá para subir tus recetas, guardar las de otros y darles me gusta.', style: secundario),
+        const SizedBox(height: 12),
+        OutlinedButton(
+          onPressed: () => asegurarCuenta(context, ref),
+          child: const Text('Entrar o crear cuenta'),
+        ),
+      ]);
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: hijos);
+    }
+
+    hijos.addAll([
+      Text('${cuenta.nombre}${cuenta.email == null ? '' : ' · ${cuenta.email}'}', style: secundario),
+      const SizedBox(height: 8),
+      ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.menu_book_outlined),
+        title: const Text('Mis recetas'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => abrir(ListaComunidad.mias),
+      ),
+      ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.bookmark_border),
+        title: const Text('Guardadas'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => abrir(ListaComunidad.guardadas),
+      ),
+      if (cuenta.esModerador)
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.fact_check_outlined),
+          title: const Text('Para revisar'),
+          trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+            if (pendientes > 0) Badge.count(count: pendientes),
+            const Icon(Icons.chevron_right),
+          ]),
+          onTap: () => abrir(ListaComunidad.moderacion),
+        ),
+      const SizedBox(height: 8),
+      Row(
+        children: [
+          TextButton(
+            onPressed: () => ref.read(repositorioComunidadProvider).salir(),
+            child: const Text('Cerrar sesión'),
+          ),
+          const Spacer(),
+          TextButton(
+            style: TextButton.styleFrom(foregroundColor: tema.colorScheme.error),
+            onPressed: () => _borrarCuenta(context, ref),
+            child: const Text('Borrar cuenta'),
+          ),
+        ],
+      ),
+    ]);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: hijos);
+  }
+
+  Future<void> _borrarCuenta(BuildContext context, WidgetRef ref) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('¿Borrar tu cuenta?'),
+        content: const Text(
+          'Se borran tu cuenta y todas las recetas que subiste. '
+          'Tu perfil y tus alimentos quedan en este teléfono.',
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('Cancelar')),
+          FilledButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('Borrar')),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    try {
+      await ref.read(repositorioComunidadProvider).borrarCuenta();
+      refrescarComunidad(ref);
+    } catch (e) {
+      if (context.mounted) avisar(context, e);
+    }
+  }
+}
