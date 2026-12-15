@@ -8,7 +8,7 @@ import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/diario.dart';
 import 'package:recetas/models/preferencias.dart';
-import 'package:material_ui/material_ui.dart' show CustomScrollView, Key, Scrollable, TextFormField, TextInputAction;
+import 'package:material_ui/material_ui.dart' show CustomScrollView, Key, Scrollable, TextFormField, TextInputAction, Tooltip;
 
 import 'package:recetas/main.dart';
 import 'package:recetas/data/comunidad.dart';
@@ -143,11 +143,20 @@ const _prefs = {
 
 void main() {
   setUpAll(_fuentes);
+  // Las recetas que se abren en las capturas quedan a la vista en Para vos.
+  setUp(() => eleccionesDePrueba = {
+        'desayuno': 'avena-banana',
+        'almuerzo': 'bowl-pollo-arroz',
+        'merienda': 'yogur-granola',
+      });
   for (final b in Brightness.values) {
     final n = b.name;
     testWidgets('para vos $n', (t) async {
       await _app(t, _perfil, b);
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/1_para_vos_$n.png'));
+      await t.tap(find.byWidgetPredicate((w) => w is Tooltip && (w.message ?? '').startsWith('Ver las')).first);
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/1b_para_vos_opciones_$n.png'));
     });
     testWidgets('detalle $n', (t) async {
       await _app(t, _perfil, b);

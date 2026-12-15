@@ -15,6 +15,16 @@ class RepositorioPerfil {
   static const _claveDiario = 'diario';
   static const _claveMisPrecios = 'mis_precios';
   static const _claveGuiaParaVos = 'guia_para_vos_vista';
+  static const _claveElecciones = 'eleccion_para_vos';
+
+  /// La receta elegida para cada comida en Para vos (nombre de la comida → id).
+  Future<Map<String, String>> cargarElecciones() async {
+    final texto = (await SharedPreferences.getInstance()).getString(_claveElecciones);
+    return texto == null ? {} : (jsonDecode(texto) as Map<String, dynamic>).cast<String, String>();
+  }
+
+  Future<void> guardarElecciones(Map<String, String> e) async =>
+      (await SharedPreferences.getInstance()).setString(_claveElecciones, jsonEncode(e));
 
   /// Si la persona ya cerró la explicación de Para vos.
   Future<bool> cargarGuiaVista() async =>

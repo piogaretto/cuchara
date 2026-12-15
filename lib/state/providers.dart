@@ -89,6 +89,22 @@ class GuiaParaVosNotifier extends AsyncNotifier<bool> {
   }
 }
 
+/// Qué receta se muestra en cada comida de Para vos. Sin elección, la que
+/// mejor encaja (la primera).
+class EleccionesNotifier extends AsyncNotifier<Map<String, String>> {
+  @override
+  Future<Map<String, String>> build() => ref.read(repositorioPerfilProvider).cargarElecciones();
+
+  Future<void> elegir(TipoComida comida, String recetaId) async {
+    final nuevas = {...?state.value, comida.name: recetaId};
+    state = AsyncData(nuevas);
+    await ref.read(repositorioPerfilProvider).guardarElecciones(nuevas);
+  }
+}
+
+final eleccionesProvider =
+    AsyncNotifierProvider<EleccionesNotifier, Map<String, String>>(EleccionesNotifier.new);
+
 final guiaParaVosVistaProvider =
     AsyncNotifierProvider<GuiaParaVosNotifier, bool>(GuiaParaVosNotifier.new);
 
