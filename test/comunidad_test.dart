@@ -231,7 +231,8 @@ void main() {
     );
     await tester.tap(find.text('Perfil'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Para revisar'));
+    await tester.scrollUntilVisible(find.text('Para revisar'), 300, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Para revisar'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tostadas con palta y tomate'));

@@ -12,6 +12,7 @@ import '../../state/providers.dart';
 import '../../logic/texto.dart';
 import '../tema/tema.dart';
 import '../widgets/hoja_alimento.dart';
+import '../widgets/mi_precio.dart';
 import 'comunidad/seccion_cuenta.dart';
 
 class PerfilPage extends ConsumerStatefulWidget {
@@ -290,6 +291,8 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                 FilledButton(onPressed: _guardar, child: const Text('Guardar y ver mis recetas')),
                 const SizedBox(height: 48),
                 const _AlimentosEvitados(),
+                const SizedBox(height: 40),
+                const _MisPrecios(),
                 const SeccionCuenta(),
               ],
             ),
@@ -419,6 +422,58 @@ class _AlimentosEvitados extends ConsumerWidget {
 
   String _que(String? reemplazo, String motivo) =>
       reemplazo == null ? '$motivo · sin reemplazo' : '$motivo · cambiado por ${minuscula(reemplazo)}';
+}
+
+/// Los precios que la persona cambió porque donde compra son otros.
+class _MisPrecios extends ConsumerWidget {
+  const _MisPrecios();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tema = Theme.of(context);
+    final esquema = tema.colorScheme;
+    final catalogo = ref.watch(catalogoBaseProvider).value;
+    final mios = ref.watch(misPreciosProvider).value ?? const {};
+    if (catalogo == null) return const SizedBox.shrink();
+
+    final entradas = mios.entries.where((e) => catalogo.buscar(e.key) != null).toList()
+      ..sort((a, b) => catalogo.obtener(a.key).nombre.compareTo(catalogo.obtener(b.key).nombre));
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Tus precios', style: tema.textTheme.titleLarge),
+        const SizedBox(height: 4),
+        Text(
+          'Usamos precios de súper de Montevideo. Si donde comprás algo sale distinto, '
+          'cargá lo que pagás y las cuentas se hacen con eso.',
+          style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant),
+        ),
+        const SizedBox(height: 8),
+        for (final e in entradas)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(catalogo.obtener(e.key).nombre),
+            subtitle: Text(
+              '${pesos(e.value)} el ${porUnidad(catalogo.obtener(e.key))}'
+              '${catalogo.obtener(e.key).precioPorKg == null ? '' : ' · referencia ${pesos(catalogo.obtener(e.key).precioPorKg!)}'}',
+              style: TextStyle(fontFeatures: cifras),
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => editarMiPrecio(context, ref, catalogo.obtener(e.key), e.value),
+          ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: () async {
+            final elegido = await elegirAlimento(context);
+            if (elegido != null && context.mounted) await editarMiPrecio(context, ref, elegido, mios[elegido.id]);
+          },
+          icon: const Icon(Icons.sell_outlined),
+          label: const Text('Cargar un precio'),
+        ),
+      ],
+    );
+  }
 }
 
 /// Sugiere un gasto diario a partir del cuerpo, para quien no lo sabe.

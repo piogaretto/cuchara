@@ -57,6 +57,38 @@ void main() {
     expect(find.textContaining('Total, por porción'), findsOneWidget);
   });
 
+  testWidgets('la persona carga lo que paga y la receta se calcula con eso', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    await tester.scrollUntilVisible(find.text('Bowl de pollo con arroz integral'), 200,
+        scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bowl de pollo con arroz integral'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('\$\u00A0659 el kilo'), 200);
+    await Scrollable.ensureVisible(tester.element(find.text('Pechuga de pollo')), alignment: 0.5);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pechuga de pollo'));
+    await tester.pumpAndSettle();
+    expect(find.text('¿Qué hacemos?'), findsOneWidget);
+    expect(find.textContaining('Supermercados Disco'), findsOneWidget);
+
+    await tester.tap(find.text('Lo pago distinto'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('mi-precio')), '450');
+    await tester.enterText(find.byKey(const Key('mi-cantidad')), '500');
+    await tester.pumpAndSettle();
+    expect(find.text('Sale \$\u00A0900 el kilo.'), findsOneWidget);
+    await tester.tap(find.text('Guardar').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Tu precio: \$\u00A0900 el kilo'), findsOneWidget);
+    expect(find.textContaining('Referencia: \$\u00A0659'), findsOneWidget);
+
+    await tester.tapAt(const Offset(20, 20)); // cierra la hoja
+    await tester.pumpAndSettle();
+    expect(find.text('\$\u00A0900 el kilo'), findsOneWidget);
+    expect(find.text('\$\u00A0659 el kilo'), findsNothing);
+  });
+
   testWidgets('un reemplazo elegido se ve en Para vos y en el detalle', (tester) async {
     await _iniciar(tester, perfilEjemplo, {
       'leche-descremada': const PreferenciaAlimento(motivo: Motivo.meCaeMal, reemplazoId: 'bebida-almendras'),

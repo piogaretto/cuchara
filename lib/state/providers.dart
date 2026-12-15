@@ -20,9 +20,43 @@ final repositorioRecetasProvider =
 final repositorioPerfilProvider =
     Provider<RepositorioPerfil>((ref) => RepositorioPerfil());
 
-final catalogoProvider = FutureProvider<Catalogo>(
+/// El catálogo con los precios de referencia (súper de Montevideo).
+final catalogoBaseProvider = FutureProvider<Catalogo>(
   (ref) => ref.watch(repositorioRecetasProvider).catalogo(),
 );
+
+/// Precios que cargó la persona: lo que paga ella donde compra, en pesos
+/// el kilo o litro. Mandan sobre los de referencia en todas las cuentas.
+class MisPreciosNotifier extends AsyncNotifier<Map<String, double>> {
+  @override
+  Future<Map<String, double>> build() => ref.read(repositorioPerfilProvider).cargarMisPrecios();
+
+  Future<void> poner(String alimentoId, double porKg) => _guardar({...?state.value, alimentoId: porKg});
+
+  Future<void> quitar(String alimentoId) => _guardar({...?state.value}..remove(alimentoId));
+
+  Future<void> _guardar(Map<String, double> nuevos) async {
+    state = AsyncData(nuevos);
+    await ref.read(repositorioPerfilProvider).guardarMisPrecios(nuevos);
+  }
+}
+
+final misPreciosProvider =
+    AsyncNotifierProvider<MisPreciosNotifier, Map<String, double>>(MisPreciosNotifier.new);
+
+/// Fuente que se muestra en un precio que cargó la persona.
+const fuenteMiPrecio = 'tu precio';
+
+/// El catálogo que usa toda la app: el de referencia con los precios de la
+/// persona encima.
+final catalogoProvider = FutureProvider<Catalogo>((ref) async {
+  final base = await ref.watch(catalogoBaseProvider.future);
+  final mios = await ref.watch(misPreciosProvider.future);
+  if (mios.isEmpty) return base;
+  return Catalogo([
+    for (final a in base.todos) mios[a.id] == null ? a : a.conPrecio(mios[a.id], fuenteMiPrecio),
+  ]);
+});
 
 final recetasProvider = FutureProvider<List<Receta>>((ref) async {
   final catalogo = await ref.watch(catalogoProvider.future);

@@ -77,6 +77,11 @@ class Receta {
   /// Pesos que cuesta una porción, con los precios del catálogo.
   double get costo => ingredientes.fold(0, (s, i) => s + i.costo);
 
+  /// La receta con los alimentos (y sus precios) de [catalogo].
+  Receta segun(Catalogo catalogo) => conIngredientes([
+        for (final i in ingredientes) i.conAlimento(catalogo.buscar(i.alimento.id) ?? i.alimento),
+      ]);
+
   Receta conIngredientes(List<Ingrediente> nuevos) => Receta(
         id: id,
         titulo: titulo,

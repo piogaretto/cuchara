@@ -60,10 +60,11 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     final esquema = tema.colorScheme;
-    final receta = widget.receta;
     final animar = !MediaQuery.disableAnimationsOf(context);
 
     final catalogo = ref.watch(catalogoProvider).value;
+    // Con el catálogo de ahora: si la persona cambió un precio, se ve acá.
+    final receta = catalogo == null ? widget.receta : widget.receta.segun(catalogo);
     final preferencias = ref.watch(preferenciasProvider).value ?? const <String, PreferenciaAlimento>{};
     final perfil = ref.watch(perfilProvider).value;
 
