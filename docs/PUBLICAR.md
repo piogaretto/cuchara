@@ -1,7 +1,11 @@
 # Repartir la app y sus actualizaciones (sin Play Store)
 
 ## Cómo funciona
-1. En GitHub, **Actions → Publicar versión → Run workflow**, con una línea de qué cambió.
+1. En GitHub, **Actions → Publicar versión → Run workflow**. Elegís cuánto sube la versión
+   y escribís una línea de qué cambió:
+   - **arreglo**: 1.2.3 → 1.2.4 (correcciones chicas)
+   - **novedad**: 1.2.3 → 1.3.0 (algo nuevo para usar)
+   - **grande**: 1.2.3 → 2.0.0 (un cambio grande)
 2. El workflow corre los tests, arma el APK firmado y crea una Release con
    `recetas.apk` y `version.json`.
 3. Cada app instalada, al abrirse, lee
@@ -9,8 +13,9 @@
    Si el código de versión es mayor que el instalado, muestra "Hay una versión nueva"
    → **Actualizar** → baja el APK (verifica el SHA-256) → Android pide confirmar la instalación.
 
-El código de versión sube solo (100 + número de corrida). El nombre (`1.0.0`)
-sale de `pubspec.yaml`: cambialo cuando quieras que se note.
+La versión parte de la última Release publicada y el workflow la anota en
+`pubspec.yaml` al terminar. Aparte, Android usa un código interno que sube solo
+en cada publicación (100 + número de corrida); es lo que compara la app instalada.
 
 ## Primera instalación de un familiar o amigo
 Mandales el link `https://github.com/piogaretto/cuchara/releases/latest/download/recetas.apk`.
