@@ -1,0 +1,79 @@
+[
+  {
+    "id": "bowl-pollo-arroz",
+    "titulo": "Bowl de pollo con arroz integral",
+    "descripcion": "Pechuga a la plancha con arroz integral y brócoli al vapor.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 35,
+    "etiquetas": ["alto en proteína", "sin lactosa"],
+    "ingredientes": [
+      {"nombre": "Pechuga de pollo", "cantidad": 150, "unidad": "g", "kcalPor100": 120, "proteinaPor100": 23, "carbohidratosPor100": 0, "grasaPor100": 2.6},
+      {"nombre": "Arroz integral (crudo)", "cantidad": 70, "unidad": "g", "kcalPor100": 360, "proteinaPor100": 7.5, "carbohidratosPor100": 76, "grasaPor100": 2.7, "ajustable": true, "minimo": 30, "maximo": 100},
+      {"nombre": "Brócoli", "cantidad": 100, "unidad": "g", "kcalPor100": 34, "proteinaPor100": 2.8, "carbohidratosPor100": 7, "grasaPor100": 0.4},
+      {"nombre": "Aceite de oliva", "cantidad": 10, "unidad": "ml", "kcalPor100": 884, "grasaPor100": 100, "ajustable": true, "minimo": 3, "maximo": 15}
+    ],
+    "pasos": [
+      "Hervir el arroz integral unos 30 minutos.",
+      "Cocinar el brócoli al vapor 6 minutos.",
+      "Dorar la pechuga en la plancha con el aceite, 5 minutos por lado.",
+      "Armar el bowl y condimentar a gusto."
+    ]
+  },
+  {
+    "id": "avena-banana",
+    "titulo": "Avena con banana y mantequilla de maní",
+    "descripcion": "Porridge cremoso para arrancar el día.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 10,
+    "etiquetas": ["vegetariano", "rápido"],
+    "ingredientes": [
+      {"nombre": "Avena arrollada", "cantidad": 60, "unidad": "g", "kcalPor100": 389, "proteinaPor100": 17, "carbohidratosPor100": 66, "grasaPor100": 7, "ajustable": true, "minimo": 30, "maximo": 80},
+      {"nombre": "Leche descremada", "cantidad": 200, "unidad": "ml", "kcalPor100": 35, "proteinaPor100": 3.4, "carbohidratosPor100": 5, "grasaPor100": 0.1},
+      {"nombre": "Banana", "cantidad": 100, "unidad": "g", "kcalPor100": 89, "proteinaPor100": 1.1, "carbohidratosPor100": 23, "grasaPor100": 0.3, "ajustable": true, "minimo": 50, "maximo": 120},
+      {"nombre": "Mantequilla de maní", "cantidad": 15, "unidad": "g", "kcalPor100": 588, "proteinaPor100": 25, "carbohidratosPor100": 20, "grasaPor100": 50, "ajustable": true, "minimo": 0, "maximo": 25}
+    ],
+    "pasos": [
+      "Cocinar la avena con la leche a fuego bajo, revolviendo, 5 minutos.",
+      "Servir con la banana en rodajas y la mantequilla de maní por arriba."
+    ]
+  },
+  {
+    "id": "tortilla-espinaca",
+    "titulo": "Tortilla de espinaca y queso",
+    "descripcion": "Tortilla al sartén con tostadas integrales.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 20,
+    "etiquetas": ["vegetariano", "alto en proteína"],
+    "ingredientes": [
+      {"nombre": "Huevos", "cantidad": 150, "unidad": "g", "kcalPor100": 143, "proteinaPor100": 12.6, "carbohidratosPor100": 0.7, "grasaPor100": 9.5},
+      {"nombre": "Espinaca", "cantidad": 150, "unidad": "g", "kcalPor100": 23, "proteinaPor100": 2.9, "carbohidratosPor100": 3.6, "grasaPor100": 0.4},
+      {"nombre": "Queso magro", "cantidad": 40, "unidad": "g", "kcalPor100": 180, "proteinaPor100": 20, "carbohidratosPor100": 3, "grasaPor100": 9, "ajustable": true, "minimo": 0, "maximo": 60},
+      {"nombre": "Aceite de oliva", "cantidad": 5, "unidad": "ml", "kcalPor100": 884, "grasaPor100": 100, "ajustable": true, "minimo": 2, "maximo": 10},
+      {"nombre": "Pan integral", "cantidad": 50, "unidad": "g", "kcalPor100": 250, "proteinaPor100": 9, "carbohidratosPor100": 43, "grasaPor100": 3.5, "ajustable": true, "minimo": 0, "maximo": 80}
+    ],
+    "pasos": [
+      "Saltear la espinaca con el aceite hasta que se achique.",
+      "Batir los huevos, sumar la espinaca y el queso en cubos.",
+      "Cocinar en sartén tapada a fuego bajo, dar vuelta y terminar.",
+      "Acompañar con el pan tostado."
+    ]
+  },
+  {
+    "id": "yogur-granola",
+    "titulo": "Yogur con granola y frutillas",
+    "descripcion": "Merienda fresca en dos minutos.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 2,
+    "etiquetas": ["vegetariano", "rápido"],
+    "ingredientes": [
+      {"nombre": "Yogur natural descremado", "cantidad": 200, "unidad": "g", "kcalPor100": 56, "proteinaPor100": 5.7, "carbohidratosPor100": 7.7, "grasaPor100": 0.2},
+      {"nombre": "Granola", "cantidad": 40, "unidad": "g", "kcalPor100": 470, "proteinaPor100": 10, "carbohidratosPor100": 64, "grasaPor100": 20, "ajustable": true, "minimo": 15, "maximo": 60},
+      {"nombre": "Frutillas", "cantidad": 100, "unidad": "g", "kcalPor100": 32, "proteinaPor100": 0.7, "carbohidratosPor100": 7.7, "grasaPor100": 0.3},
+      {"nombre": "Miel", "cantidad": 10, "unidad": "g", "kcalPor100": 304, "carbohidratosPor100": 82, "ajustable": true, "minimo": 0, "maximo": 15}
+    ],
+    "pasos": [
+      "Servir el yogur, sumar las frutillas cortadas y la granola.",
+      "Terminar con un hilo de miel."
+    ]
+  }
+]

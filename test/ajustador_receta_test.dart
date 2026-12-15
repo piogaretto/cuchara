@@ -1,0 +1,84 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:recetas/data/repositorio_recetas.dart';
+import 'package:recetas/logic/ajustador_receta.dart';
+import 'package:recetas/logic/calculo_calorico.dart';
+import 'package:recetas/models/ingrediente.dart';
+import 'package:recetas/models/perfil.dart';
+import 'package:recetas/models/receta.dart';
+
+Receta _receta() => const Receta(
+      id: 'r',
+      titulo: 'Prueba',
+      descripcion: '',
+      tipoComida: TipoComida.almuerzo,
+      pasos: [],
+      ingredientes: [
+        // 180 kcal, fijo
+        Ingrediente(nombre: 'Pollo', cantidad: 150, unidad: 'g', kcalPor100: 120),
+        // 252 kcal, 30..100 g
+        Ingrediente(nombre: 'Arroz', cantidad: 70, unidad: 'g', kcalPor100: 360,
+            ajustable: true, minimo: 30, maximo: 100),
+        // 88,4 kcal, 3..15 ml
+        Ingrediente(nombre: 'Aceite', cantidad: 10, unidad: 'ml', kcalPor100: 884,
+            ajustable: true, minimo: 3, maximo: 15),
+      ],
+    );
+
+void main() {
+  group('calculo calórico', () {
+    test('ejemplo: 2000 + 500 bajando de peso da 2000 kcal', () {
+      const p = Perfil(gastoBase: 2000, gastoExtra: 500, objetivo: Objetivo.bajar);
+      expect(metaDiaria(p), 2000);
+      expect(metaPorComida(p, TipoComida.almuerzo), 700);
+    });
+  });
+
+  group('ajustarReceta', () {
+    test('si ya está en la meta no cambia nada', () {
+      final r = ajustarReceta(_receta(), 520);
+      expect(r.fueAjustada, isFalse);
+      expect(r.alcanzoMeta, isTrue);
+    });
+
+    test('para bajar recorta primero el más denso (aceite) y respeta fijos', () {
+      final r = ajustarReceta(_receta(), 470);
+      expect(r.ingredientes[0].cantidad, 150);
+      expect(r.ingredientes[2].cantidad, lessThan(10));
+      expect(r.ingredientes[1].cantidad, 70);
+      expect(r.alcanzoMeta, isTrue);
+    });
+
+    test('para bajar mucho llega a los mínimos y avisa si no alcanza', () {
+      final r = ajustarReceta(_receta(), 200);
+      expect(r.ingredientes[1].cantidad, 30);
+      expect(r.ingredientes[2].cantidad, 3);
+      expect(r.alcanzoMeta, isFalse);
+      expect(r.kcal, lessThan(_receta().kcal));
+    });
+
+    test('para subir agranda los ajustables sin pasar el máximo', () {
+      final r = ajustarReceta(_receta(), 650);
+      expect(r.ingredientes[1].cantidad, greaterThan(70));
+      expect(r.ingredientes[2].cantidad, greaterThan(10));
+      expect(r.alcanzoMeta, isTrue);
+
+      final tope = ajustarReceta(_receta(), 2000);
+      expect(tope.ingredientes[1].cantidad, 100);
+      expect(tope.ingredientes[2].cantidad, 15);
+    });
+  });
+
+  test('las recetas de ejemplo se leen bien y se pueden ajustar', () {
+    final recetas = parsearRecetas(File('assets/recetas.json').readAsStringSync());
+    expect(recetas, isNotEmpty);
+    const p = Perfil(gastoBase: 2000, gastoExtra: 500, objetivo: Objetivo.bajar);
+    for (final r in recetas) {
+      final a = ajustarReceta(r, metaPorComida(p, r.tipoComida));
+      for (final i in a.ingredientes) {
+        expect(i.cantidad, inInclusiveRange(i.ingrediente.minimo, i.ingrediente.maximo));
+      }
+    }
+  });
+}
