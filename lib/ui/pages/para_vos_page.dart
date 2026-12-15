@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../logic/ajustador_receta.dart';
 import '../../logic/calculo_calorico.dart';
+import '../../logic/texto.dart';
 import '../../models/perfil.dart';
 import '../../models/receta.dart';
 import '../../state/providers.dart';
@@ -18,7 +19,7 @@ class ParaVosPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final perfil = ref.watch(perfilProvider);
-    final recetas = ref.watch(recetasParaVosProvider);
+    final recetas = ref.watch(paraVosProvider);
 
     final Widget cuerpo = switch ((perfil, recetas)) {
       (AsyncError(), _) || (_, AsyncError()) => SliverFillRemaining(
@@ -35,8 +36,8 @@ class ParaVosPage extends ConsumerWidget {
           hasScrollBody: false,
           child: _SinPerfil(alIrAPerfil: alIrAPerfil),
         ),
-      (AsyncData(value: final Perfil p), AsyncData(value: final lista)) =>
-        _Lista(perfil: p, recetas: lista, alIrAPerfil: alIrAPerfil),
+      (AsyncData(value: final Perfil p), AsyncData(value: final ResultadoParaVos r)) =>
+        _Lista(perfil: p, resultado: r, alIrAPerfil: alIrAPerfil),
       _ => const SliverFillRemaining(
           child: Center(child: CircularProgressIndicator()),
         ),
@@ -53,10 +54,10 @@ class ParaVosPage extends ConsumerWidget {
 }
 
 class _Lista extends StatelessWidget {
-  const _Lista({required this.perfil, required this.recetas, required this.alIrAPerfil});
+  const _Lista({required this.perfil, required this.resultado, required this.alIrAPerfil});
 
   final Perfil perfil;
-  final List<RecetaAjustada> recetas;
+  final ResultadoParaVos resultado;
   final VoidCallback alIrAPerfil;
 
   @override
@@ -87,7 +88,7 @@ class _Lista extends StatelessWidget {
     ];
 
     TipoComida? actual;
-    for (final a in recetas) {
+    for (final a in resultado.recetas) {
       if (a.receta.tipoComida != actual) {
         actual = a.receta.tipoComida;
         hijos.add(EncabezadoSeccion(
@@ -98,19 +99,56 @@ class _Lista extends StatelessWidget {
       hijos.add(FilaReceta(
         titulo: a.receta.titulo,
         detalle: _detalle(a),
-        detalleDestacado: a.fueAjustada,
+        detalleDestacado: a.fueAjustada || (a.personalizacion?.fuePersonalizada ?? false),
         kcal: a.kcal,
         onTap: () => Navigator.of(context).push(MaterialPageRoute(
-          builder: (_) => DetalleRecetaPage(receta: a.receta, ajustada: a),
+          builder: (_) => DetalleRecetaPage(
+            receta: a.personalizacion?.original ?? a.receta,
+            desdeParaVos: true,
+          ),
         )),
+      ));
+    }
+    if (resultado.ocultas.isNotEmpty) {
+      final n = resultado.ocultas.length;
+      final alimentos = <String>{
+        for (final o in resultado.ocultas)
+          for (final i in o.bloqueantes) minuscula(i.nombre),
+      }.toList();
+      hijos.add(Padding(
+        padding: const EdgeInsets.fromLTRB(20, 32, 20, 0),
+        child: Text(
+          n == 1
+              ? 'Una receta no aparece porque lleva ${enumerar(alimentos)}, que no comés.'
+              : '$n recetas no aparecen porque llevan ${enumerar(alimentos)}, que no comés.',
+          style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant),
+        ),
+      ));
+      hijos.add(Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(onPressed: alIrAPerfil, child: const Text('Ver alimentos que evitás')),
+        ),
+      ));
+    }
+    if (resultado.recetas.isEmpty) {
+      hijos.add(Padding(
+        padding: const EdgeInsets.fromLTRB(20, 32, 20, 0),
+        child: Text('No quedan recetas con lo que comés. Probá elegir reemplazos.',
+            style: tema.textTheme.titleMedium),
       ));
     }
     return SliverList.list(children: hijos);
   }
 
   String _detalle(RecetaAjustada a) {
-    if (!a.fueAjustada) return 'Tal cual la receta original';
-    final cambios = a.resumenCambios;
+    final partes = [
+      if (a.personalizacion?.fuePersonalizada ?? false) a.personalizacion!.resumen,
+      if (a.fueAjustada) a.resumenCambios,
+    ];
+    if (partes.isEmpty) return 'Tal cual la receta original';
+    final cambios = partes.join('; ');
     final texto = cambios[0].toUpperCase() + cambios.substring(1);
     return a.alcanzoMeta ? texto : '$texto. Es lo más cerca que llega de tu meta.';
   }

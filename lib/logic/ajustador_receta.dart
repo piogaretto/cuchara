@@ -1,5 +1,6 @@
 import '../models/ingrediente.dart';
 import '../models/receta.dart';
+import 'personalizador.dart';
 import 'texto.dart';
 
 /// Un ingrediente con la cantidad que propone el ajustador.
@@ -24,9 +25,14 @@ class RecetaAjustada {
     required this.ingredientes,
     required this.meta,
     required this.tolerancia,
+    this.personalizacion,
   });
 
+  /// La receta sobre la que se ajustó (ya personalizada, si hubo cambios).
   final Receta receta;
+
+  /// Lo que se cambió por preferencias antes de ajustar, si algo.
+  final RecetaPersonalizada? personalizacion;
   final List<IngredienteAjustado> ingredientes;
   final double meta;
   final double tolerancia;
@@ -46,7 +52,7 @@ class RecetaAjustada {
   String get resumenCambios {
     final partes = <String>[];
     for (final i in ingredientes.where((i) => i.cambio)) {
-      final nombre = _nombreCorto(i.ingrediente.nombre);
+      final nombre = minuscula(i.ingrediente.nombre);
       if (i.cantidad == 0) {
         partes.add('sin $nombre');
       } else if (i.cantidad < i.cantidadOriginal) {
@@ -59,13 +65,6 @@ class RecetaAjustada {
   }
 }
 
-/// "Arroz integral (crudo)" → "arroz integral".
-String _nombreCorto(String nombre) {
-  final sinParentesis = nombre.replaceAll(RegExp(r'\s*\(.*?\)'), '').trim();
-  return sinParentesis.isEmpty
-      ? nombre
-      : sinParentesis[0].toLowerCase() + sinParentesis.substring(1);
-}
 
 /// Adapta las cantidades de los ingredientes ajustables para acercar la
 /// receta a [meta] kcal por porción.
@@ -80,6 +79,7 @@ RecetaAjustada ajustarReceta(
   Receta receta,
   double meta, {
   double tolerancia = 0.05,
+  RecetaPersonalizada? personalizacion,
 }) {
   final cantidades = [for (final i in receta.ingredientes) i.cantidad];
   var diferencia = meta - receta.kcal;
@@ -136,6 +136,7 @@ RecetaAjustada ajustarReceta(
     ],
     meta: meta,
     tolerancia: tolerancia,
+    personalizacion: personalizacion,
   );
 }
 

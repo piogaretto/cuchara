@@ -1,47 +1,84 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../logic/ajustador_receta.dart';
+import '../../logic/calculo_calorico.dart';
+import '../../logic/personalizador.dart';
 import '../../logic/texto.dart';
+import '../../models/ingrediente.dart';
+import '../../models/preferencias.dart';
 import '../../models/receta.dart';
+import '../../state/providers.dart';
 import '../tema/tema.dart';
+import '../widgets/hoja_alimento.dart';
 
-/// Muestra una receta. Si viene [ajustada], arranca mostrando las cantidades
-/// adaptadas y permite comparar con la original.
-class DetalleRecetaPage extends StatefulWidget {
-  const DetalleRecetaPage({super.key, required this.receta, this.ajustada});
+/// Una receta. Se recalcula sola cuando cambian el perfil o los alimentos
+/// que la persona evita, así lo que se toca acá se ve al instante.
+class DetalleRecetaPage extends ConsumerStatefulWidget {
+  const DetalleRecetaPage({super.key, required this.receta, this.desdeParaVos = false});
 
+  /// La receta original, tal cual la escribió el autor.
   final Receta receta;
-  final RecetaAjustada? ajustada;
+
+  /// Si se abrió desde "Para vos", arranca mostrando la versión adaptada.
+  final bool desdeParaVos;
 
   @override
-  State<DetalleRecetaPage> createState() => _DetalleRecetaPageState();
+  ConsumerState<DetalleRecetaPage> createState() => _DetalleRecetaPageState();
 }
 
-class _DetalleRecetaPageState extends State<DetalleRecetaPage> {
-  int _porciones = 1;
-  late bool _verAjustada = widget.ajustada?.fueAjustada ?? false;
+/// Una fila de la lista de ingredientes en la vista actual.
+class _Fila {
+  const _Fila({required this.original, required this.cantidad, this.mostrado, this.cambio, this.cambioCantidad = false});
 
-  List<IngredienteAjustado> get _items => _verAjustada
-      ? widget.ajustada!.ingredientes
-      : [for (final i in widget.receta.ingredientes) IngredienteAjustado(i, i.cantidad)];
+  final Ingrediente original;
+
+  /// Lo que efectivamente se usa (puede ser un reemplazo). null si se sacó.
+  final Ingrediente? mostrado;
+  final double cantidad;
+  final CambioPorPreferencia? cambio;
+  final bool cambioCantidad;
+
+  double _por100(double Function(Ingrediente) f) => mostrado == null ? 0 : cantidad * f(mostrado!) / 100;
+  double get kcal => _por100((i) => i.kcalPor100);
+  double get proteina => _por100((i) => i.proteinaPor100);
+  double get carbohidratos => _por100((i) => i.carbohidratosPor100);
+  double get grasa => _por100((i) => i.grasaPor100);
+}
+
+class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
+  int _porciones = 1;
+  late bool _verParaVos = widget.desdeParaVos;
 
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     final esquema = tema.colorScheme;
     final receta = widget.receta;
-    final ajustada = widget.ajustada;
-    final items = _items;
     final animar = !MediaQuery.disableAnimationsOf(context);
 
-    double suma(double Function(IngredienteAjustado) f) =>
-        items.fold(0, (s, i) => s + f(i));
+    final catalogo = ref.watch(catalogoProvider).value;
+    final preferencias = ref.watch(preferenciasProvider).value ?? const <String, PreferenciaAlimento>{};
+    final perfil = ref.watch(perfilProvider).value;
+
+    final pers = catalogo == null ? null : personalizar(receta, preferencias, catalogo);
+    final ajustada = (pers != null && pers.disponible && perfil != null)
+        ? ajustarReceta(pers.receta, metaPorComida(perfil, receta.tipoComida), personalizacion: pers)
+        : null;
+    final hayVersionParaVos =
+        ajustada != null && (ajustada.fueAjustada || pers!.fuePersonalizada);
+    final paraVos = _verParaVos && hayVersionParaVos;
+
+    final filas = paraVos ? _filasParaVos(ajustada, pers!) : _filasOriginales(receta);
+    double suma(double Function(_Fila) f) => filas.fold<double>(0, (s, i) => s + f(i)) * _porciones;
 
     final contexto = [
       receta.tipoComida.etiqueta,
       if (receta.tiempoMinutos != null) '${receta.tiempoMinutos} min',
       ...receta.etiquetas,
     ].join(' · ');
+
+    final secundario = tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant);
 
     return Scaffold(
       body: CustomScrollView(
@@ -51,39 +88,44 @@ class _DetalleRecetaPageState extends State<DetalleRecetaPage> {
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
             sliver: SliverList.list(
               children: [
-                Text(contexto,
-                    style: tema.textTheme.labelLarge?.copyWith(color: esquema.onSurfaceVariant)),
+                Text(contexto, style: tema.textTheme.labelLarge?.copyWith(color: esquema.onSurfaceVariant)),
                 if (receta.descripcion.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   Text(receta.descripcion, style: tema.textTheme.bodyLarge),
                 ],
-                if (ajustada != null && ajustada.fueAjustada) ...[
+                if (pers != null && !pers.disponible) ...[
+                  const SizedBox(height: 20),
+                  _Aviso(
+                    'Lleva ${enumerar([for (final i in pers.bloqueantes) minuscula(i.nombre)])}, '
+                    'que no comés. Por eso no aparece en Para vos. Si elegís un reemplazo, vuelve.',
+                  ),
+                ],
+                if (hayVersionParaVos) ...[
                   const SizedBox(height: 20),
                   SegmentedButton<bool>(
                     segments: const [
                       ButtonSegment(value: true, label: Text('Para vos')),
                       ButtonSegment(value: false, label: Text('Original')),
                     ],
-                    selected: {_verAjustada},
-                    onSelectionChanged: (s) => setState(() => _verAjustada = s.first),
+                    selected: {paraVos},
+                    onSelectionChanged: (s) => setState(() => _verParaVos = s.first),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    _verAjustada
-                        ? 'Para tu meta de ${ajustada.meta.round()} kcal: '
-                            '${ajustada.resumenCambios}.'
-                        : 'La receta como fue escrita, ${ajustada.kcalOriginal.round()} kcal.',
-                    style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant),
+                    paraVos
+                        ? 'Para tu meta de ${ajustada.meta.round()} kcal: ${_resumen(ajustada)}.'
+                        : 'La receta como fue escrita, ${receta.kcal.round()} kcal.',
+                    style: secundario,
                   ),
                 ],
                 const SizedBox(height: 20),
                 _Nutrientes(
                   animar: animar,
                   valores: [
-                    ('kcal', suma((i) => i.kcal) * _porciones, ''),
-                    ('proteína', suma((i) => i.proteina) * _porciones, ' g'),
-                    ('carbohidratos', suma((i) => i.carbohidratos) * _porciones, ' g'),
-                    ('grasa', suma((i) => i.grasa) * _porciones, ' g'),
+                    ('kcal', suma((i) => i.kcal), ''),
+                    ('proteína', suma((i) => i.proteina), ' g'),
+                    ('carbohidratos', suma((i) => i.carbohidratos), ' g'),
+                    ('grasa', suma((i) => i.grasa), ' g'),
                   ],
                 ),
                 const SizedBox(height: 32),
@@ -110,16 +152,23 @@ class _DetalleRecetaPageState extends State<DetalleRecetaPage> {
                     ),
                   ],
                 ),
+                Text('Tocá un ingrediente si no te gusta o te cae mal.', style: secundario),
                 const SizedBox(height: 8),
-                for (final i in items)
+                for (final f in filas)
                   _FilaIngrediente(
-                    item: i,
+                    fila: f,
                     porciones: _porciones,
-                    mostrarCambio: _verAjustada && i.cambio,
+                    paraVos: paraVos,
+                    preferencia: preferencias[f.original.alimento.id],
                     animar: animar,
+                    onTap: () => mostrarHojaAlimento(context, f.original.alimento),
                   ),
                 const SizedBox(height: 32),
                 Text('Preparación', style: tema.textTheme.titleLarge),
+                if (paraVos && pers!.fuePersonalizada) ...[
+                  const SizedBox(height: 8),
+                  Text(_notaPasos(pers), style: secundario),
+                ],
                 const SizedBox(height: 12),
                 for (var k = 0; k < receta.pasos.length; k++)
                   Padding(
@@ -131,10 +180,7 @@ class _DetalleRecetaPageState extends State<DetalleRecetaPage> {
                           width: 32,
                           child: Text(
                             '${k + 1}',
-                            style: tema.textTheme.titleMedium?.copyWith(
-                              color: esquema.primary,
-                              fontFeatures: cifras,
-                            ),
+                            style: tema.textTheme.titleMedium?.copyWith(color: esquema.primary, fontFeatures: cifras),
                           ),
                         ),
                         Expanded(child: Text(receta.pasos[k], style: tema.textTheme.bodyLarge)),
@@ -145,6 +191,81 @@ class _DetalleRecetaPageState extends State<DetalleRecetaPage> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  List<_Fila> _filasOriginales(Receta r) => [
+        for (final i in r.ingredientes) _Fila(original: i, mostrado: i, cantidad: i.cantidad),
+      ];
+
+  /// Recorre la receta original para que el orden no cambie: los quitados
+  /// quedan en su lugar, marcados.
+  List<_Fila> _filasParaVos(RecetaAjustada a, RecetaPersonalizada p) {
+    final filas = <_Fila>[];
+    var k = 0;
+    for (final original in p.original.ingredientes) {
+      final cambio = p.cambioDe(original);
+      if (cambio != null && cambio.quitado) {
+        filas.add(_Fila(original: original, cantidad: 0, cambio: cambio));
+        continue;
+      }
+      final aj = a.ingredientes[k++];
+      filas.add(_Fila(
+        original: original,
+        mostrado: aj.ingrediente,
+        cantidad: aj.cantidad,
+        cambio: cambio,
+        cambioCantidad: aj.cambio,
+      ));
+    }
+    return filas;
+  }
+
+  String _resumen(RecetaAjustada a) {
+    final partes = [
+      if (a.personalizacion?.fuePersonalizada ?? false) a.personalizacion!.resumen,
+      if (a.fueAjustada) a.resumenCambios,
+    ];
+    return partes.isEmpty ? 'queda tal cual' : partes.join('; ');
+  }
+
+  String _notaPasos(RecetaPersonalizada p) {
+    final frases = [
+      for (final c in p.cambios)
+        c.quitado
+            ? 'Salteá ${minuscula(c.original.nombre)}.'
+            : 'Donde dice ${minuscula(c.original.nombre)}, usá ${minuscula(c.nuevo!.nombre)}.',
+    ];
+    return frases.join(' ');
+  }
+}
+
+class _Aviso extends StatelessWidget {
+  const _Aviso(this.texto);
+
+  final String texto;
+
+  @override
+  Widget build(BuildContext context) {
+    final esquema = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: esquema.secondaryContainer,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Icons.no_food_outlined, color: esquema.onSecondaryContainer),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(texto, style: TextStyle(color: esquema.onSecondaryContainer)),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -181,8 +302,7 @@ class _Nutrientes extends StatelessWidget {
                       estilo: tema.textTheme.titleLarge?.copyWith(fontFeatures: cifras),
                     ),
                     const SizedBox(height: 2),
-                    Text(etiqueta,
-                        style: tema.textTheme.labelSmall?.copyWith(color: esquema.onSurfaceVariant)),
+                    Text(etiqueta, style: tema.textTheme.labelSmall?.copyWith(color: esquema.onSurfaceVariant)),
                   ],
                 ),
               ),
@@ -195,56 +315,77 @@ class _Nutrientes extends StatelessWidget {
 
 class _FilaIngrediente extends StatelessWidget {
   const _FilaIngrediente({
-    required this.item,
+    required this.fila,
     required this.porciones,
-    required this.mostrarCambio,
+    required this.paraVos,
+    required this.preferencia,
     required this.animar,
+    required this.onTap,
   });
 
-  final IngredienteAjustado item;
+  final _Fila fila;
   final int porciones;
-  final bool mostrarCambio;
+  final bool paraVos;
+  final PreferenciaAlimento? preferencia;
   final bool animar;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     final esquema = tema.colorScheme;
-    final unidad = item.ingrediente.unidad;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 84,
-            child: _NumeroAnimado(
-              valor: item.cantidad * porciones,
-              animar: animar,
-              formato: (v) => v < 0.05 ? 'sin' : '${cantidadLegible(v)} $unidad',
-              estilo: tema.textTheme.titleMedium?.copyWith(
-                fontFeatures: cifras,
-                color: mostrarCambio ? esquema.primary : null,
+    final ing = fila.mostrado ?? fila.original;
+    final unidad = ing.unidad;
+    final cambio = fila.cambio;
+    final destacado = paraVos && (cambio != null || fila.cambioCantidad);
+    final notaEstilo = tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant, fontFeatures: cifras);
+
+    final notas = <String>[
+      if (paraVos && cambio != null && cambio.quitado)
+        'La sacamos: ${cambio.motivo.etiqueta.toLowerCase()}',
+      if (paraVos && cambio != null && !cambio.quitado)
+        'En vez de ${minuscula(cambio.original.nombre)}',
+      if (paraVos && fila.cambioCantidad)
+        'Original: ${cantidadLegible(fila.original.cantidad * porciones)} $unidad',
+      if (!paraVos && preferencia != null) preferencia!.motivo.etiqueta,
+    ];
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: 84,
+              child: _NumeroAnimado(
+                valor: fila.cantidad * porciones,
+                animar: animar,
+                formato: (v) => v < 0.05 ? 'sin' : '${cantidadLegible(v)} $unidad',
+                estilo: tema.textTheme.titleMedium?.copyWith(
+                  fontFeatures: cifras,
+                  color: destacado ? esquema.primary : null,
+                ),
               ),
             ),
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(item.ingrediente.nombre, style: tema.textTheme.bodyLarge),
-                if (mostrarCambio)
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   Text(
-                    'Original: ${cantidadLegible(item.cantidadOriginal * porciones)} $unidad',
-                    style: tema.textTheme.bodySmall?.copyWith(
-                      color: esquema.onSurfaceVariant,
-                      fontFeatures: cifras,
+                    ing.nombre,
+                    style: tema.textTheme.bodyLarge?.copyWith(
+                      decoration: fila.mostrado == null ? TextDecoration.lineThrough : null,
                     ),
                   ),
-              ],
+                  for (final n in notas) Text(n, style: notaEstilo),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -253,12 +394,7 @@ class _FilaIngrediente extends StatelessWidget {
 /// El único movimiento de la app: al pasar de la receta original a la tuya
 /// (o cambiar porciones) las cantidades corren hasta su nuevo valor.
 class _NumeroAnimado extends StatelessWidget {
-  const _NumeroAnimado({
-    required this.valor,
-    required this.formato,
-    required this.animar,
-    this.estilo,
-  });
+  const _NumeroAnimado({required this.valor, required this.formato, required this.animar, this.estilo});
 
   final double valor;
   final String Function(double) formato;

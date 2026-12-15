@@ -25,3 +25,10 @@ String cantidadLegible(double v) {
       ? r.toStringAsFixed(0)
       : r.toStringAsFixed(1).replaceAll('.', ',');
 }
+
+/// "Arroz integral (crudo)" → "arroz integral".
+String minuscula(String nombre) {
+  final limpio = nombre.replaceAll(RegExp(r'\s*\(.*?\)'), '').trim();
+  if (limpio.isEmpty) return nombre;
+  return limpio[0].toLowerCase() + limpio.substring(1);
+}

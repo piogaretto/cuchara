@@ -1,13 +1,19 @@
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
-import 'package:recetas/data/repositorio_recetas.dart';
 import 'package:recetas/logic/ajustador_receta.dart';
 import 'package:recetas/logic/calculo_calorico.dart';
 import 'package:recetas/logic/texto.dart';
+import 'package:recetas/models/alimento.dart';
 import 'package:recetas/models/ingrediente.dart';
+import 'package:recetas/data/repositorio_recetas.dart';
+import 'dart:io';
+
+import 'ayuda.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/receta.dart';
+
+const _pollo = Alimento(id: 'pollo', nombre: 'Pollo', grupo: 'proteina', unidad: 'g', kcalPor100: 120);
+const _arroz = Alimento(id: 'arroz', nombre: 'Arroz', grupo: 'cereal', unidad: 'g', kcalPor100: 360);
+const _aceite = Alimento(id: 'aceite', nombre: 'Aceite', grupo: 'aceite', unidad: 'ml', kcalPor100: 884);
 
 Receta _receta() => const Receta(
       id: 'r',
@@ -17,12 +23,12 @@ Receta _receta() => const Receta(
       pasos: [],
       ingredientes: [
         // 180 kcal, fijo
-        Ingrediente(nombre: 'Pollo', cantidad: 150, unidad: 'g', kcalPor100: 120),
+        Ingrediente(alimento: _pollo, cantidad: 150),
         // 252 kcal, 30..100 g
-        Ingrediente(nombre: 'Arroz', cantidad: 70, unidad: 'g', kcalPor100: 360,
+        Ingrediente(alimento: _arroz, cantidad: 70,
             ajustable: true, minimo: 30, maximo: 100),
         // 88,4 kcal, 3..15 ml
-        Ingrediente(nombre: 'Aceite', cantidad: 10, unidad: 'ml', kcalPor100: 884,
+        Ingrediente(alimento: _aceite, cantidad: 10,
             ajustable: true, minimo: 3, maximo: 15),
       ],
     );
@@ -84,7 +90,7 @@ void main() {
   });
 
   test('las recetas de ejemplo se leen bien y se pueden ajustar', () {
-    final recetas = parsearRecetas(File('assets/recetas.json').readAsStringSync());
+    final recetas = parsearRecetas(File('assets/recetas.json').readAsStringSync(), catalogoDelArchivo());
     expect(recetas, isNotEmpty);
     const p = Perfil(gastoBase: 2000, gastoExtra: 500, objetivo: Objetivo.bajar);
     for (final r in recetas) {

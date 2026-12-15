@@ -1,0 +1,69 @@
+/// Un alimento del catálogo, con sus valores cada 100 g (o 100 ml).
+///
+/// El [grupo] dice qué papel cumple en una receta (leche, cereal, proteína
+/// principal…). Solo se reemplaza un alimento por otro del MISMO grupo, así
+/// la receta sigue teniendo sentido: la leche de un batido puede pasar a
+/// bebida de almendras, nunca a carne.
+class Alimento {
+  const Alimento({
+    required this.id,
+    required this.nombre,
+    required this.grupo,
+    required this.unidad,
+    required this.kcalPor100,
+    this.proteinaPor100 = 0,
+    this.carbohidratosPor100 = 0,
+    this.grasaPor100 = 0,
+  });
+
+  final String id;
+  final String nombre;
+  final String grupo;
+  final String unidad;
+  final double kcalPor100;
+  final double proteinaPor100;
+  final double carbohidratosPor100;
+  final double grasaPor100;
+
+  factory Alimento.fromJson(Map<String, dynamic> json) => Alimento(
+        id: json['id'] as String,
+        nombre: json['nombre'] as String,
+        grupo: json['grupo'] as String,
+        unidad: json['unidad'] as String? ?? 'g',
+        kcalPor100: (json['kcalPor100'] as num).toDouble(),
+        proteinaPor100: (json['proteinaPor100'] as num?)?.toDouble() ?? 0,
+        carbohidratosPor100: (json['carbohidratosPor100'] as num?)?.toDouble() ?? 0,
+        grasaPor100: (json['grasaPor100'] as num?)?.toDouble() ?? 0,
+      );
+}
+
+class Catalogo {
+  Catalogo(Iterable<Alimento> alimentos)
+      : _porId = {for (final a in alimentos) a.id: a};
+
+  final Map<String, Alimento> _porId;
+
+  Iterable<Alimento> get todos => _porId.values;
+
+  Alimento? buscar(String id) => _porId[id];
+
+  Alimento obtener(String id) {
+    final a = _porId[id];
+    if (a == null) throw ArgumentError('El alimento "$id" no está en el catálogo');
+    return a;
+  }
+
+  /// Alimentos que pueden reemplazar a [id]: mismo grupo y misma unidad,
+  /// del más parecido al menos parecido (calorías y proteína).
+  List<Alimento> alternativas(String id) {
+    final base = obtener(id);
+    final lista = _porId.values
+        .where((a) => a.id != id && a.grupo == base.grupo && a.unidad == base.unidad)
+        .toList();
+    double distancia(Alimento a) =>
+        (a.kcalPor100 - base.kcalPor100).abs() / 100 +
+        (a.proteinaPor100 - base.proteinaPor100).abs() / 10;
+    lista.sort((a, b) => distancia(a).compareTo(distancia(b)));
+    return lista;
+  }
+}

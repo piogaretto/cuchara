@@ -1,3 +1,4 @@
+import 'alimento.dart';
 import 'ingrediente.dart';
 
 enum TipoComida {
@@ -50,13 +51,27 @@ class Receta {
 
   double get kcal => ingredientes.fold(0, (s, i) => s + i.kcal);
 
-  factory Receta.fromJson(Map<String, dynamic> json) => Receta(
+  Receta conIngredientes(List<Ingrediente> nuevos) => Receta(
+        id: id,
+        titulo: titulo,
+        descripcion: descripcion,
+        tipoComida: tipoComida,
+        ingredientes: nuevos,
+        pasos: pasos,
+        etiquetas: etiquetas,
+        tiempoMinutos: tiempoMinutos,
+        autorId: autorId,
+        origen: origen,
+        estado: estado,
+      );
+
+  factory Receta.fromJson(Map<String, dynamic> json, Catalogo catalogo) => Receta(
         id: json['id'] as String,
         titulo: json['titulo'] as String,
         descripcion: json['descripcion'] as String? ?? '',
         tipoComida: TipoComida.values.byName(json['tipoComida'] as String),
         ingredientes: (json['ingredientes'] as List)
-            .map((e) => Ingrediente.fromJson(e as Map<String, dynamic>))
+            .map((e) => Ingrediente.fromJson(e as Map<String, dynamic>, catalogo))
             .toList(),
         pasos: (json['pasos'] as List? ?? []).cast<String>(),
         etiquetas: (json['etiquetas'] as List? ?? []).cast<String>(),

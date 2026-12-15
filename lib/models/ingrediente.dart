@@ -1,37 +1,38 @@
-/// Un ingrediente de una receta, con su cantidad para UNA porción.
+import 'alimento.dart';
+
+/// Un ingrediente de una receta: un [alimento] del catálogo con su cantidad
+/// para UNA porción.
 ///
-/// Los valores nutricionales se cargan cada 100 g (o 100 ml).
 /// Si [ajustable] es true, el ajustador puede mover la cantidad entre
 /// [minimo] y [maximo] para acercar la receta a la meta calórica.
+/// Si [opcional] es true, la receta funciona sin él (la miel de arriba,
+/// el queso de la tortilla), así que se puede sacar si a alguien no le va.
 class Ingrediente {
   const Ingrediente({
-    required this.nombre,
+    required this.alimento,
     required this.cantidad,
-    required this.unidad,
-    required this.kcalPor100,
-    this.proteinaPor100 = 0,
-    this.carbohidratosPor100 = 0,
-    this.grasaPor100 = 0,
     this.ajustable = false,
+    this.opcional = false,
     double? minimo,
     double? maximo,
   })  : minimo = minimo ?? cantidad,
         maximo = maximo ?? cantidad;
 
-  final String nombre;
+  final Alimento alimento;
 
   /// Cantidad base por porción, en [unidad] (g o ml).
   final double cantidad;
-  final String unidad;
-
-  final double kcalPor100;
-  final double proteinaPor100;
-  final double carbohidratosPor100;
-  final double grasaPor100;
-
   final bool ajustable;
+  final bool opcional;
   final double minimo;
   final double maximo;
+
+  String get nombre => alimento.nombre;
+  String get unidad => alimento.unidad;
+  double get kcalPor100 => alimento.kcalPor100;
+  double get proteinaPor100 => alimento.proteinaPor100;
+  double get carbohidratosPor100 => alimento.carbohidratosPor100;
+  double get grasaPor100 => alimento.grasaPor100;
 
   /// kcal que aporta una unidad (1 g o 1 ml) de este ingrediente.
   double get kcalPorUnidad => kcalPor100 / 100;
@@ -39,33 +40,35 @@ class Ingrediente {
   double kcalPara(double cant) => cant * kcalPorUnidad;
   double get kcal => kcalPara(cantidad);
 
-  factory Ingrediente.fromJson(Map<String, dynamic> json) {
+  /// El mismo ingrediente con otro alimento del mismo grupo: se conservan
+  /// la cantidad y los márgenes, que son culinarios (una taza es una taza).
+  Ingrediente conAlimento(Alimento otro) => Ingrediente(
+        alimento: otro,
+        cantidad: cantidad,
+        ajustable: ajustable,
+        opcional: opcional,
+        minimo: minimo,
+        maximo: maximo,
+      );
+
+  factory Ingrediente.fromJson(Map<String, dynamic> json, Catalogo catalogo) {
     final cantidad = (json['cantidad'] as num).toDouble();
     return Ingrediente(
-      nombre: json['nombre'] as String,
+      alimento: catalogo.obtener(json['alimento'] as String),
       cantidad: cantidad,
-      unidad: json['unidad'] as String? ?? 'g',
-      kcalPor100: (json['kcalPor100'] as num).toDouble(),
-      proteinaPor100: (json['proteinaPor100'] as num?)?.toDouble() ?? 0,
-      carbohidratosPor100:
-          (json['carbohidratosPor100'] as num?)?.toDouble() ?? 0,
-      grasaPor100: (json['grasaPor100'] as num?)?.toDouble() ?? 0,
       ajustable: json['ajustable'] as bool? ?? false,
+      opcional: json['opcional'] as bool? ?? false,
       minimo: (json['minimo'] as num?)?.toDouble(),
       maximo: (json['maximo'] as num?)?.toDouble(),
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'nombre': nombre,
+        'alimento': alimento.id,
         'cantidad': cantidad,
-        'unidad': unidad,
-        'kcalPor100': kcalPor100,
-        'proteinaPor100': proteinaPor100,
-        'carbohidratosPor100': carbohidratosPor100,
-        'grasaPor100': grasaPor100,
-        'ajustable': ajustable,
-        'minimo': minimo,
-        'maximo': maximo,
+        if (ajustable) 'ajustable': true,
+        if (opcional) 'opcional': true,
+        if (ajustable) 'minimo': minimo,
+        if (ajustable) 'maximo': maximo,
       };
 }

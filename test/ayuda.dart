@@ -1,0 +1,49 @@
+import 'dart:io';
+
+import 'package:flutter_riverpod/misc.dart';
+import 'package:recetas/data/repositorio_perfil.dart';
+import 'package:recetas/data/repositorio_recetas.dart';
+import 'package:recetas/models/alimento.dart';
+import 'package:recetas/models/perfil.dart';
+import 'package:recetas/models/preferencias.dart';
+import 'package:recetas/models/receta.dart';
+import 'package:recetas/state/providers.dart';
+
+/// Lee los JSON de verdad, pero desde disco (rootBundle cachea entre tests).
+class RecetasDelArchivo implements RepositorioRecetas {
+  @override
+  Future<Catalogo> catalogo() async =>
+      parsearCatalogo(File('assets/alimentos.json').readAsStringSync());
+
+  @override
+  Future<List<Receta>> todas(Catalogo catalogo) async =>
+      parsearRecetas(File('assets/recetas.json').readAsStringSync(), catalogo);
+}
+
+class PerfilEnMemoria extends RepositorioPerfil {
+  PerfilEnMemoria(this.perfil, [Preferencias? preferencias]) : preferencias = preferencias ?? {};
+
+  Perfil? perfil;
+  Preferencias preferencias;
+
+  @override
+  Future<Perfil?> cargar() async => perfil;
+
+  @override
+  Future<void> guardar(Perfil p) async => perfil = p;
+
+  @override
+  Future<Preferencias> cargarPreferencias() async => preferencias;
+
+  @override
+  Future<void> guardarPreferencias(Preferencias p) async => preferencias = p;
+}
+
+List<Override> datosDePrueba(Perfil? perfil, [Preferencias? preferencias]) => [
+      repositorioPerfilProvider.overrideWithValue(PerfilEnMemoria(perfil, preferencias)),
+      repositorioRecetasProvider.overrideWithValue(RecetasDelArchivo()),
+    ];
+
+Catalogo catalogoDelArchivo() => parsearCatalogo(File('assets/alimentos.json').readAsStringSync());
+
+const perfilEjemplo = Perfil(gastoBase: 2000, gastoExtra: 500, objetivo: Objetivo.bajar);

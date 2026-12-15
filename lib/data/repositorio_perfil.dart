@@ -3,19 +3,41 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/perfil.dart';
+import '../models/preferencias.dart';
 
+/// Lo que la persona carga sobre sí misma, guardado en el teléfono.
 class RepositorioPerfil {
-  static const _clave = 'perfil';
+  static const _clavePerfil = 'perfil';
+  static const _clavePreferencias = 'preferencias';
 
   Future<Perfil?> cargar() async {
     final prefs = await SharedPreferences.getInstance();
-    final texto = prefs.getString(_clave);
+    final texto = prefs.getString(_clavePerfil);
     if (texto == null) return null;
     return Perfil.fromJson(jsonDecode(texto) as Map<String, dynamic>);
   }
 
   Future<void> guardar(Perfil perfil) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_clave, jsonEncode(perfil.toJson()));
+    await prefs.setString(_clavePerfil, jsonEncode(perfil.toJson()));
+  }
+
+  Future<Preferencias> cargarPreferencias() async {
+    final prefs = await SharedPreferences.getInstance();
+    final texto = prefs.getString(_clavePreferencias);
+    if (texto == null) return {};
+    final mapa = jsonDecode(texto) as Map<String, dynamic>;
+    return {
+      for (final e in mapa.entries)
+        e.key: PreferenciaAlimento.fromJson(e.value as Map<String, dynamic>),
+    };
+  }
+
+  Future<void> guardarPreferencias(Preferencias preferencias) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      _clavePreferencias,
+      jsonEncode({for (final e in preferencias.entries) e.key: e.value.toJson()}),
+    );
   }
 }

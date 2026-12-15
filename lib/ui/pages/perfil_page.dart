@@ -6,7 +6,9 @@ import '../../logic/calculo_calorico.dart';
 import '../../models/perfil.dart';
 import '../../models/receta.dart';
 import '../../state/providers.dart';
+import '../../logic/texto.dart';
 import '../tema/tema.dart';
+import '../widgets/hoja_alimento.dart';
 
 class PerfilPage extends ConsumerStatefulWidget {
   const PerfilPage({super.key, required this.alGuardar});
@@ -141,6 +143,8 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                 if (vista != null) _Resumen(perfil: vista),
                 const SizedBox(height: 24),
                 FilledButton(onPressed: _guardar, child: const Text('Guardar y ver mis recetas')),
+                const SizedBox(height: 48),
+                const _AlimentosEvitados(),
               ],
             ),
           ),
@@ -211,4 +215,55 @@ class _Resumen extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Lo que la persona no come, con lo que hacemos en cada caso.
+class _AlimentosEvitados extends ConsumerWidget {
+  const _AlimentosEvitados();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tema = Theme.of(context);
+    final esquema = tema.colorScheme;
+    final catalogo = ref.watch(catalogoProvider).value;
+    final preferencias = ref.watch(preferenciasProvider).value ?? const {};
+    if (catalogo == null) return const SizedBox.shrink();
+
+    final entradas = preferencias.entries
+        .where((e) => catalogo.buscar(e.key) != null)
+        .toList()
+      ..sort((a, b) => catalogo.obtener(a.key).nombre.compareTo(catalogo.obtener(b.key).nombre));
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Alimentos que no comés', style: tema.textTheme.titleLarge),
+        const SizedBox(height: 4),
+        Text(
+          entradas.isEmpty
+              ? 'Si algo no te gusta o te cae mal, lo cambiamos por algo parecido o lo sacamos de tus recetas.'
+              : 'Tocá uno para cambiar qué hacemos con él.',
+          style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant),
+        ),
+        const SizedBox(height: 8),
+        for (final e in entradas)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(catalogo.obtener(e.key).nombre),
+            subtitle: Text(_que(catalogo.buscar(e.value.reemplazoId ?? '')?.nombre, e.value.motivo.etiqueta)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => mostrarHojaAlimento(context, catalogo.obtener(e.key)),
+          ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: () => mostrarBuscadorAlimentos(context),
+          icon: const Icon(Icons.add),
+          label: const Text('Agregar alimento'),
+        ),
+      ],
+    );
+  }
+
+  String _que(String? reemplazo, String motivo) =>
+      reemplazo == null ? '$motivo · sin reemplazo' : '$motivo · cambiado por ${minuscula(reemplazo)}';
 }

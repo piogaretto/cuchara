@@ -4,27 +4,14 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:recetas/data/repositorio_perfil.dart';
-import 'package:recetas/data/repositorio_recetas.dart';
 import 'package:recetas/models/perfil.dart';
-import 'package:recetas/models/receta.dart';
-import 'package:recetas/state/providers.dart';
+import 'package:recetas/models/preferencias.dart';
+import 'package:material_ui/material_ui.dart' show CustomScrollView;
+
 import 'package:recetas/main.dart';
 
-class _P extends RepositorioPerfil {
-  _P(this.p);
-  Perfil? p;
-  @override
-  Future<Perfil?> cargar() async => p;
-  @override
-  Future<void> guardar(Perfil x) async => p = x;
-}
+import '../test/ayuda.dart';
 
-class _R implements RepositorioRecetas {
-  @override
-  Future<List<Receta>> todas() async =>
-      parsearRecetas(File('assets/recetas.json').readAsStringSync());
-}
 
 Future<void> _fuentes() async {
   final fig = FontLoader('Figtree');
@@ -39,21 +26,23 @@ Future<void> _fuentes() async {
   await iconos.load();
 }
 
-Future<void> _app(WidgetTester t, Perfil? p, Brightness b) async {
+Future<void> _app(WidgetTester t, Perfil? p, Brightness b, [Preferencias? prefs]) async {
   t.view.physicalSize = const Size(1080, 2340);
   t.view.devicePixelRatio = 2.625;
   t.platformDispatcher.platformBrightnessTestValue = b;
   await t.pumpWidget(ProviderScope(
-    overrides: [
-      repositorioPerfilProvider.overrideWithValue(_P(p)),
-      repositorioRecetasProvider.overrideWithValue(_R()),
-    ],
+    overrides: datosDePrueba(p, prefs),
     child: const RecetasApp(),
   ));
   await t.pumpAndSettle();
 }
 
-const _perfil = Perfil(gastoBase: 2000, gastoExtra: 500, objetivo: Objetivo.bajar);
+const _perfil = perfilEjemplo;
+const _prefs = {
+  'leche-descremada': PreferenciaAlimento(motivo: Motivo.meCaeMal, reemplazoId: 'bebida-almendras'),
+  'miel': PreferenciaAlimento(motivo: Motivo.noMeGusta),
+  'huevos': PreferenciaAlimento(motivo: Motivo.noMeGusta),
+};
 
 void main() {
   setUpAll(_fuentes);
@@ -80,6 +69,32 @@ void main() {
       await t.tap(find.text('Perfil'));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/4_perfil_$n.png'));
+    });
+    testWidgets('con preferencias $n', (t) async {
+      await _app(t, _perfil, b, _prefs);
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/5_para_vos_preferencias_$n.png'));
+      await t.tap(find.text('Avena con banana y mantequilla de maní'));
+      await t.pumpAndSettle();
+      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -700));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/6_detalle_reemplazo_$n.png'));
+    });
+    testWidgets('hoja alimento $n', (t) async {
+      await _app(t, _perfil, b, _prefs);
+      await t.tap(find.text('Yogur con granola y frutillas'));
+      await t.pumpAndSettle();
+      await t.scrollUntilVisible(find.text('Frutillas'), 200);
+      await t.tap(find.text('Frutillas'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/7_hoja_alimento_$n.png'));
+    });
+    testWidgets('perfil preferencias $n', (t) async {
+      await _app(t, _perfil, b, _prefs);
+      await t.tap(find.text('Perfil'));
+      await t.pumpAndSettle();
+      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -1400));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/8_perfil_alimentos_$n.png'));
     });
     testWidgets('sin perfil $n', (t) async {
       await _app(t, null, b);

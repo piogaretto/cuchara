@@ -32,36 +32,58 @@ reemplaza a `package:flutter/material.dart` desde Flutter 3.47.
 
 ## Cargar tus recetas
 
-Las recetas están en `assets/recetas.json`. Las cantidades son **por porción**
-y los valores nutricionales **cada 100 g/ml**:
+Hay dos archivos:
+
+- `assets/alimentos.json`: el catálogo. Cada alimento tiene sus valores
+  **cada 100 g/ml** y un `grupo` que dice qué papel cumple en una receta
+  (`leche`, `cereal`, `proteina-principal`, `fruta`, `aceite`…).
+- `assets/recetas.json`: las recetas, que nombran alimentos del catálogo.
+  Las cantidades son **por porción**.
 
 ```json
 {
-  "id": "bowl-pollo-arroz",
-  "titulo": "Bowl de pollo con arroz integral",
-  "descripcion": "…",
-  "tipoComida": "almuerzo",           // desayuno | almuerzo | merienda | cena | snack
-  "tiempoMinutos": 35,
-  "etiquetas": ["alto en proteína"],
+  "id": "avena-banana",
+  "titulo": "Avena con banana y mantequilla de maní",
+  "tipoComida": "desayuno",           // desayuno | almuerzo | merienda | cena | snack
   "ingredientes": [
-    {"nombre": "Pechuga de pollo", "cantidad": 150, "unidad": "g",
-     "kcalPor100": 120, "proteinaPor100": 23, "grasaPor100": 2.6},
-    {"nombre": "Arroz integral (crudo)", "cantidad": 70, "unidad": "g",
-     "kcalPor100": 360, "ajustable": true, "minimo": 30, "maximo": 100}
+    {"alimento": "avena", "cantidad": 60, "ajustable": true, "minimo": 30, "maximo": 80},
+    {"alimento": "leche-descremada", "cantidad": 200},
+    {"alimento": "mantequilla-mani", "cantidad": 15, "ajustable": true,
+     "minimo": 0, "maximo": 25, "opcional": true}
   ],
   "pasos": ["…"]
 }
 ```
 
-Las 4 recetas que trae son ejemplos con valores nutricionales aproximados.
+- `ajustable`: el ajuste calórico puede moverlo entre `minimo` y `maximo`.
+- `opcional`: la receta funciona sin él, así que se puede sacar si a alguien
+  no le gusta.
+
+Los valores de las recetas y del catálogo son aproximados, de ejemplo.
+
+## Alimentos que no te gustan o te caen mal
+
+Tocando un ingrediente en una receta, o desde **Perfil → Alimentos que no
+comés**, se marca un alimento como "no me gusta" o "me cae mal" y se elige
+qué hacer con él:
+
+- **Cambiarlo por otro**: solo se ofrecen alimentos del **mismo grupo y la
+  misma unidad**, del más parecido al menos parecido. La leche de un batido
+  puede pasar a bebida de almendras, nunca a carne. Se mantiene la cantidad
+  y después el ajuste calórico corrige el resto.
+- **No usarlo**: si en la receta es `opcional`, se saca. Si la receta lo
+  necesita, deja de aparecer en Para vos (en Explorar sigue, con un aviso).
+
+La lógica está en `lib/logic/personalizador.dart` y corre antes del ajuste
+calórico.
 
 ## Estructura
 
 ```
 lib/
-  models/   Receta, Ingrediente, Perfil
-  logic/    cálculo de metas y ajustador de recetas (Dart puro, con tests)
-  data/     repositorios: recetas (JSON local) y perfil (shared_preferences)
+  models/   Receta, Ingrediente, Alimento, Perfil, Preferencias
+  logic/    metas, personalizador (preferencias) y ajustador (Dart puro, con tests)
+  data/     repositorios: alimentos y recetas (JSON local), perfil y preferencias (shared_preferences)
   state/    providers de Riverpod
   ui/       pantallas Para vos, Explorar, Perfil y detalle
 ```

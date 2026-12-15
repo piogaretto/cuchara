@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../logic/texto.dart';
+import '../../models/preferencias.dart';
 import '../../models/receta.dart';
 import '../../state/providers.dart';
 import '../widgets/comunes.dart';
@@ -36,9 +37,10 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
   @override
   Widget build(BuildContext context) {
     final recetas = ref.watch(recetasProvider);
+    final preferencias = ref.watch(preferenciasProvider).value ?? const {};
 
     final Widget cuerpo = switch (recetas) {
-      AsyncData(value: final lista) => _resultados(lista.where(_coincide).toList()),
+      AsyncData(value: final lista) => _resultados(lista.where(_coincide).toList(), preferencias),
       AsyncError() => SliverFillRemaining(
           hasScrollBody: false,
           child: ErrorConReintento(
@@ -89,7 +91,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
     );
   }
 
-  Widget _resultados(List<Receta> lista) {
+  Widget _resultados(List<Receta> lista, Preferencias preferencias) {
     if (lista.isEmpty) {
       final tema = Theme.of(context);
       return SliverToBoxAdapter(
@@ -117,9 +119,14 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
         itemCount: lista.length,
         itemBuilder: (context, i) {
           final r = lista[i];
+          final evitados = [
+            for (final ing in r.ingredientes)
+              if (preferencias.containsKey(ing.alimento.id)) minuscula(ing.nombre),
+          ];
           return FilaReceta(
             titulo: r.titulo,
-            detalle: _detalle(r),
+            detalle: evitados.isEmpty ? _detalle(r) : 'Lleva ${enumerar(evitados)}, que no comés',
+            detalleDestacado: evitados.isNotEmpty,
             kcal: r.kcal,
             onTap: () => Navigator.of(context).push(MaterialPageRoute(
               builder: (_) => DetalleRecetaPage(receta: r),
