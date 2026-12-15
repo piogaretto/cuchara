@@ -1961,5 +1961,1206 @@
       "Cortar la zanahoria y el morrón en bastones.",
       "Servir el hummus con los bastones. Se guarda 4 días en la heladera."
     ]
+  },
+  {
+    "id": "pan-proteico-gluten",
+    "titulo": "Pan proteico casero",
+    "descripcion": "Pan de molde con gluten de trigo y harina integral: el doble de proteína que un pan común. Una feta con una naranja es una merienda que llena.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 100,
+    "rinde": 12,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 150
+      },
+      {
+        "alimento": "harina-integral",
+        "cantidad": 250
+      },
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 150,
+        "ajustable": true,
+        "minimo": 50,
+        "maximo": 300
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 30
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20
+      },
+      {
+        "alimento": "naranja",
+        "cantidad": 1200,
+        "ajustable": true,
+        "minimo": 300,
+        "maximo": 1400,
+        "opcional": true
+      }
+    ],
+    "pasos": [
+      "Mezclar las harinas, el gluten, el lino, 10 g de levadura seca y sal.",
+      "Sumar 380 ml de agua tibia y el aceite y amasar 10 minutos: la masa queda elástica.",
+      "Dejar levar tapada 1 hora. Desgasificar, poner en un molde aceitado y levar 30 minutos más.",
+      "Hornear 35 minutos a 200 °C. Enfriar sobre una rejilla antes de cortar en 12 fetas.",
+      "Servir cada feta con una naranja (o tomate y orégano). Se congela en fetas."
+    ]
+  },
+  {
+    "id": "tostadas-pan-proteico-huevo",
+    "titulo": "Tostadas de pan proteico con huevo y tomate",
+    "descripcion": "Dos tostadas de pan proteico casero con huevo revuelto y tomate. Unos 30 g de proteína para arrancar el día.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 25
+      },
+      {
+        "alimento": "harina-integral",
+        "cantidad": 42
+      },
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 25,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 60
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 5
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 100
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 6
+      }
+    ],
+    "pasos": [
+      "Usar dos fetas del pan proteico casero (la receta está en meriendas) y tostarlas.",
+      "Revolver el huevo en una sartén con unas gotas de aceite, a fuego bajo.",
+      "Servir sobre las tostadas con el tomate en rodajas, sal y orégano."
+    ]
+  },
+  {
+    "id": "seitan-provenzal",
+    "titulo": "Seitán a la provenzal con verduras",
+    "descripcion": "Bifes de seitán con ajo y perejil, zapallitos y tomate a la plancha. Mucha proteína y pocas calorías: ideal para bajar de peso.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 45,
+    "rinde": 2,
+    "etiquetas": [
+      "vegana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 90
+      },
+      {
+        "alimento": "zapallito",
+        "cantidad": 300
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 100
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 300,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 900
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 12,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 24
+      }
+    ],
+    "pasos": [
+      "Mezclar el gluten con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
+      "Cortar el seitán en bifes y la papa en rodajas finas. Hervir la papa 8 minutos.",
+      "Dorar el seitán y la papa en la plancha con la mitad del aceite.",
+      "Saltear los zapallitos, el tomate y la cebolla en el resto del aceite, 5 minutos.",
+      "Servir con mucho ajo y perejil picados por arriba."
+    ]
+  },
+  {
+    "id": "seitan-curry-zapallo",
+    "titulo": "Seitán al curry con zapallo y arroz",
+    "descripcion": "Cubos de seitán en una salsa de curry con zapallo y cebolla, sobre arroz.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 160
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 300
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 250
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 280,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 560
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 45
+      }
+    ],
+    "pasos": [
+      "Mezclar el gluten con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
+      "Hervir el arroz 15 minutos.",
+      "Rehogar la cebolla en el aceite, sumar 2 cucharadas de curry, el zapallo y la zanahoria en cubos y 300 ml de agua. Cocinar 15 minutos.",
+      "Sumar el seitán en cubos y cocinar 5 minutos más. Servir con el arroz."
+    ]
+  },
+  {
+    "id": "brochetas-seitan",
+    "titulo": "Brochetas de seitán y verduras",
+    "descripcion": "Brochetas al horno o a la parrilla de seitán, morrón, cebolla y zapallito, con arroz.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 50,
+    "rinde": 2,
+    "etiquetas": [
+      "vegana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 80
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 60
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      },
+      {
+        "alimento": "zapallito",
+        "cantidad": 200
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 140,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 320
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 12,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 24
+      }
+    ],
+    "pasos": [
+      "Mezclar el gluten con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
+      "Cortar el seitán y las verduras en cubos grandes y armar 6 brochetas.",
+      "Pintarlas con el aceite, pimentón, ajo y salsa de soja.",
+      "Hornear 15 minutos a 220 °C (o a la parrilla), dándolas vuelta a la mitad.",
+      "Servir con el arroz hervido."
+    ]
+  },
+  {
+    "id": "seitan-portuguesa",
+    "titulo": "Seitán a la portuguesa",
+    "descripcion": "Seitán en salsa de tomate, morrón y cebolla, con puré de papa. Como el pollo a la portuguesa, sin pollo.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 50,
+    "rinde": 2,
+    "etiquetas": [
+      "vegana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 90
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 250
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 60
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 300,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 900
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 12,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 24
+      }
+    ],
+    "pasos": [
+      "Mezclar el gluten con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
+      "Rehogar la cebolla y el morrón en tiras en el aceite. Sumar el tomate picado y cocinar 10 minutos.",
+      "Agregar el seitán en bifes a la salsa y cocinar tapado 8 minutos.",
+      "Hacer un puré con la papa hervida y servir."
+    ]
+  },
+  {
+    "id": "fajitas-seitan",
+    "titulo": "Fajitas de seitán con tortillas caseras",
+    "descripcion": "Tortillas de harina hechas en casa con tiras de seitán, morrón, cebolla y repollo.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 160
+      },
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 240,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 400
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 30,
+        "ajustable": true,
+        "minimo": 15,
+        "maximo": 50
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 60
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 250
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 300
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 120
+      }
+    ],
+    "pasos": [
+      "Mezclar el gluten con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
+      "Mezclar la harina con 20 ml de aceite, sal y unos 130 ml de agua tibia. Amasar, dividir en 8 bollos y estirarlos finos.",
+      "Cocinar las tortillas en una sartén seca, 1 minuto por lado.",
+      "Saltear el seitán en tiras, el morrón y la cebolla en el resto del aceite con comino y pimentón.",
+      "Rellenar las tortillas con el salteado, el repollo en tiras y el tomate."
+    ]
+  },
+  {
+    "id": "guiso-liviano-seitan",
+    "titulo": "Guiso liviano de seitán y verduras",
+    "descripcion": "Mucho volumen, mucha proteína y pocas calorías: seitán con zapallo, zapallito, zanahoria y repollo en caldo.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "vegana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 180
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 150
+      },
+      {
+        "alimento": "zapallito",
+        "cantidad": 150
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 250
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 300
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 300
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 400
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 16,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 30
+      }
+    ],
+    "pasos": [
+      "Mezclar el gluten con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
+      "Rehogar la cebolla en el aceite y sumar todas las verduras en cubos, el arroz y 1,2 litros de caldo.",
+      "Cocinar 20 minutos y agregar el seitán en cubos los últimos 5.",
+      "Condimentar con pimentón, laurel y perejil. Rinde 4 platos grandes."
+    ]
+  },
+  {
+    "id": "chivito-seitan",
+    "titulo": "Chivito al plato de seitán",
+    "descripcion": "El chivito de siempre con bife de seitán: huevo, lechuga, tomate, morrón y papas al horno.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 50,
+    "rinde": 2,
+    "etiquetas": [
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 90
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "lechuga",
+        "cantidad": 100
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 150
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 80
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 300,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 900
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 14,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 26
+      }
+    ],
+    "pasos": [
+      "Mezclar el gluten con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
+      "Cortar la papa en bastones y hornearla con la mitad del aceite 25 minutos a 220 °C.",
+      "Cortar el seitán en 2 bifes grandes y dorarlos en la plancha.",
+      "Hacer los huevos a la plancha con el resto del aceite.",
+      "Armar el plato: bife, huevo arriba, lechuga, tomate y morrón asado, y las papas."
+    ]
+  },
+  {
+    "id": "pizza-proteica",
+    "titulo": "Pizza proteica de masa con gluten",
+    "descripcion": "Masa de pizza con harina y gluten, salsa de tomate y queso magro. Una pizza, cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 300,
+        "ajustable": true,
+        "minimo": 150,
+        "maximo": 450
+      },
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 100
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 40
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 400
+      },
+      {
+        "alimento": "queso-magro",
+        "cantidad": 100
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 100
+      }
+    ],
+    "pasos": [
+      "Mezclar la harina, el gluten, 7 g de levadura, sal, 260 ml de agua tibia y la mitad del aceite. Amasar 8 minutos y levar 40 minutos.",
+      "Estirar en una pizzera aceitada y hornear 8 minutos a 220 °C.",
+      "Cubrir con el tomate rallado y condimentado con orégano, la cebolla en pluma y el queso.",
+      "Hornear 10 minutos más."
+    ]
+  },
+  {
+    "id": "fideos-seitan-brocoli",
+    "titulo": "Fideos con seitán, brócoli y ajo",
+    "descripcion": "Fideos salteados con tiras de seitán, brócoli y mucho ajo.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 40,
+    "rinde": 2,
+    "etiquetas": [
+      "vegana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "fideos-secos",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 300
+      },
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 80
+      },
+      {
+        "alimento": "brocoli",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 12,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 24
+      }
+    ],
+    "pasos": [
+      "Mezclar el gluten con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
+      "Hervir los fideos y, los últimos 4 minutos, sumar el brócoli en ramitos.",
+      "Dorar el seitán en tiras con el aceite y 3 dientes de ajo picados.",
+      "Mezclar todo con un poco del agua de cocción, sal y pimienta."
+    ]
+  },
+  {
+    "id": "ensalada-seitan-papa",
+    "titulo": "Ensalada tibia de seitán, papa y chauchas",
+    "descripcion": "Seitán dorado con papa, chauchas, tomate y cebolla morada. Se lleva bien en un táper.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 40,
+    "rinde": 2,
+    "etiquetas": [
+      "vegana",
+      "alto en proteína",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 80
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 350,
+        "ajustable": true,
+        "minimo": 150,
+        "maximo": 1100
+      },
+      {
+        "alimento": "chauchas",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 80
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 14,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 26
+      }
+    ],
+    "pasos": [
+      "Mezclar el gluten con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
+      "Hervir la papa en cubos 12 minutos y las chauchas 6.",
+      "Dorar el seitán en cubos en una sartén con un poco del aceite.",
+      "Mezclar todo con el tomate y la cebolla en pluma, el resto del aceite, vinagre, sal y perejil."
+    ]
+  },
+  {
+    "id": "noquis-tuco-lentejas",
+    "titulo": "Ñoquis caseros con tuco de lentejas",
+    "descripcion": "Ñoquis de papa hechos en casa con un tuco espeso de lentejas. Para el 29 o cualquier día.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 70,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "papa",
+        "cantidad": 700
+      },
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 280,
+        "ajustable": true,
+        "minimo": 150,
+        "maximo": 500
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 160
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 160
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 40
+      }
+    ],
+    "pasos": [
+      "Hervir las papas con cáscara, pelarlas y pisarlas en caliente.",
+      "Mezclar con el huevo, sal y la harina de a poco hasta tener una masa que no se pegue. Hacer cilindros y cortar los ñoquis.",
+      "Para el tuco, hervir las lentejas 20 minutos. Rehogar la cebolla y la zanahoria, sumar el tomate y las lentejas y cocinar 15 minutos.",
+      "Hervir los ñoquis hasta que suban y servir con el tuco."
+    ]
+  },
+  {
+    "id": "porotos-arroz-criollo",
+    "titulo": "Porotos negros con arroz",
+    "descripcion": "Porotos negros guisados con morrón y cebolla, con arroz blanco. Proteína completa y mucha fibra.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "porotos-negros",
+        "cantidad": 240
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 280,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 560
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 250
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 100
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 45
+      }
+    ],
+    "pasos": [
+      "Dejar los porotos en remojo la noche anterior y hervirlos 50 minutos.",
+      "Rehogar la cebolla, el morrón y la zanahoria picados en el aceite con comino y ajo.",
+      "Sumar los porotos con un poco de su caldo y cocinar 10 minutos, pisando algunos para espesar.",
+      "Servir con el arroz hervido."
+    ]
+  },
+  {
+    "id": "fideos-lentejas-bolognesa",
+    "titulo": "Fideos con boloñesa de lentejas",
+    "descripcion": "Las lentejas hacen de carne picada en un tuco espeso, con fideos.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 40,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "fideos-secos",
+        "cantidad": 180,
+        "ajustable": true,
+        "minimo": 90,
+        "maximo": 360
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 90
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 120
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 120
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 100
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 12,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 24
+      }
+    ],
+    "pasos": [
+      "Hervir las lentejas 20 minutos.",
+      "Rehogar la cebolla y la zanahoria picadas, sumar el tomate y las lentejas y cocinar 10 minutos con orégano y laurel.",
+      "Hervir los fideos y servir con la salsa."
+    ]
+  },
+  {
+    "id": "avena-manzana-lino",
+    "titulo": "Avena con manzana, canela y lino",
+    "descripcion": "Avena cocida con leche, manzana en cubos y lino molido, que suma omega-3 por poca plata.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "económica",
+      "vegetariana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 75,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 130
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 150
+      },
+      {
+        "alimento": "manzana",
+        "cantidad": 60
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 8
+      }
+    ],
+    "pasos": [
+      "Cocinar la avena con la leche y la manzana en cubos 5 minutos, con canela.",
+      "Servir con el lino molido arriba."
+    ]
+  },
+  {
+    "id": "budin-banana-avena",
+    "titulo": "Budín de banana y avena",
+    "descripcion": "Budín húmedo sin azúcar: lo endulzan las bananas maduras. Diez porciones.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 55,
+    "rinde": 10,
+    "etiquetas": [
+      "económica",
+      "vegetariana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "banana",
+        "cantidad": 350
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 150,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 300
+      },
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 100
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 30
+      }
+    ],
+    "pasos": [
+      "Pisar las bananas y batirlas con los huevos y el aceite.",
+      "Sumar la avena, la harina, 1 cucharadita de polvo de hornear y canela.",
+      "Volcar en un molde de budín aceitado y hornear 40 minutos a 180 °C.",
+      "Dejar enfriar y cortar en 10 porciones."
+    ]
+  },
+  {
+    "id": "garbanzos-tostados",
+    "titulo": "Garbanzos crocantes al horno",
+    "descripcion": "Garbanzos tostados con pimentón: un snack crocante, salado y con proteína.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "garbanzos",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 260
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 8
+      }
+    ],
+    "pasos": [
+      "Usar garbanzos hervidos y bien secos.",
+      "Mezclarlos con el aceite, pimentón, comino y sal.",
+      "Hornear 30 minutos a 200 °C, moviendo la placa cada 10, hasta que estén crocantes."
+    ]
+  },
+  {
+    "id": "torta-zapallitos",
+    "titulo": "Torta de zapallitos",
+    "descripcion": "Zapallitos, cebolla y huevo con un poco de harina, al horno. Se come tibia o fría.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "zapallito",
+        "cantidad": 600
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 250
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165
+      },
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 180,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 520
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 30,
+        "ajustable": true,
+        "minimo": 15,
+        "maximo": 70
+      }
+    ],
+    "pasos": [
+      "Rallar los zapallitos y la cebolla.",
+      "Mezclar con los huevos, la harina, 1 cucharadita de polvo de hornear, sal y nuez moscada.",
+      "Volcar en una fuente aceitada y hornear 40 minutos a 200 °C, hasta que dore."
+    ]
+  },
+  {
+    "id": "pollo-verduras-lentejas",
+    "titulo": "Pollo al horno con verduras asadas y lentejas",
+    "descripcion": "Pechuga al horno con boniato, morrón y brócoli asados sobre lentejas. Proteína magra, hierro, vitamina A y C.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 45,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "sin gluten",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pechuga-pollo",
+        "cantidad": 140
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 40,
+        "ajustable": true,
+        "minimo": 20,
+        "maximo": 90
+      },
+      {
+        "alimento": "boniato",
+        "cantidad": 150
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 80
+      },
+      {
+        "alimento": "brocoli",
+        "cantidad": 120
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 10,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 18
+      }
+    ],
+    "pasos": [
+      "Hervir las lentejas 20 minutos.",
+      "Cortar el boniato, el morrón y el brócoli y hornearlos con la mitad del aceite 25 minutos a 210 °C.",
+      "Sumar la pechuga condimentada a la placa los últimos 18 minutos.",
+      "Servir sobre las lentejas con el resto del aceite y limón."
+    ]
+  },
+  {
+    "id": "tofu-quinoa-brocoli",
+    "titulo": "Tofu salteado con quinoa, brócoli y champiñones",
+    "descripcion": "Tofu dorado con brócoli, champiñones y espinaca sobre quinoa, con semillas de chía.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 25,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "vegana",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "tofu-firme",
+        "cantidad": 150
+      },
+      {
+        "alimento": "quinoa",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 100
+      },
+      {
+        "alimento": "brocoli",
+        "cantidad": 150
+      },
+      {
+        "alimento": "champinones",
+        "cantidad": 80
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 50
+      },
+      {
+        "alimento": "semillas-chia",
+        "cantidad": 8
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 15
+      }
+    ],
+    "pasos": [
+      "Hervir la quinoa lavada 12 minutos.",
+      "Cortar el tofu en cubos, secarlo y dorarlo en el aceite.",
+      "Sumar el brócoli, los champiñones y la espinaca y saltear 5 minutos con salsa de soja.",
+      "Servir sobre la quinoa con la chía."
+    ]
+  },
+  {
+    "id": "omelette-espinaca-cabra",
+    "titulo": "Omelette de espinaca, champiñones y queso de cabra",
+    "descripcion": "Dos huevos con espinaca, champiñones y queso de cabra, con pan integral. Colina, B12, vitamina K y calcio.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "vegetariana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 80
+      },
+      {
+        "alimento": "champinones",
+        "cantidad": 60
+      },
+      {
+        "alimento": "queso-cabra",
+        "cantidad": 25
+      },
+      {
+        "alimento": "pan-integral",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 20,
+        "maximo": 100
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 4
+      }
+    ],
+    "pasos": [
+      "Saltear los champiñones y la espinaca en el aceite 3 minutos.",
+      "Batir los huevos, volcarlos sobre las verduras y cocinar a fuego bajo.",
+      "Sumar el queso desmenuzado, doblar el omelette y servir con el pan tostado."
+    ]
+  },
+  {
+    "id": "ensalada-lentejas-cabra",
+    "titulo": "Ensalada de lentejas, huevo, nueces y queso de cabra",
+    "descripcion": "Lentejas con rúcula, espinaca, huevo, tomate, nueces, queso de cabra y palta. Hierro, folato, magnesio y grasas buenas.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 25,
+    "etiquetas": [
+      "nutritiva",
+      "vegetariana",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 80,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 140
+      },
+      {
+        "alimento": "rucula",
+        "cantidad": 40
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 40
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 120
+      },
+      {
+        "alimento": "nueces",
+        "cantidad": 15
+      },
+      {
+        "alimento": "queso-cabra",
+        "cantidad": 30
+      },
+      {
+        "alimento": "palta",
+        "cantidad": 50
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 60
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 15
+      }
+    ],
+    "pasos": [
+      "Hervir las lentejas 20 minutos y enfriarlas. Hervir el huevo 8 minutos.",
+      "Mezclar con la rúcula, la espinaca, el tomate, el morrón, la palta y las nueces partidas.",
+      "Sumar el huevo en cuartos y el queso desmenuzado, y condimentar con el aceite, limón y sal."
+    ]
+  },
+  {
+    "id": "bowl-verde-yogur",
+    "titulo": "Bowl verde de yogur, espinaca y banana",
+    "descripcion": "Yogur griego licuado con espinaca y banana, con avena, frutillas, chía y almendras arriba.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "vegetariana",
+      "sin cocción"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "yogur-griego",
+        "cantidad": 200
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 50
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 100
+      },
+      {
+        "alimento": "frutillas",
+        "cantidad": 100
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 30,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 70
+      },
+      {
+        "alimento": "semillas-chia",
+        "cantidad": 10
+      },
+      {
+        "alimento": "almendras",
+        "cantidad": 12
+      }
+    ],
+    "pasos": [
+      "Licuar el yogur con la espinaca y la banana hasta que quede verde y cremoso.",
+      "Servir en un bowl con la avena, las frutillas, la chía y las almendras picadas."
+    ]
   }
 ]

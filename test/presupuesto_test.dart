@@ -106,6 +106,8 @@ void main() {
       'tarta-acelga', 'arroz-salteado-huevo', 'panqueques-avena-banana', 'galletas-avena-banana',
       'hamburguesas-lentejas', 'arroz-lentejas-cebolla', 'sopa-verduras-soja', 'guiso-arvejas-soja',
       'arroz-con-leche-banana', 'avena-cacao-banana', 'pan-casero-mandarina',
+      'pan-proteico-gluten', 'seitan-curry-zapallo', 'fajitas-seitan', 'noquis-tuco-lentejas', 'porotos-arroz-criollo',
+      'fideos-lentejas-bolognesa', 'avena-manzana-lino', 'budin-banana-avena', 'garbanzos-tostados', 'torta-zapallitos',
     ];
     for (final base in [1800.0, 2200.0]) {
       final perfil = Perfil(gastoBase: base, presupuestoMensual: 4000);
