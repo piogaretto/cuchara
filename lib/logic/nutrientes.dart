@@ -1,5 +1,6 @@
 import '../models/perfil.dart';
 import 'calculo_calorico.dart';
+import 'macros.dart';
 
 enum Seccion {
   general('General'),
@@ -63,6 +64,12 @@ int _tramo(int edad) => edad <= 18 ? 0 : edad <= 30 ? 1 : edad <= 50 ? 2 : edad 
 double _dri(Sexo s, int edad, List<double> mujer, List<double> hombre) =>
     (s == Sexo.mujer ? mujer : hombre)[_tramo(edad)];
 
+double _max(double a, double b) => a > b ? a : b;
+
+/// Los aminoácidos esenciales acompañan a la proteína: sus RDA están
+/// pensadas para 0,8 g/kg, así que suben en la misma proporción.
+double _escalaAa(Perfil p) => _max(1, p.proteinaGPorKg / 0.8);
+
 Meta _alcanzar(double v, [double? ul]) => Meta(TipoMeta.alcanzar, valor: v, maximo: ul);
 
 /// Fuente: Ingestas Dietéticas de Referencia (DRI) de las Academias Nacionales
@@ -71,13 +78,13 @@ Meta _alcanzar(double v, [double? ul]) => Meta(TipoMeta.alcanzar, valor: v, maxi
 final List<Nutriente> nutrientes = [
   // General
   Nutriente('energia', 'Energía', 'kcal', Seccion.general, (p, s, e, w) => _alcanzar(metaDiaria(p))),
-  Nutriente('proteina', 'Proteína', 'g', Seccion.general, (p, s, e, w) => _alcanzar((e <= 18 ? 0.85 : 0.8) * w)),
-  Nutriente('carbohidratos', 'Carbohidratos', 'g', Seccion.general, (p, s, e, w) => _alcanzar(metaDiaria(p) * 0.50 / 4)),
+  Nutriente('proteina', 'Proteína', 'g', Seccion.general, (p, s, e, w) => _alcanzar(macrosDe(p).proteina)),
+  Nutriente('carbohidratos', 'Carbohidratos', 'g', Seccion.general, (p, s, e, w) => _alcanzar(macrosDe(p).carbohidratos)),
   Nutriente('fibra', 'Fibra', 'g', Seccion.general,
-      (p, s, e, w) => _alcanzar(_dri(s, e, [26, 25, 25, 21, 21], [38, 38, 38, 30, 30]))),
+      (p, s, e, w) => _alcanzar(_max(_dri(s, e, [26, 25, 25, 21, 21], [38, 38, 38, 30, 30]), metaDiaria(p) * 14 / 1000))),
   Nutriente('azucares', 'Azúcares', 'g', Seccion.general, (p, s, e, w) => Meta.sinReferencia),
   // Grasas
-  Nutriente('grasa', 'Grasas totales', 'g', Seccion.grasas, (p, s, e, w) => _alcanzar(metaDiaria(p) * 0.30 / 9)),
+  Nutriente('grasa', 'Grasas totales', 'g', Seccion.grasas, (p, s, e, w) => _alcanzar(macrosDe(p).grasa)),
   Nutriente('saturadas', 'Saturadas', 'g', Seccion.grasas,
       (p, s, e, w) => Meta(TipoMeta.limitar, valor: metaDiaria(p) * 0.10 / 9)),
   Nutriente('monoinsaturadas', 'Monoinsaturadas', 'g', Seccion.grasas, (p, s, e, w) => Meta.sinReferencia),
@@ -130,15 +137,15 @@ final List<Nutriente> nutrientes = [
   Nutriente('zinc', 'Zinc', 'mg', Seccion.minerales,
       (p, s, e, w) => _alcanzar(_dri(s, e, [9, 8, 8, 8, 8], [11, 11, 11, 11, 11]), e <= 18 ? 34 : 40)),
   // Aminoácidos esenciales: datos en g, RDA en mg/kg.
-  Nutriente('histidina', 'Histidina', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(14 * w / 1000)),
-  Nutriente('isoleucina', 'Isoleucina', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(19 * w / 1000)),
-  Nutriente('leucina', 'Leucina', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(42 * w / 1000)),
-  Nutriente('lisina', 'Lisina', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(38 * w / 1000)),
-  Nutriente('metCis', 'Metionina + cisteína', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(19 * w / 1000),
+  Nutriente('histidina', 'Histidina', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(14 * w * _escalaAa(p) / 1000)),
+  Nutriente('isoleucina', 'Isoleucina', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(19 * w * _escalaAa(p) / 1000)),
+  Nutriente('leucina', 'Leucina', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(42 * w * _escalaAa(p) / 1000)),
+  Nutriente('lisina', 'Lisina', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(38 * w * _escalaAa(p) / 1000)),
+  Nutriente('metCis', 'Metionina + cisteína', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(19 * w * _escalaAa(p) / 1000),
       suma: const ['metionina', 'cisteina']),
-  Nutriente('fenTir', 'Fenilalanina + tirosina', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(33 * w / 1000),
+  Nutriente('fenTir', 'Fenilalanina + tirosina', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(33 * w * _escalaAa(p) / 1000),
       suma: const ['fenilalanina', 'tirosina']),
-  Nutriente('treonina', 'Treonina', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(20 * w / 1000)),
-  Nutriente('triptofano', 'Triptófano', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(5 * w / 1000)),
-  Nutriente('valina', 'Valina', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(24 * w / 1000)),
+  Nutriente('treonina', 'Treonina', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(20 * w * _escalaAa(p) / 1000)),
+  Nutriente('triptofano', 'Triptófano', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(5 * w * _escalaAa(p) / 1000)),
+  Nutriente('valina', 'Valina', 'g', Seccion.aminoacidos, (p, s, e, w) => _alcanzar(24 * w * _escalaAa(p) / 1000)),
 ];

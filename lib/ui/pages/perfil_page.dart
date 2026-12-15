@@ -33,6 +33,10 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
   final _altura = TextEditingController();
   final _presupuesto = TextEditingController();
   Objetivo _objetivo = Objetivo.mantener;
+  Actividad _actividad = Actividad.sedentaria;
+
+  /// Proteína por kilo elegida a mano; null: la sugerida para la actividad.
+  double? _proteinaPorKg;
   Sexo? _sexo;
   bool _cargado = false;
   Timer? _guardarPresupuesto;
@@ -56,6 +60,8 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
     _base.text = p.gastoBase.round().toString();
     _extra.text = p.gastoExtra == 0 ? '' : p.gastoExtra.round().toString();
     _objetivo = p.objetivo;
+    _actividad = p.actividad;
+    _proteinaPorKg = p.proteinaPorKg;
     _sexo = p.sexo;
     _edad.text = p.edad?.toString() ?? '';
     _peso.text = p.pesoKg == null ? '' : cantidadLegible(p.pesoKg!);
@@ -111,6 +117,8 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
       pesoKg: cuerpo.pesoKg,
       alturaCm: cuerpo.alturaCm,
       presupuestoMensual: _numero(_presupuesto),
+      actividad: _actividad,
+      proteinaPorKg: _proteinaPorKg,
     );
   }
 
@@ -267,6 +275,34 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                   ],
                   selected: {_objetivo},
                   onSelectionChanged: (s) => setState(() => _objetivo = s.first),
+                ),
+                const SizedBox(height: 28),
+                Text('Actividad', style: tema.textTheme.titleMedium),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final a in Actividad.values)
+                      ChoiceChip(
+                        label: Text(a.etiqueta),
+                        selected: _actividad == a,
+                        onSelected: (_) => setState(() => _actividad = a),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  _actividad.descripcion,
+                  style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
+                ),
+                const SizedBox(height: 16),
+                _Proteina(
+                  porKg: _proteinaPorKg ?? _actividad.proteinaSugerida(_objetivo),
+                  sugerida: _actividad.proteinaSugerida(_objetivo),
+                  aMano: _proteinaPorKg != null,
+                  pesoKg: _numero(_peso),
+                  onCambio: (v) => setState(() => _proteinaPorKg = v),
                 ),
                 const SizedBox(height: 28),
                 Text('Tu presupuesto', style: tema.textTheme.titleMedium),
@@ -506,6 +542,68 @@ class _Estimacion extends StatelessWidget {
           TextButton(onPressed: () => onUsar(diario), child: const Text('Usar')),
         ],
       ),
+    );
+  }
+}
+
+/// La proteína por kilo: sugerida según la actividad o elegida a mano.
+class _Proteina extends StatelessWidget {
+  const _Proteina({
+    required this.porKg,
+    required this.sugerida,
+    required this.aMano,
+    required this.pesoKg,
+    required this.onCambio,
+  });
+
+  final double porKg;
+  final double sugerida;
+  final bool aMano;
+  final double? pesoKg;
+
+  /// null vuelve a la sugerida.
+  final ValueChanged<double?> onCambio;
+
+  String _g(double v) => v.toStringAsFixed(1).replaceAll('.', ',');
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final esquema = tema.colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          children: [
+            Expanded(child: Text('Proteína', style: tema.textTheme.bodyLarge)),
+            Text(
+              [
+                '${_g(porKg)} g por kg',
+                if (pesoKg != null && pesoKg! > 0) '${(porKg * pesoKg!).round()} g por día',
+              ].join(' · '),
+              style: tema.textTheme.titleSmall?.copyWith(fontFeatures: cifras, color: esquema.primary),
+            ),
+          ],
+        ),
+        Slider(
+          value: porKg.clamp(0.8, 2.4),
+          min: 0.8,
+          max: 2.4,
+          divisions: 16,
+          label: '${_g(porKg)} g/kg',
+          onChanged: (v) => onCambio((v * 10).round() / 10),
+        ),
+        Text(
+          aMano
+              ? 'Elegida por vos. Para tu actividad sugerimos ${_g(sugerida)} g por kg.'
+              : 'Sugerida para tu actividad. Los carbohidratos y las grasas se reparten lo que queda.',
+          style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
+        ),
+        if (aMano)
+          TextButton(onPressed: () => onCambio(null), child: const Text('Usar la sugerida')),
+      ],
     );
   }
 }

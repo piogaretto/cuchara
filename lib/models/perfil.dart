@@ -10,6 +10,32 @@ enum Objetivo {
   final double factor;
 }
 
+/// Cuánto y cómo entrena la persona. No cambia las calorías (eso es el
+/// gasto extra) sino cómo se reparten: la proteína por kilo y, con ella,
+/// los carbohidratos y las grasas.
+enum Actividad {
+  sedentaria('Poca', 'Poco movimiento, sin entrenar.'),
+  moderada('Moderada', 'Caminás o hacés algo de ejercicio 2 o 3 veces por semana.'),
+  fuerza('Fuerza', 'Pesas, calistenia o crossfit, 3 veces por semana o más.'),
+  resistencia('Resistencia', 'Correr, bici o natación, varias horas por semana.');
+
+  const Actividad(this.etiqueta, this.descripcion);
+  final String etiqueta;
+  final String descripcion;
+
+  /// Gramos de proteína por kilo de peso que se sugieren por defecto.
+  /// Poca: RDA (0,8). Moderada: 1,2, el piso para activos (ACSM/AND/DC 2016).
+  /// Resistencia: 1,4 (ISSN 2017: 1,4–2,0). Fuerza: 1,8, cerca de 1,6 g/kg,
+  /// donde deja de sumar músculo (Morton 2018), y 2,0 si se está bajando de
+  /// peso, para cuidar el músculo en déficit (Helms 2014).
+  double proteinaSugerida(Objetivo objetivo) => switch (this) {
+        Actividad.sedentaria => 0.8,
+        Actividad.moderada => 1.2,
+        Actividad.resistencia => 1.4,
+        Actividad.fuerza => objetivo == Objetivo.bajar ? 2.0 : 1.8,
+      };
+}
+
 /// Sexo biológico: las tablas de requerimientos (DRI) cambian según él.
 enum Sexo {
   mujer('Mujer'),
@@ -29,6 +55,8 @@ class Perfil {
     this.pesoKg,
     this.alturaCm,
     this.presupuestoMensual,
+    this.actividad = Actividad.sedentaria,
+    this.proteinaPorKg,
   });
 
   /// Lo que la persona gasta en un día normal (metabolismo + vida diaria), en kcal.
@@ -48,6 +76,14 @@ class Perfil {
   /// solo para ella. null: sin límite, las recetas quedan como son.
   final double? presupuestoMensual;
 
+  final Actividad actividad;
+
+  /// Proteína por kilo elegida a mano. null: la sugerida para la actividad.
+  final double? proteinaPorKg;
+
+  /// La proteína por kilo que se usa para las metas.
+  double get proteinaGPorKg => proteinaPorKg ?? actividad.proteinaSugerida(objetivo);
+
   /// El mismo perfil con otro presupuesto (null: sin límite).
   Perfil conPresupuesto(double? mensual) => Perfil(
         gastoBase: gastoBase,
@@ -58,6 +94,8 @@ class Perfil {
         pesoKg: pesoKg,
         alturaCm: alturaCm,
         presupuestoMensual: mensual,
+        actividad: actividad,
+        proteinaPorKg: proteinaPorKg,
       );
 
   /// Alcanza para calcular requerimientos de nutrientes.
@@ -79,6 +117,8 @@ class Perfil {
         pesoKg: (json['pesoKg'] as num?)?.toDouble(),
         alturaCm: (json['alturaCm'] as num?)?.toDouble(),
         presupuestoMensual: (json['presupuestoMensual'] as num?)?.toDouble(),
+        actividad: Actividad.values.asNameMap()[json['actividad']] ?? Actividad.sedentaria,
+        proteinaPorKg: (json['proteinaPorKg'] as num?)?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -90,5 +130,7 @@ class Perfil {
         if (pesoKg != null) 'pesoKg': pesoKg,
         if (alturaCm != null) 'alturaCm': alturaCm,
         if (presupuestoMensual != null) 'presupuestoMensual': presupuestoMensual,
+        'actividad': actividad.name,
+        if (proteinaPorKg != null) 'proteinaPorKg': proteinaPorKg,
       };
 }
