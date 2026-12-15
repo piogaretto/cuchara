@@ -29,6 +29,7 @@ class Receta {
     required this.pasos,
     this.etiquetas = const [],
     this.tiempoMinutos,
+    this.rinde = 1,
     this.autorId = 'autor',
     this.origen = OrigenReceta.oficial,
     this.estado = EstadoReceta.publicada,
@@ -45,6 +46,10 @@ class Receta {
   final List<String> etiquetas;
   final int? tiempoMinutos;
 
+  /// Cuántas porciones salen de la receta tal como se escribe. En el JSON las
+  /// cantidades son de la receta entera; acá ya están divididas por porción.
+  final int rinde;
+
   final String autorId;
   final OrigenReceta origen;
   final EstadoReceta estado;
@@ -60,34 +65,40 @@ class Receta {
         pasos: pasos,
         etiquetas: etiquetas,
         tiempoMinutos: tiempoMinutos,
+        rinde: rinde,
         autorId: autorId,
         origen: origen,
         estado: estado,
       );
 
-  factory Receta.fromJson(Map<String, dynamic> json, Catalogo catalogo) => Receta(
+  factory Receta.fromJson(Map<String, dynamic> json, Catalogo catalogo) {
+    final rinde = json['rinde'] as int? ?? 1;
+    return Receta(
         id: json['id'] as String,
         titulo: json['titulo'] as String,
         descripcion: json['descripcion'] as String? ?? '',
         tipoComida: TipoComida.values.byName(json['tipoComida'] as String),
         ingredientes: (json['ingredientes'] as List)
-            .map((e) => Ingrediente.fromJson(e as Map<String, dynamic>, catalogo))
+            .map((e) => Ingrediente.fromJson(e as Map<String, dynamic>, catalogo, rinde: rinde))
             .toList(),
         pasos: (json['pasos'] as List? ?? []).cast<String>(),
         etiquetas: (json['etiquetas'] as List? ?? []).cast<String>(),
         tiempoMinutos: json['tiempoMinutos'] as int?,
+        rinde: rinde,
         autorId: json['autorId'] as String? ?? 'autor',
         origen: OrigenReceta.values.byName(json['origen'] as String? ?? 'oficial'),
         estado:
             EstadoReceta.values.byName(json['estado'] as String? ?? 'publicada'),
       );
+  }
 
   Map<String, dynamic> toJson() => {
         'id': id,
         'titulo': titulo,
         'descripcion': descripcion,
         'tipoComida': tipoComida.name,
-        'ingredientes': ingredientes.map((i) => i.toJson()).toList(),
+        'rinde': rinde,
+        'ingredientes': ingredientes.map((i) => i.toJson(rinde: rinde)).toList(),
         'pasos': pasos,
         'etiquetas': etiquetas,
         'tiempoMinutos': tiempoMinutos,

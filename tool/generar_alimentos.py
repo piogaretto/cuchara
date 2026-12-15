@@ -101,6 +101,13 @@ ALIMENTOS = [
     ('proteina-whey', 'Proteína de suero (whey) en polvo', 'proteina-en-polvo', 'g', 1, '14058'),
     ('proteina-soja', 'Proteína aislada de soja en polvo', 'proteina-en-polvo', 'g', 1, '16122'),
     ('harina-soja', 'Harina de soja', 'harina-proteica', 'g', 1, '16115'),
+    ('proteina-soja-50', 'Proteína de soja (50 %)', 'harina-proteica', 'g', 1, '16117'),
+    ('leche-polvo-descremada', 'Leche en polvo descremada', 'leche-en-polvo', 'g', 1, '01154'),
+    ('leche-polvo-entera', 'Leche en polvo entera', 'leche-en-polvo', 'g', 1, '01090'),
+    ('maicena', 'Maicena', 'espesante', 'g', 1, '20027'),
+    ('gelatina-sin-sabor', 'Gelatina sin sabor', 'gelificante', 'g', 1, '19177'),
+    ('esencia-vainilla', 'Esencia de vainilla', 'saborizante', 'ml', 0.88, '02050'),
+    ('agua', 'Agua', 'agua', 'ml', 1, '14411'),
     ('cacao-amargo', 'Cacao amargo en polvo', 'cacao', 'g', 1, '19165'),
 ]
 

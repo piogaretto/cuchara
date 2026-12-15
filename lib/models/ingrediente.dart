@@ -51,24 +51,30 @@ class Ingrediente {
         maximo: maximo,
       );
 
-  factory Ingrediente.fromJson(Map<String, dynamic> json, Catalogo catalogo) {
-    final cantidad = (json['cantidad'] as num).toDouble();
+  /// En el JSON las cantidades son de la receta entera, que da [rinde]
+  /// porciones; acá se guardan por porción.
+  factory Ingrediente.fromJson(Map<String, dynamic> json, Catalogo catalogo, {int rinde = 1}) {
+    double? leer(String k) => (json[k] as num?)?.toDouble().let((v) => v / rinde);
     return Ingrediente(
       alimento: catalogo.obtener(json['alimento'] as String),
-      cantidad: cantidad,
+      cantidad: leer('cantidad')!,
       ajustable: json['ajustable'] as bool? ?? false,
       opcional: json['opcional'] as bool? ?? false,
-      minimo: (json['minimo'] as num?)?.toDouble(),
-      maximo: (json['maximo'] as num?)?.toDouble(),
+      minimo: leer('minimo'),
+      maximo: leer('maximo'),
     );
   }
 
-  Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson({int rinde = 1}) => {
         'alimento': alimento.id,
-        'cantidad': cantidad,
+        'cantidad': cantidad * rinde,
         if (ajustable) 'ajustable': true,
         if (opcional) 'opcional': true,
-        if (ajustable) 'minimo': minimo,
-        if (ajustable) 'maximo': maximo,
+        if (ajustable) 'minimo': minimo * rinde,
+        if (ajustable) 'maximo': maximo * rinde,
       };
+}
+
+extension _Let<T> on T {
+  R let<R>(R Function(T) f) => f(this);
 }

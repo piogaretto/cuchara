@@ -48,7 +48,8 @@ class _Fila {
 }
 
 class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
-  int _porciones = 1;
+  /// Arranca en lo que rinde la receta: lo que se cocina de una vez.
+  late int _porciones = widget.receta.rinde;
   late bool _verParaVos = widget.desdeParaVos;
 
   @override
@@ -149,6 +150,16 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                     ('carbohidratos', suma((i) => i.carbohidratos), ' g'),
                     ('grasa', suma((i) => i.grasa), ' g'),
                   ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  _porciones == 1
+                      ? 'Por porción.'
+                      : _porciones == receta.rinde
+                          ? 'La receta entera: $_porciones porciones.'
+                          : 'Para $_porciones porciones.',
+                  textAlign: TextAlign.center,
+                  style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
                 ),
                 const SizedBox(height: 32),
                 Row(

@@ -26,7 +26,7 @@ void main() {
       for (final a in catalogo.todos)
         if (catalogo.alternativas(a.id).isEmpty) a.id,
     };
-    expect(sinReemplazo, {'palta', 'harina-soja', 'cacao-amargo'});
+    expect(sinReemplazo, {'palta', 'cacao-amargo', 'maicena', 'gelatina-sin-sabor', 'esencia-vainilla', 'agua'});
   });
 
   test('reemplazo: conserva cantidad y márgenes, cambia los valores', () {

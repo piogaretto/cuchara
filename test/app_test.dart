@@ -67,6 +67,7 @@ void main() {
 
   testWidgets('desde el detalle se marca un alimento y se elige reemplazo', (tester) async {
     await _iniciar(tester, perfilEjemplo);
+    await tester.scrollUntilVisible(find.text('Yogur con granola y frutillas'), 200);
     await tester.tap(find.text('Yogur con granola y frutillas'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Frutillas'), 200);
@@ -112,10 +113,26 @@ void main() {
 
   testWidgets('desde una receta se suma a Mi día', (tester) async {
     await _iniciar(tester, perfilEjemplo);
+    await tester.scrollUntilVisible(find.text('Yogur con granola y frutillas'), 200);
     await tester.tap(find.text('Yogur con granola y frutillas'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Sumar a Mi día'));
     await tester.pumpAndSettle();
     expect(find.text('Una porción sumada a Mi día'), findsOneWidget);
+  });
+
+  testWidgets('las recetas con rinde muestran la receta entera al abrirlas', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    await tester.tap(find.text('Explorar'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(SearchBar), 'mousse');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mousse de chocolate'));
+    await tester.pumpAndSettle();
+    expect(find.text('4 porciones'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('80 g'), 200);
+    expect(find.text('80 g'), findsOneWidget); // proteína de soja, como en la receta
+    await tester.scrollUntilVisible(find.text('9 g'), 100);
+    expect(find.text('9 g'), findsOneWidget); // cacao en vez de 20 g de chocolatada
   });
 }

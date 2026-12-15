@@ -171,5 +171,192 @@
       "Servir el yogur, sumar las frutillas cortadas y la granola.",
       "Terminar con un hilo de miel."
     ]
+  },
+  {
+    "id": "pudding-chocolate",
+    "titulo": "Pudding de chocolate",
+    "descripcion": "Pudding cremoso de proteína de soja y leche en polvo, con cacao amargo.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 20,
+    "rinde": 4,
+    "etiquetas": [
+      "alto en proteína",
+      "postre",
+      "vegetariano"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 80
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 177,
+        "ajustable": true,
+        "minimo": 110,
+        "maximo": 200
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 7
+      },
+      {
+        "alimento": "maicena",
+        "cantidad": 12
+      },
+      {
+        "alimento": "gelatina-sin-sabor",
+        "cantidad": 3
+      },
+      {
+        "alimento": "esencia-vainilla",
+        "cantidad": 5,
+        "opcional": true
+      },
+      {
+        "alimento": "agua",
+        "cantidad": 321
+      }
+    ],
+    "pasos": [
+      "Licuá todos los ingredientes secos con el agua (completá hasta 600 g).",
+      "Llevá a una olla y revolvé a fuego medio-bajo hasta espesar.",
+      "Hidratá la gelatina en un poco de agua fría y disolvela a baño María o unos segundos en el microondas. Incorporala a la mezcla.",
+      "Repartí en 4 recipientes, dejá enfriar y llevá a la heladera hasta que tome cuerpo."
+    ]
+  },
+  {
+    "id": "mousse-chocolate",
+    "titulo": "Mousse de chocolate",
+    "descripcion": "Mousse aireada sin cocción, con cacao amargo y mucha proteína.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 15,
+    "rinde": 4,
+    "etiquetas": [
+      "alto en proteína",
+      "postre",
+      "sin cocción",
+      "vegetariano"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 80
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 70,
+        "maximo": 150
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 9
+      },
+      {
+        "alimento": "gelatina-sin-sabor",
+        "cantidad": 8
+      },
+      {
+        "alimento": "agua",
+        "cantidad": 383
+      }
+    ],
+    "pasos": [
+      "Licuá la proteína, la leche en polvo, el cacao y el agua (completá hasta 600 g).",
+      "Hidratá la gelatina en un poco de agua fría y disolvela a baño María o unos segundos en el microondas.",
+      "Incorporala a la mezcla y licuá unos segundos más.",
+      "Repartí en 4 recipientes y llevá a la heladera hasta que cuaje."
+    ]
+  },
+  {
+    "id": "pudding-vainilla",
+    "titulo": "Pudding de vainilla",
+    "descripcion": "Pudding suave de vainilla, con proteína de soja y leche en polvo.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 20,
+    "rinde": 4,
+    "etiquetas": [
+      "alto en proteína",
+      "postre",
+      "vegetariano"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 80
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 177,
+        "ajustable": true,
+        "minimo": 110,
+        "maximo": 200
+      },
+      {
+        "alimento": "maicena",
+        "cantidad": 12
+      },
+      {
+        "alimento": "gelatina-sin-sabor",
+        "cantidad": 3
+      },
+      {
+        "alimento": "esencia-vainilla",
+        "cantidad": 5,
+        "opcional": true
+      },
+      {
+        "alimento": "agua",
+        "cantidad": 328
+      }
+    ],
+    "pasos": [
+      "Licuá todos los ingredientes secos con el agua (completá hasta 600 g).",
+      "Cociná a fuego medio-bajo, revolviendo, hasta espesar.",
+      "Hidratá la gelatina en un poco de agua fría y disolvela a baño María o unos segundos en el microondas. Incorporala a la mezcla.",
+      "Repartí en 4 recipientes, enfriá y llevá a la heladera."
+    ]
+  },
+  {
+    "id": "helado-chocolate",
+    "titulo": "Helado de chocolate",
+    "descripcion": "Helado proteico de licuadora, con cacao amargo.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 15,
+    "rinde": 4,
+    "etiquetas": [
+      "alto en proteína",
+      "postre",
+      "vegetariano"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 80
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 100,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 130
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 9
+      },
+      {
+        "alimento": "agua",
+        "cantidad": 411
+      }
+    ],
+    "pasos": [
+      "Licuá todo hasta conseguir una mezcla homogénea (completá con agua hasta 600 g). Si tenés goma xántica, sumá 1 g: queda más cremoso.",
+      "Congelá en recipientes.",
+      "Cuando esté congelado, cortá en trozos y volvé a licuar.",
+      "Serví enseguida o guardá en el freezer."
+    ]
   }
 ]
