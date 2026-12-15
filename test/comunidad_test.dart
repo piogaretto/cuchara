@@ -173,6 +173,26 @@ void main() {
     expect(find.text('Tostadas con palta y tomate'), findsOneWidget);
   });
 
+  testWidgets('una receta privada está en Para vos, no en Explorar, y se puede compartir', (tester) async {
+    final comunidad = await _iniciar(tester,
+        cuenta: const Cuenta(id: 'ana', nombre: 'Ana'), recetas: [tostadas(estado: EstadoReceta.borrador)]);
+    await tester.scrollUntilVisible(find.text('Tostadas con palta y tomate'), 200);
+    expect(find.text('Tostadas con palta y tomate'), findsOneWidget);
+
+    await _irAComunidad(tester);
+    expect(find.text('Tostadas con palta y tomate'), findsNothing);
+
+    await tester.tap(find.text('Para vos').last);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Tostadas con palta y tomate'), 200);
+    await tester.tap(find.text('Tostadas con palta y tomate'));
+    await tester.pumpAndSettle();
+    expect(find.text('Privada: solo la ves vos.'), findsOneWidget);
+    await tester.tap(find.text('Compartir'));
+    await tester.pumpAndSettle();
+    expect(comunidad.recetas['tostadas']!.estado, EstadoReceta.pendiente);
+  });
+
   testWidgets('subir una receta la deja en revisión, no publicada', (tester) async {
     final comunidad = await _iniciar(tester, cuenta: const Cuenta(id: 'yo', nombre: 'Juan'), recetas: []);
     await _irAComunidad(tester);
@@ -189,8 +209,9 @@ void main() {
     await tester.enterText(find.byWidgetPredicate((w) => w is TextField && w.decoration?.suffixText != null && w.decoration?.labelText == null).first, '150');
     await tester.ensureVisible(find.widgetWithText(TextFormField, 'Paso 1'));
     await tester.enterText(find.widgetWithText(TextFormField, 'Paso 1'), 'Mezclar todo.');
-    await tester.ensureVisible(find.text('Enviar para publicar'));
-    await tester.tap(find.text('Enviar para publicar'));
+    // Desde Explorar arranca marcada para compartir.
+    await tester.ensureVisible(find.text('Guardar y compartir'));
+    await tester.tap(find.text('Guardar y compartir'));
     await tester.pumpAndSettle();
 
     final subida = comunidad.recetas.values.single;

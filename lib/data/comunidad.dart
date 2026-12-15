@@ -103,12 +103,15 @@ abstract class RepositorioComunidad {
   Future<void> calificar(String ref, int? estrellas);
 
   /// Crea (si [receta] no tiene id) o actualiza. [enviar] la manda a revisión;
-  /// si no, queda como borrador.
+  /// si no, queda privada.
   Future<Receta> guardarReceta(Receta receta, Catalogo catalogo, {required bool enviar});
   Future<void> borrarReceta(String id);
 
   Future<void> reportar(String recetaId, MotivoReporte motivo, String? detalle);
   Future<void> moderar(String recetaId, {required bool publicar, String? motivo});
+
+  /// La receta propia pasa a privada, o se manda a revisión para compartirla.
+  Future<void> cambiarVisibilidad(String recetaId, {required bool compartir});
 }
 
 /// La app sin servidor configurado.
@@ -166,6 +169,8 @@ class ComunidadDesactivada implements RepositorioComunidad {
   Future<void> reportar(String recetaId, MotivoReporte motivo, String? detalle) async => _no();
   @override
   Future<void> moderar(String recetaId, {required bool publicar, String? motivo}) async => _no();
+  @override
+  Future<void> cambiarVisibilidad(String recetaId, {required bool compartir}) async => _no();
 }
 
 // ─── Conversión entre filas de la base y Receta ──────────────────────────────
@@ -475,6 +480,12 @@ class ComunidadSupabase implements RepositorioComunidad {
           rethrow;
         }
       });
+
+  @override
+  Future<void> cambiarVisibilidad(String recetaId, {required bool compartir}) => _traducir(() => _db
+      .from('recetas')
+      .update({'estado': compartir ? EstadoReceta.pendiente.name : EstadoReceta.borrador.name})
+      .eq('id', recetaId));
 
   @override
   Future<void> moderar(String recetaId, {required bool publicar, String? motivo}) => _traducir(() async {

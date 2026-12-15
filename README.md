@@ -142,6 +142,10 @@ reglas en `supabase/migrations/`). Las pantallas hablan con
   de las más valoradas y orden por valoración, novedad o calorías.
 - **Detalle**: estrellas de 1 a 5 para cualquier receta, guardar (las guardadas se suman a Para vos y se
   adaptan igual que las oficiales), reportar; el autor edita o borra.
+- **Recetas privadas o compartidas**: al crear una receta se elige "Solo yo"
+  (aparece en Para vos y Mi día, adaptada, y nadie más la ve, ni moderación)
+  o "Todos" (pasa por revisión y después sale en Explorar). Se puede cambiar
+  desde el detalle con "Compartir" o "Hacer privada".
 - **Subir una receta**: ingredientes del catálogo con cantidad por porción,
   marcando qué se ajusta (entre ½ y 1½ de lo escrito) y qué es opcional.
   Queda en revisión hasta que moderación la publica.

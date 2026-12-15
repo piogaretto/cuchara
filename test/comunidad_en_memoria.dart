@@ -165,4 +165,25 @@ class ComunidadEnMemoria implements RepositorioComunidad {
       motivoRechazo: motivo,
     );
   }
+
+  @override
+  Future<void> cambiarVisibilidad(String recetaId, {required bool compartir}) async {
+    final r = recetas[recetaId]!;
+    if (r.autorId != cuenta?.id) throw const ErrorComunidad('No.');
+    recetas[recetaId] = Receta(
+      id: r.id,
+      titulo: r.titulo,
+      descripcion: r.descripcion,
+      tipoComida: r.tipoComida,
+      ingredientes: r.ingredientes,
+      pasos: r.pasos,
+      etiquetas: r.etiquetas,
+      tiempoMinutos: r.tiempoMinutos,
+      rinde: r.rinde,
+      autorId: r.autorId,
+      autorNombre: r.autorNombre,
+      origen: r.origen,
+      estado: compartir ? EstadoReceta.pendiente : EstadoReceta.borrador,
+    );
+  }
 }
