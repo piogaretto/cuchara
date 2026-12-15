@@ -98,9 +98,19 @@ aminoácidos esenciales.
 
 - **Lo que necesitás** sale de las Ingestas Dietéticas de Referencia (DRI) de
   las Academias Nacionales de EE. UU., según sexo, edad y peso del perfil
-  (`lib/logic/nutrientes.dart`). Proteína: 0,8 g/kg (el mínimo, RDA).
-  Carbohidratos y grasas: 50 % y 30 % de tu meta de calorías. Sodio y grasas
-  saturadas se muestran como límite. Si pasás una ingesta máxima tolerable
+  (`lib/logic/nutrientes.dart`). Sodio y grasas saturadas se muestran como
+  límite.
+- **La actividad del perfil** (poca, moderada, fuerza o resistencia) define
+  la proteína por kilo: 0,8 (RDA), 1,2 (piso para activos, ACSM/AND/DC 2016),
+  1,8 para fuerza (2,0 si estás bajando de peso; Morton 2018, Helms 2014) y
+  1,4 para resistencia (ISSN 2017). Se puede elegir a mano entre 0,8 y 2,4.
+  Con esa proteína se reparte la meta de calorías (`lib/logic/macros.dart`):
+  grasas al 30 % sin entrenar y al 25 % entrenando, y el resto va a
+  carbohidratos, nunca menos de 130 g (si hace falta, las grasas bajan hasta
+  el 20 %). Así las tres metas suman tus calorías. Los aminoácidos esenciales
+  suben en la misma proporción que la proteína, y la fibra es la DRI o 14 g
+  cada 1000 kcal, lo que sea mayor. Las vitaminas y los minerales no cambian
+  con la actividad: las DRI no lo hacen. Si pasás una ingesta máxima tolerable
   (UL), la barra se pone roja.
 - **La composición de los alimentos** viene de USDA SR28, de dominio público.
   `assets/alimentos.json` se genera con `tool/generar_alimentos.py`, que dice

@@ -156,6 +156,17 @@ void main() {
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/4_perfil_$n.png'));
     });
+    testWidgets('perfil actividad $n', (t) async {
+      await _app(t, const Perfil(
+          gastoBase: 2200, gastoExtra: 400, sexo: Sexo.hombre, edad: 25, pesoKg: 65, alturaCm: 175,
+          actividad: Actividad.fuerza), b);
+      await t.tap(find.text('Perfil'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Actividad'));
+      await t.drag(find.byType(CustomScrollView).first, const Offset(0, 250));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/4b_perfil_actividad_$n.png'));
+    });
     testWidgets('con preferencias $n', (t) async {
       await _app(t, _perfil, b, _prefs);
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/5_para_vos_preferencias_$n.png'));
