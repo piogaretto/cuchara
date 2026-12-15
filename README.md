@@ -78,11 +78,16 @@ Tocando un ingrediente en una receta, o desde **Perfil → Alimentos que no
 comés**, se marca un alimento como "no me gusta" o "me cae mal" y se elige
 qué hacer con él:
 
-- **Cambiarlo por otro**: solo se ofrecen alimentos del **mismo grupo y la
-  misma unidad**, del más parecido al menos parecido. La leche de un batido
+- **Que la app lo reemplace** (lo de siempre, no hay que elegir nada): en
+  cada receta se usa el alimento del **mismo grupo y la misma unidad** que
+  menos cambia la proteína y las calorías de ese ingrediente, en la cantidad
+  equivalente; entre parecidos gana el más barato, y si cargaste
+  presupuesto el precio pesa más (`reemplazoAutomatico`).
+- **Elegir el reemplazo a mano** (opcional): solo se ofrecen alimentos del
+  mismo grupo, del más parecido al menos parecido. La leche de un batido
   puede pasar a bebida de almendras, nunca a carne. Se mantiene la cantidad
   y después el ajuste calórico corrige el resto.
-- **No usarlo**: si en la receta es `opcional`, se saca. Si la receta lo
+- **Sacarlo, sin reemplazo**: si en la receta es `opcional`, se saca. Si la receta lo
   necesita, deja de aparecer en Para vos (en Explorar sigue, con un aviso).
 
 La lógica está en `lib/logic/personalizador.dart` y corre antes del ajuste

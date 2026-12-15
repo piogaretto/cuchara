@@ -76,10 +76,13 @@ class RecetaPersonalizada {
 
 /// Aplica las [preferencias] a una receta:
 ///
-/// - Con reemplazo elegido, se usa ese alimento si es del mismo grupo y la
-///   persona no lo evita también; si no, se trata como "evitar".
-/// - Al evitar un ingrediente opcional, se saca.
-/// - Al evitar uno que la receta necesita, la receta queda bloqueada.
+/// - Con reemplazo elegido a mano, se usa ese alimento si es del mismo grupo
+///   y la persona no lo evita también.
+/// - Si no, salvo que la persona pidió no reemplazarlo, la app elige el
+///   reemplazo del mismo grupo que mejor encaja en esta receta
+///   ([reemplazoAutomatico]).
+/// - Sin reemplazo posible, un ingrediente opcional se saca y uno que la
+///   receta necesita la deja bloqueada.
 ///
 /// Con [presupuesto] (pesos por porción), si la receta sale más cara se
 /// cambian ingredientes por otros del mismo grupo más baratos (pollo por soja
@@ -101,9 +104,13 @@ RecetaPersonalizada personalizar(
       ingredientes.add(ing);
       continue;
     }
-    final reemplazo = reemplazoValido(ing.alimento, pref, preferencias, catalogo);
-    if (reemplazo != null) {
-      final nuevo = ing.conAlimento(reemplazo);
+    final manual = reemplazoValido(ing.alimento, pref, preferencias, catalogo);
+    final nuevo = manual != null
+        ? ing.conAlimento(manual)
+        : pref.sinReemplazo
+            ? null
+            : reemplazoAutomatico(ing, preferencias, catalogo, conPresupuesto: presupuesto != null);
+    if (nuevo != null) {
       ingredientes.add(nuevo);
       cambios.add(CambioPorPreferencia(original: ing, nuevo: nuevo, motivo: pref.motivo));
     } else if (ing.opcional) {
@@ -172,6 +179,32 @@ void _abaratar(
     tocados.add(nuevo.alimento.id);
     ingredientes[k] = nuevo;
   }
+}
+
+/// El alimento del mismo grupo que mejor cumple el papel de [ing] en la
+/// receta, en la cantidad equivalente ([Ingrediente.equivalenteCon]): el que
+/// menos cambia la proteína y las calorías de ese ingrediente, y entre
+/// parecidos, el más barato (con presupuesto, el precio pesa más). Nunca
+/// uno que la persona también evita. null si no hay ninguno.
+Ingrediente? reemplazoAutomatico(
+  Ingrediente ing,
+  Preferencias preferencias,
+  Catalogo catalogo, {
+  bool conPresupuesto = false,
+}) {
+  double prote(Ingrediente i) => i.cantidad * i.proteinaPor100 / 100;
+  (Ingrediente, double)? mejor;
+  for (final alt in catalogo.alternativas(ing.alimento.id)) {
+    if (preferencias.containsKey(alt.id)) continue;
+    final nuevo = ing.equivalenteCon(alt);
+    final dKcal = (nuevo.kcal - ing.kcal).abs() / (ing.kcal < 20 ? 20 : ing.kcal);
+    final dProte = (prote(nuevo) - prote(ing)).abs() / (prote(ing) < 5 ? 5 : prote(ing));
+    final base = ing.costo <= 0 ? 1.0 : ing.costo;
+    final dCosto = (nuevo.costo - ing.costo) / base;
+    final puntaje = dKcal + dProte + (conPresupuesto ? 1.0 : 0.3) * dCosto;
+    if (mejor == null || puntaje < mejor.$2) mejor = (nuevo, puntaje);
+  }
+  return mejor?.$1;
 }
 
 /// El reemplazo elegido para [alimento], si todavía tiene sentido usarlo.

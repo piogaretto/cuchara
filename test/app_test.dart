@@ -109,7 +109,7 @@ void main() {
 
   testWidgets('evitar un ingrediente necesario esconde la receta', (tester) async {
     await _iniciar(tester, perfilEjemplo, {
-      'huevos': const PreferenciaAlimento(motivo: Motivo.noMeGusta),
+      'huevos': const PreferenciaAlimento(motivo: Motivo.noMeGusta, sinReemplazo: true),
     });
     expect(find.text('Tortilla de espinaca y queso'), findsNothing);
     await tester.scrollUntilVisible(find.textContaining('no aparece'), 200);
@@ -129,6 +129,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('¿Qué hacemos?'), findsOneWidget);
     // Solo frutas: nada de cambiar frutillas por carne.
+    // Por defecto la app elige el reemplazo; elegirlo a mano es opcional.
+    expect(find.text('Que la app lo reemplace'), findsOneWidget);
+    await tester.tap(find.text('Elegir el reemplazo yo'));
+    await tester.pumpAndSettle();
     expect(find.textContaining('Cambiar por pechuga'), findsNothing);
     await tester.ensureVisible(find.text('Cambiar por arándanos'));
     await tester.pumpAndSettle();

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../logic/calculo_calorico.dart';
 import '../../logic/presupuesto.dart';
 import '../../models/perfil.dart';
+import '../../models/preferencias.dart';
 import '../../models/receta.dart';
 import '../../state/providers.dart';
 import '../../logic/texto.dart';
@@ -442,7 +443,7 @@ class _AlimentosEvitados extends ConsumerWidget {
           ListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(catalogo.obtener(e.key).nombre),
-            subtitle: Text(_que(catalogo.buscar(e.value.reemplazoId ?? '')?.nombre, e.value.motivo.etiqueta)),
+            subtitle: Text(_que(e.value, catalogo.buscar(e.value.reemplazoId ?? '')?.nombre)),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => mostrarHojaAlimento(context, catalogo.obtener(e.key)),
           ),
@@ -456,8 +457,11 @@ class _AlimentosEvitados extends ConsumerWidget {
     );
   }
 
-  String _que(String? reemplazo, String motivo) =>
-      reemplazo == null ? '$motivo · sin reemplazo' : '$motivo · cambiado por ${minuscula(reemplazo)}';
+  String _que(PreferenciaAlimento p, String? reemplazo) => '${p.motivo.etiqueta} · ${switch (p) {
+        _ when reemplazo != null => 'cambiado por ${minuscula(reemplazo)}',
+        PreferenciaAlimento(sinReemplazo: true) => 'sin reemplazo',
+        _ => 'lo reemplaza la app',
+      }}';
 }
 
 /// Los precios que la persona cambió porque donde compra son otros.
