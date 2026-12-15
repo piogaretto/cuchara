@@ -1,0 +1,139 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../tema/tema.dart';
+
+/// Una receta en una lista: nombre, una línea de contexto y las kcal
+/// alineadas a la derecha en columna.
+class FilaReceta extends StatelessWidget {
+  const FilaReceta({
+    super.key,
+    required this.titulo,
+    required this.detalle,
+    required this.kcal,
+    required this.onTap,
+    this.detalleDestacado = false,
+  });
+
+  final String titulo;
+  final String detalle;
+  final double kcal;
+  final VoidCallback onTap;
+
+  /// Pinta el detalle con el color de acento (p. ej. cuando la receta cambió).
+  final bool detalleDestacado;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final esquema = tema.colorScheme;
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(titulo, style: tema.textTheme.titleMedium),
+                  const SizedBox(height: 2),
+                  Text(
+                    detalle,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: tema.textTheme.bodyMedium?.copyWith(
+                      color: detalleDestacado ? esquema.primary : esquema.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 16),
+            Kcal(kcal),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "485 kcal" con cifras tabulares, el número con más peso que la unidad.
+class Kcal extends StatelessWidget {
+  const Kcal(this.valor, {super.key});
+
+  final double valor;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    return Text.rich(
+      TextSpan(children: [
+        TextSpan(
+          text: '${valor.round()}',
+          style: tema.textTheme.titleMedium?.copyWith(fontFeatures: cifras),
+        ),
+        TextSpan(
+          text: ' kcal',
+          style: tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.onSurfaceVariant),
+        ),
+      ]),
+    );
+  }
+}
+
+/// Encabezado de un grupo dentro de una lista.
+class EncabezadoSeccion extends StatelessWidget {
+  const EncabezadoSeccion(this.titulo, {super.key, this.extra});
+
+  final String titulo;
+  final String? extra;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 28, 20, 4),
+      child: Row(
+        children: [
+          Text(titulo, style: tema.textTheme.titleSmall?.copyWith(color: tema.colorScheme.primary)),
+          const Spacer(),
+          if (extra != null)
+            Text(
+              extra!,
+              style: tema.textTheme.bodySmall?.copyWith(
+                color: tema.colorScheme.onSurfaceVariant,
+                fontFeatures: cifras,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Estado de error con una forma de reintentar.
+class ErrorConReintento extends StatelessWidget {
+  const ErrorConReintento({super.key, required this.mensaje, required this.onReintentar});
+
+  final String mensaje;
+  final VoidCallback onReintentar;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(mensaje, textAlign: TextAlign.center),
+            const SizedBox(height: 16),
+            OutlinedButton(onPressed: onReintentar, child: const Text('Reintentar')),
+          ],
+        ),
+      ),
+    );
+  }
+}

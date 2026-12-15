@@ -7,7 +7,7 @@ const Map<TipoComida, double> repartoPorComida = {
   TipoComida.almuerzo: 0.35,
   TipoComida.merienda: 0.10,
   TipoComida.cena: 0.30,
-  TipoComida.snack: 0.10,
+  TipoComida.snack: 0.10, // alternativa a la merienda, no se suma
 };
 
 /// Meta diaria: (gasto base + gasto extra) × factor del objetivo.

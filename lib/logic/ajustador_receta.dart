@@ -1,5 +1,6 @@
 import '../models/ingrediente.dart';
 import '../models/receta.dart';
+import 'texto.dart';
 
 /// Un ingrediente con la cantidad que propone el ajustador.
 class IngredienteAjustado {
@@ -40,6 +41,30 @@ class RecetaAjustada {
   double get desvio => meta == 0 ? 0 : (kcal - meta).abs() / meta;
   bool get alcanzoMeta => desvio <= tolerancia;
   bool get fueAjustada => ingredientes.any((i) => i.cambio);
+
+  /// Qué se tocó, en palabras: "menos granola y sin miel".
+  String get resumenCambios {
+    final partes = <String>[];
+    for (final i in ingredientes.where((i) => i.cambio)) {
+      final nombre = _nombreCorto(i.ingrediente.nombre);
+      if (i.cantidad == 0) {
+        partes.add('sin $nombre');
+      } else if (i.cantidad < i.cantidadOriginal) {
+        partes.add('menos $nombre');
+      } else {
+        partes.add('más $nombre');
+      }
+    }
+    return enumerar(partes);
+  }
+}
+
+/// "Arroz integral (crudo)" → "arroz integral".
+String _nombreCorto(String nombre) {
+  final sinParentesis = nombre.replaceAll(RegExp(r'\s*\(.*?\)'), '').trim();
+  return sinParentesis.isEmpty
+      ? nombre
+      : sinParentesis[0].toLowerCase() + sinParentesis.substring(1);
 }
 
 /// Adapta las cantidades de los ingredientes ajustables para acercar la

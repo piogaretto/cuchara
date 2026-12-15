@@ -30,7 +30,8 @@ class PerfilNotifier extends AsyncNotifier<Perfil?> {
 final perfilProvider =
     AsyncNotifierProvider<PerfilNotifier, Perfil?>(PerfilNotifier.new);
 
-/// Recetas adaptadas al perfil, ordenadas de la que mejor encaja a la que menos.
+/// Recetas adaptadas al perfil, en el orden de las comidas del día y, dentro
+/// de cada comida, de la que mejor encaja a la que menos.
 /// Vacío si todavía no hay perfil cargado.
 final recetasParaVosProvider = FutureProvider<List<RecetaAjustada>>((ref) async {
   final perfil = await ref.watch(perfilProvider.future);
@@ -38,6 +39,10 @@ final recetasParaVosProvider = FutureProvider<List<RecetaAjustada>>((ref) async 
   final recetas = await ref.watch(recetasProvider.future);
   final ajustadas = [
     for (final r in recetas) ajustarReceta(r, metaPorComida(perfil, r.tipoComida)),
-  ]..sort((a, b) => a.desvio.compareTo(b.desvio));
+  ]..sort((a, b) {
+      final porComida =
+          a.receta.tipoComida.index.compareTo(b.receta.tipoComida.index);
+      return porComida != 0 ? porComida : a.desvio.compareTo(b.desvio);
+    });
   return ajustadas;
 });

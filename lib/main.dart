@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'ui/pages/explorar_page.dart';
 import 'ui/pages/para_vos_page.dart';
 import 'ui/pages/perfil_page.dart';
+import 'ui/tema/tema.dart';
 
 void main() {
   runApp(const ProviderScope(child: RecetasApp()));
@@ -17,10 +18,9 @@ class RecetasApp extends StatelessWidget {
     return MaterialApp(
       title: 'Recetas',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorSchemeSeed: const Color(0xFF3E8E5E),
-        useMaterial3: true,
-      ),
+      theme: construirTema(Brightness.light),
+      darkTheme: construirTema(Brightness.dark),
+      themeMode: ThemeMode.system,
       home: const Inicio(),
     );
   }
@@ -38,6 +38,12 @@ class _InicioState extends State<Inicio> {
 
   void _irA(int indice) => setState(() => _indice = indice);
 
+  static const _destinos = [
+    (Icons.restaurant_outlined, Icons.restaurant, 'Para vos'),
+    (Icons.search_outlined, Icons.search, 'Explorar'),
+    (Icons.person_outline, Icons.person, 'Perfil'),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final paginas = [
@@ -45,15 +51,47 @@ class _InicioState extends State<Inicio> {
       const ExplorarPage(),
       PerfilPage(alGuardar: () => _irA(0)),
     ];
+    final contenido = IndexedStack(index: _indice, children: paginas);
+
+    // Teléfono: barra inferior. Tablet o pantalla ancha: riel lateral.
+    final ancho = MediaQuery.sizeOf(context).width >= 600;
+    if (ancho) {
+      return Scaffold(
+        body: Row(
+          children: [
+            SafeArea(
+              child: NavigationRail(
+                selectedIndex: _indice,
+                onDestinationSelected: _irA,
+                labelType: NavigationRailLabelType.all,
+                destinations: [
+                  for (final d in _destinos)
+                    NavigationRailDestination(
+                      icon: Icon(d.$1),
+                      selectedIcon: Icon(d.$2),
+                      label: Text(d.$3),
+                    ),
+                ],
+              ),
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(child: contenido),
+          ],
+        ),
+      );
+    }
     return Scaffold(
-      body: SafeArea(child: IndexedStack(index: _indice, children: paginas)),
+      body: contenido,
       bottomNavigationBar: NavigationBar(
         selectedIndex: _indice,
         onDestinationSelected: _irA,
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.favorite_outline), selectedIcon: Icon(Icons.favorite), label: 'Para vos'),
-          NavigationDestination(icon: Icon(Icons.explore_outlined), selectedIcon: Icon(Icons.explore), label: 'Explorar'),
-          NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Perfil'),
+        destinations: [
+          for (final d in _destinos)
+            NavigationDestination(
+              icon: Icon(d.$1),
+              selectedIcon: Icon(d.$2),
+              label: d.$3,
+            ),
         ],
       ),
     );

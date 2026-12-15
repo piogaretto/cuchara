@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:recetas/data/repositorio_recetas.dart';
 import 'package:recetas/logic/ajustador_receta.dart';
 import 'package:recetas/logic/calculo_calorico.dart';
+import 'package:recetas/logic/texto.dart';
 import 'package:recetas/models/ingrediente.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/receta.dart';
@@ -68,6 +69,18 @@ void main() {
       expect(tope.ingredientes[1].cantidad, 100);
       expect(tope.ingredientes[2].cantidad, 15);
     });
+  });
+
+  test('resumen de cambios en palabras', () {
+    expect(ajustarReceta(_receta(), 200).resumenCambios, 'menos arroz y menos aceite');
+    expect(ajustarReceta(_receta(), 650).resumenCambios, 'más arroz y más aceite');
+  });
+
+  test('textos', () {
+    expect(normalizar('Limón y Ñandú'), 'limon y nandu');
+    expect(enumerar(['a', 'b', 'c']), 'a, b y c');
+    expect(cantidadLegible(2.5), '2,5');
+    expect(cantidadLegible(40.0), '40');
   });
 
   test('las recetas de ejemplo se leen bien y se pueden ajustar', () {

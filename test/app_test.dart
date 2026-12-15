@@ -40,7 +40,7 @@ Future<void> _iniciar(WidgetTester tester, Perfil? perfil) async {
 void main() {
   testWidgets('sin perfil, Para vos invita a completarlo', (tester) async {
     await _iniciar(tester, null);
-    expect(find.text('Completar perfil'), findsOneWidget);
+    expect(find.text('Cargar mis datos'), findsOneWidget);
   });
 
   testWidgets('con perfil, Para vos muestra recetas ajustadas', (tester) async {
@@ -48,7 +48,24 @@ void main() {
       tester,
       const Perfil(gastoBase: 2000, gastoExtra: 500, objetivo: Objetivo.bajar),
     );
-    expect(find.textContaining('Meta: 2000 kcal'), findsOneWidget);
-    expect(find.textContaining('ajustada'), findsWidgets);
+    expect(find.textContaining('Tu día: 2000 kcal'), findsOneWidget);
+    expect(find.text('meta 500 kcal'), findsOneWidget); // desayuno
+    expect(find.textContaining('Más '), findsWidgets);
+  });
+
+  testWidgets('el detalle compara la versión para vos con la original', (tester) async {
+    await _iniciar(
+      tester,
+      const Perfil(gastoBase: 2000, gastoExtra: 500, objetivo: Objetivo.bajar),
+    );
+    await tester.tap(find.text('Bowl de pollo con arroz integral'));
+    await tester.pumpAndSettle();
+    expect(find.text('Para vos'), findsWidgets);
+    expect(find.textContaining('Original: 70 g'), findsOneWidget);
+
+    await tester.tap(find.text('Original'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Original: 70 g'), findsNothing);
+    expect(find.text('70 g'), findsOneWidget);
   });
 }

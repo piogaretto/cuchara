@@ -73,3 +73,23 @@ Cada receta ya tiene `autorId`, `origen` (`oficial` | `usuario`) y `estado`
 Las pantallas leen las recetas a través de `RepositorioRecetas`, así que
 cuando haya backend (Firebase o Supabase) alcanza con sumar otra
 implementación de ese repositorio.
+
+## Diseño
+
+Pensado para usarse en la cocina, con el celular apoyado en la mesada:
+listas que se leen de un vistazo en lugar de grillas de tarjetas, y
+cantidades en columna con cifras tabulares.
+
+- **Color:** el acento es remolacha (`#8C2155`) en lugar del verde
+  "saludable" de siempre. Todo sale de los roles de color de Material 3,
+  así que el tema oscuro funciona solo y sigue la configuración del sistema.
+- **Tipografía:** Figtree, incluida en la app (`assets/fonts`, licencia OFL),
+  aplicada sobre la escala tipográfica de Material.
+- **Movimiento:** hay uno solo. Al pasar de "Original" a "Para vos" o al
+  cambiar las porciones, las cantidades corren hasta su nuevo valor. Si el
+  sistema tiene las animaciones desactivadas, el cambio es instantáneo.
+- **Navegación:** barra inferior en el teléfono y riel lateral en pantallas
+  de 600 dp o más.
+
+Para regenerar las capturas de todas las pantallas, en claro y en oscuro:
+`flutter test capturas_test --update-goldens` (quedan en `capturas_test/png`).
