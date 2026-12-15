@@ -104,6 +104,8 @@ void main() {
       'fideos-bolognesa-soja', 'arroz-jardinera-soja', 'empanadas-soja', 'albondigas-soja-arroz',
       'polenta-tuco-soja', 'milanesas-seitan', 'guiso-seitan-porotos', 'salteado-seitan-repollo',
       'tarta-acelga', 'arroz-salteado-huevo', 'panqueques-avena-banana', 'galletas-avena-banana',
+      'hamburguesas-lentejas', 'arroz-lentejas-cebolla', 'sopa-verduras-soja', 'guiso-arvejas-soja',
+      'arroz-con-leche-banana', 'avena-cacao-banana', 'pan-casero-mandarina',
     ];
     for (final base in [1800.0, 2200.0]) {
       final perfil = Perfil(gastoBase: base, presupuestoMensual: 4000);

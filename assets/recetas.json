@@ -1216,5 +1216,750 @@
       "Formar 12 galletas en una placa con papel manteca.",
       "Hornear 15 minutos a 180 °C. Se guardan una semana en un frasco."
     ]
+  },
+  {
+    "id": "hamburguesas-lentejas",
+    "titulo": "Hamburguesas de lentejas y avena",
+    "descripcion": "Hamburguesas al horno de lentejas, avena y zanahoria, con ensalada de repollo. Ocho hamburguesas, dos por persona (o tres, si tenés más hambre).",
+    "tipoComida": "cena",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 240
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 360
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 400
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 30,
+        "ajustable": true,
+        "minimo": 15,
+        "maximo": 60
+      }
+    ],
+    "pasos": [
+      "Hervir las lentejas 25 minutos y escurrirlas bien.",
+      "Pisarlas con la avena, la zanahoria rallada, la cebolla picada y rehogada, comino, ajo y sal.",
+      "Formar 8 hamburguesas y hornearlas en una placa aceitada 12 minutos por lado a 200 °C.",
+      "Servir con el repollo en tiras finas con limón y un poco del aceite."
+    ]
+  },
+  {
+    "id": "arroz-lentejas-cebolla",
+    "titulo": "Arroz con lentejas, acelga y cebolla dorada",
+    "descripcion": "Lentejas, arroz y acelga en una olla, con mucha cebolla dorada arriba. Entre los dos dan proteína completa.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 240
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 280,
+        "ajustable": true,
+        "minimo": 140,
+        "maximo": 560
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 400
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 400
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 36,
+        "ajustable": true,
+        "minimo": 20,
+        "maximo": 60
+      }
+    ],
+    "pasos": [
+      "Hervir las lentejas 15 minutos en agua con sal.",
+      "Sumar el arroz y la zanahoria en cubitos, cubrir con agua y cocinar 18 minutos más, tapado. Los últimos 3 minutos, agregar la acelga picada.",
+      "Mientras, dorar la cebolla en pluma con el aceite a fuego medio-bajo, 20 minutos, hasta que quede bien marrón.",
+      "Condimentar el arroz con comino y servir con la cebolla arriba. Rinde 4 porciones."
+    ]
+  },
+  {
+    "id": "sopa-verduras-soja",
+    "titulo": "Sopa espesa de verduras, fideos y soja",
+    "descripcion": "Una sopa que es plato único: verduras de estación, fideos cortos y soja texturizada.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 35,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 120
+      },
+      {
+        "alimento": "fideos-secos",
+        "cantidad": 240,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 480
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 300
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 40
+      }
+    ],
+    "pasos": [
+      "Rehogar en el aceite la cebolla y la zanahoria picadas, 5 minutos.",
+      "Sumar el zapallo y el repollo en cubitos y 2 litros de agua o caldo. Hervir 15 minutos.",
+      "Agregar la soja y los fideos y cocinar 10 minutos más.",
+      "Condimentar con pimentón, perejil y sal. Rinde 4 platos y se recalienta bien."
+    ]
+  },
+  {
+    "id": "guiso-arvejas-soja",
+    "titulo": "Guiso de arvejas partidas con soja",
+    "descripcion": "Arvejas partidas que se deshacen en un guiso cremoso, con soja, papa y zanahoria.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arvejas-partidas",
+        "cantidad": 240
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 100
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 400
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 300
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 45
+      }
+    ],
+    "pasos": [
+      "Lavar las arvejas y hervirlas en 1,5 litros de agua 30 minutos.",
+      "Rehogar la cebolla y la zanahoria en el aceite y sumarlas a la olla con la papa en cubos y el arroz.",
+      "Agregar la soja y cocinar 20 minutos más, revolviendo, hasta que espese.",
+      "Condimentar con pimentón, comino y laurel. Rinde 4 porciones."
+    ]
+  },
+  {
+    "id": "arroz-con-leche-banana",
+    "titulo": "Arroz con leche y banana",
+    "descripcion": "Arroz con leche sin azúcar: lo endulza la banana. Se hace la noche antes y se come frío o tibio.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 35,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 100,
+        "ajustable": true,
+        "minimo": 50,
+        "maximo": 200
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 500
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 160
+      },
+      {
+        "alimento": "mani",
+        "cantidad": 16,
+        "opcional": true
+      }
+    ],
+    "pasos": [
+      "Cocinar el arroz en la leche a fuego bajo, con canela y cáscara de limón, 30 minutos, revolviendo seguido.",
+      "Pisar la mitad de la banana y mezclarla con el arroz.",
+      "Servir con la otra mitad en rodajas y el maní picado arriba."
+    ]
+  },
+  {
+    "id": "avena-cacao-banana",
+    "titulo": "Avena con cacao y banana",
+    "descripcion": "Avena cocida con leche y cacao amargo, endulzada con banana pisada.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "económica",
+      "vegetariana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 75,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 130
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 180
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 40
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 4
+      }
+    ],
+    "pasos": [
+      "Calentar la leche con la avena y el cacao a fuego bajo, 5 minutos, revolviendo.",
+      "Pisar la banana y mezclarla con la avena fuera del fuego."
+    ]
+  },
+  {
+    "id": "pan-casero-mandarina",
+    "titulo": "Pan casero integral con mandarina",
+    "descripcion": "Un pan de molde casero, mitad integral, que sale por monedas. Una feta gruesa con una mandarina.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 90,
+    "rinde": 10,
+    "etiquetas": [
+      "económica",
+      "vegana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 250,
+        "ajustable": true,
+        "minimo": 50,
+        "maximo": 400
+      },
+      {
+        "alimento": "harina-integral",
+        "cantidad": 250
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20
+      },
+      {
+        "alimento": "mandarina",
+        "cantidad": 800
+      }
+    ],
+    "pasos": [
+      "Mezclar las harinas con 10 g de levadura seca, sal y 320 ml de agua tibia. Sumar el aceite y amasar 10 minutos.",
+      "Dejar levar tapado 1 hora, hasta que duplique.",
+      "Desgasificar, poner en un molde aceitado y dejar levar 20 minutos más.",
+      "Hornear 35 minutos a 200 °C. Dejar enfriar antes de cortar en 10 fetas.",
+      "Servir cada feta con una mandarina. El pan se congela en fetas."
+    ]
+  },
+  {
+    "id": "salmon-boniato-brocoli",
+    "titulo": "Salmón al horno con boniato y brócoli",
+    "descripcion": "Salmón con omega-3 y vitamina D, boniato con vitamina A y brócoli con vitamina C y K. De lo más completo que hay.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 35,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "sin gluten",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "salmon",
+        "cantidad": 130
+      },
+      {
+        "alimento": "boniato",
+        "cantidad": 220,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 400
+      },
+      {
+        "alimento": "brocoli",
+        "cantidad": 150
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 50
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 8
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 6,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 15
+      }
+    ],
+    "pasos": [
+      "Cortar el boniato en bastones, rociar con la mitad del aceite y hornear 15 minutos a 210 °C.",
+      "Sumar a la placa el salmón con sal, limón y eneldo, y el brócoli en ramitos. Hornear 12 minutos más.",
+      "Servir sobre la espinaca cruda con el lino molido arriba y el resto del aceite."
+    ]
+  },
+  {
+    "id": "bowl-quinoa-lentejas",
+    "titulo": "Bowl de quinoa, lentejas, huevo y palta",
+    "descripcion": "Quinoa y lentejas con huevo, palta, espinaca y semillas: proteína completa, hierro, folato y magnesio en un plato.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 25,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "vegetariana",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "quinoa",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 110
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 40
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "palta",
+        "cantidad": 50
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 60
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 100
+      },
+      {
+        "alimento": "semillas-chia",
+        "cantidad": 8
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 5,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 12
+      }
+    ],
+    "pasos": [
+      "Hervir las lentejas 20 minutos. En otra olla, la quinoa lavada 12 minutos.",
+      "Hervir el huevo 8 minutos y pelarlo.",
+      "Armar el bowl con la espinaca, la quinoa, las lentejas, el tomate, la palta y el huevo en mitades.",
+      "Terminar con la chía, el aceite, limón y sal."
+    ]
+  },
+  {
+    "id": "yogur-griego-frutos-rojos",
+    "titulo": "Yogur griego con frutos rojos, almendras y chía",
+    "descripcion": "Yogur griego con frutillas, arándanos, avena, almendras y chía: proteína, calcio, vitamina E, omega-3 vegetal y antioxidantes.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "vegetariana",
+      "sin cocción"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "yogur-griego",
+        "cantidad": 200
+      },
+      {
+        "alimento": "frutillas",
+        "cantidad": 170
+      },
+      {
+        "alimento": "arandanos",
+        "cantidad": 30
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 30,
+        "ajustable": true,
+        "minimo": 15,
+        "maximo": 70
+      },
+      {
+        "alimento": "almendras",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 5,
+        "maximo": 25
+      },
+      {
+        "alimento": "semillas-chia",
+        "cantidad": 10
+      }
+    ],
+    "pasos": [
+      "Poner el yogur en un bowl.",
+      "Sumar la avena, las frutas cortadas, las almendras picadas y la chía."
+    ]
+  },
+  {
+    "id": "merluza-lentejas-acelga",
+    "titulo": "Merluza con lentejas y acelga",
+    "descripcion": "Pescado blanco sobre lentejas guisadas con acelga y morrón: proteína magra, hierro, folato y potasio.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 35,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "sin gluten",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "merluza",
+        "cantidad": 150
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 100
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 150
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 60
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 60
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 80
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 15
+      }
+    ],
+    "pasos": [
+      "Hervir las lentejas 20 minutos y escurrirlas.",
+      "Rehogar en la mitad del aceite la cebolla y el morrón, sumar el tomate y la acelga picada y cocinar 5 minutos. Agregar las lentejas.",
+      "Cocinar la merluza en una sartén con el resto del aceite, 3 minutos por lado.",
+      "Servir el pescado sobre las lentejas, con limón."
+    ]
+  },
+  {
+    "id": "licuado-cacao-mani",
+    "titulo": "Licuado de cacao, banana y maní",
+    "descripcion": "Leche, banana, mantequilla de maní, cacao y avena licuados. Proteína, magnesio y potasio para después de entrenar.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "vegetariana",
+      "sin cocción",
+      "rápido"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 200
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 70
+      },
+      {
+        "alimento": "mantequilla-mani",
+        "cantidad": 10,
+        "ajustable": true,
+        "minimo": 5,
+        "maximo": 20
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 6
+      },
+      {
+        "alimento": "proteina-whey",
+        "cantidad": 15,
+        "opcional": true
+      }
+    ],
+    "pasos": [
+      "Licuar todo con hielo 30 segundos y tomar enseguida."
+    ]
+  },
+  {
+    "id": "ensalada-garbanzos-atun",
+    "titulo": "Ensalada tibia de garbanzos, atún y huevo",
+    "descripcion": "Garbanzos, atún, huevo, rúcula, morrón y tomate. Rápida, saciante y con mucho de todo.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 15,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "sin gluten",
+      "sin lactosa",
+      "rápido"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "garbanzos",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 120
+      },
+      {
+        "alimento": "atun-al-agua",
+        "cantidad": 80
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "rucula",
+        "cantidad": 40
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 60
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 100
+      },
+      {
+        "alimento": "palta",
+        "cantidad": 40
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 15
+      }
+    ],
+    "pasos": [
+      "Usar garbanzos hervidos (de la noche anterior o 40 minutos en olla) y entibiarlos.",
+      "Hervir el huevo 8 minutos.",
+      "Mezclar la rúcula, el morrón y el tomate en tiras, los garbanzos, el atún desmenuzado y la palta en cubos.",
+      "Sumar el huevo en cuartos y condimentar con el aceite, limón, sal y pimienta."
+    ]
+  },
+  {
+    "id": "tempeh-brocoli-arroz",
+    "titulo": "Tempeh salteado con brócoli y arroz integral",
+    "descripcion": "Tempeh dorado con brócoli, morrón, champiñones y espinaca, sobre arroz integral y con semillas de lino.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 30,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "vegana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "tempeh",
+        "cantidad": 100
+      },
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 120
+      },
+      {
+        "alimento": "brocoli",
+        "cantidad": 150
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 60
+      },
+      {
+        "alimento": "champinones",
+        "cantidad": 60
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 60
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 8
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 15
+      }
+    ],
+    "pasos": [
+      "Hervir el arroz integral 30 minutos.",
+      "Cortar el tempeh en cubos y dorarlo en el aceite, 5 minutos.",
+      "Sumar el brócoli, el morrón, los champiñones y la espinaca y saltear 5 minutos con salsa de soja y jengibre.",
+      "Servir sobre el arroz con el lino molido."
+    ]
+  },
+  {
+    "id": "hummus-bastones",
+    "titulo": "Hummus con bastones de verdura",
+    "descripcion": "Hummus casero de garbanzos y tahini con zanahoria y morrón para mojar.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 10,
+    "rinde": 4,
+    "etiquetas": [
+      "vegana",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "garbanzos",
+        "cantidad": 120
+      },
+      {
+        "alimento": "tahini",
+        "cantidad": 40,
+        "ajustable": true,
+        "minimo": 20,
+        "maximo": 70
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 12
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 400
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 280
+      }
+    ],
+    "pasos": [
+      "Licuar los garbanzos hervidos con el tahini, el aceite, jugo de limón, ajo, comino, sal y agua hasta que quede cremoso.",
+      "Cortar la zanahoria y el morrón en bastones.",
+      "Servir el hummus con los bastones. Se guarda 4 días en la heladera."
+    ]
   }
 ]
