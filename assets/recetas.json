@@ -599,5 +599,622 @@
       "Pasar cada nugget por el rebozado, apretando para que se pegue, y rociar apenas con aceite en spray.",
       "Air fryer a 190 °C de 10 a 14 minutos, dándolos vuelta a la mitad (u horno a 200 °C de 15 a 20 minutos), hasta que el centro llegue a 74 °C."
     ]
+  },
+  {
+    "id": "fideos-bolognesa-soja",
+    "titulo": "Fideos con boloñesa de soja",
+    "descripcion": "Tuco espeso de soja texturizada y verduras. Rinde como uno de carne por una fracción del precio.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 30,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "fideos-secos",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 360
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 80
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 100
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 150
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 14,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 24
+      }
+    ],
+    "pasos": [
+      "Hidratar la soja 10 minutos en agua caliente o caldo y escurrirla apretando bien.",
+      "Rehogar en el aceite la cebolla picada y la zanahoria rallada, 5 minutos.",
+      "Sumar la soja, el tomate picado y medio vaso de agua. Condimentar con orégano, ajo y laurel y cocinar tapado 15 minutos.",
+      "Mientras, hervir los fideos en agua con sal según el paquete.",
+      "Servir los fideos con la boloñesa arriba."
+    ]
+  },
+  {
+    "id": "arroz-jardinera-soja",
+    "titulo": "Arroz a la jardinera con soja",
+    "descripcion": "Como un arroz con pollo, pero con soja texturizada: una olla, cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 35,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 360,
+        "ajustable": true,
+        "minimo": 200,
+        "maximo": 720
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 160
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 250
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "choclo",
+        "cantidad": 120,
+        "opcional": true
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 80,
+        "opcional": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 50
+      }
+    ],
+    "pasos": [
+      "Hidratar la soja 10 minutos en caldo caliente y escurrirla.",
+      "Rehogar en el aceite la cebolla, el morrón y la zanahoria en cubitos, 6 minutos.",
+      "Sumar la soja, el arroz, el choclo, pimentón y una pizca de azafrán o cúrcuma, y revolver 1 minuto.",
+      "Cubrir con el doble de caldo que de arroz y cocinar tapado 18 minutos a fuego bajo.",
+      "Dejar reposar 5 minutos antes de servir. Rinde 4 porciones."
+    ]
+  },
+  {
+    "id": "empanadas-soja",
+    "titulo": "Empanadas de soja al horno",
+    "descripcion": "Masa casera y relleno de soja con cebolla y huevo, como las de carne. Doce empanadas, tres por persona.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 70,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 360,
+        "ajustable": true,
+        "minimo": 240,
+        "maximo": 480
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 60
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 120
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 300
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 80,
+        "opcional": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 100
+      }
+    ],
+    "pasos": [
+      "Para la masa, mezclar la harina con 40 ml de aceite, sal y unos 180 ml de agua tibia. Amasar 5 minutos y dejar descansar tapada 20 minutos.",
+      "Hidratar la soja en caldo caliente 10 minutos y escurrirla. Hervir uno de los huevos 10 minutos.",
+      "Rehogar la cebolla y el morrón picados en el resto del aceite. Sumar la soja, comino, pimentón y sal, y cocinar 5 minutos. Dejar enfriar y agregar el huevo duro picado.",
+      "Estirar la masa fina, cortar 12 discos, rellenar y cerrar con repulgue. Pintar con el otro huevo batido.",
+      "Hornear 20 minutos a 200 °C."
+    ]
+  },
+  {
+    "id": "albondigas-soja-arroz",
+    "titulo": "Albóndigas de soja con arroz",
+    "descripcion": "Albóndigas de soja y huevo en salsa de tomate, con arroz blanco.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 40,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 90
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 50
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 30
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 120
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 150
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 320
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 10,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 20
+      }
+    ],
+    "pasos": [
+      "Hidratar la soja 10 minutos en caldo caliente y escurrirla apretando bien.",
+      "Mezclar la soja con el huevo, la avena, la mitad de la cebolla rallada, ajo, perejil y sal. Formar 10 albóndigas.",
+      "Rehogar el resto de la cebolla en el aceite, sumar el tomate picado y medio vaso de agua y cocinar 5 minutos.",
+      "Agregar las albóndigas a la salsa y cocinar tapado 15 minutos, dándolas vuelta a la mitad.",
+      "Mientras, hervir el arroz 15 minutos y servir todo junto."
+    ]
+  },
+  {
+    "id": "polenta-tuco-soja",
+    "titulo": "Polenta con tuco de soja",
+    "descripcion": "Polenta cremosa con un tuco rendidor de soja texturizada.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 25,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "polenta",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 70,
+        "maximo": 320
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 70
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 100
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 160
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 10,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 20
+      }
+    ],
+    "pasos": [
+      "Hidratar la soja 10 minutos en agua caliente y escurrirla.",
+      "Rehogar en el aceite la cebolla picada y la zanahoria rallada, 5 minutos. Sumar la soja y el tomate picado con orégano y cocinar 12 minutos.",
+      "Hervir 600 ml de agua con sal, echar la polenta en lluvia batiendo y cocinar 5 minutos.",
+      "Servir la polenta con el tuco arriba."
+    ]
+  },
+  {
+    "id": "milanesas-seitan",
+    "titulo": "Milanesas de seitán con ensalada",
+    "descripcion": "Seitán casero en milanesas al horno, con ensalada de repollo y zanahoria.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 70,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 160
+      },
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 40
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 100
+      },
+      {
+        "alimento": "pan-rallado",
+        "cantidad": 70
+      },
+      {
+        "alimento": "polenta",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 240
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 400
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 160
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 30,
+        "ajustable": true,
+        "minimo": 15,
+        "maximo": 80
+      }
+    ],
+    "pasos": [
+      "Mezclar el gluten y la harina con 180 ml de caldo, ajo y un chorrito de salsa de soja. Amasar 2 minutos.",
+      "Formar un cilindro, envolverlo en papel film y hervirlo 40 minutos. Dejarlo enfriar y cortarlo en 8 fetas finas.",
+      "Pasar cada feta por huevo batido y por el pan rallado mezclado con la polenta, que la deja más crocante. Hornear en una placa aceitada 10 minutos por lado a 200 °C.",
+      "Para la ensalada, rallar el repollo y la zanahoria y condimentar con limón, sal y un poco del aceite.",
+      "Servir 2 milanesas por persona con la ensalada."
+    ]
+  },
+  {
+    "id": "guiso-seitan-porotos",
+    "titulo": "Guiso de seitán y porotos",
+    "descripcion": "Seitán en cubos con porotos, papa y arroz. Los porotos dan la lisina que al gluten le falta, así la proteína queda completa.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 120
+      },
+      {
+        "alimento": "porotos-alubia",
+        "cantidad": 140
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 400
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 480
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 160
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 100
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 40
+      }
+    ],
+    "pasos": [
+      "Dejar los porotos en remojo la noche anterior y hervirlos 40 minutos.",
+      "Mezclar el gluten con 180 ml de caldo y amasar. Cortar en cubitos y hervirlos 15 minutos en caldo.",
+      "Rehogar en el aceite la cebolla, la zanahoria y el tomate picados, 8 minutos.",
+      "Sumar la papa en cubos, el arroz, el seitán, los porotos y 1,2 litros de caldo. Cocinar 25 minutos con pimentón y laurel.",
+      "Rinde 4 porciones y al día siguiente está mejor."
+    ]
+  },
+  {
+    "id": "salteado-seitan-repollo",
+    "titulo": "Salteado de seitán, repollo y arroz",
+    "descripcion": "Tiras de seitán salteadas con repollo y zanahoria, al estilo wok, con arroz.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 45,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 80
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 300
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 100
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 140,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 220
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 14,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 22
+      }
+    ],
+    "pasos": [
+      "Mezclar el gluten con 90 ml de caldo, amasar y hervir en caldo 30 minutos. Cortar en tiras.",
+      "Hervir el arroz 15 minutos.",
+      "Saltear en el aceite bien caliente la cebolla en pluma y la zanahoria en bastones, 3 minutos.",
+      "Sumar el repollo en tiras y el seitán, con salsa de soja y jengibre, y saltear 5 minutos más.",
+      "Servir con el arroz."
+    ]
+  },
+  {
+    "id": "tarta-acelga",
+    "titulo": "Tarta de acelga",
+    "descripcion": "Masa casera de harina y aceite, relleno de acelga, cebolla y huevo. Una tarta, cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 300,
+        "ajustable": true,
+        "minimo": 200,
+        "maximo": 520
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 70
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 600
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 250
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165
+      }
+    ],
+    "pasos": [
+      "Para la masa, mezclar la harina con 40 ml de aceite, sal y unos 150 ml de agua tibia. Amasar y dejar descansar 15 minutos.",
+      "Lavar la acelga, hervirla 3 minutos, escurrirla bien y picarla.",
+      "Rehogar la cebolla en el resto del aceite, sumar la acelga y condimentar con sal, pimienta y nuez moscada. Dejar entibiar y mezclar con los huevos batidos.",
+      "Estirar la masa, forrar una tartera, rellenar y cubrir con el resto de la masa. Pinchar la tapa.",
+      "Hornear 35 minutos a 200 °C."
+    ]
+  },
+  {
+    "id": "arroz-salteado-huevo",
+    "titulo": "Arroz salteado con huevo y verduras",
+    "descripcion": "Arroz con huevo revuelto, repollo y zanahoria. Sale mejor con arroz del día anterior.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 25,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 90,
+        "maximo": 400
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 200
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 100
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 14,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 22
+      }
+    ],
+    "pasos": [
+      "Hervir el arroz 15 minutos y dejarlo enfriar (o usar arroz de ayer).",
+      "Saltear en el aceite la cebolla, la zanahoria en bastones y el repollo en tiras, 4 minutos.",
+      "Correr las verduras a un costado, echar los huevos batidos y revolverlos hasta que cuajen.",
+      "Sumar el arroz y saltear todo 3 minutos con salsa de soja."
+    ]
+  },
+  {
+    "id": "panqueques-avena-banana",
+    "titulo": "Panqueques de avena y banana",
+    "descripcion": "Panqueques gruesos de avena, huevo y banana, sin harina ni azúcar. Seis panqueques, tres por persona.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 15,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegetariana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 130,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 240
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 90
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 120
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 6
+      }
+    ],
+    "pasos": [
+      "Licuar o pisar la avena con el huevo, la banana y la leche hasta tener una pasta espesa.",
+      "Calentar una sartén con unas gotas de aceite y echar un sexto de la mezcla.",
+      "Cocinar 2 minutos de cada lado. Repetir con el resto.",
+      "Servir con canela."
+    ]
+  },
+  {
+    "id": "galletas-avena-banana",
+    "titulo": "Galletas de avena y banana",
+    "descripcion": "Galletas blandas de dos ingredientes y un poco de maní. Doce galletas, tres por merienda.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 25,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 220
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 160
+      },
+      {
+        "alimento": "mani",
+        "cantidad": 12,
+        "opcional": true
+      }
+    ],
+    "pasos": [
+      "Pisar las bananas bien maduras con un tenedor.",
+      "Mezclar con la avena, el maní picado y canela.",
+      "Formar 12 galletas en una placa con papel manteca.",
+      "Hornear 15 minutos a 180 °C. Se guardan una semana en un frasco."
+    ]
   }
 ]

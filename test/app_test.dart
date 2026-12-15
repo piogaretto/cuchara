@@ -50,14 +50,19 @@ void main() {
     await tester.scrollUntilVisible(find.text('70 g'), 200);
     expect(find.textContaining('Original: 70 g'), findsNothing);
     expect(find.text('70 g'), findsOneWidget);
+
+    // Cada ingrediente dice cuánto sale lo que se usa y el kilo.
+    expect(find.text('\$\u00A0659 el kilo'), findsOneWidget);
+    await tester.scrollUntilVisible(find.textContaining('Total, por porción'), 200);
+    expect(find.textContaining('Total, por porción'), findsOneWidget);
   });
 
   testWidgets('un reemplazo elegido se ve en Para vos y en el detalle', (tester) async {
     await _iniciar(tester, perfilEjemplo, {
       'leche-descremada': const PreferenciaAlimento(motivo: Motivo.meCaeMal, reemplazoId: 'bebida-almendras'),
     });
-    // La avena con banana y la avena con manzana llevan leche.
-    expect(find.text('Con reemplazo'), findsNWidgets(2));
+    // La avena con banana, la avena con manzana y los panqueques llevan leche.
+    expect(find.text('Con reemplazo'), findsNWidgets(3));
     await tester.tap(find.text('Avena con banana y mantequilla de maní'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('En vez de leche descremada'), 200);
@@ -71,7 +76,7 @@ void main() {
     });
     expect(find.text('Tortilla de espinaca y queso'), findsNothing);
     await tester.scrollUntilVisible(find.textContaining('no aparece'), 200);
-    expect(find.textContaining('lleva huevos'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'llevan? huevos')), findsOneWidget);
   });
 
   testWidgets('desde el detalle se marca un alimento y se elige reemplazo', (tester) async {
