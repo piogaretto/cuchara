@@ -42,6 +42,20 @@ class PerfilNotifier extends AsyncNotifier<Perfil?> {
 final perfilProvider =
     AsyncNotifierProvider<PerfilNotifier, Perfil?>(PerfilNotifier.new);
 
+/// Si ya se cerró la explicación que aparece arriba de Para vos.
+class GuiaParaVosNotifier extends AsyncNotifier<bool> {
+  @override
+  Future<bool> build() => ref.read(repositorioPerfilProvider).cargarGuiaVista();
+
+  Future<void> cerrar() async {
+    state = const AsyncData(true);
+    await ref.read(repositorioPerfilProvider).guardarGuiaVista();
+  }
+}
+
+final guiaParaVosVistaProvider =
+    AsyncNotifierProvider<GuiaParaVosNotifier, bool>(GuiaParaVosNotifier.new);
+
 /// Alimentos que la persona no quiere comer y qué hacer con cada uno.
 class PreferenciasNotifier extends AsyncNotifier<Preferencias> {
   @override

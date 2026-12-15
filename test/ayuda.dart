@@ -33,6 +33,14 @@ class PerfilEnMemoria extends RepositorioPerfil {
   Preferencias preferencias;
   List<EntradaDia> dia;
 
+  bool guiaVista = false;
+
+  @override
+  Future<bool> cargarGuiaVista() async => guiaVista;
+
+  @override
+  Future<void> guardarGuiaVista() async => guiaVista = true;
+
   @override
   Future<List<EntradaDia>> cargarDia() async => dia;
 
