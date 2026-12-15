@@ -1,7 +1,7 @@
 # El plan gratis de Supabase pausa el proyecto si pasa una semana sin uso.
 # Esto hace una consulta liviana cada 3 días para que no se duerma mientras
-# la app tiene pocos usuarios. Necesita los secrets SUPABASE_URL y SUPABASE_KEY
-# (la misma clave publicable que va en la app).
+# la app tiene pocos usuarios. Usa la URL y la clave publicable de
+# lib/data/config_supabase.dart (o los secrets SUPABASE_URL/SUPABASE_KEY, si están).
 name: Mantener Supabase despierto
 
 on:
@@ -13,11 +13,15 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Consultar una receta publicada
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
+          leer() { grep -oP "const $1 = '\K[^']*" lib/data/config_supabase.dart; }
+          SUPABASE_URL="${SUPABASE_URL:-$(leer _urlFija)}"
+          SUPABASE_KEY="${SUPABASE_KEY:-$(leer _claveFija)}"
           if [ -z "$SUPABASE_URL" ]; then echo "Sin SUPABASE_URL configurado, nada que hacer"; exit 0; fi
           curl -fsS "$SUPABASE_URL/rest/v1/recetas?select=id&limit=1" \
             -H "apikey: $SUPABASE_KEY" > /dev/null

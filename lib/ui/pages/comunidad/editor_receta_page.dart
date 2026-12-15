@@ -25,18 +25,19 @@ class _Ing {
 
   double? get valor => double.tryParse(cantidad.text.replaceAll(',', '.'));
 
-  /// Si se puede ajustar, el ajustador la mueve entre la mitad y una vez y
-  /// media lo que puso el autor.
-  Ingrediente? aIngrediente() {
-    final v = valor;
-    if (v == null || v <= 0) return null;
+  /// [valor] es para la receta entera; se guarda por porción. Si se puede
+  /// ajustar, el ajustador la mueve entre la mitad y una vez y media.
+  Ingrediente? aIngrediente(int rinde) {
+    final total = valor;
+    if (total == null || total <= 0) return null;
+    final v = total / rinde;
     return Ingrediente(
       alimento: alimento,
       cantidad: v,
       ajustable: ajustable,
       opcional: opcional,
-      minimo: ajustable ? (v * 0.5).roundToDouble() : null,
-      maximo: ajustable ? (v * 1.5).roundToDouble() : null,
+      minimo: ajustable ? v * 0.5 : null,
+      maximo: ajustable ? v * 1.5 : null,
     );
   }
 }
@@ -58,10 +59,12 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
   late final _descripcion = TextEditingController(text: widget.receta?.descripcion);
   late final _tiempo = TextEditingController(text: widget.receta?.tiempoMinutos?.toString());
   late final _etiquetas = TextEditingController(text: widget.receta?.etiquetas.join(', '));
+  late final _rinde = TextEditingController(text: '${widget.receta?.rinde ?? 1}');
   late TipoComida _tipo = widget.receta?.tipoComida ?? TipoComida.almuerzo;
   late final List<_Ing> _ingredientes = [
     for (final i in widget.receta?.ingredientes ?? const <Ingrediente>[])
-      _Ing(i.alimento, cantidad: i.cantidad, ajustable: i.ajustable, opcional: i.opcional),
+      _Ing(i.alimento,
+          cantidad: i.cantidad * (widget.receta?.rinde ?? 1), ajustable: i.ajustable, opcional: i.opcional),
   ];
   late final List<TextEditingController> _pasos = [
     for (final p in widget.receta?.pasos ?? const ['']) TextEditingController(text: p),
@@ -70,13 +73,16 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
 
   @override
   void dispose() {
-    for (final c in [_titulo, _descripcion, _tiempo, _etiquetas, ..._pasos, for (final i in _ingredientes) i.cantidad]) {
+    for (final c in [_titulo, _descripcion, _tiempo, _etiquetas, _rinde, ..._pasos, for (final i in _ingredientes) i.cantidad]) {
       c.dispose();
     }
     super.dispose();
   }
 
-  double get _kcal => _ingredientes.fold(0, (s, i) => s + (i.aIngrediente()?.kcal ?? 0));
+  int get _porciones => (int.tryParse(_rinde.text) ?? 1).clamp(1, 50);
+
+  /// Por porción, que es como se ve en el resto de la app.
+  double get _kcal => _ingredientes.fold(0, (s, i) => s + (i.aIngrediente(_porciones)?.kcal ?? 0));
 
   Future<void> _agregarIngrediente() async {
     final ya = {for (final i in _ingredientes) i.alimento.id};
@@ -108,7 +114,8 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
       titulo: _titulo.text.trim(),
       descripcion: _descripcion.text.trim(),
       tipoComida: _tipo,
-      ingredientes: [for (final i in _ingredientes) i.aIngrediente()!],
+      ingredientes: [for (final i in _ingredientes) i.aIngrediente(_porciones)!],
+      rinde: _porciones,
       pasos: pasos,
       etiquetas: [
         for (final e in _etiquetas.text.split(','))
@@ -157,7 +164,8 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                     const SizedBox(height: 16),
                   ],
                   Text(
-                    'Escribí las cantidades para UNA porción. La app las adapta a cada persona.',
+                    'Escribí las cantidades de la receta entera y cuántas porciones rinde. '
+                    'La app calcula cada porción y la adapta a cada persona.',
                     style: secundario,
                   ),
                   const SizedBox(height: 20),
@@ -197,7 +205,22 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        width: 120,
+                        width: 96,
+                        child: TextFormField(
+                          controller: _rinde,
+                          keyboardType: TextInputType.number,
+                          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                          decoration: const InputDecoration(labelText: 'Rinde', suffixText: 'porc.'),
+                          onChanged: (_) => setState(() {}),
+                          validator: (v) {
+                            final n = int.tryParse(v ?? '') ?? 0;
+                            return n < 1 || n > 50 ? '1 a 50' : null;
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      SizedBox(
+                        width: 104,
                         child: TextFormField(
                           controller: _tiempo,
                           keyboardType: TextInputType.number,
@@ -210,23 +233,22 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                           },
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: TextFormField(
-                          controller: _etiquetas,
-                          decoration: const InputDecoration(
-                            labelText: 'Etiquetas',
-                            helperText: 'Separadas por coma: sin tacc, vegana',
-                          ),
-                        ),
-                      ),
                     ],
+                  ),
+                  const SizedBox(height: 16),
+                  TextFormField(
+                    controller: _etiquetas,
+                    decoration: const InputDecoration(
+                      labelText: 'Etiquetas',
+                      helperText: 'Separadas por coma: sin tacc, vegana',
+                    ),
                   ),
                   const SizedBox(height: 28),
                   Row(
                     children: [
                       Expanded(child: Text('Ingredientes', style: tema.textTheme.titleLarge)),
                       Kcal(_kcal),
+                      Text(' por porción', style: secundario),
                     ],
                   ),
                   const SizedBox(height: 4),
@@ -324,7 +346,7 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                   onChanged: (_) => setState(() {}),
                   validator: (_) {
                     final v = ing.valor;
-                    return v == null || v <= 0 || v > 3000 ? 'Cantidad' : null;
+                    return v == null || v <= 0 || v > 20000 ? 'Cantidad' : null;
                   },
                 ),
               ),

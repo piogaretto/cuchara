@@ -35,6 +35,13 @@ void main() {
     expect(r.ingredientes.single.maximo, 180);
   });
 
+  test('las cantidades guardadas son de la receta entera', () {
+    final r = recetaDeFila({...fila(alimento), 'rinde': 4}, catalogo)!;
+    expect(r.rinde, 4);
+    expect(r.ingredientes.single.cantidad, 30); // 120 g / 4 porciones
+    expect((filaDeReceta(r, enviar: true)['ingredientes'] as List).single['cantidad'], 120);
+  });
+
   test('si usa un alimento que esta versión no conoce, se ignora', () {
     expect(recetaDeFila(fila('alimento-del-futuro'), catalogo), isNull);
   });

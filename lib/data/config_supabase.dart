@@ -8,11 +8,12 @@
 ///    SUPABASE_URL y SUPABASE_KEY):
 ///      flutter run --dart-define=SUPABASE_URL=... --dart-define=SUPABASE_KEY=...
 ///
-/// Si quedan vacíos, la app anda igual pero sin comunidad.
+/// Si quedan vacíos, la app anda igual pero sin comunidad (los tests no
+/// pasan por acá: usan una comunidad en memoria).
 library;
 
-const _urlFija = '';
-const _claveFija = '';
+const _urlFija = 'https://vwspvckmhjiwhbjggwms.supabase.co';
+const _claveFija = 'sb_publishable_gPoMdm1nEPtkzASN0BJGnQ_0jE7hAhj';
 
 const _urlCompilada = String.fromEnvironment('SUPABASE_URL');
 const _claveCompilada = String.fromEnvironment('SUPABASE_KEY');

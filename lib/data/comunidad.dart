@@ -135,16 +135,21 @@ class ComunidadDesactivada implements RepositorioComunidad {
 
 // ─── Conversión entre filas de la base y Receta ──────────────────────────────
 
-const _columnas = '*, autor:perfiles(nombre)';
+// Hay varias relaciones recetas↔perfiles (autor, guardadas, me gusta): se nombra la del autor.
+const _columnas = '*, autor:perfiles!recetas_autor_id_fkey(nombre)';
 
 /// Convierte una fila de `recetas`. Devuelve null si usa un alimento que esta
 /// versión de la app no conoce (la subieron con una versión más nueva).
+///
+/// Como en assets/recetas.json, las cantidades guardadas son de la receta
+/// entera, que da `rinde` porciones; acá se pasan a una porción.
 Receta? recetaDeFila(Map<String, dynamic> f, Catalogo catalogo) {
+  final rinde = f['rinde'] as int? ?? 1;
   final ingredientes = <Ingrediente>[];
   for (final e in (f['ingredientes'] as List)) {
     final m = e as Map<String, dynamic>;
     if (catalogo.buscar(m['alimento'] as String? ?? '') == null) return null;
-    ingredientes.add(Ingrediente.fromJson(m, catalogo));
+    ingredientes.add(Ingrediente.fromJson(m, catalogo, rinde: rinde));
   }
   return Receta(
     id: f['id'] as String,
@@ -155,6 +160,7 @@ Receta? recetaDeFila(Map<String, dynamic> f, Catalogo catalogo) {
     pasos: (f['pasos'] as List? ?? const []).cast<String>(),
     etiquetas: (f['etiquetas'] as List? ?? const []).cast<String>(),
     tiempoMinutos: f['tiempo_minutos'] as int?,
+    rinde: rinde,
     autorId: f['autor_id'] as String,
     origen: OrigenReceta.usuario,
     estado: EstadoReceta.values.byName(f['estado'] as String),
@@ -170,7 +176,8 @@ Map<String, dynamic> filaDeReceta(Receta r, {required bool enviar}) => {
       'tipo_comida': r.tipoComida.name,
       'tiempo_minutos': r.tiempoMinutos,
       'etiquetas': r.etiquetas,
-      'ingredientes': r.ingredientes.map((i) => i.toJson()).toList(),
+      'rinde': r.rinde,
+      'ingredientes': r.ingredientes.map((i) => i.toJson(rinde: r.rinde)).toList(),
       'pasos': r.pasos,
       'estado': enviar ? EstadoReceta.pendiente.name : EstadoReceta.borrador.name,
     };

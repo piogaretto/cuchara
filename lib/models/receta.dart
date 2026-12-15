@@ -104,6 +104,7 @@ class Receta {
         pasos: pasos,
         etiquetas: etiquetas,
         tiempoMinutos: tiempoMinutos,
+        rinde: rinde,
         autorId: autorId,
         origen: origen,
         estado: estado,

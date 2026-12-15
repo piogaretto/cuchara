@@ -33,6 +33,14 @@ Si el autor edita una receta publicada, vuelve a revisión. Máximo 10 recetas
 nuevas por persona por día. `borrar_mi_cuenta()` borra la cuenta y todo lo
 que subió (Google Play lo exige para apps con cuentas).
 
+## Proyecto actual
+
+Ya está creado y configurado (15/12/2026): proyecto **recetas**
+(`vwspvckmhjiwhbjggwms`, plan Free, región us-east-2), tablas y reglas
+cargadas, "Confirm email" apagado, y la URL y la clave publicable puestas en
+`lib/data/config_supabase.dart`. Lo único pendiente es hacerte moderador
+(paso 5). Los pasos de abajo quedan para rehacerlo desde cero.
+
 ## Puesta en marcha (una sola vez, ~10 minutos)
 
 1. Entrá a <https://supabase.com>, iniciá sesión con GitHub y creá un proyecto
@@ -49,10 +57,9 @@ que subió (Google Play lo exige para apps con cuentas).
    **Reset password**, poné el código: `Tu código es {{ .Token }}`.
 4. **Project Settings → API Keys**: copiá la **Project URL** y la
    **Publishable key**. No son secretas (van dentro de la app; las reglas de la
-   base son las que protegen). Ponelas en `lib/data/config_supabase.dart` o
-   pasalas al compilar:
-   `flutter run --dart-define=SUPABASE_URL=... --dart-define=SUPABASE_KEY=...`.
-   En GitHub, cargalas como secrets `SUPABASE_URL` y `SUPABASE_KEY`.
+   base son las que protegen). Ponelas en `lib/data/config_supabase.dart`
+   (o pasalas al compilar con
+   `--dart-define=SUPABASE_URL=... --dart-define=SUPABASE_KEY=...`).
 5. Creá tu cuenta desde la app (Perfil → Entrar o crear cuenta) y hacete
    moderador en el SQL Editor:
    ```sql

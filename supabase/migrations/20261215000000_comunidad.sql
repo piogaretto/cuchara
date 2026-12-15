@@ -74,6 +74,8 @@ create table public.recetas (
   descripcion text not null default '' check (char_length(descripcion) <= 400),
   tipo_comida text not null check (tipo_comida in ('desayuno', 'almuerzo', 'merienda', 'cena', 'snack')),
   tiempo_minutos int check (tiempo_minutos between 1 and 600),
+  -- Porciones que da la receta entera; las cantidades de `ingredientes` son del total.
+  rinde int not null default 1 check (rinde between 1 and 50),
   etiquetas text[] not null default '{}' check (cardinality(etiquetas) <= 8),
   -- [{ "alimento": "<id del catálogo de la app>", "cantidad": 120, "ajustable"?, "opcional"?, "minimo"?, "maximo"? }]
   ingredientes jsonb not null,
@@ -103,7 +105,7 @@ language sql immutable as $$
       where jsonb_typeof(e -> 'alimento') is distinct from 'string'
          or char_length(e ->> 'alimento') not between 1 and 60
          or jsonb_typeof(e -> 'cantidad') is distinct from 'number'
-         or (e ->> 'cantidad')::numeric not between 0.1 and 3000
+         or (e ->> 'cantidad')::numeric not between 0.1 and 20000
     )
 $$;
 
@@ -185,9 +187,9 @@ begin
   new.motivo_rechazo := old.motivo_rechazo;
   new.publicada_en := old.publicada_en;
   if new.estado not in ('borrador', 'pendiente') then
-    if (new.titulo, new.descripcion, new.tipo_comida, new.tiempo_minutos, new.etiquetas, new.ingredientes, new.pasos)
+    if (new.titulo, new.descripcion, new.tipo_comida, new.tiempo_minutos, new.rinde, new.etiquetas, new.ingredientes, new.pasos)
        is not distinct from
-       (old.titulo, old.descripcion, old.tipo_comida, old.tiempo_minutos, old.etiquetas, old.ingredientes, old.pasos)
+       (old.titulo, old.descripcion, old.tipo_comida, old.tiempo_minutos, old.rinde, old.etiquetas, old.ingredientes, old.pasos)
        and new.estado = old.estado then
       return new;
     end if;

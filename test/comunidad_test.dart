@@ -130,7 +130,8 @@ void main() {
     final subida = comunidad.recetas.values.single;
     expect(subida.titulo, 'Ensalada tibia');
     expect(subida.estado, EstadoReceta.pendiente);
-    expect(subida.ingredientes.single.cantidad, 150);
+    expect(subida.ingredientes.single.cantidad, 150); // rinde 1
+    expect(subida.rinde, 1);
     // Todavía no aparece en Explorar.
     expect(find.text('Ensalada tibia'), findsNothing);
   });
