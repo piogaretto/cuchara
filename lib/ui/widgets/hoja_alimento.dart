@@ -50,12 +50,13 @@ class HojaAlimento extends ConsumerStatefulWidget {
   ConsumerState<HojaAlimento> createState() => _HojaAlimentoState();
 }
 
-/// Valor del grupo de opciones que significa "evitarlo, sin reemplazo".
-const _evitar = '';
+/// Valores del grupo de opciones que no son un alimento.
+const _auto = '';
+const _evitar = '-';
 
 class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
   Motivo _motivo = Motivo.noMeGusta;
-  String _opcion = _evitar;
+  String _opcion = _auto;
   bool _iniciado = false;
 
   @override
@@ -71,7 +72,7 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
       _iniciado = true;
       if (actual != null) {
         _motivo = actual.motivo;
-        _opcion = actual.reemplazoId ?? _evitar;
+        _opcion = actual.reemplazoId ?? (actual.sinReemplazo ? _evitar : _auto);
       }
     }
 
@@ -100,9 +101,7 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: SegmentedButton<Motivo>(
               showSelectedIcon: false,
-              segments: [
-                for (final m in Motivo.values) ButtonSegment(value: m, label: Text(m.etiqueta)),
-              ],
+              segments: [for (final m in Motivo.values) ButtonSegment(value: m, label: Text(m.etiqueta))],
               selected: {_motivo},
               onSelectionChanged: (s) => setState(() => _motivo = s.first),
             ),
@@ -115,29 +114,50 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
           const SizedBox(height: 4),
           RadioGroup<String>(
             groupValue: _opcion,
-            onChanged: (v) => setState(() => _opcion = v ?? _evitar),
+            onChanged: (v) => setState(() => _opcion = v ?? _auto),
             child: Column(
               children: [
+                if (alternativas.isNotEmpty)
+                  const RadioListTile<String>(
+                    value: _auto,
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12),
+                    title: Text('Que la app lo reemplace'),
+                    subtitle: Text(
+                      'En cada receta usamos lo que mejor encaje: algo del mismo tipo, '
+                      'parecido en proteína y calorías, y más barato si cargaste presupuesto.',
+                    ),
+                  ),
                 RadioListTile<String>(
                   value: _evitar,
                   contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-                  title: const Text('No usarlo'),
+                  title: const Text('Sacarlo, sin reemplazo'),
                   subtitle: Text(
                     'Si la receta funciona sin $nombre, se saca. Si lo necesita, '
                     'la receta deja de aparecer en Para vos.',
                   ),
                 ),
-                for (final a in alternativas)
-                  RadioListTile<String>(
-                    value: a.id,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-                    title: Text('Cambiar por ${minuscula(a.nombre)}'),
-                    subtitle: Text(
-                      '${a.kcalPor100.round()} kcal cada 100 ${a.unidad} · '
-                      '${_comparar(a.kcalPor100, widget.alimento.kcalPor100)}'
-                      '${a.precioPorKg == null ? '' : ' · ${pesos(a.precioPorKg!)} el ${a.unidad == 'ml' ? 'litro' : 'kilo'}'}',
-                      style: TextStyle(fontFeatures: cifras, color: esquema.onSurfaceVariant),
-                    ),
+                if (alternativas.isNotEmpty)
+                  ExpansionTile(
+                    initiallyExpanded: alternativas.any((a) => a.id == _opcion),
+                    tilePadding: const EdgeInsets.symmetric(horizontal: 24),
+                    shape: const Border(),
+                    collapsedShape: const Border(),
+                    title: Text('Elegir el reemplazo yo', style: tema.textTheme.bodyLarge),
+                    subtitle: Text('Opcional', style: TextStyle(color: esquema.onSurfaceVariant)),
+                    children: [
+                      for (final a in alternativas)
+                        RadioListTile<String>(
+                          value: a.id,
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+                          title: Text('Cambiar por ${minuscula(a.nombre)}'),
+                          subtitle: Text(
+                            '${a.kcalPor100.round()} kcal cada 100 ${a.unidad} · '
+                            '${_comparar(a.kcalPor100, widget.alimento.kcalPor100)}'
+                            '${a.precioPorKg == null ? '' : ' · ${pesos(a.precioPorKg!)} el ${a.unidad == 'ml' ? 'litro' : 'kilo'}'}',
+                            style: TextStyle(fontFeatures: cifras, color: esquema.onSurfaceVariant),
+                          ),
+                        ),
+                    ],
                   ),
               ],
             ),
@@ -166,11 +186,14 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
                 const Spacer(),
                 FilledButton(
                   onPressed: () async {
-                    await ref.read(preferenciasProvider.notifier).poner(
+                    await ref
+                        .read(preferenciasProvider.notifier)
+                        .poner(
                           widget.alimento.id,
                           PreferenciaAlimento(
                             motivo: _motivo,
-                            reemplazoId: _opcion == _evitar ? null : _opcion,
+                            reemplazoId: _opcion == _evitar || _opcion == _auto ? null : _opcion,
+                            sinReemplazo: _opcion == _evitar || alternativas.isEmpty,
                           ),
                         );
                     if (context.mounted) Navigator.of(context).pop();
@@ -211,11 +234,12 @@ class _BuscadorAlimentosState extends ConsumerState<_BuscadorAlimentos> {
     final catalogo = ref.watch(catalogoProvider).value;
     final preferencias = ref.watch(preferenciasProvider).value ?? const {};
     final q = normalizar(_q);
-    final lista = (catalogo?.todos ?? const <Alimento>[])
-        .where((a) => !widget.ocultarEvitados || !preferencias.containsKey(a.id))
-        .where((a) => q.isEmpty || normalizar(a.nombre).contains(q))
-        .toList()
-      ..sort((a, b) => a.nombre.compareTo(b.nombre));
+    final lista =
+        (catalogo?.todos ?? const <Alimento>[])
+            .where((a) => !widget.ocultarEvitados || !preferencias.containsKey(a.id))
+            .where((a) => q.isEmpty || normalizar(a.nombre).contains(q))
+            .toList()
+          ..sort((a, b) => a.nombre.compareTo(b.nombre));
 
     return SizedBox(
       height: MediaQuery.sizeOf(context).height * 0.8,

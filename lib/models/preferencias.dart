@@ -8,23 +8,31 @@ enum Motivo {
 
 /// Qué hacer con un alimento que la persona no quiere comer.
 ///
-/// Sin [reemplazoId] el alimento se evita: si en la receta es opcional se
-/// saca, y si no, la receta no aparece en "Para vos".
-/// Con [reemplazoId] se usa ese otro alimento (siempre del mismo grupo).
+/// - Por defecto la app elige sola, en cada receta, el reemplazo del mismo
+///   grupo que mejor encaja (proteína, calorías y, con presupuesto, precio).
+/// - Con [reemplazoId] se usa siempre ese otro alimento (elegido a mano).
+/// - Con [sinReemplazo] el alimento solo se evita: si en la receta es
+///   opcional se saca, y si no, la receta no aparece en "Para vos".
 class PreferenciaAlimento {
-  const PreferenciaAlimento({required this.motivo, this.reemplazoId});
+  const PreferenciaAlimento({required this.motivo, this.reemplazoId, this.sinReemplazo = false});
 
   final Motivo motivo;
   final String? reemplazoId;
+  final bool sinReemplazo;
+
+  /// La app elige el reemplazo.
+  bool get automatico => reemplazoId == null && !sinReemplazo;
 
   factory PreferenciaAlimento.fromJson(Map<String, dynamic> json) => PreferenciaAlimento(
         motivo: Motivo.values.byName(json['motivo'] as String),
         reemplazoId: json['reemplazo'] as String?,
+        sinReemplazo: json['sinReemplazo'] as bool? ?? false,
       );
 
   Map<String, dynamic> toJson() => {
         'motivo': motivo.name,
         if (reemplazoId != null) 'reemplazo': reemplazoId,
+        if (sinReemplazo) 'sinReemplazo': true,
       };
 }
 

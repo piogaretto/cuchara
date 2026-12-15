@@ -42,29 +42,59 @@ void main() {
 
   test('evitar un opcional lo saca; uno necesario bloquea la receta', () {
     final sinMiel = personalizar(receta('yogur-granola'), {
-      'miel': const PreferenciaAlimento(motivo: Motivo.noMeGusta),
+      'miel': const PreferenciaAlimento(motivo: Motivo.noMeGusta, sinReemplazo: true),
     }, catalogo);
     expect(sinMiel.disponible, isTrue);
     expect(sinMiel.receta.ingredientes.any((i) => i.alimento.id == 'miel'), isFalse);
     expect(sinMiel.resumen, 'sin miel');
 
     final sinYogur = personalizar(receta('yogur-granola'), {
-      'yogur-descremado': const PreferenciaAlimento(motivo: Motivo.meCaeMal),
+      'yogur-descremado': const PreferenciaAlimento(motivo: Motivo.meCaeMal, sinReemplazo: true),
     }, catalogo);
     expect(sinYogur.disponible, isFalse);
     expect(sinYogur.bloqueantes.single.alimento.id, 'yogur-descremado');
+  });
+
+  test('con solo "no me gusta", la app elige un reemplazo del mismo grupo', () {
+    final auto = personalizar(receta('yogur-granola'), {
+      'yogur-descremado': const PreferenciaAlimento(motivo: Motivo.meCaeMal),
+    }, catalogo);
+    expect(auto.disponible, isTrue);
+    final cambio = auto.cambios.single;
+    expect(cambio.nuevo!.alimento.grupo, 'yogur');
+    expect(cambio.nuevo!.alimento.id, isNot('yogur-descremado'));
+
+    // Las proteínas se cambian por otra parecida en proteína, no por la más
+    // parecida en nombre: el pollo no pasa a ser algo sin proteína.
+    final sinPollo = personalizar(receta('bowl-pollo-arroz'), {
+      'pechuga-pollo': const PreferenciaAlimento(motivo: Motivo.noMeGusta),
+    }, catalogo);
+    expect(sinPollo.disponible, isTrue);
+    final pollo = receta('bowl-pollo-arroz').ingredientes.firstWhere((i) => i.alimento.id == 'pechuga-pollo');
+    final nuevo = sinPollo.cambioDe(pollo)!.nuevo!;
+    expect(nuevo.alimento.grupo, 'proteina-principal');
+    expect(nuevo.cantidad * nuevo.proteinaPor100 / 100, closeTo(pollo.cantidad * pollo.proteinaPor100 / 100, 8));
+
+    // Nunca usa otro alimento que la persona también evita.
+    final todos = {
+      for (final a in catalogo.alternativas('yogur-descremado')) a.id: const PreferenciaAlimento(motivo: Motivo.noMeGusta),
+      'yogur-descremado': const PreferenciaAlimento(motivo: Motivo.noMeGusta),
+    };
+    expect(personalizar(receta('yogur-granola'), todos, catalogo).disponible, isFalse);
   });
 
   test('un reemplazo de otro grupo o que también se evita no se usa', () {
     final otroGrupo = personalizar(receta('avena-banana'), {
       'leche-descremada': const PreferenciaAlimento(motivo: Motivo.noMeGusta, reemplazoId: 'pechuga-pollo'),
     }, catalogo);
-    expect(otroGrupo.disponible, isFalse);
+    // El elegido no sirve: la app pone uno del mismo grupo.
+    expect(otroGrupo.cambios.single.nuevo!.alimento.grupo, 'leche');
 
     final ambos = personalizar(receta('avena-banana'), {
       'leche-descremada': const PreferenciaAlimento(motivo: Motivo.noMeGusta, reemplazoId: 'bebida-soja'),
       'bebida-soja': const PreferenciaAlimento(motivo: Motivo.meCaeMal),
     }, catalogo);
-    expect(ambos.disponible, isFalse);
+    expect(ambos.cambios.single.nuevo!.alimento.id, isNot(anyOf('bebida-soja', 'pechuga-pollo')));
+    expect(ambos.cambios.single.nuevo!.alimento.grupo, 'leche');
   });
 }
