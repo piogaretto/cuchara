@@ -62,6 +62,7 @@ flutter:
 
   assets:
     - assets/recetas.json
+    - assets/alimentos.json
 
   fonts:
     - family: Figtree
