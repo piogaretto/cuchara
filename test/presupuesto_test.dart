@@ -95,4 +95,10 @@ void main() {
       expect(a.excedePresupuesto, isFalse, reason: id);
     }
   });
+
+  test('cada precio dice de dónde sale', () {
+    expect(catalogo.obtener('pechuga-pollo').fuentePrecio, 'Supermercados Disco, 15/12/2026');
+    expect(catalogo.obtener('soja-texturizada').fuentePrecio, startsWith('El Naranjo'));
+    expect(catalogo.obtener('tempeh').fuentePrecio, startsWith('estimado'));
+  });
 }

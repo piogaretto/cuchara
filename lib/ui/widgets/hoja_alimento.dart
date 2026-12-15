@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../logic/presupuesto.dart';
 import '../../logic/texto.dart';
 import '../../models/alimento.dart';
 import '../../models/preferencias.dart';
@@ -89,6 +90,15 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Text(widget.alimento.nombre, style: tema.textTheme.headlineSmall),
           ),
+          if (widget.alimento.precioPorKg case final precio? when precio > 0)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
+              child: Text(
+                'Unos ${pesos(precio)} el ${widget.alimento.unidad == 'ml' ? 'litro' : 'kilo'}'
+                '${widget.alimento.fuentePrecio == null ? '' : ' (${widget.alimento.fuentePrecio})'}',
+                style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant, fontFeatures: cifras),
+              ),
+            ),
           const SizedBox(height: 20),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -128,7 +138,8 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
                     title: Text('Cambiar por ${minuscula(a.nombre)}'),
                     subtitle: Text(
                       '${a.kcalPor100.round()} kcal cada 100 ${a.unidad} · '
-                      '${_comparar(a.kcalPor100, widget.alimento.kcalPor100)}',
+                      '${_comparar(a.kcalPor100, widget.alimento.kcalPor100)}'
+                      '${a.precioPorKg == null ? '' : ' · ${pesos(a.precioPorKg!)} el ${a.unidad == 'ml' ? 'litro' : 'kilo'}'}',
                       style: TextStyle(fontFeatures: cifras, color: esquema.onSurfaceVariant),
                     ),
                   ),

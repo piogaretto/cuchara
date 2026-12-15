@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../logic/presupuesto.dart';
 import '../tema/tema.dart';
 
 /// Una receta en una lista: nombre, una línea de contexto y las kcal
@@ -79,6 +80,33 @@ class Kcal extends StatelessWidget {
           style: tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.onSurfaceVariant),
         ),
       ]),
+    );
+  }
+}
+
+/// Las kcal y, abajo y más chico, lo que sale en el súper.
+class KcalYPrecio extends StatelessWidget {
+  const KcalYPrecio({super.key, required this.kcal, required this.costo});
+
+  final double kcal;
+  final double costo;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Kcal(kcal),
+        Text(
+          pesos(costo),
+          style: tema.textTheme.bodySmall?.copyWith(
+            color: tema.colorScheme.onSurfaceVariant,
+            fontFeatures: cifras,
+          ),
+        ),
+      ],
     );
   }
 }

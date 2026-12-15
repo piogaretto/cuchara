@@ -25,7 +25,8 @@ enum Origen {
 enum OrdenExplorar {
   valoradas('Mejor valoradas', Icons.star_rounded),
   nuevas('Más nuevas', Icons.schedule_rounded),
-  livianas('Menos calorías', Icons.local_fire_department_outlined);
+  livianas('Menos calorías', Icons.local_fire_department_outlined),
+  baratas('Más baratas', Icons.savings_outlined);
 
   const OrdenExplorar(this.etiqueta, this.icono);
   final String etiqueta;
@@ -71,6 +72,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
       // Cuchara no tienen fecha y van después.
       OrdenExplorar.nuevas => (a, b) => (b.esDeComunidad ? 1 : 0).compareTo(a.esDeComunidad ? 1 : 0),
       OrdenExplorar.livianas => (a, b) => a.kcal.compareTo(b.kcal),
+      OrdenExplorar.baratas => (a, b) => a.costo.compareTo(b.costo),
     };
     return [...lista]..sort((a, b) {
         final c = criterio(a, b);
@@ -388,7 +390,7 @@ class _FilaExplorar extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 16),
-            Kcal(receta.kcal),
+            KcalYPrecio(kcal: receta.kcal, costo: receta.costo),
           ],
         ),
       ),
@@ -452,7 +454,7 @@ class _FilaDestacada extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 16),
-            Kcal(receta.kcal),
+            KcalYPrecio(kcal: receta.kcal, costo: receta.costo),
           ],
         ),
       ),
