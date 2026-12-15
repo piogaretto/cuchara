@@ -1,13 +1,39 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/comunidad.dart';
 import '../../logic/texto.dart';
-import '../../models/preferencias.dart';
 import '../../models/receta.dart';
+import '../../state/comunidad.dart';
 import '../../state/providers.dart';
+import '../tema/tema.dart';
 import '../widgets/comunes.dart';
+import '../widgets/estrellas.dart';
+import 'comunidad/cuenta_page.dart';
+import 'comunidad/editor_receta_page.dart';
 import 'detalle_receta_page.dart';
 
+enum Origen {
+  todas('Todas'),
+  gente('De la gente'),
+  cuchara('De Cuchara');
+
+  const Origen(this.etiqueta);
+  final String etiqueta;
+}
+
+enum OrdenExplorar {
+  valoradas('Mejor valoradas', Icons.star_rounded),
+  nuevas('Más nuevas', Icons.schedule_rounded),
+  livianas('Menos calorías', Icons.local_fire_department_outlined);
+
+  const OrdenExplorar(this.etiqueta, this.icono);
+  final String etiqueta;
+  final IconData icono;
+}
+
+/// Todas las recetas juntas, las de Cuchara y las de la gente: arriba las
+/// más valoradas, abajo la lista entera con filtros y orden.
 class ExplorarPage extends ConsumerStatefulWidget {
   const ExplorarPage({super.key});
 
@@ -18,121 +44,417 @@ class ExplorarPage extends ConsumerStatefulWidget {
 class _ExplorarPageState extends ConsumerState<ExplorarPage> {
   String _busqueda = '';
   TipoComida? _tipo;
+  Origen _origen = Origen.todas;
+  OrdenExplorar _orden = OrdenExplorar.valoradas;
+
+  bool get _filtrando => _busqueda.isNotEmpty || _tipo != null || _origen != Origen.todas;
 
   bool _coincide(Receta r) {
     if (_tipo != null && r.tipoComida != _tipo) return false;
+    if (_origen == Origen.gente && !r.esDeComunidad) return false;
+    if (_origen == Origen.cuchara && r.esDeComunidad) return false;
     if (_busqueda.isEmpty) return true;
     final q = normalizar(_busqueda);
     return normalizar(r.titulo).contains(q) ||
+        normalizar(r.autorNombre ?? '').contains(q) ||
         r.etiquetas.any((e) => normalizar(e).contains(q)) ||
         r.ingredientes.any((i) => normalizar(i.nombre).contains(q));
   }
 
-  String _detalle(Receta r) => [
-        r.tipoComida.etiqueta,
-        if (r.tiempoMinutos != null) '${r.tiempoMinutos} min',
-        if (r.etiquetas.isNotEmpty) r.etiquetas.first,
-      ].join(' · ');
+  /// Ordena sin perder el orden original en los empates (List.sort no es estable).
+  List<Receta> _ordenar(List<Receta> lista, Map<String, Puntaje> puntajes) {
+    final indice = {for (final (i, r) in lista.indexed) r: i};
+    int Function(Receta, Receta) criterio = switch (_orden) {
+      OrdenExplorar.valoradas => (a, b) =>
+          (puntajes[b.ref]?.ranking ?? 0).compareTo(puntajes[a.ref]?.ranking ?? 0),
+      // Las de la gente ya vienen de la más nueva a la más vieja; las de
+      // Cuchara no tienen fecha y van después.
+      OrdenExplorar.nuevas => (a, b) => (b.esDeComunidad ? 1 : 0).compareTo(a.esDeComunidad ? 1 : 0),
+      OrdenExplorar.livianas => (a, b) => a.kcal.compareTo(b.kcal),
+    };
+    return [...lista]..sort((a, b) {
+        final c = criterio(a, b);
+        return c != 0 ? c : indice[a]!.compareTo(indice[b]!);
+      });
+  }
+
+  Future<void> _subir() async {
+    if (!await asegurarCuenta(context, ref, motivo: 'Entrá para compartir tus recetas.')) return;
+    if (!mounted) return;
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EditorRecetaPage()));
+  }
+
+  void _abrir(Receta r) =>
+      Navigator.of(context).push(MaterialPageRoute(builder: (_) => DetalleRecetaPage(receta: r)));
 
   @override
   Widget build(BuildContext context) {
-    final recetas = ref.watch(recetasProvider);
+    final tema = Theme.of(context);
+    final hayComunidad = ref.watch(comunidadDisponibleProvider);
+    final oficiales = ref.watch(recetasProvider);
+    final comunidad = hayComunidad ? ref.watch(comunidadProvider) : const AsyncData(<Receta>[]);
+    final puntajes = hayComunidad ? ref.watch(puntajesProvider) : const <String, Puntaje>{};
     final preferencias = ref.watch(preferenciasProvider).value ?? const {};
 
-    final Widget cuerpo = switch (recetas) {
-      AsyncData(value: final lista) => _resultados(lista.where(_coincide).toList(), preferencias),
-      AsyncError() => SliverFillRemaining(
-          hasScrollBody: false,
-          child: ErrorConReintento(
-            mensaje: 'No pudimos cargar las recetas.',
-            onReintentar: () => ref.invalidate(recetasProvider),
+    final Widget cuerpo;
+    if (oficiales case AsyncData(value: final ofi)) {
+      final todas = [...comunidad.value ?? const <Receta>[], ...ofi];
+      final lista = _ordenar(todas.where(_coincide).toList(), puntajes);
+      final destacadas = hayComunidad && !_filtrando
+          ? (_ordenar(todas, puntajes)..retainWhere((r) => (puntajes[r.ref]?.cantidad ?? 0) > 0)).take(3).toList()
+          : const <Receta>[];
+      cuerpo = SliverMainAxisGroup(slivers: [
+        if (destacadas.isNotEmpty) ...[
+          const SliverToBoxAdapter(child: EncabezadoSeccion('Las más valoradas')),
+          SliverList.builder(
+            itemCount: destacadas.length,
+            itemBuilder: (_, i) => _FilaDestacada(
+              puesto: i + 1,
+              receta: destacadas[i],
+              puntaje: puntajes[destacadas[i].ref],
+              onTap: () => _abrir(destacadas[i]),
+            ),
+          ),
+        ],
+        SliverToBoxAdapter(
+          child: _EncabezadoLista(
+            titulo: _filtrando ? 'Resultados' : 'Todas las recetas',
+            cantidad: lista.length,
+            orden: hayComunidad ? _orden : null,
+            onOrden: (o) => setState(() => _orden = o),
           ),
         ),
-      _ => const SliverFillRemaining(child: Center(child: CircularProgressIndicator())),
-    };
+        if (comunidad is AsyncError)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: Text(
+                'No pudimos traer las recetas de la gente. Mostramos las de Cuchara.',
+                style: tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.error),
+              ),
+            ),
+          ),
+        if (comunidad.isLoading && hayComunidad)
+          const SliverToBoxAdapter(child: LinearProgressIndicator(minHeight: 2)),
+        if (lista.isEmpty)
+          SliverToBoxAdapter(child: _vacio())
+        else
+          SliverList.builder(
+            itemCount: lista.length,
+            itemBuilder: (_, i) {
+              final r = lista[i];
+              final evitados = [
+                for (final ing in r.ingredientes)
+                  if (preferencias.containsKey(ing.alimento.id)) minuscula(ing.nombre),
+              ];
+              return _FilaExplorar(
+                receta: r,
+                puntaje: puntajes[r.ref],
+                aviso: evitados.isEmpty ? null : 'Lleva ${enumerar(evitados)}, que no comés',
+                conAutor: hayComunidad,
+                onTap: () => _abrir(r),
+              );
+            },
+          ),
+      ]);
+    } else if (oficiales is AsyncError) {
+      cuerpo = SliverFillRemaining(
+        hasScrollBody: false,
+        child: ErrorConReintento(
+          mensaje: 'No pudimos cargar las recetas.',
+          onReintentar: () => ref.invalidate(recetasProvider),
+        ),
+      );
+    } else {
+      cuerpo = const SliverFillRemaining(child: Center(child: CircularProgressIndicator()));
+    }
 
-    return CustomScrollView(
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      slivers: [
-        const SliverAppBar.large(title: Text('Explorar')),
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: SearchBar(
-              hintText: 'Buscar receta o ingrediente',
-              leading: const Icon(Icons.search),
-              elevation: const WidgetStatePropertyAll(0),
-              onChanged: (v) => setState(() => _busqueda = v.trim()),
-            ),
-          ),
-        ),
-        SliverToBoxAdapter(
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Row(
-              children: [
-                for (final t in TipoComida.values)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: FilterChip(
-                      label: Text(t.etiqueta),
-                      selected: _tipo == t,
-                      onSelected: (sel) => setState(() => _tipo = sel ? t : null),
-                    ),
+    return RefreshIndicator(
+      onRefresh: () async {
+        if (hayComunidad) refrescarComunidad(ref);
+        await ref.read(comunidadProvider.future).catchError((_) => <Receta>[]);
+      },
+      child: CustomScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        slivers: [
+          SliverAppBar.large(
+            title: const Text('Explorar'),
+            actions: [
+              if (hayComunidad)
+                Padding(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: FilledButton.tonalIcon(
+                    onPressed: _subir,
+                    icon: const Icon(Icons.add),
+                    label: const Text('Compartir'),
                   ),
-              ],
+                ),
+            ],
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: SearchBar(
+                hintText: hayComunidad ? 'Receta, ingrediente o persona' : 'Buscar receta o ingrediente',
+                leading: const Icon(Icons.search),
+                elevation: const WidgetStatePropertyAll(0),
+                onChanged: (v) => setState(() => _busqueda = v.trim()),
+              ),
             ),
           ),
-        ),
-        cuerpo,
-        const SliverPadding(padding: EdgeInsets.only(bottom: 24)),
-      ],
+          if (hayComunidad)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                child: SegmentedButton<Origen>(
+                  showSelectedIcon: false,
+                  segments: [for (final o in Origen.values) ButtonSegment(value: o, label: Text(o.etiqueta))],
+                  selected: {_origen},
+                  onSelectionChanged: (v) => setState(() => _origen = v.first),
+                ),
+              ),
+            ),
+          SliverToBoxAdapter(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+              child: Row(
+                children: [
+                  for (final t in TipoComida.values)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: FilterChip(
+                        label: Text(t.etiqueta),
+                        selected: _tipo == t,
+                        onSelected: (sel) => setState(() => _tipo = sel ? t : null),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          cuerpo,
+          const SliverPadding(padding: EdgeInsets.only(bottom: 24)),
+        ],
+      ),
     );
   }
 
-  Widget _resultados(List<Receta> lista, Preferencias preferencias) {
-    if (lista.isEmpty) {
-      final tema = Theme.of(context);
-      return SliverToBoxAdapter(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 32, 20, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Nada con eso todavía.', style: tema.textTheme.titleMedium),
-              const SizedBox(height: 4),
-              Text(
-                _tipo == null
+  Widget _vacio() {
+    final tema = Theme.of(context);
+    final soloGente = _origen == Origen.gente && _tipo == null && _busqueda.isEmpty;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Nada con eso todavía.', style: tema.textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(
+            soloGente
+                ? 'La comunidad recién arranca. Compartí la primera receta.'
+                : _tipo == null
                     ? 'Probá con otro ingrediente o con el nombre de la receta.'
                     : 'Probá sacando el filtro de ${_tipo!.etiqueta.toLowerCase()}.',
-                style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant),
-              ),
-            ],
+            style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant),
           ),
+          if (soloGente) ...[
+            const SizedBox(height: 12),
+            FilledButton.tonalIcon(onPressed: _subir, icon: const Icon(Icons.add), label: const Text('Compartir una receta')),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// "Todas las recetas · 42" con el orden a la derecha.
+class _EncabezadoLista extends StatelessWidget {
+  const _EncabezadoLista({required this.titulo, required this.cantidad, this.orden, required this.onOrden});
+
+  final String titulo;
+  final int cantidad;
+  final OrdenExplorar? orden;
+  final ValueChanged<OrdenExplorar> onOrden;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final esquema = tema.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 24, 8, 4),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text.rich(
+              TextSpan(children: [
+                TextSpan(text: titulo, style: tema.textTheme.titleSmall?.copyWith(color: esquema.primary)),
+                TextSpan(
+                  text: '  $cantidad',
+                  style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant, fontFeatures: cifras),
+                ),
+              ]),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          if (orden != null)
+            MenuAnchor(
+              menuChildren: [
+                for (final o in OrdenExplorar.values)
+                  MenuItemButton(
+                    leadingIcon: Icon(o.icono, size: 20),
+                    trailingIcon: o == orden ? const Icon(Icons.check, size: 18) : null,
+                    onPressed: () => onOrden(o),
+                    child: Text(o.etiqueta),
+                  ),
+              ],
+              builder: (context, menu, _) => TextButton.icon(
+                onPressed: () => menu.isOpen ? menu.close() : menu.open(),
+                iconAlignment: IconAlignment.end,
+                icon: const Icon(Icons.expand_more, size: 18),
+                label: Text(orden!.etiqueta),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Quién la hizo: "Cuchara" para las oficiales, "por Ana" para las de la gente.
+String _autor(Receta r) => r.esDeComunidad ? 'por ${r.autorNombre ?? 'alguien'}' : 'Cuchara';
+
+/// Una fila de la lista: nombre, autor y contexto, estrellas, kcal a la derecha.
+class _FilaExplorar extends StatelessWidget {
+  const _FilaExplorar({
+    required this.receta,
+    required this.puntaje,
+    required this.onTap,
+    required this.conAutor,
+    this.aviso,
+  });
+
+  final Receta receta;
+  final Puntaje? puntaje;
+  final VoidCallback onTap;
+  final bool conAutor;
+  final String? aviso;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final esquema = tema.colorScheme;
+    final secundario = tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant);
+    final contexto = [
+      if (conAutor) _autor(receta),
+      receta.tipoComida.etiqueta,
+      if (receta.tiempoMinutos != null) '${receta.tiempoMinutos} min',
+    ].join(' · ');
+    final hayEstrellas = (puntaje?.cantidad ?? 0) > 0;
+
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(receta.titulo, style: tema.textTheme.titleMedium),
+                  const SizedBox(height: 2),
+                  if (aviso != null)
+                    Text(aviso!, style: secundario?.copyWith(color: esquema.primary))
+                  else
+                    Text.rich(
+                      TextSpan(children: [
+                        if (hayEstrellas) ...[
+                          WidgetSpan(
+                            alignment: PlaceholderAlignment.middle,
+                            child: EstrellasCompactas(puntaje, estilo: secundario),
+                          ),
+                          const TextSpan(text: '  '),
+                        ],
+                        TextSpan(text: contexto),
+                      ]),
+                      style: secundario,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 16),
+            Kcal(receta.kcal),
+          ],
         ),
-      );
-    }
-    return SliverPadding(
-      padding: const EdgeInsets.only(top: 8),
-      sliver: SliverList.builder(
-        itemCount: lista.length,
-        itemBuilder: (context, i) {
-          final r = lista[i];
-          final evitados = [
-            for (final ing in r.ingredientes)
-              if (preferencias.containsKey(ing.alimento.id)) minuscula(ing.nombre),
-          ];
-          return FilaReceta(
-            titulo: r.titulo,
-            detalle: evitados.isEmpty ? _detalle(r) : 'Lleva ${enumerar(evitados)}, que no comés',
-            detalleDestacado: evitados.isNotEmpty,
-            kcal: r.kcal,
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(
-              builder: (_) => DetalleRecetaPage(receta: r),
-            )),
-          );
-        },
+      ),
+    );
+  }
+}
+
+/// Las tres mejores, con el puesto grande al costado.
+class _FilaDestacada extends StatelessWidget {
+  const _FilaDestacada({required this.puesto, required this.receta, required this.puntaje, required this.onTap});
+
+  final int puesto;
+  final Receta receta;
+  final Puntaje? puntaje;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final esquema = tema.colorScheme;
+    final p = puntaje ?? Puntaje.nada;
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
+        child: Row(
+          children: [
+            SizedBox(
+              width: 40,
+              child: Text(
+                '$puesto',
+                style: tema.textTheme.displaySmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: puesto == 1 ? esquema.primary : esquema.outline,
+                  fontFeatures: cifras,
+                  height: 1,
+                ),
+              ),
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(receta.titulo, style: tema.textTheme.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      FilaEstrellas(p.promedio, tamano: 16),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          '${promedioLegible(p.promedio)} · ${_autor(receta)}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 16),
+            Kcal(receta.kcal),
+          ],
+        ),
       ),
     );
   }

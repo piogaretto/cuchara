@@ -10,6 +10,7 @@ import '../../state/providers.dart';
 import '../../logic/texto.dart';
 import '../tema/tema.dart';
 import '../widgets/hoja_alimento.dart';
+import 'comunidad/seccion_cuenta.dart';
 
 class PerfilPage extends ConsumerStatefulWidget {
   const PerfilPage({super.key, required this.alGuardar});
@@ -262,6 +263,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                 FilledButton(onPressed: _guardar, child: const Text('Guardar y ver mis recetas')),
                 const SizedBox(height: 48),
                 const _AlimentosEvitados(),
+                const SeccionCuenta(),
               ],
             ),
           ),

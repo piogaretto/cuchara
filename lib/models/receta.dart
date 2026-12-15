@@ -12,12 +12,21 @@ enum TipoComida {
   final String etiqueta;
 }
 
-/// De dónde viene la receta. Hoy solo existen las oficiales (del autor);
-/// [usuario] queda reservado para cuando la gente pueda subir las suyas.
+/// De dónde viene la receta: las oficiales vienen con la app; las de
+/// [usuario] las sube la comunidad y se bajan del servidor.
 enum OrigenReceta { oficial, usuario }
 
-/// Estado de publicación. Pensado para moderar recetas de usuarios a futuro.
-enum EstadoReceta { borrador, pendiente, publicada }
+/// Estado de publicación de una receta de la comunidad. Las oficiales están
+/// siempre publicadas.
+enum EstadoReceta {
+  borrador('Borrador'),
+  pendiente('En revisión'),
+  publicada('Publicada'),
+  rechazada('Rechazada');
+
+  const EstadoReceta(this.etiqueta);
+  final String etiqueta;
+}
 
 class Receta {
   const Receta({
@@ -33,6 +42,8 @@ class Receta {
     this.autorId = 'autor',
     this.origen = OrigenReceta.oficial,
     this.estado = EstadoReceta.publicada,
+    this.autorNombre,
+    this.motivoRechazo,
   });
 
   final String id;
@@ -54,6 +65,12 @@ class Receta {
   final OrigenReceta origen;
   final EstadoReceta estado;
 
+  /// Solo en recetas de la comunidad.
+  final String? autorNombre;
+  final String? motivoRechazo;
+
+  bool get esDeComunidad => origen == OrigenReceta.usuario;
+
   double get kcal => ingredientes.fold(0, (s, i) => s + i.kcal);
 
   /// Pesos que cuesta una porción, con los precios del catálogo.
@@ -72,7 +89,13 @@ class Receta {
         autorId: autorId,
         origen: origen,
         estado: estado,
+        autorNombre: autorNombre,
+        motivoRechazo: motivoRechazo,
       );
+
+  /// Clave con la que se califica: las oficiales viven en la app y las de
+  /// la comunidad en la base, así que no comparten espacio de ids.
+  String get ref => esDeComunidad ? id : 'oficial:$id';
 
   factory Receta.fromJson(Map<String, dynamic> json, Catalogo catalogo) {
     final rinde = json['rinde'] as int? ?? 1;
