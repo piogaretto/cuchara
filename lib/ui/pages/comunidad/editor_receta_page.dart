@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../logic/presupuesto.dart';
+
 import '../../../data/comunidad.dart';
 import '../../../logic/texto.dart';
 import '../../../models/alimento.dart';
@@ -92,6 +94,7 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
 
   /// Por porción, que es como se ve en el resto de la app.
   double get _kcal => _ingredientes.fold(0, (s, i) => s + (i.aIngrediente(_porciones)?.kcal ?? 0));
+  double get _costo => _ingredientes.fold(0, (s, i) => s + (i.aIngrediente(_porciones)?.costo ?? 0));
 
   Future<void> _agregarIngrediente() async {
     final ya = {for (final i in _ingredientes) i.alimento.id};
@@ -257,7 +260,7 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                     children: [
                       Expanded(child: Text('Ingredientes', style: tema.textTheme.titleLarge)),
                       Kcal(_kcal),
-                      Text(' por porción', style: secundario),
+                      Text(' · ${pesos(_costo)} por porción', style: secundario?.copyWith(fontFeatures: cifras)),
                     ],
                   ),
                   const SizedBox(height: 4),

@@ -25,3 +25,11 @@ String pesos(double valor) {
   final conPuntos = entero.replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '.');
   return '\$\u00A0$conPuntos';
 }
+
+/// Como [pesos], pero con un decimal debajo de $ 10, para que el precio de
+/// 5 g de aceite no diga "$ 0".
+String pesosDetalle(double valor) {
+  if (valor >= 9.95) return pesos(valor);
+  final texto = valor.toStringAsFixed(1).replaceAll('.', ',');
+  return '\$\u00A0${texto.endsWith(',0') ? texto.substring(0, texto.length - 2) : texto}';
+}

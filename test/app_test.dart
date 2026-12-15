@@ -36,7 +36,8 @@ void main() {
 
   testWidgets('el detalle compara la versión para vos con la original', (tester) async {
     await _iniciar(tester, perfilEjemplo);
-    await tester.ensureVisible(find.text('Bowl de pollo con arroz integral'));
+    await tester.scrollUntilVisible(find.text('Bowl de pollo con arroz integral'), 200,
+        scrollable: find.byType(Scrollable).first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Bowl de pollo con arroz integral'));
     await tester.pumpAndSettle();
@@ -49,14 +50,51 @@ void main() {
     await tester.scrollUntilVisible(find.text('70 g'), 200);
     expect(find.textContaining('Original: 70 g'), findsNothing);
     expect(find.text('70 g'), findsOneWidget);
+
+    // Cada ingrediente dice cuánto sale lo que se usa y el kilo.
+    expect(find.text('\$\u00A0659 el kilo'), findsOneWidget);
+    await tester.scrollUntilVisible(find.textContaining('Total, por porción'), 200);
+    expect(find.textContaining('Total, por porción'), findsOneWidget);
+  });
+
+  testWidgets('la persona carga lo que paga y la receta se calcula con eso', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    await tester.scrollUntilVisible(find.text('Bowl de pollo con arroz integral'), 200,
+        scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bowl de pollo con arroz integral'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('\$\u00A0659 el kilo'), 200);
+    await Scrollable.ensureVisible(tester.element(find.text('Pechuga de pollo')), alignment: 0.5);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pechuga de pollo'));
+    await tester.pumpAndSettle();
+    expect(find.text('¿Qué hacemos?'), findsOneWidget);
+    expect(find.textContaining('Supermercados Disco'), findsOneWidget);
+
+    await tester.tap(find.text('Lo pago distinto'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('mi-precio')), '450');
+    await tester.enterText(find.byKey(const Key('mi-cantidad')), '500');
+    await tester.pumpAndSettle();
+    expect(find.text('Sale \$\u00A0900 el kilo.'), findsOneWidget);
+    await tester.tap(find.text('Guardar').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Tu precio: \$\u00A0900 el kilo'), findsOneWidget);
+    expect(find.textContaining('Referencia: \$\u00A0659'), findsOneWidget);
+
+    await tester.tapAt(const Offset(20, 20)); // cierra la hoja
+    await tester.pumpAndSettle();
+    expect(find.text('\$\u00A0900 el kilo'), findsOneWidget);
+    expect(find.text('\$\u00A0659 el kilo'), findsNothing);
   });
 
   testWidgets('un reemplazo elegido se ve en Para vos y en el detalle', (tester) async {
     await _iniciar(tester, perfilEjemplo, {
       'leche-descremada': const PreferenciaAlimento(motivo: Motivo.meCaeMal, reemplazoId: 'bebida-almendras'),
     });
-    // La avena con banana y la avena con manzana llevan leche.
-    expect(find.text('Con reemplazo'), findsNWidgets(2));
+    // La avena con banana, la avena con manzana y los panqueques llevan leche.
+    expect(find.text('Con reemplazo'), findsNWidgets(3));
     await tester.tap(find.text('Avena con banana y mantequilla de maní'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('En vez de leche descremada'), 200);
@@ -70,7 +108,7 @@ void main() {
     });
     expect(find.text('Tortilla de espinaca y queso'), findsNothing);
     await tester.scrollUntilVisible(find.textContaining('no aparece'), 200);
-    expect(find.textContaining('lleva huevos'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'llevan? huevos')), findsOneWidget);
   });
 
   testWidgets('desde el detalle se marca un alimento y se elige reemplazo', (tester) async {
@@ -146,5 +184,33 @@ void main() {
     expect(find.text('80 g'), findsOneWidget); // proteína de soja, como en la receta
     await tester.scrollUntilVisible(find.text('9 g'), 100);
     expect(find.text('9 g'), findsOneWidget); // cacao en vez de 20 g de chocolatada
+  });
+
+  testWidgets('cambiar el presupuesto desde Para vos cambia las recetas al momento', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    expect(find.text('Más barata'), findsNothing);
+    await tester.tap(find.text('Sin límite de presupuesto'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('\$\u00A04.000'));
+    await tester.pumpAndSettle();
+    Navigator.of(tester.element(find.text('Otro monto'))).pop();
+    await tester.pumpAndSettle();
+    expect(find.textContaining('\$\u00A04.000 al mes'), findsOneWidget);
+    expect(find.text('Más barata'), findsWidgets);
+  });
+
+  testWidgets('el presupuesto del perfil se aplica sin tocar Guardar', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    await tester.tap(find.text('Perfil'));
+    await tester.pumpAndSettle();
+    final campo = find.widgetWithText(TextFormField, 'Para comida, por mes (opcional)');
+    await tester.scrollUntilVisible(campo, 200, scrollable: find.byType(Scrollable).first);
+    await tester.enterText(campo, '4000');
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Para vos'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('\$\u00A04.000 al mes'), findsOneWidget);
+    expect(find.text('Más barata'), findsWidgets);
   });
 }

@@ -28,14 +28,21 @@ class RepositorioRecetasAsset implements RepositorioRecetas {
 /// [precios] es el contenido de `assets/precios.json`: pesos uruguayos por kg
 /// (o litro) de cada alimento, con su fuente y fecha.
 Catalogo parsearCatalogo(String texto, [String? precios]) {
-  final porId = precios == null
-      ? const <String, dynamic>{}
-      : (jsonDecode(precios) as Map<String, dynamic>)['precios'] as Map<String, dynamic>;
+  final datos = precios == null ? const <String, dynamic>{} : jsonDecode(precios) as Map<String, dynamic>;
+  final porId = datos['precios'] as Map<String, dynamic>? ?? const {};
+  final fuentes = datos['fuentes'] as Map<String, dynamic>? ?? const {};
+  String? fuente(String? clave) {
+    final f = fuentes[clave] as Map<String, dynamic>?;
+    if (f == null) return null;
+    final fecha = (f['fecha'] as String?)?.split('-').reversed.join('/');
+    return clave == 'estimado' ? 'estimado, sin precio publicado a la vista' : '${f['nombre']}, $fecha';
+  }
+
   return Catalogo(
     (jsonDecode(texto) as List).map((e) {
       final a = Alimento.fromJson(e as Map<String, dynamic>);
       final p = porId[a.id] as Map<String, dynamic>?;
-      return p == null ? a : a.conPrecio((p['porKg'] as num).toDouble());
+      return p == null ? a : a.conPrecio((p['porKg'] as num).toDouble(), fuente(p['fuente'] as String?));
     }),
   );
 }

@@ -60,10 +60,11 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     final esquema = tema.colorScheme;
-    final receta = widget.receta;
     final animar = !MediaQuery.disableAnimationsOf(context);
 
     final catalogo = ref.watch(catalogoProvider).value;
+    // Con el catálogo de ahora: si la persona cambió un precio, se ve acá.
+    final receta = catalogo == null ? widget.receta : widget.receta.segun(catalogo);
     final preferencias = ref.watch(preferenciasProvider).value ?? const <String, PreferenciaAlimento>{};
     final perfil = ref.watch(perfilProvider).value;
 
@@ -203,6 +204,25 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                     animar: animar,
                     onTap: () => mostrarHojaAlimento(context, f.original.alimento),
                   ),
+                const Divider(height: 24),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Total, ${_porciones == 1 ? 'por porción' : 'para $_porciones porciones'}',
+                        style: tema.textTheme.titleMedium,
+                      ),
+                    ),
+                    _NumeroAnimado(
+                      valor: suma((i) => i.costo),
+                      animar: animar,
+                      formato: pesosDetalle,
+                      estilo: tema.textTheme.titleMedium?.copyWith(fontFeatures: cifras),
+                    ),
+                  ],
+                ),
+                Text('Precios de súper en Uruguay. Tocá un ingrediente para ver de dónde sale el suyo.',
+                    style: secundario),
                 const SizedBox(height: 32),
                 Text('Preparación', style: tema.textTheme.titleLarge),
                 if (paraVos && pers!.fuePersonalizada) ...[
@@ -434,6 +454,21 @@ class _FilaIngrediente extends StatelessWidget {
                 ],
               ),
             ),
+            if (fila.mostrado?.alimento.precioPorKg case final porKg?) ...[
+              const SizedBox(width: 12),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  _NumeroAnimado(
+                    valor: fila.costo * porciones,
+                    animar: animar,
+                    formato: pesosDetalle,
+                    estilo: tema.textTheme.bodyLarge?.copyWith(fontFeatures: cifras),
+                  ),
+                  Text('${pesos(porKg)} el ${unidad == 'ml' ? 'litro' : 'kilo'}', style: notaEstilo),
+                ],
+              ),
+            ],
           ],
         ),
       ),

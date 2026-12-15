@@ -41,6 +41,9 @@ void main() {
     expect(presupuestoPorComida(p, TipoComida.almuerzo), closeTo(70, 0.01));
     expect(presupuestoPorComida(conPresupuesto(null), TipoComida.almuerzo), isNull);
     expect(pesos(1250.4), '\$\u00A01.250');
+    expect(pesosDetalle(4.46), '\$\u00A04,5');
+    expect(pesosDetalle(2), '\$\u00A02');
+    expect(pesosDetalle(65.7), '\$\u00A066');
   });
 
   test('sin presupuesto, o con uno holgado, la receta queda igual', () {
@@ -94,5 +97,43 @@ void main() {
       expect(p.fuePersonalizada, isFalse, reason: '$id: ${p.resumen}');
       expect(a.excedePresupuesto, isFalse, reason: id);
     }
+  });
+
+  test('las recetas baratas entran en \$ 4.000 al mes tal como están', () {
+    const baratas = [
+      'fideos-bolognesa-soja', 'arroz-jardinera-soja', 'empanadas-soja', 'albondigas-soja-arroz',
+      'polenta-tuco-soja', 'milanesas-seitan', 'guiso-seitan-porotos', 'salteado-seitan-repollo',
+      'tarta-acelga', 'arroz-salteado-huevo', 'panqueques-avena-banana', 'galletas-avena-banana',
+    ];
+    for (final base in [1800.0, 2200.0]) {
+      final perfil = Perfil(gastoBase: base, presupuestoMensual: 4000);
+      for (final id in baratas) {
+        final r = receta(id);
+        final presupuesto = presupuestoPorComida(perfil, r.tipoComida)!;
+        final meta = metaPorComida(perfil, r.tipoComida);
+        final p = personalizar(r, const {}, catalogo, presupuesto: presupuesto);
+        final a = ajustarReceta(p.receta, meta, personalizacion: p);
+        expect(p.fuePersonalizada, isFalse, reason: '$id: ${p.resumen}');
+        expect(a.costo, lessThanOrEqualTo(presupuesto), reason: '$id con $base kcal');
+        expect(a.kcal, closeTo(meta, meta * 0.05), reason: id);
+      }
+    }
+  });
+
+  test('un día entero de recetas baratas entra en \$ 4.000 al mes', () {
+    final perfil = Perfil(gastoBase: 2200, presupuestoMensual: 4000);
+    var total = 0.0;
+    for (final id in ['panqueques-avena-banana', 'fideos-bolognesa-soja', 'galletas-avena-banana', 'empanadas-soja']) {
+      final r = receta(id);
+      total += ajustarReceta(r, metaPorComida(perfil, r.tipoComida)).costo;
+    }
+    expect(total, lessThanOrEqualTo(presupuestoDiario(perfil)!));
+  });
+
+  test('cada precio dice de dónde sale', () {
+    expect(catalogo.obtener('pechuga-pollo').fuentePrecio, 'Supermercados Disco, 15/12/2026');
+    expect(catalogo.obtener('soja-texturizada').fuentePrecio, startsWith('Precio que pasó j'));
+    expect(catalogo.obtener('gluten-trigo').fuentePrecio, startsWith('El Naranjo'));
+    expect(catalogo.obtener('tempeh').fuentePrecio, startsWith('estimado'));
   });
 }

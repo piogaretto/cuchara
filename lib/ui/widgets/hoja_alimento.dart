@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../logic/presupuesto.dart';
 import '../../logic/texto.dart';
 import '../../models/alimento.dart';
 import '../../models/preferencias.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
+import 'mi_precio.dart';
 
 /// Abre la hoja para decir qué pasa con un alimento.
 Future<void> mostrarHojaAlimento(BuildContext context, Alimento alimento) {
@@ -89,6 +91,10 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Text(widget.alimento.nombre, style: tema.textTheme.headlineSmall),
           ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 12, 0),
+            child: PrecioDelAlimento(alimentoId: widget.alimento.id),
+          ),
           const SizedBox(height: 20),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -128,7 +134,8 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
                     title: Text('Cambiar por ${minuscula(a.nombre)}'),
                     subtitle: Text(
                       '${a.kcalPor100.round()} kcal cada 100 ${a.unidad} · '
-                      '${_comparar(a.kcalPor100, widget.alimento.kcalPor100)}',
+                      '${_comparar(a.kcalPor100, widget.alimento.kcalPor100)}'
+                      '${a.precioPorKg == null ? '' : ' · ${pesos(a.precioPorKg!)} el ${a.unidad == 'ml' ? 'litro' : 'kilo'}'}',
                       style: TextStyle(fontFeatures: cifras, color: esquema.onSurfaceVariant),
                     ),
                   ),
