@@ -53,6 +53,30 @@ final guardadasProvider = FutureProvider<List<Receta>>((ref) async {
 
 /// Lo mismo que [guardadasProvider] pero sin fallar nunca: si no hay
 /// conexión, Para vos sigue andando con las oficiales.
+/// Las recetas propias (privadas, en revisión o publicadas), o ninguna si no
+/// hay conexión: no tienen que tirar abajo Para vos ni Mi día.
+final misRecetasSegurasProvider = FutureProvider<List<Receta>>((ref) async {
+  try {
+    return await ref.watch(misRecetasProvider.future);
+  } catch (_) {
+    return const [];
+  }
+});
+
+/// Todo lo que la persona puede cocinar y anotar: las oficiales, las suyas y
+/// las que guardó de la comunidad (sin repetir).
+final recetasDisponiblesProvider = FutureProvider<List<Receta>>((ref) async {
+  final vistas = <String>{};
+  return [
+    for (final r in [
+      ...await ref.watch(recetasProvider.future),
+      ...await ref.watch(misRecetasSegurasProvider.future),
+      ...await ref.watch(guardadasSegurasProvider.future),
+    ])
+      if (vistas.add(r.id)) r,
+  ];
+});
+
 final guardadasSegurasProvider = FutureProvider<List<Receta>>((ref) async {
   try {
     return await ref.watch(guardadasProvider.future);

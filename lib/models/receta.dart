@@ -19,7 +19,8 @@ enum OrigenReceta { oficial, usuario }
 /// Estado de publicación de una receta de la comunidad. Las oficiales están
 /// siempre publicadas.
 enum EstadoReceta {
-  borrador('Borrador'),
+  /// Privada: solo la ve quien la creó (en la base sigue llamándose borrador).
+  borrador('Privada'),
   pendiente('En revisión'),
   publicada('Publicada'),
   rechazada('Rechazada');

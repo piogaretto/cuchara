@@ -29,7 +29,7 @@ class SeccionCuenta extends ConsumerWidget {
 
     if (cuenta == null) {
       hijos.addAll([
-        Text('Entrá para subir tus recetas, guardar las de otros y darles me gusta.', style: secundario),
+        Text('Entrá para subir tus recetas, guardar las de otros y calificarlas.', style: secundario),
         const SizedBox(height: 12),
         OutlinedButton(
           onPressed: () => asegurarCuenta(context, ref),

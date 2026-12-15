@@ -1,4 +1,8 @@
+import 'package:flutter/foundation.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'config_supabase.dart';
 
 import '../models/alimento.dart';
 import '../models/ingrediente.dart';
@@ -65,6 +69,13 @@ abstract class RepositorioComunidad {
 
   Future<void> ingresar(String email, String clave);
 
+  /// true si se puede entrar con la cuenta de Google del teléfono.
+  bool get conGoogle;
+
+  /// Elige una cuenta de Google y entra (o crea la cuenta la primera vez).
+  /// Si la persona cancela, termina sin error y sin sesión.
+  Future<void> entrarConGoogle();
+
   /// Devuelve true si hace falta confirmar el email antes de entrar.
   Future<bool> crearCuenta(String nombre, String email, String clave);
   /// Manda un código de 6 dígitos al email para cambiar la contraseña.
@@ -92,12 +103,15 @@ abstract class RepositorioComunidad {
   Future<void> calificar(String ref, int? estrellas);
 
   /// Crea (si [receta] no tiene id) o actualiza. [enviar] la manda a revisión;
-  /// si no, queda como borrador.
+  /// si no, queda privada.
   Future<Receta> guardarReceta(Receta receta, Catalogo catalogo, {required bool enviar});
   Future<void> borrarReceta(String id);
 
   Future<void> reportar(String recetaId, MotivoReporte motivo, String? detalle);
   Future<void> moderar(String recetaId, {required bool publicar, String? motivo});
+
+  /// La receta propia pasa a privada, o se manda a revisión para compartirla.
+  Future<void> cambiarVisibilidad(String recetaId, {required bool compartir});
 }
 
 /// La app sin servidor configurado.
@@ -115,6 +129,10 @@ class ComunidadDesactivada implements RepositorioComunidad {
 
   @override
   Future<void> ingresar(String email, String clave) async => _no();
+  @override
+  bool get conGoogle => false;
+  @override
+  Future<void> entrarConGoogle() async => _no();
   @override
   Future<bool> crearCuenta(String nombre, String email, String clave) async => _no();
   @override
@@ -151,6 +169,8 @@ class ComunidadDesactivada implements RepositorioComunidad {
   Future<void> reportar(String recetaId, MotivoReporte motivo, String? detalle) async => _no();
   @override
   Future<void> moderar(String recetaId, {required bool publicar, String? motivo}) async => _no();
+  @override
+  Future<void> cambiarVisibilidad(String recetaId, {required bool compartir}) async => _no();
 }
 
 // ─── Conversión entre filas de la base y Receta ──────────────────────────────
@@ -299,12 +319,48 @@ class ComunidadSupabase implements RepositorioComunidad {
       });
 
   @override
-  Future<void> salir() => _db.auth.signOut();
+  bool get conGoogle => googleWebClientId.isNotEmpty && defaultTargetPlatform == TargetPlatform.android;
+
+  Future<void>? _googleListo;
+
+  @override
+  Future<void> entrarConGoogle() async {
+    final google = GoogleSignIn.instance;
+    try {
+      await (_googleListo ??= google.initialize(serverClientId: googleWebClientId));
+      final cuenta = await google.authenticate();
+      final idToken = cuenta.authentication.idToken;
+      if (idToken == null) throw const ErrorComunidad('Google no devolvió la cuenta. Probá de nuevo.');
+      // Supabase comprueba la firma del token y que sea para nuestro cliente
+      // web; la primera vez crea la cuenta (y el trigger, el perfil).
+      await _traducir(() => _db.auth.signInWithIdToken(provider: OAuthProvider.google, idToken: idToken));
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled || e.code == GoogleSignInExceptionCode.interrupted) {
+        return;
+      }
+      _googleListo = null;
+      throw ErrorComunidad(e.code == GoogleSignInExceptionCode.clientConfigurationError ||
+              e.code == GoogleSignInExceptionCode.providerConfigurationError
+          ? 'Entrar con Google todavía no está configurado en esta versión.'
+          : 'No se pudo entrar con Google. Probá de nuevo.');
+    }
+  }
+
+  @override
+  Future<void> salir() async {
+    if (_googleListo != null) {
+      // Si no, la próxima vez Google entra directo con la misma cuenta.
+      try {
+        await GoogleSignIn.instance.signOut();
+      } catch (_) {}
+    }
+    await _db.auth.signOut();
+  }
 
   @override
   Future<void> borrarCuenta() => _traducir(() async {
         await _db.rpc<void>('borrar_mi_cuenta');
-        await _db.auth.signOut();
+        await salir();
       });
 
   @override
@@ -424,6 +480,12 @@ class ComunidadSupabase implements RepositorioComunidad {
           rethrow;
         }
       });
+
+  @override
+  Future<void> cambiarVisibilidad(String recetaId, {required bool compartir}) => _traducir(() => _db
+      .from('recetas')
+      .update({'estado': compartir ? EstadoReceta.pendiente.name : EstadoReceta.borrador.name})
+      .eq('id', recetaId));
 
   @override
   Future<void> moderar(String recetaId, {required bool publicar, String? motivo}) => _traducir(() async {

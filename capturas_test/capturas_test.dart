@@ -62,7 +62,7 @@ Future<void> _ir(WidgetTester t, Finder f, {bool arriba = false}) async {
 }
 
 /// Algunas recetas de ejemplo de la comunidad, con alimentos del catálogo.
-ComunidadEnMemoria _comunidad({Cuenta? cuenta}) {
+ComunidadEnMemoria _comunidad({Cuenta? cuenta, bool conGoogle = false}) {
   final c = catalogoDelArchivo();
   Receta r(String id, String titulo, String autor, TipoComida tipo, int likes, List<(String, double, bool)> ings,
           {String desc = '', int? min, List<String> etiquetas = const []}) =>
@@ -82,7 +82,7 @@ ComunidadEnMemoria _comunidad({Cuenta? cuenta}) {
         autorNombre: autor,
         origen: OrigenReceta.usuario,
       );
-  final com = ComunidadEnMemoria(cuenta: cuenta)
+  final com = ComunidadEnMemoria(cuenta: cuenta, conGoogle: conGoogle)
     ..puntajesBase.addAll({
       // votos, promedio: lo de "likes" pasa a ser la cantidad de votos.
       'q': const Puntaje(48 * 47 ~/ 10, 48), // 4,7
@@ -222,6 +222,14 @@ void main() {
       await t.testTextInput.receiveAction(TextInputAction.done);
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/15_nueva_receta_$n.png'));
+    });
+    testWidgets('entrar con google $n', (t) async {
+      await _app(t, _perfil, b, null, null, _comunidad(conGoogle: true));
+      await t.tap(find.text('Explorar'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Compartir').first);
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/17_entrar_$n.png'));
     });
     testWidgets('perfil cuenta $n', (t) async {
       await _app(t, _perfil, b, null, null,

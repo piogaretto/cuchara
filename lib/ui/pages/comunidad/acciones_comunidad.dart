@@ -14,7 +14,7 @@ String detalleComunidad(Receta r) => [
       r.tipoComida.etiqueta,
     ].join(' · ');
 
-/// Autor, me gusta, guardar, reportar y, según quién mire, editar o moderar.
+/// Autor, guardar, reportar y, según quién mire, editar o moderar.
 /// Va en el detalle de una receta de la comunidad.
 class AccionesComunidad extends ConsumerWidget {
   const AccionesComunidad({super.key, required this.receta});
@@ -52,7 +52,7 @@ class AccionesComunidad extends ConsumerWidget {
           const SizedBox(height: 8),
           Text(
             switch (receta.estado) {
-              EstadoReceta.borrador => 'Borrador: solo la ves vos.',
+              EstadoReceta.borrador => 'Privada: solo la ves vos.',
               EstadoReceta.pendiente => 'En revisión: cuando se apruebe aparece en Explorar.',
               EstadoReceta.rechazada =>
                 'No se aprobó${receta.motivoRechazo == null ? '' : ': ${receta.motivoRechazo}'}. Podés editarla y volver a enviarla.',
@@ -91,6 +91,20 @@ class AccionesComunidad extends ConsumerWidget {
                   if (ok == true && context.mounted) Navigator.of(context).pop();
                 },
               ),
+            if (mia && receta.estado == EstadoReceta.borrador)
+              ActionChip(
+                avatar: const Icon(Icons.public, size: 18),
+                label: const Text('Compartir'),
+                tooltip: 'La revisamos y aparece en Explorar',
+                onPressed: () => _visibilidad(context, ref, compartir: true),
+              ),
+            if (mia && (receta.estado == EstadoReceta.pendiente || publicada))
+              ActionChip(
+                avatar: const Icon(Icons.lock_outline, size: 18),
+                label: const Text('Hacer privada'),
+                tooltip: 'Sale de Explorar y queda solo para vos',
+                onPressed: () => _visibilidad(context, ref, compartir: false),
+              ),
             if (mia || (cuenta?.esModerador ?? false))
               ActionChip(
                 avatar: const Icon(Icons.delete_outline, size: 18),
@@ -127,6 +141,22 @@ class AccionesComunidad extends ConsumerWidget {
         ],
       ],
     );
+  }
+
+  Future<void> _visibilidad(BuildContext context, WidgetRef ref, {required bool compartir}) async {
+    final mensajero = ScaffoldMessenger.of(context);
+    try {
+      await ref.read(repositorioComunidadProvider).cambiarVisibilidad(receta.id, compartir: compartir);
+      refrescarComunidad(ref);
+      mensajero.showSnackBar(SnackBar(
+        content: Text(compartir
+            ? 'Enviada. Cuando esté aprobada aparece en Explorar.'
+            : 'Ahora es privada. Si la volvés a compartir, la revisamos de nuevo.'),
+      ));
+      if (context.mounted) Navigator.of(context).pop();
+    } catch (e) {
+      if (context.mounted) avisar(context, e);
+    }
   }
 
   Future<void> _borrar(BuildContext context, WidgetRef ref) async {

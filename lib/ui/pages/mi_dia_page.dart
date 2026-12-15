@@ -9,6 +9,7 @@ import '../../models/alimento.dart';
 import '../../models/dia.dart';
 import '../../models/perfil.dart';
 import '../../models/receta.dart';
+import '../../state/comunidad.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import '../widgets/comunes.dart';
@@ -96,7 +97,7 @@ List<Widget> contenidoDelDia(
   required String textoVacio,
 }) {
   final tema = Theme.of(context);
-  final recetas = {for (final r in ref.watch(recetasProvider).value ?? const <Receta>[]) r.id: r};
+  final recetas = {for (final r in ref.watch(recetasDisponiblesProvider).value ?? const <Receta>[]) r.id: r};
   final catalogo = ref.watch(catalogoProvider).value;
   final perfil = ref.watch(perfilProvider).value;
   final secundario = tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant);
@@ -419,7 +420,7 @@ class _ElegirReceta extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final recetas = ref.watch(recetasProvider).value ?? const <Receta>[];
+    final recetas = ref.watch(recetasDisponiblesProvider).value ?? const <Receta>[];
     return SizedBox(
       height: MediaQuery.sizeOf(context).height * 0.7,
       child: ListView(

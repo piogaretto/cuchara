@@ -80,14 +80,11 @@ final preferenciasProvider =
 
 /// Recetas personalizadas (sin lo que la persona evita y, si cargó un
 /// presupuesto, con lo caro cambiado por algo más barato), sin ajustar:
-/// las oficiales más las guardadas de la comunidad.
+/// las oficiales, las propias y las guardadas de la comunidad.
 final recetasPersonalizadasProvider = FutureProvider<List<RecetaPersonalizada>>((ref) async {
   final catalogo = await ref.watch(catalogoProvider.future);
-  final recetas = [
-    ...await ref.watch(recetasProvider.future),
-    // Las de la comunidad que la persona guardó también se adaptan a ella.
-    ...await ref.watch(guardadasSegurasProvider.future),
-  ];
+  // Las propias y las que guardó de la comunidad también se adaptan a ella.
+  final recetas = await ref.watch(recetasDisponiblesProvider.future);
   final preferencias = await ref.watch(preferenciasProvider.future);
   final perfil = await ref.watch(perfilProvider.future);
   return [
@@ -156,7 +153,7 @@ final diaProvider = AsyncNotifierProvider<DiaNotifier, List<EntradaDia>>(DiaNoti
 /// Resuelve las entradas de un día a alimentos y cantidades.
 Future<List<List<Consumo>>> _resolver(Ref ref, List<EntradaDia> entradas) async {
   final catalogo = await ref.watch(catalogoProvider.future);
-  final recetas = await ref.watch(recetasProvider.future);
+  final recetas = await ref.watch(recetasDisponiblesProvider.future);
   final preferencias = await ref.watch(preferenciasProvider.future);
   final perfil = await ref.watch(perfilProvider.future);
   final porId = {for (final r in recetas) r.id: r};
