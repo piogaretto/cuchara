@@ -155,6 +155,8 @@ void main() {
   });
 
   testWidgets('una receta guardada aparece adaptada en Para vos', (tester) async {
+    eleccionesDePrueba = {'desayuno': 'tostadas'};
+    addTearDown(() => eleccionesDePrueba = {});
     final comunidad = await _iniciar(tester, cuenta: const Cuenta(id: 'yo', nombre: 'Juan'));
     expect(find.text('Tostadas con palta y tomate'), findsNothing);
     await _irAComunidad(tester);
@@ -174,6 +176,8 @@ void main() {
   });
 
   testWidgets('una receta privada está en Para vos, no en Explorar, y se puede compartir', (tester) async {
+    eleccionesDePrueba = {'desayuno': 'tostadas'};
+    addTearDown(() => eleccionesDePrueba = {});
     final comunidad = await _iniciar(tester,
         cuenta: const Cuenta(id: 'ana', nombre: 'Ana'), recetas: [tostadas(estado: EstadoReceta.borrador)]);
     await tester.scrollUntilVisible(find.text('Tostadas con palta y tomate'), 200);

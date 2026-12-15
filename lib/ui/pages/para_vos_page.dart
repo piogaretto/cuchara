@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -226,25 +228,46 @@ IconData iconoDeComida(TipoComida c) => switch (c) {
       TipoComida.snack => Icons.cookie_outlined,
     };
 
-/// Una comida del día: encabezado con ícono y meta, y sus recetas juntas
-/// en un mismo bloque para que se vea dónde empieza y dónde termina.
-class _BloqueComida extends StatelessWidget {
+/// Una comida del día: encabezado con ícono y meta, y una sola receta.
+/// Los dados sortean otra de las que encajan; la lista las muestra todas.
+class _BloqueComida extends ConsumerWidget {
   const _BloqueComida({required this.comida, required this.recetas});
 
   final TipoComida comida;
   final List<RecetaAjustada> recetas;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final tema = Theme.of(context);
     final esquema = tema.colorScheme;
+    final elegidaId = ref.watch(eleccionesProvider).value?[comida.name];
+    final indice = recetas.indexWhere((a) => a.receta.id == elegidaId).clamp(0, recetas.length - 1);
+    final elegida = recetas[indice];
+    final notifier = ref.read(eleccionesProvider.notifier);
+
+    void sortear() {
+      final otras = [for (final a in recetas) if (a != elegida) a];
+      notifier.elegir(comida, otras[_azar.nextInt(otras.length)].receta.id);
+    }
+
+    Future<void> verOpciones() async {
+      final id = await showModalBottomSheet<String>(
+        context: context,
+        isScrollControlled: true,
+        showDragHandle: true,
+        useSafeArea: true,
+        builder: (context) => _Opciones(comida: comida, recetas: recetas, elegida: elegida),
+      );
+      if (id != null) await notifier.elegir(comida, id);
+    }
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 28, 16, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
+            padding: const EdgeInsets.fromLTRB(4, 0, 0, 12),
             child: Row(
               children: [
                 CircleAvatar(
@@ -254,14 +277,33 @@ class _BloqueComida extends StatelessWidget {
                   child: Icon(iconoDeComida(comida), size: 20),
                 ),
                 const SizedBox(width: 12),
-                Expanded(child: Text(comida.etiqueta, style: tema.textTheme.titleLarge)),
-                Text(
-                  'meta ${recetas.first.meta.round()} kcal',
-                  style: tema.textTheme.bodyMedium?.copyWith(
-                    color: esquema.onSurfaceVariant,
-                    fontFeatures: cifras,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(comida.etiqueta, style: tema.textTheme.titleLarge),
+                      Text(
+                        'meta ${elegida.meta.round()} kcal',
+                        style: tema.textTheme.bodySmall?.copyWith(
+                          color: esquema.onSurfaceVariant,
+                          fontFeatures: cifras,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
+                if (recetas.length > 1) ...[
+                  IconButton(
+                    tooltip: 'Otra opción',
+                    onPressed: sortear,
+                    icon: const Icon(Icons.casino_outlined),
+                  ),
+                  IconButton(
+                    tooltip: 'Ver las ${recetas.length} opciones',
+                    onPressed: verOpciones,
+                    icon: const Icon(Icons.format_list_bulleted),
+                  ),
+                ],
               ],
             ),
           ),
@@ -269,15 +311,46 @@ class _BloqueComida extends StatelessWidget {
             color: esquema.surfaceContainerLow,
             borderRadius: BorderRadius.circular(20),
             clipBehavior: Clip.antiAlias,
-            child: Column(
-              children: [
-                for (final (i, a) in recetas.indexed) ...[
-                  if (i > 0) const Divider(indent: 16, endIndent: 16),
-                  _FilaParaVos(a),
-                ],
-              ],
+            child: AnimatedSwitcher(
+              duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 200),
+              child: _FilaParaVos(elegida, key: ValueKey(elegida.receta.id)),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+final _azar = Random();
+
+/// Todas las recetas que encajan en una comida, para elegir una.
+class _Opciones extends StatelessWidget {
+  const _Opciones({required this.comida, required this.recetas, required this.elegida});
+
+  final TipoComida comida;
+  final List<RecetaAjustada> recetas;
+  final RecetaAjustada elegida;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.75),
+      child: ListView(
+        shrinkWrap: true,
+        padding: const EdgeInsets.only(bottom: 24),
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+            child: Text('Opciones para ${minuscula(comida.etiqueta)}', style: tema.textTheme.titleLarge),
+          ),
+          for (final a in recetas)
+            _FilaParaVos(
+              a,
+              seleccionada: a == elegida,
+              onTap: () => Navigator.of(context).pop(a.receta.id),
+            ),
         ],
       ),
     );
@@ -287,9 +360,15 @@ class _BloqueComida extends StatelessWidget {
 /// Nombre, una marca corta si la receta cambió y las kcal. El porqué del
 /// cambio se cuenta en el detalle, no acá.
 class _FilaParaVos extends StatelessWidget {
-  const _FilaParaVos(this.a);
+  const _FilaParaVos(this.a, {super.key, this.onTap, this.seleccionada = false});
 
   final RecetaAjustada a;
+
+  /// Sin [onTap], abre la receta.
+  final VoidCallback? onTap;
+
+  /// Marca la opción que se está mostrando, en la lista de opciones.
+  final bool seleccionada;
 
   @override
   Widget build(BuildContext context) {
@@ -301,12 +380,13 @@ class _FilaParaVos extends StatelessWidget {
       if (a.fueAjustada) 'Ajustada',
     ];
     return InkWell(
-      onTap: () => Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => DetalleRecetaPage(
-          receta: a.personalizacion?.original ?? a.receta,
-          desdeParaVos: true,
-        ),
-      )),
+      onTap: onTap ??
+          () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => DetalleRecetaPage(
+                  receta: a.personalizacion?.original ?? a.receta,
+                  desdeParaVos: true,
+                ),
+              )),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
         child: Row(
@@ -338,7 +418,10 @@ class _FilaParaVos extends StatelessWidget {
             const SizedBox(width: 12),
             Kcal(a.kcal),
             const SizedBox(width: 4),
-            Icon(Icons.chevron_right, color: esquema.onSurfaceVariant),
+            Icon(
+              onTap == null ? Icons.chevron_right : (seleccionada ? Icons.check_circle : Icons.radio_button_unchecked),
+              color: seleccionada ? esquema.primary : esquema.onSurfaceVariant,
+            ),
           ],
         ),
       ),

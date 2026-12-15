@@ -44,6 +44,13 @@ class PerfilEnMemoria extends RepositorioPerfil {
   List<EntradaDia> dia;
 
   bool guiaVista = false;
+  Map<String, String> elecciones = {};
+
+  @override
+  Future<Map<String, String>> cargarElecciones() async => elecciones;
+
+  @override
+  Future<void> guardarElecciones(Map<String, String> e) async => elecciones = e;
   Map<String, double> misPrecios = {};
 
   @override
@@ -77,8 +84,13 @@ class PerfilEnMemoria extends RepositorioPerfil {
   Future<void> guardarPreferencias(Preferencias p) async => preferencias = p;
 }
 
+/// Las recetas que Para vos muestra en cada comida, en las pruebas que las
+/// necesitan a la vista (nombre de la comida → id). Se vacía en cada prueba.
+Map<String, String> eleccionesDePrueba = {};
+
 List<Override> datosDePrueba(Perfil? perfil, [Preferencias? preferencias, List<EntradaDia>? dia, Diario? diario]) => [
-      repositorioPerfilProvider.overrideWithValue(PerfilEnMemoria(perfil, preferencias, dia, diario)),
+      repositorioPerfilProvider.overrideWithValue(
+          PerfilEnMemoria(perfil, preferencias, dia, diario)..elecciones = {...eleccionesDePrueba}),
       repositorioRecetasProvider.overrideWithValue(RecetasDelArchivo()),
     ];
 

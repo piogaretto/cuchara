@@ -17,6 +17,8 @@ Future<void> _iniciar(WidgetTester tester, Perfil? perfil, [Preferencias? prefs,
 }
 
 void main() {
+  setUp(() => eleccionesDePrueba = {});
+
   testWidgets('sin perfil, Para vos invita a completarlo', (tester) async {
     await _iniciar(tester, null);
     expect(find.text('Cargar mis datos'), findsOneWidget);
@@ -35,6 +37,7 @@ void main() {
   });
 
   testWidgets('el detalle compara la versión para vos con la original', (tester) async {
+    eleccionesDePrueba = {'almuerzo': 'bowl-pollo-arroz'};
     await _iniciar(tester, perfilEjemplo);
     await tester.scrollUntilVisible(find.text('Bowl de pollo con arroz integral'), 200,
         scrollable: find.byType(Scrollable).first);
@@ -58,6 +61,7 @@ void main() {
   });
 
   testWidgets('la persona carga lo que paga y la receta se calcula con eso', (tester) async {
+    eleccionesDePrueba = {'almuerzo': 'bowl-pollo-arroz'};
     await _iniciar(tester, perfilEjemplo);
     await tester.scrollUntilVisible(find.text('Bowl de pollo con arroz integral'), 200,
         scrollable: find.byType(Scrollable).first);
@@ -90,11 +94,12 @@ void main() {
   });
 
   testWidgets('un reemplazo elegido se ve en Para vos y en el detalle', (tester) async {
+    eleccionesDePrueba = {'desayuno': 'avena-banana'};
     await _iniciar(tester, perfilEjemplo, {
       'leche-descremada': const PreferenciaAlimento(motivo: Motivo.meCaeMal, reemplazoId: 'bebida-almendras'),
     });
-    // La avena con banana, la avena con manzana y los panqueques llevan leche.
-    expect(find.text('Con reemplazo'), findsNWidgets(3));
+    // Solo se ve una receta por comida: la avena con banana lleva leche.
+    expect(find.text('Con reemplazo'), findsOneWidget);
     await tester.tap(find.text('Avena con banana y mantequilla de maní'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('En vez de leche descremada'), 200);
@@ -112,6 +117,7 @@ void main() {
   });
 
   testWidgets('desde el detalle se marca un alimento y se elige reemplazo', (tester) async {
+    eleccionesDePrueba = {'merienda': 'yogur-granola'};
     await _iniciar(tester, perfilEjemplo);
     await tester.scrollUntilVisible(find.text('Yogur con granola y frutillas'), 200);
     await tester.ensureVisible(find.text('Yogur con granola y frutillas'));
@@ -160,6 +166,7 @@ void main() {
   });
 
   testWidgets('desde una receta se suma a Mi día', (tester) async {
+    eleccionesDePrueba = {'merienda': 'yogur-granola'};
     await _iniciar(tester, perfilEjemplo);
     await tester.scrollUntilVisible(find.text('Yogur con granola y frutillas'), 200);
     await tester.ensureVisible(find.text('Yogur con granola y frutillas'));
@@ -212,5 +219,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('\$\u00A04.000 al mes'), findsOneWidget);
     expect(find.text('Más barata'), findsWidgets);
+  });
+
+  testWidgets('Para vos muestra una receta por comida; los dados y la lista la cambian', (tester) async {
+    tester.view.physicalSize = const Size(1080, 4000);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    eleccionesDePrueba = {'desayuno': 'avena-banana'};
+    await _iniciar(tester, perfilEjemplo);
+    expect(find.text('Avena con banana y mantequilla de maní'), findsOneWidget);
+    expect(find.text('Avena cocida con manzana'), findsNothing);
+
+    // La lista muestra todas las opciones del desayuno y se elige una.
+    final lista = find.byWidgetPredicate((w) => w is Tooltip && (w.message ?? '').startsWith('Ver las')).first;
+    await tester.tap(lista);
+    await tester.pumpAndSettle();
+    expect(find.text('Opciones para desayuno'), findsOneWidget);
+    await tester.tap(find.text('Avena cocida con manzana'));
+    await tester.pumpAndSettle();
+    expect(find.text('Avena cocida con manzana'), findsOneWidget);
+    expect(find.text('Avena con banana y mantequilla de maní'), findsNothing);
+
+    // Los dados siempre traen otra.
+    await tester.tap(find.byTooltip('Otra opción').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Avena cocida con manzana'), findsNothing);
   });
 }
