@@ -5,6 +5,7 @@ import 'package:recetas/data/repositorio_perfil.dart';
 import 'package:recetas/data/repositorio_recetas.dart';
 import 'package:recetas/models/alimento.dart';
 import 'package:recetas/models/dia.dart';
+import 'package:recetas/models/diario.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/preferencias.dart';
 import 'package:recetas/models/receta.dart';
@@ -25,9 +26,18 @@ class RecetasDelArchivo implements RepositorioRecetas {
 }
 
 class PerfilEnMemoria extends RepositorioPerfil {
-  PerfilEnMemoria(this.perfil, [Preferencias? preferencias, List<EntradaDia>? dia])
+  PerfilEnMemoria(this.perfil, [Preferencias? preferencias, List<EntradaDia>? dia, Diario? diario])
       : preferencias = preferencias ?? {},
-        dia = dia ?? [];
+        dia = dia ?? [],
+        diario = diario ?? {};
+
+  Diario diario;
+
+  @override
+  Future<Diario> cargarDiario() async => diario;
+
+  @override
+  Future<void> guardarDiario(Diario d) async => diario = d;
 
   Perfil? perfil;
   Preferencias preferencias;
@@ -67,8 +77,8 @@ class PerfilEnMemoria extends RepositorioPerfil {
   Future<void> guardarPreferencias(Preferencias p) async => preferencias = p;
 }
 
-List<Override> datosDePrueba(Perfil? perfil, [Preferencias? preferencias, List<EntradaDia>? dia]) => [
-      repositorioPerfilProvider.overrideWithValue(PerfilEnMemoria(perfil, preferencias, dia)),
+List<Override> datosDePrueba(Perfil? perfil, [Preferencias? preferencias, List<EntradaDia>? dia, Diario? diario]) => [
+      repositorioPerfilProvider.overrideWithValue(PerfilEnMemoria(perfil, preferencias, dia, diario)),
       repositorioRecetasProvider.overrideWithValue(RecetasDelArchivo()),
     ];
 

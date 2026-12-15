@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/dia.dart';
+import '../models/diario.dart';
 import '../models/perfil.dart';
 import '../models/preferencias.dart';
 
@@ -11,6 +12,7 @@ class RepositorioPerfil {
   static const _clavePerfil = 'perfil';
   static const _clavePreferencias = 'preferencias';
   static const _claveDia = 'dia';
+  static const _claveDiario = 'diario';
   static const _claveMisPrecios = 'mis_precios';
   static const _claveGuiaParaVos = 'guia_para_vos_vista';
 
@@ -77,5 +79,24 @@ class RepositorioPerfil {
   Future<void> guardarDia(List<EntradaDia> dia) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_claveDia, jsonEncode([for (final e in dia) e.toJson()]));
+  }
+
+  Future<Diario> cargarDiario() async {
+    final prefs = await SharedPreferences.getInstance();
+    final texto = prefs.getString(_claveDiario);
+    if (texto == null) return {};
+    final json = jsonDecode(texto) as Map<String, dynamic>;
+    return {
+      for (final MapEntry(:key, :value) in json.entries)
+        key: [for (final e in value as List) EntradaDia.fromJson(e as Map<String, dynamic>)],
+    };
+  }
+
+  Future<void> guardarDiario(Diario diario) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_claveDiario, jsonEncode({
+      for (final MapEntry(:key, :value) in diario.entries)
+        if (value.isNotEmpty) key: [for (final e in value) e.toJson()],
+    }));
   }
 }
