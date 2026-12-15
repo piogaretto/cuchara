@@ -4,19 +4,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/comunidad.dart';
 import '../../../models/receta.dart';
 import '../../../state/comunidad.dart';
-import '../../tema/tema.dart';
 import 'cuenta_page.dart';
 import 'editor_receta_page.dart';
 
-/// "por Ana · 12 me gusta · Almuerzo" para las listas.
-String detalleComunidad(Receta r, Interacciones? i) => [
+/// "por Ana · Almuerzo" (o "En revisión") para las listas.
+String detalleComunidad(Receta r) => [
       if (r.autorNombre != null) 'por ${r.autorNombre}',
       if (r.estado != EstadoReceta.publicada) r.estado.etiqueta,
-      if (r.estado == EstadoReceta.publicada) _meGustaTexto(i?.meGustaDe(r) ?? r.meGusta),
       r.tipoComida.etiqueta,
-    ].where((s) => s.isNotEmpty).join(' · ');
-
-String _meGustaTexto(int n) => switch (n) { 0 => '', 1 => '1 me gusta', _ => '$n me gusta' };
+    ].join(' · ');
 
 /// Autor, me gusta, guardar, reportar y, según quién mire, editar o moderar.
 /// Va en el detalle de una receta de la comunidad.
@@ -33,9 +29,7 @@ class AccionesComunidad extends ConsumerWidget {
     final inter = ref.watch(interaccionesProvider).value ?? const Interacciones();
     final mia = cuenta?.id == receta.autorId;
     final publicada = receta.estado == EstadoReceta.publicada;
-    final leGusta = inter.meGusta.contains(receta.id);
     final guardada = inter.guardadas.contains(receta.id);
-    final meGusta = inter.meGustaDe(receta);
 
     Future<void> conCuenta(String motivo, Future<void> Function() accion) async {
       if (!await asegurarCuenta(context, ref, motivo: motivo)) return;
@@ -74,16 +68,6 @@ class AccionesComunidad extends ConsumerWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             if (publicada) ...[
-              FilterChip(
-                avatar: Icon(leGusta ? Icons.favorite : Icons.favorite_border, size: 18),
-                showCheckmark: false,
-                label: Text(meGusta == 0 ? 'Me gusta' : '$meGusta', style: const TextStyle(fontFeatures: cifras)),
-                selected: leGusta,
-                onSelected: (_) => conCuenta(
-                  'Entrá para darle me gusta a las recetas.',
-                  () => ref.read(interaccionesProvider.notifier).alternarMeGusta(receta.id),
-                ),
-              ),
               FilterChip(
                 avatar: Icon(guardada ? Icons.bookmark : Icons.bookmark_border, size: 18),
                 showCheckmark: false,

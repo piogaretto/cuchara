@@ -10,7 +10,7 @@ import 'package:recetas/state/comunidad.dart';
 import 'ayuda.dart';
 import 'comunidad_en_memoria.dart';
 
-Receta tostadas({EstadoReceta estado = EstadoReceta.publicada, int meGusta = 4}) {
+Receta tostadas({EstadoReceta estado = EstadoReceta.publicada}) {
   final c = catalogoDelArchivo();
   return Receta(
     id: 'tostadas',
@@ -25,7 +25,6 @@ Receta tostadas({EstadoReceta estado = EstadoReceta.publicada, int meGusta = 4})
     autorNombre: 'Ana',
     origen: OrigenReceta.usuario,
     estado: estado,
-    meGusta: meGusta,
   );
 }
 
@@ -35,6 +34,7 @@ Future<ComunidadEnMemoria> _iniciar(WidgetTester tester, {Cuenta? cuenta, List<R
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
   final comunidad = ComunidadEnMemoria(cuenta: cuenta)..sembrar(recetas ?? [tostadas()]);
+  comunidad.puntajesBase['tostadas'] = const Puntaje(16, 4); // 4 votos, promedio 4
   await tester.pumpWidget(ProviderScope(
     overrides: [
       ...datosDePrueba(perfilEjemplo),
@@ -49,7 +49,7 @@ Future<ComunidadEnMemoria> _iniciar(WidgetTester tester, {Cuenta? cuenta, List<R
 Future<void> _irAComunidad(WidgetTester tester) async {
   await tester.tap(find.text('Explorar'));
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Comunidad'));
+  await tester.tap(find.text('De la gente'));
   await tester.pumpAndSettle();
 }
 
@@ -59,22 +59,32 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Explorar'));
     await tester.pumpAndSettle();
-    expect(find.text('Comunidad'), findsNothing);
+    expect(find.text('De la gente'), findsNothing);
+    expect(find.text('Compartir'), findsNothing);
   });
 
-  testWidgets('explorar muestra las recetas de la comunidad con autor y me gusta', (tester) async {
+  testWidgets('explorar junta las de la gente con las de Cuchara, con autor y estrellas', (tester) async {
     await _iniciar(tester);
-    await _irAComunidad(tester);
-    expect(find.text('Tostadas con palta y tomate'), findsOneWidget);
-    expect(find.textContaining('por Ana · 4 me gusta'), findsOneWidget);
+    await tester.tap(find.text('Explorar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Las más valoradas'), findsOneWidget);
+    expect(find.text('Tostadas con palta y tomate'), findsNWidgets(2)); // en el podio y en la lista
+    expect(find.textContaining('por Ana'), findsWidgets);
+    expect(find.textContaining('Cuchara · '), findsWidgets);
+    expect(find.text('4,0 · por Ana'), findsOneWidget); // el podio
+
+    await tester.tap(find.text('De Cuchara'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tostadas con palta y tomate'), findsNothing);
   });
 
-  testWidgets('para dar me gusta pide entrar, y después lo cuenta', (tester) async {
+  testWidgets('para calificar pide entrar, y después cuenta el voto', (tester) async {
     final comunidad = await _iniciar(tester);
     await _irAComunidad(tester);
     await tester.tap(find.text('Tostadas con palta y tomate'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('4'));
+    expect(find.text('4 votos'), findsOneWidget);
+    await tester.tap(find.byTooltip('2 estrellas'));
     await tester.pumpAndSettle();
     expect(find.text('Entrar'), findsWidgets);
 
@@ -83,9 +93,40 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Entrar'));
     await tester.pumpAndSettle();
 
-    // Vuelve al detalle con la sesión iniciada y el me gusta ya dado.
-    expect(find.text('5'), findsOneWidget);
-    expect(comunidad.meGusta, {'tostadas'});
+    // Vuelve al detalle con la sesión iniciada y el voto ya contado: (16 + 2) / 5.
+    expect(comunidad.estrellas, {'tostadas': 2});
+    expect(find.text('5 votos'), findsOneWidget);
+    expect(find.text('3,6'), findsOneWidget);
+    expect(find.text('Tu nota: Meh'), findsOneWidget);
+
+    // Tocar la misma estrella la saca.
+    await tester.tap(find.byTooltip('2 estrellas'));
+    await tester.pumpAndSettle();
+    expect(comunidad.estrellas, isEmpty);
+    expect(find.text('4 votos'), findsOneWidget);
+  });
+
+  testWidgets('las recetas de Cuchara también se califican', (tester) async {
+    final comunidad = await _iniciar(tester, cuenta: const Cuenta(id: 'yo', nombre: 'Juan'));
+    await tester.tap(find.text('Explorar'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(SearchBar), 'mousse');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mousse de chocolate'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('5 estrellas'));
+    await tester.pumpAndSettle();
+    expect(comunidad.estrellas.keys.single, startsWith('oficial:'));
+    expect(find.text('Tu nota: ¡Un golazo!'), findsOneWidget);
+  });
+
+  testWidgets('el autor no califica su propia receta', (tester) async {
+    await _iniciar(tester, cuenta: const Cuenta(id: 'ana', nombre: 'Ana'));
+    await _irAComunidad(tester);
+    await tester.tap(find.text('Tostadas con palta y tomate'));
+    await tester.pumpAndSettle();
+    expect(find.text('Así la calificaron'), findsOneWidget);
+    expect(find.byTooltip('5 estrellas'), findsNothing);
   });
 
   testWidgets('una receta guardada aparece adaptada en Para vos', (tester) async {
@@ -110,8 +151,8 @@ void main() {
   testWidgets('subir una receta la deja en revisión, no publicada', (tester) async {
     final comunidad = await _iniciar(tester, cuenta: const Cuenta(id: 'yo', nombre: 'Juan'), recetas: []);
     await _irAComunidad(tester);
-    expect(find.textContaining('Subí la primera receta'), findsOneWidget);
-    await tester.tap(find.text('Subir una receta'));
+    expect(find.textContaining('Compartí la primera receta'), findsOneWidget);
+    await tester.tap(find.text('Compartir').first);
     await tester.pumpAndSettle();
 
     await tester.enterText(find.widgetWithText(TextFormField, 'Nombre de la receta'), 'Ensalada tibia');

@@ -6,7 +6,7 @@
   activos por mes, 1 GB de archivos y 5 GB de tráfico. Una receta pesa ~2 KB:
   entran cientos de miles.
 - **Postgres con reglas por fila (RLS)**: quién puede ver, publicar o moderar
-  lo decide la base, no la app. Me gusta, guardadas y reportes son relaciones,
+  lo decide la base, no la app. Estrellas, guardadas y reportes son relaciones,
   y en SQL salen naturales (en Firestore habría que mantener contadores a mano
   y pagar cada lectura).
 - **Firebase** quedó descartado porque desde 2024 su almacenamiento de archivos
@@ -24,7 +24,9 @@
 |---|---|
 | `perfiles` | Nombre público de cada cuenta, `es_moderador`, `bloqueado`. Se crea sola al registrarse. |
 | `recetas` | Recetas de usuarios. Ingredientes con los mismos ids de `assets/alimentos.json`. |
-| `me_gusta`, `guardadas` | Una fila por persona y receta. Los contadores se actualizan solos. |
+| `guardadas` | Una fila por persona y receta. El contador se actualiza solo. |
+| `calificaciones` | De 1 a 5 estrellas por persona y receta, oficiales (`oficial:<id>`) o de la comunidad (uuid). No se califica lo propio ni lo que no está publicado. Privadas: cada uno ve solo las suyas. |
+| `puntajes` | Suma y cantidad de votos por receta, públicos y mantenidos por un trigger. Explorar ordena con un promedio bayesiano (3 votos de 3,5) para que una receta con un solo 5 no gane a una con veinte 4,8. |
 | `reportes` | Motivo de cada reporte. Con 3 reportes distintos la receta sale de Explorar y vuelve a revisión. |
 
 Flujo de una receta: **borrador → en revisión → publicada** (o **rechazada**,
@@ -76,5 +78,7 @@ Para bloquear a alguien que sube cosas inapropiadas:
 
 Las reglas se probaron en Postgres 16 con un esquema `auth` mínimo que imita
 al de Supabase: publicar sin ser moderador, tocar contadores ajenos, darse
-moderación, me gusta en nombre de otro, reportes duplicados, ocultar con 3
+moderación, calificar en nombre de otro o lo propio o lo pendiente, tocar `puntajes`, reportes duplicados, ocultar con 3
 reportes, límite diario, cuenta bloqueada y borrar cuenta.
+
+El proyecto real tiene cargadas las dos migraciones (la de estrellas el 2026-12-15, que reemplazó a "me gusta"), y se probaron contra el servidor.

@@ -29,7 +29,7 @@ class RecetasApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Recetas',
+      title: 'Cuchara',
       debugShowCheckedModeBanner: false,
       theme: construirTema(Brightness.light),
       darkTheme: construirTema(Brightness.dark),

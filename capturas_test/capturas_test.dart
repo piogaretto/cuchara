@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart' show CustomScrollView, TextFormFie
 
 import 'package:recetas/main.dart';
 import 'package:recetas/data/comunidad.dart';
+
 import 'package:recetas/models/ingrediente.dart';
 import 'package:recetas/models/receta.dart';
 import 'package:recetas/state/comunidad.dart';
@@ -67,9 +68,17 @@ ComunidadEnMemoria _comunidad({Cuenta? cuenta}) {
         autorId: autor.toLowerCase(),
         autorNombre: autor,
         origen: OrigenReceta.usuario,
-        meGusta: likes,
       );
-  return ComunidadEnMemoria(cuenta: cuenta)
+  final com = ComunidadEnMemoria(cuenta: cuenta)
+    ..puntajesBase.addAll({
+      // votos, promedio: lo de "likes" pasa a ser la cantidad de votos.
+      'q': const Puntaje(48 * 47 ~/ 10, 48), // 4,7
+      'o': const Puntaje(31 * 44 ~/ 10, 31), // 4,4
+      't': const Puntaje(19 * 41 ~/ 10, 19), // 4,1
+      'p': const Puntaje(12 * 38 ~/ 10, 12), // 3,8
+      'oficial:avena-banana': const Puntaje(26 * 46 ~/ 10, 26),
+      'oficial:bowl-pollo-arroz': const Puntaje(9 * 42 ~/ 10, 9),
+    })
     ..sembrar([
       r('q', 'Quinoa con merluza y rúcula', 'Sofía', TipoComida.cena, 48,
           [('merluza', 150, false), ('quinoa', 60, true), ('rucula', 40, false), ('aceite-oliva', 8, true)],
@@ -83,6 +92,7 @@ ComunidadEnMemoria _comunidad({Cuenta? cuenta}) {
       r('p', 'Tostadas de centeno con ricota y durazno', 'Caro', TipoComida.merienda, 12,
           [('pan-centeno', 50, true), ('ricota-magra', 60, false), ('durazno', 100, false)], min: 5),
     ]);
+  return com;
 }
 
 const _perfil = perfilEjemplo;
@@ -155,20 +165,16 @@ void main() {
       await _app(t, _perfil, b, null, null, _comunidad());
       await t.tap(find.text('Explorar'));
       await t.pumpAndSettle();
-      await t.tap(find.text('Comunidad'));
-      await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/13_explorar_comunidad_$n.png'));
     });
     testWidgets('detalle comunidad $n', (t) async {
       final com = _comunidad(cuenta: const Cuenta(id: 'yo', nombre: 'Juan'));
-      com.meGusta.add('q');
+      com.estrellas['q'] = 5;
       com.guardadasIds.add('q');
       await _app(t, _perfil, b, null, null, com);
       await t.tap(find.text('Explorar'));
       await t.pumpAndSettle();
-      await t.tap(find.text('Comunidad'));
-      await t.pumpAndSettle();
-      await t.tap(find.text('Quinoa con merluza y rúcula'));
+      await t.tap(find.text('Quinoa con merluza y rúcula').first);
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/14_detalle_comunidad_$n.png'));
     });
@@ -176,9 +182,7 @@ void main() {
       await _app(t, _perfil, b, null, null, _comunidad(cuenta: const Cuenta(id: 'yo', nombre: 'Juan')));
       await t.tap(find.text('Explorar'));
       await t.pumpAndSettle();
-      await t.tap(find.text('Comunidad'));
-      await t.pumpAndSettle();
-      await t.tap(find.text('Subir una receta'));
+      await t.tap(find.text('Compartir'));
       await t.pumpAndSettle();
       await t.enterText(find.byType(TextFormField).first, 'Wok de pollo y chauchas');
       await t.testTextInput.receiveAction(TextInputAction.done);

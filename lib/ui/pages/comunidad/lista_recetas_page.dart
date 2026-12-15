@@ -34,7 +34,6 @@ class ListaRecetasPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final tema = Theme.of(context);
     final recetas = ref.watch(_provider);
-    final inter = ref.watch(interaccionesProvider).value;
 
     final Widget cuerpo = switch (recetas) {
       AsyncData(value: final l) when l.isEmpty => SliverToBoxAdapter(
@@ -50,7 +49,7 @@ class ListaRecetasPage extends ConsumerWidget {
           itemCount: l.length,
           itemBuilder: (context, i) => FilaReceta(
             titulo: l[i].titulo,
-            detalle: detalleComunidad(l[i], inter),
+            detalle: detalleComunidad(l[i]),
             detalleDestacado: l[i].estado == EstadoReceta.rechazada,
             kcal: l[i].kcal,
             onTap: () => Navigator.of(context).push(MaterialPageRoute(

@@ -12,6 +12,7 @@ import '../../models/receta.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import '../widgets/hoja_alimento.dart';
+import '../widgets/estrellas.dart';
 import 'comunidad/acciones_comunidad.dart';
 
 /// Una receta. Se recalcula sola cuando cambian el perfil o los alimentos
@@ -118,6 +119,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                   Text(receta.descripcion, style: tema.textTheme.bodyLarge),
                 ],
                 if (receta.esDeComunidad) AccionesComunidad(receta: receta),
+                CalificarReceta(receta: receta),
                 if (pers != null && !pers.disponible) ...[
                   const SizedBox(height: 20),
                   _Aviso(

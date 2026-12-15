@@ -13,9 +13,19 @@ final comunidadDisponibleProvider = Provider<bool>((ref) => ref.watch(repositori
 final cuentaProvider = StreamProvider<Cuenta?>((ref) => ref.watch(repositorioComunidadProvider).cambiosDeCuenta());
 
 /// Recetas publicadas por la comunidad.
-final comunidadProvider = FutureProvider.family<List<Receta>, OrdenComunidad>((ref, orden) async {
+final comunidadProvider = FutureProvider<List<Receta>>((ref) async {
   final catalogo = await ref.watch(catalogoProvider.future);
-  return ref.watch(repositorioComunidadProvider).explorar(catalogo, orden);
+  return ref.watch(repositorioComunidadProvider).explorar(catalogo);
+});
+
+/// Estrellas de todas las recetas, tal cual las tiene el servidor. Si falla
+/// (sin conexión), quedan vacías: Explorar sigue andando.
+final puntajesServidorProvider = FutureProvider<Map<String, Puntaje>>((ref) async {
+  try {
+    return await ref.watch(repositorioComunidadProvider).puntajes();
+  } catch (_) {
+    return const {};
+  }
 });
 
 final misRecetasProvider = FutureProvider<List<Receta>>((ref) async {
@@ -52,41 +62,51 @@ final guardadasSegurasProvider = FutureProvider<List<Receta>>((ref) async {
 });
 
 class Interacciones {
-  const Interacciones({this.meGusta = const {}, this.guardadas = const {}, this.ajusteMeGusta = const {}});
+  const Interacciones({this.guardadas = const {}, this.estrellas = const {}, this.ajustes = const {}});
 
-  final Set<String> meGusta;
   final Set<String> guardadas;
 
-  /// Diferencia entre el contador que vino del servidor y lo que la persona
-  /// tocó desde entonces, para mostrarlo al instante.
-  final Map<String, int> ajusteMeGusta;
+  /// Lo que calificó la persona, por [Receta.ref].
+  final Map<String, int> estrellas;
 
-  int meGustaDe(Receta r) => r.meGusta + (ajusteMeGusta[r.id] ?? 0);
+  /// Cambios a los puntajes del servidor desde la última vez que se bajaron,
+  /// para que la calificación se vea al instante.
+  final Map<String, Puntaje> ajustes;
+
+  Interacciones copiar({Set<String>? guardadas, Map<String, int>? estrellas, Map<String, Puntaje>? ajustes}) =>
+      Interacciones(
+        guardadas: guardadas ?? this.guardadas,
+        estrellas: estrellas ?? this.estrellas,
+        ajustes: ajustes ?? this.ajustes,
+      );
 }
 
-/// Me gusta y guardadas de la persona. Se actualiza al instante y, si el
-/// servidor falla, vuelve atrás.
+/// Guardadas y estrellas de la persona. Se actualizan al instante y, si el
+/// servidor falla, vuelven atrás.
 class InteraccionesNotifier extends AsyncNotifier<Interacciones> {
   @override
   Future<Interacciones> build() async {
     final cuenta = await ref.watch(cuentaProvider.future);
     if (cuenta == null) return const Interacciones();
     final repo = ref.read(repositorioComunidadProvider);
-    final (meGusta, guardadas) = await (repo.idsMeGusta(), repo.idsGuardadas()).wait;
-    return Interacciones(meGusta: meGusta, guardadas: guardadas);
+    final (guardadas, estrellas) = await (repo.idsGuardadas(), repo.misEstrellas()).wait;
+    return Interacciones(guardadas: guardadas, estrellas: estrellas);
   }
 
-  Future<void> alternarMeGusta(String id) async {
-    // Si recién entró, esperar a saber qué tenía marcado antes de tocar nada.
+  /// [estrellas] de 1 a 5; tocar la misma que ya estaba la saca.
+  Future<void> calificar(String recetaRef, int estrellas) async {
+    // Si recién entró, esperar a saber qué tenía calificado antes de tocar nada.
     final antes = await future;
-    final valor = !antes.meGusta.contains(id);
-    state = AsyncData(Interacciones(
-      meGusta: valor ? {...antes.meGusta, id} : ({...antes.meGusta}..remove(id)),
-      guardadas: antes.guardadas,
-      ajusteMeGusta: {...antes.ajusteMeGusta, id: (antes.ajusteMeGusta[id] ?? 0) + (valor ? 1 : -1)},
+    final previa = antes.estrellas[recetaRef];
+    final nueva = previa == estrellas ? null : estrellas;
+    final ajuste = antes.ajustes[recetaRef] ?? Puntaje.nada;
+    final sinPrevia = previa == null ? ajuste : ajuste.mas(-previa, votos: -1);
+    state = AsyncData(antes.copiar(
+      estrellas: nueva == null ? ({...antes.estrellas}..remove(recetaRef)) : {...antes.estrellas, recetaRef: nueva},
+      ajustes: {...antes.ajustes, recetaRef: nueva == null ? sinPrevia : sinPrevia.mas(nueva)},
     ));
     try {
-      await ref.read(repositorioComunidadProvider).ponerMeGusta(id, valor);
+      await ref.read(repositorioComunidadProvider).calificar(recetaRef, nueva);
     } catch (_) {
       state = AsyncData(antes);
       rethrow;
@@ -96,10 +116,8 @@ class InteraccionesNotifier extends AsyncNotifier<Interacciones> {
   Future<void> alternarGuardada(String id) async {
     final antes = await future;
     final valor = !antes.guardadas.contains(id);
-    state = AsyncData(Interacciones(
-      meGusta: antes.meGusta,
+    state = AsyncData(antes.copiar(
       guardadas: valor ? {...antes.guardadas, id} : ({...antes.guardadas}..remove(id)),
-      ajusteMeGusta: antes.ajusteMeGusta,
     ));
     try {
       await ref.read(repositorioComunidadProvider).ponerGuardada(id, valor);
@@ -113,9 +131,23 @@ class InteraccionesNotifier extends AsyncNotifier<Interacciones> {
 final interaccionesProvider =
     AsyncNotifierProvider<InteraccionesNotifier, Interacciones>(InteraccionesNotifier.new);
 
+/// Puntaje de cada receta: el del servidor más lo que la persona tocó.
+final puntajesProvider = Provider<Map<String, Puntaje>>((ref) {
+  final servidor = ref.watch(puntajesServidorProvider).value ?? const {};
+  final ajustes = ref.watch(interaccionesProvider).value?.ajustes ?? const {};
+  if (ajustes.isEmpty) return servidor;
+  return {
+    ...servidor,
+    for (final e in ajustes.entries)
+      e.key: (servidor[e.key] ?? Puntaje.nada).mas(e.value.suma, votos: e.value.cantidad),
+  };
+});
+
 /// Después de crear, editar, borrar o moderar una receta.
 void refrescarComunidad(WidgetRef ref) {
   ref.invalidate(comunidadProvider);
+  ref.invalidate(puntajesServidorProvider);
+  ref.invalidate(interaccionesProvider); // sus ajustes ya vienen en los puntajes nuevos
   ref.invalidate(misRecetasProvider);
   ref.invalidate(pendientesProvider);
   ref.invalidate(guardadasProvider);

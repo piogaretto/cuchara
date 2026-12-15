@@ -86,7 +86,7 @@ class _DialogoActualizacionState extends State<_DialogoActualizacion> {
         // Android muestra su propio "¿Querés instalar esta actualización?".
         Navigator.of(context).pop();
       case OtaStatus.PERMISSION_NOT_GRANTED_ERROR:
-        _fallo('Hace falta permitir que Recetas instale apps. '
+        _fallo('Hace falta permitir que Cuchara instale apps. '
             'Activalo en el aviso de Android y volvé a tocar Actualizar.');
       case OtaStatus.CHECKSUM_ERROR:
         _fallo('El archivo llegó dañado. Probá de nuevo.');

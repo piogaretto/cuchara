@@ -1,4 +1,6 @@
-# Recetas
+# Cuchara
+
+![Cuchara](marca/cuchara-claro.png)
 
 App Flutter (Android primero) de recetas saludables que se adaptan al objetivo
 calórico de cada persona.
@@ -12,7 +14,7 @@ flutter test
 ```
 
 Sin configurar nada, la app anda solo con las recetas oficiales. Para la
-comunidad (cuentas, recetas de usuarios, me gusta, guardadas, moderación) hay
+comunidad (cuentas, recetas de usuarios, estrellas, guardadas, moderación) hay
 que crear el proyecto gratis de Supabase: ver [supabase/README.md](supabase/README.md).
 
 Hecha con Flutter 3.50 (Dart 3.14). Usa `material_ui`, el paquete que
@@ -118,8 +120,10 @@ Las recetas de usuarios viven en Supabase (`lib/data/comunidad.dart`,
 reglas en `supabase/migrations/`). Las pantallas hablan con
 `RepositorioComunidad`; en los tests se usa `test/comunidad_en_memoria.dart`.
 
-- **Explorar → Comunidad**: populares o nuevas, con autor y me gusta.
-- **Detalle**: me gusta, guardar (las guardadas se suman a Para vos y se
+- **Explorar**: todas las recetas juntas (de la gente y de Cuchara), con
+  buscador por receta, ingrediente o persona, filtro por origen y tipo, podio
+  de las más valoradas y orden por valoración, novedad o calorías.
+- **Detalle**: estrellas de 1 a 5 para cualquier receta, guardar (las guardadas se suman a Para vos y se
   adaptan igual que las oficiales), reportar; el autor edita o borra.
 - **Subir una receta**: ingredientes del catálogo con cantidad por porción,
   marcando qué se ajusta (entre ½ y 1½ de lo escrito) y qué es opcional.
@@ -133,9 +137,18 @@ Pensado para usarse en la cocina, con el celular apoyado en la mesada:
 listas que se leen de un vistazo en lugar de grillas de tarjetas, y
 cantidades en columna con cifras tabulares.
 
-- **Color:** el acento es remolacha (`#8C2155`) en lugar del verde
-  "saludable" de siempre. Todo sale de los roles de color de Material 3,
-  así que el tema oscuro funciona solo y sigue la configuración del sistema.
+- **Marca:** una cuchara en diagonal con una yema en el cuenco, sobre
+  cobalto. Los originales están en `marca/` (SVG): `cuchara.svg` es el
+  frente del ícono adaptativo de Android (dibujo dentro de la zona segura
+  de 66 dp), `monocromo.svg` el ícono temático de Android 13+ e `icono.svg`
+  el ícono completo. Los PNG de `android/app/src/main/res/mipmap-*` salen
+  de esos SVG con cairosvg.
+- **Color:** azul cobalto (`#2346A8`, el de las ollas enlozadas) como
+  semilla, y amarillo yema (`#FFE08A` claro / `#5A4500` oscuro) en
+  `secondaryContainer`, que marca lo elegido: la pestaña activa, los
+  segmentos y los botones tonales. Nada de verde "saludable" ni terracota.
+  Todo sale de los roles de color de Material 3, así que el tema oscuro
+  funciona solo y sigue la configuración del sistema.
 - **Tipografía:** Figtree, incluida en la app (`assets/fonts`, licencia OFL),
   aplicada sobre la escala tipográfica de Material.
 - **Movimiento:** hay uno solo. Al pasar de "Original" a "Para vos" o al

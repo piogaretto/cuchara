@@ -43,7 +43,6 @@ class Receta {
     this.origen = OrigenReceta.oficial,
     this.estado = EstadoReceta.publicada,
     this.autorNombre,
-    this.meGusta = 0,
     this.motivoRechazo,
   });
 
@@ -68,7 +67,6 @@ class Receta {
 
   /// Solo en recetas de la comunidad.
   final String? autorNombre;
-  final int meGusta;
   final String? motivoRechazo;
 
   bool get esDeComunidad => origen == OrigenReceta.usuario;
@@ -89,29 +87,12 @@ class Receta {
         origen: origen,
         estado: estado,
         autorNombre: autorNombre,
-        meGusta: meGusta,
         motivoRechazo: motivoRechazo,
       );
 
-  /// La misma receta con otro contador de me gusta (para mostrar al instante
-  /// el que acaba de dar la persona).
-  Receta conMeGusta(int n) => Receta(
-        id: id,
-        titulo: titulo,
-        descripcion: descripcion,
-        tipoComida: tipoComida,
-        ingredientes: ingredientes,
-        pasos: pasos,
-        etiquetas: etiquetas,
-        tiempoMinutos: tiempoMinutos,
-        rinde: rinde,
-        autorId: autorId,
-        origen: origen,
-        estado: estado,
-        autorNombre: autorNombre,
-        meGusta: n,
-        motivoRechazo: motivoRechazo,
-      );
+  /// Clave con la que se califica: las oficiales viven en la app y las de
+  /// la comunidad en la base, así que no comparten espacio de ids.
+  String get ref => esDeComunidad ? id : 'oficial:$id';
 
   factory Receta.fromJson(Map<String, dynamic> json, Catalogo catalogo) {
     final rinde = json['rinde'] as int? ?? 1;

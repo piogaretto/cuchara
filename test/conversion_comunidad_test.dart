@@ -21,7 +21,6 @@ void main() {
         ],
         'pasos': ['Cocinar'],
         'estado': 'publicada',
-        'me_gusta': 3,
         'autor': {'nombre': 'Ana'},
       };
 
@@ -29,7 +28,7 @@ void main() {
     final r = recetaDeFila(fila(alimento), catalogo)!;
     expect(r.origen, OrigenReceta.usuario);
     expect(r.autorNombre, 'Ana');
-    expect(r.meGusta, 3);
+    expect(r.ref, 'abc');
     expect(r.tipoComida, TipoComida.cena);
     expect(r.ingredientes.single.ajustable, isTrue);
     expect(r.ingredientes.single.maximo, 180);

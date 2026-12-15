@@ -14,12 +14,22 @@ class Cuenta {
   final bool esModerador;
 }
 
-enum OrdenComunidad {
-  populares('Populares'),
-  recientes('Nuevas');
+/// Estrellas de una receta: suma y cantidad de calificaciones.
+class Puntaje {
+  const Puntaje(this.suma, this.cantidad);
+  static const nada = Puntaje(0, 0);
 
-  const OrdenComunidad(this.etiqueta);
-  final String etiqueta;
+  final int suma;
+  final int cantidad;
+
+  double get promedio => cantidad == 0 ? 0 : suma / cantidad;
+
+  /// Para ordenar: promedio "bayesiano", que arranca como si tuviera 3 votos
+  /// de 3,5 estrellas. Así una receta con un solo 5 no le gana a una con
+  /// cuarenta votos de 4,8.
+  double get ranking => (suma + 3 * 3.5) / (cantidad + 3);
+
+  Puntaje mas(int estrellas, {int votos = 1}) => Puntaje(suma + estrellas, cantidad + votos);
 }
 
 enum MotivoReporte {
@@ -63,15 +73,23 @@ abstract class RepositorioComunidad {
   Future<void> salir();
   Future<void> borrarCuenta();
 
-  Future<List<Receta>> explorar(Catalogo catalogo, OrdenComunidad orden);
+  /// Todas las publicadas, de la más nueva a la más vieja.
+  Future<List<Receta>> explorar(Catalogo catalogo);
   Future<List<Receta>> mias(Catalogo catalogo);
   Future<List<Receta>> guardadas(Catalogo catalogo);
   Future<List<Receta>> pendientes(Catalogo catalogo);
 
-  Future<Set<String>> idsMeGusta();
   Future<Set<String>> idsGuardadas();
-  Future<void> ponerMeGusta(String recetaId, bool valor);
   Future<void> ponerGuardada(String recetaId, bool valor);
+
+  /// Estrellas de todas las recetas calificadas, por [Receta.ref].
+  Future<Map<String, Puntaje>> puntajes();
+
+  /// Las estrellas que puso la persona, por [Receta.ref].
+  Future<Map<String, int>> misEstrellas();
+
+  /// De 1 a 5, o null para sacar la calificación.
+  Future<void> calificar(String ref, int? estrellas);
 
   /// Crea (si [receta] no tiene id) o actualiza. [enviar] la manda a revisión;
   /// si no, queda como borrador.
@@ -108,7 +126,7 @@ class ComunidadDesactivada implements RepositorioComunidad {
   @override
   Future<void> borrarCuenta() async => _no();
   @override
-  Future<List<Receta>> explorar(Catalogo catalogo, OrdenComunidad orden) async => const [];
+  Future<List<Receta>> explorar(Catalogo catalogo) async => const [];
   @override
   Future<List<Receta>> mias(Catalogo catalogo) async => const [];
   @override
@@ -116,13 +134,15 @@ class ComunidadDesactivada implements RepositorioComunidad {
   @override
   Future<List<Receta>> pendientes(Catalogo catalogo) async => const [];
   @override
-  Future<Set<String>> idsMeGusta() async => const {};
-  @override
   Future<Set<String>> idsGuardadas() async => const {};
   @override
-  Future<void> ponerMeGusta(String recetaId, bool valor) async => _no();
-  @override
   Future<void> ponerGuardada(String recetaId, bool valor) async => _no();
+  @override
+  Future<Map<String, Puntaje>> puntajes() async => const {};
+  @override
+  Future<Map<String, int>> misEstrellas() async => const {};
+  @override
+  Future<void> calificar(String ref, int? estrellas) async => _no();
   @override
   Future<Receta> guardarReceta(Receta receta, Catalogo catalogo, {required bool enviar}) async => _no();
   @override
@@ -135,7 +155,7 @@ class ComunidadDesactivada implements RepositorioComunidad {
 
 // ─── Conversión entre filas de la base y Receta ──────────────────────────────
 
-// Hay varias relaciones recetas↔perfiles (autor, guardadas, me gusta): se nombra la del autor.
+// Hay más de una relación recetas↔perfiles (autor y guardadas): se nombra la del autor.
 const _columnas = '*, autor:perfiles!recetas_autor_id_fkey(nombre)';
 
 /// Convierte una fila de `recetas`. Devuelve null si usa un alimento que esta
@@ -165,7 +185,6 @@ Receta? recetaDeFila(Map<String, dynamic> f, Catalogo catalogo) {
     origen: OrigenReceta.usuario,
     estado: EstadoReceta.values.byName(f['estado'] as String),
     autorNombre: (f['autor'] as Map<String, dynamic>?)?['nombre'] as String?,
-    meGusta: f['me_gusta'] as int? ?? 0,
     motivoRechazo: f['motivo_rechazo'] as String?,
   );
 }
@@ -289,14 +308,13 @@ class ComunidadSupabase implements RepositorioComunidad {
       });
 
   @override
-  Future<List<Receta>> explorar(Catalogo catalogo, OrdenComunidad orden) => _traducir(() async {
+  Future<List<Receta>> explorar(Catalogo catalogo) => _traducir(() async {
         final filas = await _db
             .from('recetas')
             .select(_columnas)
             .eq('estado', 'publicada')
-            .order(orden == OrdenComunidad.populares ? 'me_gusta' : 'publicada_en', ascending: false)
             .order('publicada_en', ascending: false)
-            .limit(200);
+            .limit(500);
         return _convertir(filas, catalogo);
       });
 
@@ -335,9 +353,37 @@ class ComunidadSupabase implements RepositorioComunidad {
       });
 
   @override
-  Future<Set<String>> idsMeGusta() => _ids('me_gusta');
-  @override
   Future<Set<String>> idsGuardadas() => _ids('guardadas');
+
+  @override
+  Future<Map<String, Puntaje>> puntajes() => _traducir(() async {
+        final filas = await _db.from('puntajes').select().gt('cantidad', 0).limit(5000);
+        return {
+          for (final f in filas) f['receta_ref'] as String: Puntaje(f['suma'] as int, f['cantidad'] as int),
+        };
+      });
+
+  @override
+  Future<Map<String, int>> misEstrellas() => _traducir(() async {
+        if (_db.auth.currentUser == null) return <String, int>{};
+        final filas = await _db.from('calificaciones').select('receta_ref, estrellas').eq('usuario_id', _uid);
+        return {for (final f in filas) f['receta_ref'] as String: f['estrellas'] as int};
+      });
+
+  @override
+  Future<void> calificar(String ref, int? estrellas) => _traducir(() async {
+        final uid = _uid;
+        if (estrellas == null) {
+          await _db.from('calificaciones').delete().eq('usuario_id', uid).eq('receta_ref', ref);
+        } else {
+          await _db.from('calificaciones').upsert({
+            'usuario_id': uid,
+            'receta_ref': ref,
+            'estrellas': estrellas,
+            'actualizado_en': DateTime.now().toUtc().toIso8601String(),
+          });
+        }
+      });
 
   Future<void> _poner(String tabla, String recetaId, bool valor) => _traducir(() async {
         final uid = _uid;
@@ -348,8 +394,6 @@ class ComunidadSupabase implements RepositorioComunidad {
         }
       });
 
-  @override
-  Future<void> ponerMeGusta(String recetaId, bool valor) => _poner('me_gusta', recetaId, valor);
   @override
   Future<void> ponerGuardada(String recetaId, bool valor) => _poner('guardadas', recetaId, valor);
 

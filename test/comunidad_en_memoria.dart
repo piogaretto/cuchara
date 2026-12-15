@@ -10,7 +10,9 @@ class ComunidadEnMemoria implements RepositorioComunidad {
 
   Cuenta? cuenta;
   final Map<String, Receta> recetas = {};
-  final Set<String> meGusta = {};
+  /// Puntajes de otras personas (además de los de [estrellas]).
+  final Map<String, Puntaje> puntajesBase = {};
+  final Map<String, int> estrellas = {};
   final Set<String> guardadasIds = {};
   final List<(String, MotivoReporte)> reportes = [];
   final _cambios = StreamController<Cuenta?>.broadcast();
@@ -66,11 +68,8 @@ class ComunidadEnMemoria implements RepositorioComunidad {
       r.estado == EstadoReceta.publicada || r.autorId == cuenta?.id || (cuenta?.esModerador ?? false);
 
   @override
-  Future<List<Receta>> explorar(Catalogo catalogo, OrdenComunidad orden) async {
-    final l = recetas.values.where((r) => r.estado == EstadoReceta.publicada).toList();
-    if (orden == OrdenComunidad.populares) l.sort((a, b) => b.meGusta.compareTo(a.meGusta));
-    return l;
-  }
+  Future<List<Receta>> explorar(Catalogo catalogo) async =>
+      recetas.values.where((r) => r.estado == EstadoReceta.publicada).toList();
 
   @override
   Future<List<Receta>> mias(Catalogo catalogo) async =>
@@ -87,15 +86,21 @@ class ComunidadEnMemoria implements RepositorioComunidad {
       recetas.values.where((r) => r.estado == EstadoReceta.pendiente && _visible(r)).toList();
 
   @override
-  Future<Set<String>> idsMeGusta() async => {...meGusta};
-  @override
   Future<Set<String>> idsGuardadas() async => {...guardadasIds};
 
   @override
-  Future<void> ponerMeGusta(String recetaId, bool valor) async {
-    final r = recetas[recetaId]!;
-    if (valor && meGusta.add(recetaId)) recetas[recetaId] = r.conMeGusta(r.meGusta + 1);
-    if (!valor && meGusta.remove(recetaId)) recetas[recetaId] = r.conMeGusta(r.meGusta - 1);
+  Future<Map<String, Puntaje>> puntajes() async => {
+        ...puntajesBase,
+        for (final e in estrellas.entries) e.key: (puntajesBase[e.key] ?? Puntaje.nada).mas(e.value),
+      };
+
+  @override
+  Future<Map<String, int>> misEstrellas() async => {...estrellas};
+
+  @override
+  Future<void> calificar(String ref, int? n) async {
+    if (cuenta == null) throw const ErrorComunidad('Tenés que entrar con tu cuenta.');
+    n == null ? estrellas.remove(ref) : estrellas[ref] = n;
   }
 
   @override
