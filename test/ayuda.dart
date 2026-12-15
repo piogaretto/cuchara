@@ -44,6 +44,15 @@ class PerfilEnMemoria extends RepositorioPerfil {
   List<EntradaDia> dia;
 
   bool guiaVista = false;
+
+  /// Por defecto ya "vistos" (vacío): las pruebas no esperan festejos.
+  Set<String>? logrosVistos = {};
+
+  @override
+  Future<Set<String>?> cargarLogrosVistos() async => logrosVistos;
+
+  @override
+  Future<void> guardarLogrosVistos(Set<String> ids) async => logrosVistos = ids;
   Map<String, String> elecciones = {};
 
   @override

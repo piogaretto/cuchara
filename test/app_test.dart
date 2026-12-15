@@ -9,6 +9,10 @@ import 'package:recetas/models/preferencias.dart';
 import 'ayuda.dart';
 
 Future<void> _iniciar(WidgetTester tester, Perfil? perfil, [Preferencias? prefs, List<EntradaDia>? dia]) async {
+  // Alto, para que Para vos muestre varias comidas sin desplazarse.
+  tester.view.physicalSize = const Size(800, 1400);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
   await tester.pumpWidget(ProviderScope(
     overrides: datosDePrueba(perfil, prefs, dia),
     child: const RecetasApp(),

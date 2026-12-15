@@ -7,6 +7,7 @@ import '../../models/receta.dart';
 import '../../state/comunidad.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
+import '../widgets/animaciones.dart';
 import '../widgets/comunes.dart';
 import '../widgets/estrellas.dart';
 import 'comunidad/cuenta_page.dart';
@@ -110,11 +111,14 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
           const SliverToBoxAdapter(child: EncabezadoSeccion('Las más valoradas')),
           SliverList.builder(
             itemCount: destacadas.length,
-            itemBuilder: (_, i) => _FilaDestacada(
-              puesto: i + 1,
-              receta: destacadas[i],
-              puntaje: puntajes[destacadas[i].ref],
-              onTap: () => _abrir(destacadas[i]),
+            itemBuilder: (_, i) => Entrada(
+              orden: i,
+              child: _FilaDestacada(
+                puesto: i + 1,
+                receta: destacadas[i],
+                puntaje: puntajes[destacadas[i].ref],
+                onTap: () => _abrir(destacadas[i]),
+              ),
             ),
           ),
         ],
@@ -149,12 +153,16 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
                 for (final ing in r.ingredientes)
                   if (preferencias.containsKey(ing.alimento.id)) minuscula(ing.nombre),
               ];
-              return _FilaExplorar(
-                receta: r,
-                puntaje: puntajes[r.ref],
-                aviso: evitados.isEmpty ? null : 'Lleva ${enumerar(evitados)}, que no comés',
-                conAutor: hayComunidad,
-                onTap: () => _abrir(r),
+              // Las primeras entran escalonadas; las que aparecen al bajar, sin demora.
+              return Entrada(
+                orden: i < 8 ? i + 2 : 0,
+                child: _FilaExplorar(
+                  receta: r,
+                  puntaje: puntajes[r.ref],
+                  aviso: evitados.isEmpty ? null : 'Lleva ${enumerar(evitados)}, que no comés',
+                  conAutor: hayComunidad,
+                  onTap: () => _abrir(r),
+                ),
               );
             },
           ),
@@ -419,14 +427,20 @@ class _FilaDestacada extends StatelessWidget {
         child: Row(
           children: [
             SizedBox(
-              width: 40,
-              child: Text(
-                '$puesto',
-                style: tema.textTheme.displaySmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: puesto == 1 ? esquema.primary : esquema.outline,
-                  fontFeatures: cifras,
-                  height: 1,
+              width: 48,
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: CircleAvatar(
+                  radius: 18,
+                  backgroundColor: puesto == 1 ? esquema.secondaryContainer : esquema.surfaceContainerHighest,
+                  child: Text(
+                    '$puesto',
+                    style: tema.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: puesto == 1 ? esquema.onSecondaryContainer : esquema.onSurfaceVariant,
+                      fontFeatures: cifras,
+                    ),
+                  ),
                 ),
               ),
             ),
