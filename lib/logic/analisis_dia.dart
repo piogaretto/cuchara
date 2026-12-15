@@ -7,6 +7,7 @@ import 'ajustador_receta.dart';
 import 'calculo_calorico.dart';
 import 'nutrientes.dart';
 import 'personalizador.dart';
+import 'presupuesto.dart';
 
 /// Una cantidad de un alimento que efectivamente se come.
 class Consumo {
@@ -33,7 +34,8 @@ List<Consumo> consumosDe(
       final receta = recetas[recetaId];
       if (receta == null) return const [];
       if (paraVos) {
-        final p = personalizar(receta, preferencias, catalogo);
+        final p = personalizar(receta, preferencias, catalogo,
+            presupuesto: presupuestoPorComida(perfil, receta.tipoComida));
         if (p.disponible) {
           final ingredientes = perfil == null
               ? [for (final i in p.receta.ingredientes) Consumo(i.alimento, i.cantidad)]

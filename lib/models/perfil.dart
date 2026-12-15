@@ -28,6 +28,7 @@ class Perfil {
     this.edad,
     this.pesoKg,
     this.alturaCm,
+    this.presupuestoMensual,
   });
 
   /// Lo que la persona gasta en un día normal (metabolismo + vida diaria), en kcal.
@@ -42,6 +43,10 @@ class Perfil {
   final int? edad;
   final double? pesoKg;
   final double? alturaCm;
+
+  /// Lo que la persona quiere gastar en comida por mes, en pesos uruguayos,
+  /// solo para ella. null: sin límite, las recetas quedan como son.
+  final double? presupuestoMensual;
 
   /// Alcanza para calcular requerimientos de nutrientes.
   bool get tieneDatosCorporales => sexo != null && edad != null && pesoKg != null;
@@ -61,6 +66,7 @@ class Perfil {
         edad: json['edad'] as int?,
         pesoKg: (json['pesoKg'] as num?)?.toDouble(),
         alturaCm: (json['alturaCm'] as num?)?.toDouble(),
+        presupuestoMensual: (json['presupuestoMensual'] as num?)?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -71,5 +77,6 @@ class Perfil {
         if (edad != null) 'edad': edad,
         if (pesoKg != null) 'pesoKg': pesoKg,
         if (alturaCm != null) 'alturaCm': alturaCm,
+        if (presupuestoMensual != null) 'presupuestoMensual': presupuestoMensual,
       };
 }

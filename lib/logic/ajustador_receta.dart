@@ -16,6 +16,7 @@ class IngredienteAjustado {
   double get proteina => cantidad * ingrediente.proteinaPor100 / 100;
   double get carbohidratos => cantidad * ingrediente.carbohidratosPor100 / 100;
   double get grasa => cantidad * ingrediente.grasaPor100 / 100;
+  double get costo => ingrediente.alimento.costoPara(cantidad);
 }
 
 /// Resultado de adaptar una receta a una meta calórica (por porción).
@@ -42,6 +43,14 @@ class RecetaAjustada {
   double get proteina => ingredientes.fold(0, (s, i) => s + i.proteina);
   double get carbohidratos => ingredientes.fold(0, (s, i) => s + i.carbohidratos);
   double get grasa => ingredientes.fold(0, (s, i) => s + i.grasa);
+
+  /// Pesos que cuesta una porción tal como queda.
+  double get costo => ingredientes.fold(0, (s, i) => s + i.costo);
+
+  /// Se pasa de lo que la persona quiere gastar en esta comida (con un 10 %
+  /// de margen, porque los precios son aproximados).
+  bool get excedePresupuesto =>
+      personalizacion?.presupuesto != null && costo > personalizacion!.presupuesto! * 1.1;
 
   /// Distancia relativa a la meta (0 = exacta).
   double get desvio => meta == 0 ? 0 : (kcal - meta).abs() / meta;

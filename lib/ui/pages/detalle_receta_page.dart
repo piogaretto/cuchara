@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../logic/ajustador_receta.dart';
 import '../../logic/calculo_calorico.dart';
 import '../../logic/personalizador.dart';
+import '../../logic/presupuesto.dart';
 import '../../logic/texto.dart';
 import '../../models/dia.dart';
 import '../../models/ingrediente.dart';
@@ -47,6 +48,7 @@ class _Fila {
   double get proteina => _por100((i) => i.proteinaPor100);
   double get carbohidratos => _por100((i) => i.carbohidratosPor100);
   double get grasa => _por100((i) => i.grasaPor100);
+  double get costo => mostrado == null ? 0 : mostrado!.alimento.costoPara(cantidad);
 }
 
 class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
@@ -65,7 +67,10 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
     final preferencias = ref.watch(preferenciasProvider).value ?? const <String, PreferenciaAlimento>{};
     final perfil = ref.watch(perfilProvider).value;
 
-    final pers = catalogo == null ? null : personalizar(receta, preferencias, catalogo);
+    final pers = catalogo == null
+        ? null
+        : personalizar(receta, preferencias, catalogo,
+            presupuesto: presupuestoPorComida(perfil, receta.tipoComida));
     final ajustada = (pers != null && pers.disponible && perfil != null)
         ? ajustarReceta(pers.receta, metaPorComida(perfil, receta.tipoComida), personalizacion: pers)
         : null;
@@ -157,11 +162,9 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  _porciones == 1
-                      ? 'Por porción.'
-                      : _porciones == receta.rinde
-                          ? 'La receta entera: $_porciones porciones.'
-                          : 'Para $_porciones porciones.',
+                  '${_porciones == 1 ? 'Por porción' : _porciones == receta.rinde ? 'La receta entera: $_porciones porciones' : 'Para $_porciones porciones'}'
+                  ', unos ${pesos(suma((i) => i.costo))} en el súper.'
+                  '${paraVos && ajustada.excedePresupuesto ? ' Se pasa de lo que querés gastar en ${receta.tipoComida.etiqueta.toLowerCase()} (${pesos(ajustada.personalizacion!.presupuesto! * _porciones)}).' : ''}',
                   textAlign: TextAlign.center,
                   style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
                 ),
@@ -272,11 +275,19 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
       for (final c in p.cambios)
         c.quitado
             ? 'Salteá ${minuscula(c.original.nombre)}.'
-            : 'Donde dice ${minuscula(c.original.nombre)}, usá ${minuscula(c.nuevo!.nombre)}.',
+            : 'Donde dice ${minuscula(c.original.nombre)}, usá ${minuscula(c.nuevo!.nombre)}'
+                '${_comoUsar[c.nuevo!.alimento.id] ?? ''}.',
     ];
     return frases.join(' ');
   }
 }
+
+/// Cómo preparar los reemplazos baratos que no se usan tal cual.
+const _comoUsar = {
+  'soja-texturizada': ' (hidratala 10 minutos en caldo o agua caliente y escurrila bien)',
+  'gluten-trigo': ' (mezclalo con el mismo peso de caldo, amasá y hervilo 30 minutos: es seitán)',
+  'polenta': ' (cocinala en 4 veces su volumen de agua)',
+};
 
 class _Aviso extends StatelessWidget {
   const _Aviso(this.texto);
@@ -379,9 +390,11 @@ class _FilaIngrediente extends StatelessWidget {
 
     final notas = <String>[
       if (paraVos && cambio != null && cambio.quitado)
-        'La sacamos: ${cambio.motivo.etiqueta.toLowerCase()}',
-      if (paraVos && cambio != null && !cambio.quitado)
+        'La sacamos: ${cambio.motivo!.etiqueta.toLowerCase()}',
+      if (paraVos && cambio != null && !cambio.quitado && !cambio.porPrecio)
         'En vez de ${minuscula(cambio.original.nombre)}',
+      if (paraVos && cambio != null && cambio.porPrecio)
+        'En vez de ${minuscula(cambio.original.nombre)}, para tu presupuesto',
       if (paraVos && fila.cambioCantidad)
         'Original: ${cantidadLegible(fila.original.cantidad * porciones)} $unidad',
       if (!paraVos && preferencia != null) preferencia!.motivo.etiqueta,
