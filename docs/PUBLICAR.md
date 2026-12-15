@@ -15,7 +15,7 @@ sale de `pubspec.yaml`: cambialo cuando quieras que se note.
 ## Primera instalación de un familiar o amigo
 Mandales el link `https://github.com/piogaretto/recetas/releases/latest/download/recetas.apk`.
 Al abrirlo, Android pide permitir instalar desde el navegador (una sola vez).
-La primera vez que la app se actualice a sí misma, pide lo mismo para Recetas.
+La primera vez que la app se actualice a sí misma, pide lo mismo para Cuchara.
 
 ## La clave de firma
 Android solo acepta una actualización firmada con la **misma clave** que la instalada.

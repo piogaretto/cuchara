@@ -103,6 +103,6 @@ jobs:
           NOTAS: ${{ inputs.notas }}
         run: |
           gh release create "${{ steps.version.outputs.tag }}" recetas.apk version.json \
-            --title "Recetas ${{ steps.version.outputs.nombre }} (${{ steps.version.outputs.codigo }})" \
+            --title "Cuchara ${{ steps.version.outputs.nombre }} (${{ steps.version.outputs.codigo }})" \
             --notes "${NOTAS:-Versión nueva.}" \
             --latest
