@@ -21,7 +21,7 @@ Future<bool> asegurarCuenta(BuildContext context, WidgetRef ref, {String? motivo
   );
   if (ok != true) return false;
   // Cargar ya la cuenta nueva y lo que tenía marcado, así la acción que
-  // estaba por hacer (me gusta, guardar) parte del estado correcto.
+  // estaba por hacer (calificar, guardar) parte del estado correcto.
   ref.invalidate(cuentaProvider);
   try {
     await ref.read(interaccionesProvider.future);
@@ -82,6 +82,19 @@ class _CuentaPageState extends ConsumerState<CuentaPage> {
     }
   }
 
+  Future<void> _google() async {
+    setState(() => _ocupado = true);
+    final repo = ref.read(repositorioComunidadProvider);
+    try {
+      await repo.entrarConGoogle();
+      if (repo.cuentaActual != null && mounted) Navigator.of(context).pop(true);
+    } catch (e) {
+      if (mounted) avisar(context, e);
+    } finally {
+      if (mounted) setState(() => _ocupado = false);
+    }
+  }
+
   Future<void> _olvide() async {
     final email = _email.text.trim();
     if (!email.contains('@')) {
@@ -103,6 +116,7 @@ class _CuentaPageState extends ConsumerState<CuentaPage> {
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     final secundario = tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant);
+    final conGoogle = ref.watch(repositorioComunidadProvider).conGoogle;
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -129,6 +143,22 @@ class _CuentaPageState extends ConsumerState<CuentaPage> {
                         ),
                       ],
                       const SizedBox(height: 24),
+                      if (conGoogle) ...[
+                        BotonGoogle(onPressed: _ocupado ? null : _google),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 20),
+                          child: Row(
+                            children: [
+                              const Expanded(child: Divider()),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 12),
+                                child: Text('o con tu email', style: secundario),
+                              ),
+                              const Expanded(child: Divider()),
+                            ],
+                          ),
+                        ),
+                      ],
                       if (_nueva) ...[
                         TextFormField(
                           controller: _nombre,
@@ -187,6 +217,48 @@ class _CuentaPageState extends ConsumerState<CuentaPage> {
       ),
     );
   }
+}
+
+/// "Continuar con Google", con la G de colores dibujada (sin imágenes).
+class BotonGoogle extends StatelessWidget {
+  const BotonGoogle({super.key, required this.onPressed});
+
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton.icon(
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+        icon: const SizedBox.square(dimension: 20, child: CustomPaint(painter: _G())),
+        label: const Text('Continuar con Google'),
+      );
+}
+
+class _G extends CustomPainter {
+  const _G();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final grosor = size.width * 0.2;
+    final r = Rect.fromLTWH(grosor / 2, grosor / 2, size.width - grosor, size.height - grosor);
+    Paint pincel(int color) => Paint()
+      ..color = Color(color)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = grosor;
+    const grado = 3.14159265 / 180;
+    canvas
+      ..drawArc(r, -40 * grado, -95 * grado, false, pincel(0xFFEA4335))
+      ..drawArc(r, -135 * grado, -90 * grado, false, pincel(0xFFFBBC05))
+      ..drawArc(r, -225 * grado, -95 * grado, false, pincel(0xFF34A853))
+      ..drawArc(r, 40 * grado, -40 * grado, false, pincel(0xFF4285F4))
+      ..drawRect(
+        Rect.fromLTWH(size.width / 2, size.height / 2 - grosor / 2, size.width / 2, grosor),
+        Paint()..color = const Color(0xFF4285F4),
+      );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 /// Código del correo + contraseña nueva. Al confirmar, la persona queda adentro.

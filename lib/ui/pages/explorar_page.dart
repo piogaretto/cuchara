@@ -81,7 +81,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
   Future<void> _subir() async {
     if (!await asegurarCuenta(context, ref, motivo: 'Entrá para compartir tus recetas.')) return;
     if (!mounted) return;
-    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EditorRecetaPage()));
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EditorRecetaPage(compartir: true)));
   }
 
   void _abrir(Receta r) =>

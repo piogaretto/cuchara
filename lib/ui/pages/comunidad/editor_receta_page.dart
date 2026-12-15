@@ -44,10 +44,14 @@ class _Ing {
 
 /// Crear o editar una receta propia de la comunidad.
 class EditorRecetaPage extends ConsumerStatefulWidget {
-  const EditorRecetaPage({super.key, this.receta});
+  const EditorRecetaPage({super.key, this.receta, this.compartir = false});
 
   /// null para una receta nueva.
   final Receta? receta;
+
+  /// Para una receta nueva: si arranca marcada para compartir (desde
+  /// Explorar) o solo para la persona (desde Mis recetas).
+  final bool compartir;
 
   @override
   ConsumerState<EditorRecetaPage> createState() => _EditorRecetaPageState();
@@ -70,6 +74,11 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
     for (final p in widget.receta?.pasos ?? const ['']) TextEditingController(text: p),
   ];
   bool _ocupado = false;
+  late bool _compartir = switch (widget.receta?.estado) {
+    null => widget.compartir,
+    EstadoReceta.borrador => false,
+    _ => true,
+  };
 
   @override
   void dispose() {
@@ -131,8 +140,8 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(enviar
-            ? 'Enviada. La revisamos y, cuando esté aprobada, aparece en Explorar.'
-            : 'Guardada como borrador.'),
+            ? 'Guardada. La revisamos y, cuando esté aprobada, aparece en Explorar.'
+            : 'Guardada solo para vos. Ya aparece en Para vos y en Mi día.'),
       ));
       Navigator.of(context).pop(true);
     } catch (e) {
@@ -295,20 +304,28 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                     ),
                   ),
                   const SizedBox(height: 32),
-                  FilledButton(
-                    onPressed: _ocupado ? null : () => _guardar(enviar: true),
-                    child: const Text('Enviar para publicar'),
+                  Text('¿Quién la ve?', style: tema.textTheme.titleMedium),
+                  const SizedBox(height: 12),
+                  SegmentedButton<bool>(
+                    segments: const [
+                      ButtonSegment(value: false, icon: Icon(Icons.lock_outline), label: Text('Solo yo')),
+                      ButtonSegment(value: true, icon: Icon(Icons.public), label: Text('Todos')),
+                    ],
+                    selected: {_compartir},
+                    showSelectedIcon: false,
+                    onSelectionChanged: (v) => setState(() => _compartir = v.first),
                   ),
                   const SizedBox(height: 8),
-                  OutlinedButton(
-                    onPressed: _ocupado ? null : () => _guardar(enviar: false),
-                    child: const Text('Guardar borrador'),
-                  ),
-                  const SizedBox(height: 12),
                   Text(
-                    'Antes de aparecer en Explorar, revisamos cada receta.',
+                    _compartir
+                        ? 'La revisamos y, cuando esté aprobada, aparece en Explorar para todos. Mientras tanto ya la tenés vos.'
+                        : 'Queda para vos: aparece en Para vos y en Mi día, adaptada a tu objetivo. Podés compartirla cuando quieras.',
                     style: secundario,
-                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 24),
+                  FilledButton(
+                    onPressed: _ocupado ? null : () => _guardar(enviar: _compartir),
+                    child: Text(_compartir ? 'Guardar y compartir' : 'Guardar para mí'),
                   ),
                 ],
               ),

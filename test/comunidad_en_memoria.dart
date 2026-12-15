@@ -6,7 +6,10 @@ import 'package:recetas/models/receta.dart';
 
 /// Comunidad falsa con las mismas reglas que la base: solo moderación publica.
 class ComunidadEnMemoria implements RepositorioComunidad {
-  ComunidadEnMemoria({List<Receta> recetas = const [], this.cuenta});
+  ComunidadEnMemoria({List<Receta> recetas = const [], this.cuenta, this.conGoogle = false});
+
+  @override
+  final bool conGoogle;
 
   Cuenta? cuenta;
   final Map<String, Receta> recetas = {};
@@ -45,6 +48,9 @@ class ComunidadEnMemoria implements RepositorioComunidad {
     if (clave != 'clave-buena') throw const ErrorComunidad('El email o la contraseña no coinciden.');
     _entrar(Cuenta(id: 'yo', nombre: 'Juan', email: email));
   }
+
+  @override
+  Future<void> entrarConGoogle() async => _entrar(const Cuenta(id: 'yo', nombre: 'Juan Pérez', email: 'juan@gmail.com'));
 
   @override
   Future<bool> crearCuenta(String nombre, String email, String clave) async {
@@ -157,6 +163,27 @@ class ComunidadEnMemoria implements RepositorioComunidad {
       origen: r.origen,
       estado: publicar ? EstadoReceta.publicada : EstadoReceta.rechazada,
       motivoRechazo: motivo,
+    );
+  }
+
+  @override
+  Future<void> cambiarVisibilidad(String recetaId, {required bool compartir}) async {
+    final r = recetas[recetaId]!;
+    if (r.autorId != cuenta?.id) throw const ErrorComunidad('No.');
+    recetas[recetaId] = Receta(
+      id: r.id,
+      titulo: r.titulo,
+      descripcion: r.descripcion,
+      tipoComida: r.tipoComida,
+      ingredientes: r.ingredientes,
+      pasos: r.pasos,
+      etiquetas: r.etiquetas,
+      tiempoMinutos: r.tiempoMinutos,
+      rinde: r.rinde,
+      autorId: r.autorId,
+      autorNombre: r.autorNombre,
+      origen: r.origen,
+      estado: compartir ? EstadoReceta.pendiente : EstadoReceta.borrador,
     );
   }
 }

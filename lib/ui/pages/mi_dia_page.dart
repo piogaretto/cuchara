@@ -8,6 +8,7 @@ import '../../logic/texto.dart';
 import '../../models/alimento.dart';
 import '../../models/dia.dart';
 import '../../models/receta.dart';
+import '../../state/comunidad.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import '../widgets/comunes.dart';
@@ -25,7 +26,7 @@ class MiDiaPage extends ConsumerWidget {
     final dia = ref.watch(diaProvider).value ?? const <EntradaDia>[];
     final consumos = ref.watch(consumosDelDiaProvider).value;
     final analisis = ref.watch(analisisDiaProvider);
-    final recetas = {for (final r in ref.watch(recetasProvider).value ?? const <Receta>[]) r.id: r};
+    final recetas = {for (final r in ref.watch(recetasDisponiblesProvider).value ?? const <Receta>[]) r.id: r};
     final catalogo = ref.watch(catalogoProvider).value;
     final perfil = ref.watch(perfilProvider).value;
 
@@ -352,7 +353,7 @@ class _ElegirReceta extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final recetas = ref.watch(recetasProvider).value ?? const <Receta>[];
+    final recetas = ref.watch(recetasDisponiblesProvider).value ?? const <Receta>[];
     return SizedBox(
       height: MediaQuery.sizeOf(context).height * 0.7,
       child: ListView(

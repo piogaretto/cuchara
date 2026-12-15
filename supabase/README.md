@@ -82,3 +82,19 @@ moderación, calificar en nombre de otro o lo propio o lo pendiente, tocar `punt
 reportes, límite diario, cuenta bloqueada y borrar cuenta.
 
 El proyecto real tiene cargadas las dos migraciones (la de estrellas el 2026-12-15, que reemplazó a "me gusta"), y se probaron contra el servidor.
+
+## Entrar con Google
+
+- Proyecto de Google Cloud `cuchara-517814` (cuenta de j), pantalla de permisos
+  "Cuchara" publicada (en producción; solo pide nombre y email, no necesita
+  verificación mientras no tenga logo).
+- Cliente **web** "Supabase (web)": su ID va en Supabase → Authentication →
+  Providers → Google → Client IDs y en `googleWebClientId`
+  (`lib/data/config_supabase.dart`). No es secreto.
+- Cliente **Android** "Cuchara Android (firma de Releases)": paquete
+  `uy.recetas.recetas` y SHA-1 de la clave de `firma/recetas.jks`
+  (`F0:0C:4F:B2:…:78:45`). Si cambia la clave, hay que cargar la huella nueva;
+  los APK de `flutter run` (firma debug) no pueden entrar con Google salvo que
+  se agregue otro cliente Android con la huella debug.
+- La app usa `google_sign_in` + `signInWithIdToken` (sin pasar por el
+  navegador). Migración `20261215030000_google_y_privadas.sql` cargada.
