@@ -28,6 +28,6 @@ bool get supabaseConfigurado => supabaseUrl.isNotEmpty && supabaseClave.isNotEmp
 /// la app por el nombre del paquete y la huella SHA-1 de la clave de firma,
 /// cargados en un segundo cliente "Android" del mismo proyecto.
 /// Vacío: no aparece el botón de Google.
-const _googleFijo = '';
+const _googleFijo = '1033391440581-db4n0i0r4b3g2a3esdn0ld5oacjuj1ba.apps.googleusercontent.com';
 const _googleCompilado = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
 const googleWebClientId = _googleCompilado.length > 0 ? _googleCompilado : _googleFijo;
