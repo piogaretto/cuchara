@@ -26,6 +26,12 @@
       "fecha": "2026-11-23",
       "nota": "Precios de verdulerías del 10 al 23 de noviembre de 2026."
     },
+    "j": {
+      "nombre": "Precio que pasó j",
+      "url": null,
+      "fecha": "2026-12-15",
+      "nota": "Precio de almacén a granel que conoce j."
+    },
     "estimado": {
       "nombre": "Estimado",
       "url": null,
@@ -122,7 +128,7 @@
     "esencia-vainilla": {"porKg": 800, "fuente": "estimado", "detalle": "Supuesto"},
     "agua": {"porKg": 0, "fuente": "estimado", "detalle": "De la canilla"},
     "cacao-amargo": {"porKg": 474, "fuente": "el-naranjo", "detalle": "Cacao en polvo Ghana 1 kg, $474 (listado de setiembre de 2026)"},
-    "soja-texturizada": {"porKg": 169, "fuente": "el-naranjo", "detalle": "Proteína de soja texturizada gruesa 1 kg, $169"},
+    "soja-texturizada": {"porKg": 100, "fuente": "j", "detalle": "Soja texturizada 50 % de proteína suelta, $100 el kilo según j (en El Naranjo, envasada, $169)"},
     "gluten-trigo": {"porKg": 358, "fuente": "el-naranjo", "detalle": "Gluten de trigo 1 kg, $358"},
     "muslo-pollo": {"porKg": 260, "fuente": "estimado", "detalle": "Supuesto entre pollo entero ($199/kg) y pollo sin piel ($340/kg) de Disco"},
     "pollo-entero": {"porKg": 199, "fuente": "disco", "detalle": "Pollo con menudos, $199/kg sin oferta"},
