@@ -5,7 +5,7 @@
 2. El workflow corre los tests, arma el APK firmado y crea una Release con
    `recetas.apk` y `version.json`.
 3. Cada app instalada, al abrirse, lee
-   `https://github.com/piogaretto/recetas/releases/latest/download/version.json`.
+   `https://github.com/piogaretto/cuchara/releases/latest/download/version.json`.
    Si el código de versión es mayor que el instalado, muestra "Hay una versión nueva"
    → **Actualizar** → baja el APK (verifica el SHA-256) → Android pide confirmar la instalación.
 
@@ -13,7 +13,7 @@ El código de versión sube solo (100 + número de corrida). El nombre (`1.0.0`)
 sale de `pubspec.yaml`: cambialo cuando quieras que se note.
 
 ## Primera instalación de un familiar o amigo
-Mandales el link `https://github.com/piogaretto/recetas/releases/latest/download/recetas.apk`.
+Mandales el link `https://github.com/piogaretto/cuchara/releases/latest/download/recetas.apk`.
 Al abrirlo, Android pide permitir instalar desde el navegador (una sola vez).
 La primera vez que la app se actualice a sí misma, pide lo mismo para Cuchara.
 
@@ -30,3 +30,9 @@ Para compilar firmado en tu compu: copiá `recetas.jks` y `key.properties` a `an
 
 ## Probar sin publicar
 `flutter run --release --dart-define=URL_ACTUALIZACIONES=https://.../version.json`
+
+## Nombre del repo
+El repo se llamaba `recetas` y pasó a `cuchara`. La versión 1.0.0 ya instalada consulta
+la URL vieja y GitHub la redirige, así que **no crees nunca otro repo llamado `recetas`**
+en tu cuenta: eso corta la redirección. El APK se sigue llamando `recetas.apk` para que
+los links que ya mandaste sigan andando.

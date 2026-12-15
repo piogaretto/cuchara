@@ -7,7 +7,7 @@ import 'package:http/http.dart' as http;
 /// Se puede cambiar al compilar con `--dart-define=URL_ACTUALIZACIONES=...`.
 const urlActualizaciones = String.fromEnvironment(
   'URL_ACTUALIZACIONES',
-  defaultValue: 'https://github.com/piogaretto/recetas/releases/latest/download/version.json',
+  defaultValue: 'https://github.com/piogaretto/cuchara/releases/latest/download/version.json',
 );
 
 /// Lo que describe `version.json`, el archivo que sube cada Release.
