@@ -181,7 +181,10 @@ final paraVosProvider = FutureProvider<ResultadoParaVos?>((ref) async {
   );
 });
 
-/// Lo que la persona come hoy, en el orden en que lo cargó.
+/// Las recetas guardadas para comer: se guardan desde Para vos o desde una
+/// receta y esperan en Mi día hasta que se marcan como comidas (ahí pasan al
+/// diario de hoy). Se guarda en la misma clave que el antiguo plan de Mi día,
+/// así lo que ya estaba cargado aparece como guardado.
 class DiaNotifier extends AsyncNotifier<List<EntradaDia>> {
   @override
   Future<List<EntradaDia>> build() => ref.read(repositorioPerfilProvider).cargarDia();
@@ -193,6 +196,13 @@ class DiaNotifier extends AsyncNotifier<List<EntradaDia>> {
   Future<void> quitar(int i) => _guardar([...?state.value]..removeAt(i));
 
   Future<void> vaciar() => _guardar([]);
+
+  /// Guarda la receta o, si ya estaba guardada, la saca.
+  Future<void> alternarReceta(String recetaId) async {
+    final actual = state.value ?? await future;
+    final i = actual.indexWhere((e) => e is EntradaReceta && e.recetaId == recetaId);
+    return i >= 0 ? quitar(i) : agregar(EntradaReceta(recetaId: recetaId));
+  }
 
   Future<void> _guardar(List<EntradaDia> nuevo) async {
     state = AsyncData(nuevo);
@@ -216,25 +226,16 @@ Future<List<List<Consumo>>> _resolver(Ref ref, List<EntradaDia> entradas, String
   ];
 }
 
-/// Cada entrada del día resuelta a alimentos y cantidades.
-final consumosDelDiaProvider = FutureProvider<List<List<Consumo>>>(
+/// Cada receta guardada resuelta a alimentos y cantidades (para sus kcal).
+final consumosGuardadasProvider = FutureProvider<List<List<Consumo>>>(
   (ref) async => _resolver(ref, await ref.watch(diaProvider.future), claveFecha(ref.watch(hoyProvider))),
 );
-
-/// Nutrientes del día contra lo que el cuerpo necesita. null si faltan datos
-/// del cuerpo en el perfil.
-final analisisDiaProvider = FutureProvider<List<ResultadoNutriente>?>((ref) async {
-  final perfil = await ref.watch(perfilHoyProvider.future);
-  if (perfil == null || !perfil.tieneDatosCorporales) return null;
-  final consumos = await ref.watch(consumosDelDiaProvider.future);
-  return analizarDia([for (final c in consumos) ...c], perfil);
-});
 
 /// La fecha de hoy. Se reemplaza en las pruebas para que no dependan del reloj.
 final hoyProvider = Provider<DateTime>((ref) => soloFecha(DateTime.now()));
 
-/// El diario: lo que la persona anotó que comió cada día. Es aparte de
-/// Mi día, que es el plan de un día cualquiera.
+/// El diario: lo que la persona anotó que comió cada día. Mi día es el
+/// diario de hoy; de acá salen los nutrientes, la racha y los puntos.
 class DiarioNotifier extends AsyncNotifier<Diario> {
   @override
   Future<Diario> build() => ref.read(repositorioPerfilProvider).cargarDiario();

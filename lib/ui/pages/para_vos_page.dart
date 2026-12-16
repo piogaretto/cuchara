@@ -8,6 +8,7 @@ import '../../logic/ajustador_receta.dart';
 import '../../logic/calculo_calorico.dart';
 import '../../logic/presupuesto.dart';
 import '../../logic/texto.dart';
+import '../../models/dia.dart';
 import '../../models/diario.dart';
 import '../../models/perfil.dart';
 import '../../models/receta.dart';
@@ -91,7 +92,7 @@ class _Lista extends ConsumerWidget {
       for (final (i, MapEntry(key: comida, value: recetas)) in grupos.entries.indexed)
         Entrada(
           orden: i + 1,
-          child: _BloqueComida(comida: comida, recetas: recetas, todas: grupos.keys.toSet()),
+          child: _BloqueComida(comida: comida, recetas: recetas),
         ),
     ];
 
@@ -310,13 +311,10 @@ IconData iconoDeComida(TipoComida c) => switch (c) {
 /// Una comida del día: encabezado con ícono y meta, y una sola receta.
 /// Los dados sortean otra de las que encajan; la lista las muestra todas.
 class _BloqueComida extends ConsumerWidget {
-  const _BloqueComida({required this.comida, required this.recetas, required this.todas});
+  const _BloqueComida({required this.comida, required this.recetas});
 
   final TipoComida comida;
   final List<RecetaAjustada> recetas;
-
-  /// Las comidas que muestra Para vos hoy: con todas hechas, hay festejo.
-  final Set<TipoComida> todas;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -326,19 +324,25 @@ class _BloqueComida extends ConsumerWidget {
     final indice = recetas.indexWhere((a) => a.receta.id == elegidaId).clamp(0, recetas.length - 1);
     final elegida = recetas[indice];
     final notifier = ref.read(eleccionesProvider.notifier);
-    final hechasHoy = ref.watch(comidasHechasHoyProvider).value ?? const <TipoComida>{};
-    final hecha = hechasHoy.contains(comida);
+    // Hecha: ya hay una receta de esta comida en el diario de hoy (se
+    // anota en Mi día). Acá solo se muestra.
+    final hecha = (ref.watch(comidasHechasHoyProvider).value ?? const <TipoComida>{}).contains(comida);
 
-    Future<void> marcar(BuildContext boton) async {
-      final ahora = !hecha;
-      HapticFeedback.lightImpact();
-      if (ahora) mostrarPuntos(boton, 10);
+    final recetaId = (elegida.personalizacion?.original ?? elegida.receta).id;
+    final guardada = (ref.watch(diaProvider).value ?? const <EntradaDia>[])
+        .any((e) => e is EntradaReceta && e.recetaId == recetaId);
+
+    Future<void> guardar() async {
+      HapticFeedback.selectionClick();
       final messenger = ScaffoldMessenger.of(context);
-      await marcarComida(ref, comida, (elegida.personalizacion?.original ?? elegida.receta).id, hecha: ahora);
-      if (ahora && todas.difference({...hechasHoy, comida}).isEmpty && context.mounted) {
-        lanzarConfeti(context);
-        messenger.showSnackBar(const SnackBar(content: Text('¡Día redondo! Anotaste todas las comidas de hoy.')));
-      }
+      await ref.read(diaProvider.notifier).alternarReceta(recetaId);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(
+          content: Text(guardada
+              ? 'La sacaste de Mi día.'
+              : 'Guardada en Mi día. Cuando la comas, marcala ahí y suma a tu racha.'),
+        ));
     }
 
     void sortear() {
@@ -438,7 +442,7 @@ class _BloqueComida extends ConsumerWidget {
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                    child: Builder(builder: (boton) => _BotonComi(hecha: hecha, onPressed: () => marcar(boton))),
+                    child: _BotonGuardar(guardada: guardada, onPressed: guardar),
                   ),
                 ],
               ),
@@ -452,30 +456,30 @@ class _BloqueComida extends ConsumerWidget {
 
 final _azar = Random();
 
-/// "La comí": anota la receta en el diario de hoy. Hecha, se pinta de
-/// cobalto con un rebote; tocarla de nuevo la desanota.
-class _BotonComi extends StatelessWidget {
-  const _BotonComi({required this.hecha, required this.onPressed});
+/// Guarda la receta en Mi día, para marcarla ahí cuando se coma. Para vos
+/// es el catálogo del día: acá no se anota lo comido.
+class _BotonGuardar extends StatelessWidget {
+  const _BotonGuardar({required this.guardada, required this.onPressed});
 
-  final bool hecha;
+  final bool guardada;
   final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     final esquema = tema.colorScheme;
-    final color = hecha ? esquema.onPrimary : esquema.primary;
+    final color = guardada ? esquema.onPrimary : esquema.primary;
     return Semantics(
       button: true,
-      toggled: hecha,
-      label: hecha ? 'Anotada en tu diario. Tocá para desanotarla' : 'La comí',
+      toggled: guardada,
+      label: guardada ? 'Guardada en Mi día. Tocá para sacarla' : 'Guardar en Mi día',
       excludeSemantics: true,
       child: AnimatedContainer(
         duration: duracion(context, 250),
         curve: Curves.easeOut,
         height: 44,
         decoration: BoxDecoration(
-          color: hecha ? esquema.primary : Colors.transparent,
+          color: guardada ? esquema.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(22),
           border: Border.all(color: esquema.primary, width: 1.5),
         ),
@@ -488,12 +492,12 @@ class _BotonComi extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Rebote(
-                  clave: hecha,
-                  child: Icon(hecha ? Icons.check_circle : Icons.check_circle_outline, size: 20, color: color),
+                  clave: guardada,
+                  child: Icon(guardada ? Icons.bookmark_added : Icons.bookmark_add_outlined, size: 20, color: color),
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  hecha ? '¡La comí! +10' : 'La comí',
+                  guardada ? 'Guardada en Mi día' : 'Guardar en Mi día',
                   style: tema.textTheme.labelLarge?.copyWith(color: color),
                 ),
               ],
