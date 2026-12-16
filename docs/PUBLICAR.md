@@ -20,9 +20,8 @@ La versión parte de la última Release publicada y el workflow la anota en
 en cada publicación (100 + número de corrida); es lo que compara la app instalada.
 
 ## Primera instalación de un familiar o amigo
-Mandales el link `https://github.com/piogaretto/cuchara-descargas/releases/latest/download/recetas.apk`
-(mientras el repo de descargas no exista, el de siempre:
-`https://github.com/piogaretto/cuchara/releases/latest/download/recetas.apk`).
+Mandales el link `https://github.com/piogaretto/cuchara/releases/latest/download/recetas.apk`
+(si algún día el código pasa a privado, el de `cuchara-descargas`).
 Al abrirlo, Android pide permitir instalar desde el navegador (una sola vez).
 La primera vez que la app se actualice a sí misma, pide lo mismo para Cuchara.
 
@@ -38,8 +37,9 @@ Para compilar firmado en tu compu: copiá `recetas.jks` y `key.properties` a `an
 (están en `.gitignore`) y corré `flutter build apk --release` (sabor `directo`, el que se reparte por GitHub).
 La versión de Play Store es `flutter build appbundle --release --flavor play`.
 
-## Repo público de descargas
-El código va a ser privado, pero el APK se tiene que poder bajar. Para eso:
+## Repo público de descargas (para cuando el código sea privado)
+Hoy no se usa: el repo sigue público. Si el código pasa a privado, el APK se
+tiene que seguir pudiendo bajar. Para eso:
 - `piogaretto/cuchara-descargas`: repo **público**, sin código, solo con Releases.
 - Variable del repo `DESCARGAS_REPO` = `piogaretto/cuchara-descargas` y secreto
   `DESCARGAS_TOKEN` (token fine-grained con *Contents: Read and write* solo sobre ese repo).

@@ -17,7 +17,11 @@
 # a esa copia. Las apps miran primero ese repo (lib/actualizacion/).
 #
 # Con "play" marcado, además arma el AAB para Play Store (sabor play, sin
-# actualización propia) y lo deja en la Release de este repo, no en el público.
+# actualización propia) y lo deja en la Release de este repo, no en el de
+# descargas. Si además está el secreto PLAY_SERVICE_ACCOUNT_JSON (cuenta de
+# servicio de Google Cloud con acceso a la app en Play Console), lo sube como
+# borrador a la pista de prueba interna; se revisa y se lanza desde la consola.
+# La primera subida a Play siempre es a mano: la API no crea la app.
 name: Publicar versión
 
 on:
@@ -47,6 +51,8 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
+    env:
+      HAY_CUENTA_PLAY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -153,6 +159,17 @@ jobs:
             '{codigo: $codigo, nombre: $nombre, apk: $apk, sha256: $sha256, notas: $notas}' \
             > version.json
           cat version.json
+
+      - name: Subir el AAB a Play (prueba interna, borrador)
+        if: inputs.play && env.HAY_CUENTA_PLAY == 'true'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: uy.recetas.recetas
+          releaseFiles: cuchara-play.aab
+          track: internal
+          status: draft
+          releaseName: ${{ steps.version.outputs.nombre }}
 
       - name: Subir al repo público de descargas
         if: vars.DESCARGAS_REPO != ''
