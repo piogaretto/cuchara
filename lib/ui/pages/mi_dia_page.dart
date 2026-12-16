@@ -11,7 +11,9 @@ import '../../models/perfil.dart';
 import '../../models/receta.dart';
 import '../../state/comunidad.dart';
 import '../../state/providers.dart';
+import '../tema/colores_nutrientes.dart';
 import '../tema/tema.dart';
+import '../widgets/animaciones.dart';
 import '../widgets/comunes.dart';
 import '../widgets/hoja_alimento.dart';
 import 'diario_page.dart';
@@ -203,8 +205,11 @@ List<Widget> seccionesDeNutrientes(BuildContext context, List<ResultadoNutriente
   final tema = Theme.of(context);
   final incompletos = resultados.where((r) => r.sinDato.isNotEmpty && r.total > 0).length;
   return [
+    SliverToBoxAdapter(child: _Anillos(resultados)),
     for (final seccion in Seccion.values) ...[
-      SliverToBoxAdapter(child: EncabezadoSeccion(seccion.etiqueta)),
+      SliverToBoxAdapter(
+        child: EncabezadoSeccion(seccion.etiqueta, color: colorDeSeccion(seccion, tema.brightness)),
+      ),
       SliverList.list(
         children: [
           for (final r in resultados.where((r) => r.nutriente.seccion == seccion)) BarraNutriente(r),
@@ -465,7 +470,8 @@ class BarraNutriente extends StatelessWidget {
     final fraccion = r.fraccion;
     final incompleto = r.sinDato.isNotEmpty && r.total > 0;
     final alerta = r.pasaMaximo || r.pasaLimite;
-    final color = alerta ? esquema.error : esquema.primary;
+    final color = alerta ? esquema.error : colorDeNutriente(n, tema.brightness);
+    final cumplido = !alerta && r.meta.tipo == TipoMeta.alcanzar && (fraccion ?? 0) >= 1;
     final numeros = tema.textTheme.bodyMedium?.copyWith(fontFeatures: cifras);
 
     final cantidad = r.meta.valor == null
@@ -493,7 +499,17 @@ class BarraNutriente extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.baseline,
               textBaseline: TextBaseline.alphabetic,
               children: [
-                Expanded(child: Text('${n.nombre}${incompleto ? ' *' : ''}', style: tema.textTheme.bodyLarge)),
+                Expanded(
+                  child: Row(
+                    children: [
+                      Flexible(child: Text('${n.nombre}${incompleto ? ' *' : ''}', style: tema.textTheme.bodyLarge)),
+                      if (cumplido) ...[
+                        const SizedBox(width: 6),
+                        Rebote(clave: cumplido, child: Icon(Icons.check_circle, size: 16, color: color)),
+                      ],
+                    ],
+                  ),
+                ),
                 Text(cantidad, style: numeros?.copyWith(color: esquema.onSurfaceVariant)),
                 if (fraccion != null)
                   SizedBox(
@@ -501,14 +517,17 @@ class BarraNutriente extends StatelessWidget {
                     child: Text(
                       '${(fraccion * 100).round()} %',
                       textAlign: TextAlign.end,
-                      style: tema.textTheme.titleSmall?.copyWith(fontFeatures: cifras, color: alerta ? esquema.error : null),
+                      style: tema.textTheme.titleSmall?.copyWith(
+                        fontFeatures: cifras,
+                        color: alerta || cumplido || fraccion >= 0.5 ? color : null,
+                      ),
                     ),
                   ),
               ],
             ),
             if (fraccion != null) ...[
               const SizedBox(height: 6),
-              _Barra(fraccion: fraccion, color: color, fondo: esquema.surfaceContainerHighest),
+              _Barra(fraccion: fraccion, color: color, fondo: color.withValues(alpha: 0.14)),
             ],
             if (nota != null)
               Padding(
@@ -535,7 +554,7 @@ class _Barra extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(4),
       child: SizedBox(
-        height: 8,
+        height: 10,
         child: DecoratedBox(
           decoration: BoxDecoration(color: fondo),
           child: Align(
@@ -547,11 +566,70 @@ class _Barra extends StatelessWidget {
               builder: (context, v, _) => FractionallySizedBox(
                 widthFactor: v,
                 heightFactor: 1,
-                child: DecoratedBox(decoration: BoxDecoration(color: color)),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(4),
+                    gradient: LinearGradient(colors: [color.withValues(alpha: 0.55), color]),
+                  ),
+                ),
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Energía y los tres macros en anillos de colores, arriba de las barras.
+class _Anillos extends StatelessWidget {
+  const _Anillos(this.resultados);
+
+  final List<ResultadoNutriente> resultados;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final esquema = tema.colorScheme;
+    Widget anillo(String clave, String etiqueta) {
+      final r = resultados.where((r) => r.nutriente.clave == clave).firstOrNull;
+      if (r == null) return const Expanded(child: SizedBox.shrink());
+      final f = r.fraccion ?? 0;
+      final color = colorDeNutriente(r.nutriente, tema.brightness);
+      return Expanded(
+        child: Semantics(
+          label: '$etiqueta: ${(f * 100).round()} por ciento',
+          excludeSemantics: true,
+          child: Column(
+            children: [
+              AnilloProgreso(
+                valor: f,
+                tamano: 68,
+                grosor: 7,
+                color: color,
+                child: NumeroAnimado(
+                  (f * 100).round(),
+                  sufijo: '%',
+                  style: tema.textTheme.titleSmall!.copyWith(color: color),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(etiqueta, style: tema.textTheme.labelMedium?.copyWith(color: esquema.onSurfaceVariant)),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 24, 12, 0),
+      child: Row(
+        children: [
+          anillo('energia', 'Energía'),
+          anillo('proteina', 'Proteína'),
+          anillo('carbohidratos', 'Carbos'),
+          anillo('grasa', 'Grasas'),
+        ],
       ),
     );
   }

@@ -85,12 +85,16 @@ class AnilloProgreso extends StatelessWidget {
     required this.child,
     this.tamano = 88,
     this.grosor = 9,
+    this.color,
   });
 
   final double valor;
   final Widget child;
   final double tamano;
   final double grosor;
+
+  /// Por defecto, el cobalto del tema.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -105,8 +109,8 @@ class AnilloProgreso extends StatelessWidget {
           painter: _Anillo(
             v.clamp(0.0, 1.0),
             fondo: esquema.surfaceContainerHighest,
-            color: esquema.primary,
-            punta: esquema.secondaryContainer,
+            color: color ?? esquema.primary,
+            punta: color == null ? esquema.secondaryContainer : esquema.surface,
             grosor: grosor,
           ),
           child: hijo,
