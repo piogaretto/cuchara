@@ -42,9 +42,9 @@ Catalogo parsearCatalogo(String texto, [String? precios, String? contenido]) {
   final datos = precios == null ? const <String, dynamic>{} : jsonDecode(precios) as Map<String, dynamic>;
   final porId = datos['precios'] as Map<String, dynamic>? ?? const {};
   final fuentes = datos['fuentes'] as Map<String, dynamic>? ?? const {};
-  final nombres = contenido == null
-      ? const <String, dynamic>{}
-      : (jsonDecode(contenido) as Map<String, dynamic>)['alimentos'] as Map<String, dynamic>;
+  final traduccion = contenido == null ? const <String, dynamic>{} : jsonDecode(contenido) as Map<String, dynamic>;
+  final nombres = traduccion['alimentos'] as Map<String, dynamic>? ?? const {};
+  final generos = traduccion['generos'] as Map<String, dynamic>? ?? const {};
   String? fuente(String? clave) {
     final f = fuentes[clave] as Map<String, dynamic>?;
     if (f == null) return null;
@@ -55,7 +55,12 @@ Catalogo parsearCatalogo(String texto, [String? precios, String? contenido]) {
   return Catalogo(
     (jsonDecode(texto) as List).map((e) {
       final json = e as Map<String, dynamic>;
-      final a = Alimento.fromJson(nombres[json['id']] == null ? json : {...json, 'nombre': nombres[json['id']]});
+      final id = json['id'];
+      final a = Alimento.fromJson({
+        ...json,
+        if (nombres[id] != null) 'nombre': nombres[id],
+        if (generos[id] != null) 'genero': generos[id],
+      });
       final p = porId[a.id] as Map<String, dynamic>?;
       return p == null ? a : a.conPrecio((p['porKg'] as num).toDouble(), fuente(p['fuente'] as String?));
     }),
