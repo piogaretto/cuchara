@@ -11,7 +11,7 @@
 3. Cada app instalada, al abrirse, lee `version.json` de la última Release:
    primero en el repo público de descargas
    (`https://github.com/piogaretto/cuchara-descargas/releases/latest/download/version.json`)
-   y, si ahí no hay nada, en este repo (así miran las versiones hasta la 1.6.x).
+   y, si ahí no hay nada, en este repo (así miran las versiones hasta la 1.7.x).
    Si el código de versión es mayor que el instalado, muestra "Hay una versión nueva"
    → **Actualizar** → baja el APK (verifica el SHA-256) → Android pide confirmar la instalación.
 

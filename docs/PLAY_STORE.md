@@ -6,7 +6,7 @@ de la anterior.
 
 ## Fase 1: descargas públicas, código privado
 
-El problema: las apps instaladas (hasta la 1.6.x) buscan actualizaciones en
+El problema: las apps instaladas (hasta la 1.7.x) buscan actualizaciones en
 `github.com/piogaretto/cuchara/releases/...`. Si este repo pasa a privado sin
 más, esas URLs dan 404 y nadie se entera de las versiones nuevas. Lo mismo la
 1.0.0, que entra por la URL vieja `recetas` y GitHub la redirige acá.
@@ -18,8 +18,8 @@ La solución: un repo **público aparte, sin código**, que solo tiene Releases.
 | 1 | Claude | PR con: sabores `directo`/`play`, la app mira primero `cuchara-descargas` y después este repo, el workflow sube a los dos, LICENSE propietaria. |
 | 2 | j | Crear `piogaretto/cuchara-descargas` **público**, con el README de [descargas-README.md](descargas-README.md). |
 | 3 | j | Crear un token fine-grained (GitHub → Settings → Developer settings → Fine-grained tokens) con acceso **solo** a `cuchara-descargas`, permiso *Contents: Read and write*. Cargarlo en este repo como secreto `DESCARGAS_TOKEN`, y la variable `DESCARGAS_REPO` = `piogaretto/cuchara-descargas` (Settings → Secrets and variables → Actions → Variables). |
-| 4 | j / Claude | Publicar una versión ("novedad", 1.7.0). Sale en los dos repos: las apps viejas la ven acá, y desde esa versión miran `cuchara-descargas`. |
-| 5 | j | Esperar a que todos (familia, amigos) abran la app y actualicen a 1.7.0. El que no actualice antes del paso 7 tiene que bajar el APK a mano desde `cuchara-descargas` (no pierde nada: misma firma). |
+| 4 | j / Claude | Publicar la primera versión que incluya este cambio (probablemente 1.8.0: la 1.7.0 de países sale antes y todavía mira solo este repo). Sale en los dos repos: las apps viejas la ven acá, y desde esa versión miran `cuchara-descargas`. |
+| 5 | j | Esperar a que todos (familia, amigos) abran la app y actualicen a esa versión (1.8.0 o la que sea). El que no actualice antes del paso 7 tiene que bajar el APK a mano desde `cuchara-descargas` (no pierde nada: misma firma). |
 | 6 | j | En Google Cloud (proyecto `cuchara-517814`) → Pantalla de consentimiento: cambiar página principal y política de privacidad a las de `cuchara-descargas`, porque las de este repo dejan de verse. |
 | 7 | j | **Privatizar este repo** (Settings → General → Danger Zone → Change visibility). Es irreversible en lo práctico: lo que ya se publicó pudo haberse clonado (hoy 0 forks, 0 estrellas). |
 
