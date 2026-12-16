@@ -14,6 +14,9 @@ import 'package:recetas/state/providers.dart';
 import 'package:recetas/data/health_connect.dart';
 import 'package:recetas/state/entrenamientos.dart';
 import 'package:recetas/logic/entrenamientos.dart';
+import 'package:recetas/logic/recordatorios.dart';
+import 'package:recetas/data/notificaciones.dart';
+import 'package:recetas/state/recordatorios.dart';
 
 /// Lee los JSON de verdad, pero desde disco (rootBundle cachea entre tests).
 class RecetasDelArchivo implements RepositorioRecetas {
@@ -59,6 +62,14 @@ class PerfilEnMemoria extends RepositorioPerfil {
 
   @override
   Future<void> guardarHealthConnect(bool activo) async => healthConnect = activo;
+
+  AjustesRecordatorios recordatorios = const AjustesRecordatorios();
+
+  @override
+  Future<AjustesRecordatorios> cargarRecordatorios() async => recordatorios;
+
+  @override
+  Future<void> guardarRecordatorios(AjustesRecordatorios a) async => recordatorios = a;
 
   /// Por defecto ya "vistos" (vacío): las pruebas no esperan festejos.
   Set<String>? logrosVistos = {};
@@ -121,7 +132,7 @@ class PerfilEnMemoria extends RepositorioPerfil {
 Map<String, String> eleccionesDePrueba = {};
 
 List<Override> datosDePrueba(Perfil? perfil,
-        [Preferencias? preferencias, List<EntradaDia>? dia, Diario? diario, FuenteEntrenamientos? healthConnect, Pais? pais]) =>
+        [Preferencias? preferencias, List<EntradaDia>? dia, Diario? diario, FuenteEntrenamientos? healthConnect, Pais? pais, Notificador? notificador]) =>
     [
       repositorioPerfilProvider.overrideWithValue(PerfilEnMemoria(perfil, preferencias, dia, diario)
         ..elecciones = {...eleccionesDePrueba}
@@ -131,7 +142,36 @@ List<Override> datosDePrueba(Perfil? perfil,
       paisDetectadoProvider.overrideWithValue(Pais.uruguay),
       repositorioRecetasProvider.overrideWithValue(RecetasDelArchivo()),
       fuenteEntrenamientosProvider.overrideWithValue(healthConnect ?? const SinHealthConnect()),
+      notificadorProvider.overrideWithValue(notificador ?? const SinNotificaciones()),
     ];
+
+/// Notificaciones de mentira: guarda lo que se programó.
+class NotificadorFalso implements Notificador {
+  NotificadorFalso({this.permiso = true});
+
+  bool permiso;
+  List<Aviso> programados = [];
+  int pedidos = 0;
+  final mostrados = <String>[];
+
+  @override
+  bool get disponible => true;
+
+  @override
+  Future<bool> iniciar(void Function() alTocar) async => false;
+
+  @override
+  Future<bool> pedirPermiso() async {
+    pedidos++;
+    return permiso;
+  }
+
+  @override
+  Future<void> programar(List<Aviso> avisos) async => programados = avisos;
+
+  @override
+  Future<void> mostrarAhora(String titulo, String cuerpo) async => mostrados.add(titulo);
+}
 
 /// Health Connect de mentira, con lo que anotaron las apps.
 class HealthConnectFalso implements FuenteEntrenamientos {

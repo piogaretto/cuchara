@@ -41,13 +41,13 @@ Future<void> _fuentes() async {
 
 Future<void> _app(WidgetTester t, Perfil? p, Brightness b,
     [Preferencias? prefs, List<EntradaDia>? dia, RepositorioComunidad? comunidad, Diario? diario,
-    FuenteEntrenamientos? healthConnect, Pais? pais]) async {
+    FuenteEntrenamientos? healthConnect, Pais? pais, NotificadorFalso? notificador]) async {
   t.view.physicalSize = const Size(1080, 2340);
   t.view.devicePixelRatio = 2.625;
   t.platformDispatcher.platformBrightnessTestValue = b;
   await t.pumpWidget(ProviderScope(
     overrides: [
-      ...datosDePrueba(p, prefs, dia, diario, healthConnect, pais),
+      ...datosDePrueba(p, prefs, dia, diario, healthConnect, pais, notificador),
       hoyProvider.overrideWithValue(DateTime(2026, 12, 17)),
       if (comunidad != null) repositorioComunidadProvider.overrideWithValue(comunidad),
     ],
@@ -414,6 +414,23 @@ void main() {
       await t.drag(find.byType(CustomScrollView).first, const Offset(0, 300));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/22b_perfil_health_connect_apagado_$n.png'));
+    });
+    testWidgets('recordatorios $n', (t) async {
+      await _app(t, _perfil, b, null, null, null, null, null, null, NotificadorFalso());
+      await t.tap(find.byTooltip('Entendido'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/23_para_vos_recordatorios_$n.png'));
+      await t.tap(find.text('Avisarme'));
+      await t.pump(const Duration(seconds: 5));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Perfil'));
+      await t.pumpAndSettle();
+      await t.tap(find.byTooltip('Ajustes'));
+      await t.pumpAndSettle();
+      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -120));
+      await t.pump(const Duration(seconds: 6));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/24_ajustes_recordatorios_$n.png'));
     });
     testWidgets('sin perfil $n', (t) async {
       await _app(t, null, b);

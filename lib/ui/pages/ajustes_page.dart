@@ -7,12 +7,14 @@ import '../../data/health_connect.dart';
 import '../../models/pais.dart';
 import '../../state/entrenamientos.dart';
 import '../../state/providers.dart';
+import '../../state/recordatorios.dart';
 import '../tema/tema.dart';
 import '../widgets/comunes.dart';
 import '../widgets/health_connect.dart';
 import '../widgets/hoja.dart';
 import '../widgets/hoja_alimento.dart';
 import '../widgets/mi_precio.dart';
+import '../widgets/recordatorios.dart';
 import 'comunidad/seccion_cuenta.dart';
 import '../../l10n/traducir.dart';
 
@@ -31,6 +33,7 @@ class AjustesPage extends StatelessWidget {
               padding: EdgeInsets.fromLTRB(16, 0, 16, 32),
               sliver: SliverList(
                 delegate: SliverChildListDelegate.fixed([
+                  _Recordatorios(),
                   _Pais(),
                   _MisPrecios(),
                   _Entrenamientos(),
@@ -43,6 +46,22 @@ class AjustesPage extends StatelessWidget {
           ],
         ),
       );
+}
+
+/// Notificaciones con lo que falta de proteína y qué comer.
+class _Recordatorios extends ConsumerWidget {
+  const _Recordatorios();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(notificadorProvider).disponible) return const SizedBox.shrink();
+    return Bloque(
+      titulo: 'Recordatorios'.tr,
+      icono: Icons.notifications_outlined,
+      bajada: 'Te avisamos cuánta proteína te falta y qué podés comer. Si ya anotaste esa comida, no te avisamos.'.tr,
+      children: const [AjustesDeRecordatorios()],
+    );
+  }
 }
 
 class _Pais extends StatelessWidget {
