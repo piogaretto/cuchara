@@ -8,9 +8,11 @@ import '../../logic/ajustador_receta.dart';
 import '../../logic/calculo_calorico.dart';
 import '../../logic/presupuesto.dart';
 import '../../logic/texto.dart';
+import '../../models/diario.dart';
 import '../../models/perfil.dart';
 import '../../models/receta.dart';
 import '../../state/juego.dart';
+import '../../state/entrenamientos.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import '../widgets/animaciones.dart';
@@ -41,11 +43,12 @@ class ParaVosPage extends ConsumerWidget {
             },
           ),
         ),
-      (AsyncData(value: null), _) => SliverFillRemaining(
+      (AsyncValue(hasValue: true, value: null), _) => SliverFillRemaining(
           hasScrollBody: false,
           child: _SinPerfil(alIrAPerfil: alIrAPerfil),
         ),
-      (AsyncData(value: final Perfil p), AsyncData(value: final ResultadoParaVos r)) =>
+      // Al recargar (ej.: llegó un entrenamiento) se sigue viendo lo anterior.
+      (AsyncValue(value: final Perfil p), AsyncValue(value: final ResultadoParaVos r)) =>
         _Lista(perfil: p, resultado: r, alIrAPerfil: alIrAPerfil),
       _ => const SliverFillRemaining(
           child: Center(child: CircularProgressIndicator()),
@@ -146,6 +149,9 @@ class _ResumenDia extends ConsumerWidget {
     final juego = ref.watch(juegoProvider).value;
     final racha = juego?.estadisticas.racha ?? 0;
     final total = comidas.isEmpty ? 1 : comidas.length;
+    // Con Health Connect, la meta suma lo que ya se entrenó hoy.
+    final perfilHoy = ref.watch(perfilHoyProvider).value ?? perfil;
+    final entrenado = ref.watch(entrenamientosProvider(claveFecha(ref.watch(hoyProvider)))).value;
 
     void verLogros() => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LogrosPage()));
 
@@ -184,7 +190,7 @@ class _ResumenDia extends ConsumerWidget {
                     Text('Tu meta de hoy',
                         style: tema.textTheme.labelLarge?.copyWith(color: esquema.onSurfaceVariant)),
                     NumeroAnimado(
-                      metaDiaria(perfil).round(),
+                      metaDiaria(perfilHoy).round(),
                       sufijo: ' kcal',
                       style: tema.textTheme.headlineMedium!.copyWith(
                         fontWeight: FontWeight.w700,
@@ -193,8 +199,12 @@ class _ResumenDia extends ConsumerWidget {
                       ),
                     ),
                     Text(
-                      perfil.objetivo.etiqueta,
-                      style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant),
+                      [
+                        perfil.objetivo.etiqueta,
+                        if (entrenado != null)
+                          entrenado.kcal < 1 ? 'sin entrenar aún' : '+${entrenado.kcal.round()} kcal entrenando',
+                      ].join(' · '),
+                      style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant, fontFeatures: cifras),
                     ),
                   ],
                 ),

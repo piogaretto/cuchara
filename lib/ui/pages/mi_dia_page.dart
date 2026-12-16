@@ -149,8 +149,8 @@ List<Widget> contenidoDelDia(
       ],
     ),
     ...switch (analisis) {
-      AsyncData(value: final List<ResultadoNutriente> r) => seccionesDeNutrientes(context, r),
-      AsyncData(value: null) => [
+      AsyncValue(value: final List<ResultadoNutriente> r) => seccionesDeNutrientes(context, r),
+      AsyncValue(hasValue: true, value: null) => [
           SliverToBoxAdapter(child: FaltaPerfil(perfil: perfil, alIrAPerfil: alIrAPerfil)),
         ],
       AsyncError() => [

@@ -15,6 +15,7 @@ import 'ui/pages/perfil_page.dart';
 import 'ui/tema/tema.dart';
 import 'ui/widgets/animaciones.dart';
 import 'ui/widgets/festejo_logros.dart';
+import 'ui/widgets/health_connect.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -37,7 +38,7 @@ class RecetasApp extends StatelessWidget {
       theme: construirTema(Brightness.light),
       darkTheme: construirTema(Brightness.dark),
       themeMode: ThemeMode.system,
-      home: const VerificadorActualizacion(child: Inicio()),
+      home: const VerificadorActualizacion(child: RefrescarAlVolver(child: Inicio())),
     );
   }
 }

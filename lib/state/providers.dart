@@ -15,6 +15,7 @@ import '../models/perfil.dart';
 import '../models/preferencias.dart';
 import '../models/receta.dart';
 import 'comunidad.dart';
+import 'entrenamientos.dart';
 
 final repositorioRecetasProvider =
     Provider<RepositorioRecetas>((ref) => RepositorioRecetasAsset());
@@ -157,7 +158,8 @@ class ResultadoParaVos {
 
 /// null si todavía no hay perfil cargado.
 final paraVosProvider = FutureProvider<ResultadoParaVos?>((ref) async {
-  final perfil = await ref.watch(perfilProvider.future);
+  // Con Health Connect, la meta de hoy suma lo que ya se entrenó.
+  final perfil = await ref.watch(perfilHoyProvider.future);
   if (perfil == null) return null;
   final personalizadas = await ref.watch(recetasPersonalizadasProvider.future);
   final recetas = [
@@ -201,11 +203,12 @@ class DiaNotifier extends AsyncNotifier<List<EntradaDia>> {
 final diaProvider = AsyncNotifierProvider<DiaNotifier, List<EntradaDia>>(DiaNotifier.new);
 
 /// Resuelve las entradas de un día a alimentos y cantidades.
-Future<List<List<Consumo>>> _resolver(Ref ref, List<EntradaDia> entradas) async {
+/// Las recetas "para vos" se ajustan a la meta de [fecha].
+Future<List<List<Consumo>>> _resolver(Ref ref, List<EntradaDia> entradas, String fecha) async {
   final catalogo = await ref.watch(catalogoProvider.future);
   final recetas = await ref.watch(recetasDisponiblesProvider.future);
   final preferencias = await ref.watch(preferenciasProvider.future);
-  final perfil = await ref.watch(perfilProvider.future);
+  final perfil = await ref.watch(perfilDelDiaProvider(fecha).future);
   final porId = {for (final r in recetas) r.id: r};
   return [
     for (final e in entradas)
@@ -215,13 +218,13 @@ Future<List<List<Consumo>>> _resolver(Ref ref, List<EntradaDia> entradas) async 
 
 /// Cada entrada del día resuelta a alimentos y cantidades.
 final consumosDelDiaProvider = FutureProvider<List<List<Consumo>>>(
-  (ref) async => _resolver(ref, await ref.watch(diaProvider.future)),
+  (ref) async => _resolver(ref, await ref.watch(diaProvider.future), claveFecha(ref.watch(hoyProvider))),
 );
 
 /// Nutrientes del día contra lo que el cuerpo necesita. null si faltan datos
 /// del cuerpo en el perfil.
 final analisisDiaProvider = FutureProvider<List<ResultadoNutriente>?>((ref) async {
-  final perfil = await ref.watch(perfilProvider.future);
+  final perfil = await ref.watch(perfilHoyProvider.future);
   if (perfil == null || !perfil.tieneDatosCorporales) return null;
   final consumos = await ref.watch(consumosDelDiaProvider.future);
   return analizarDia([for (final c in consumos) ...c], perfil);
@@ -259,12 +262,12 @@ final diarioProvider = AsyncNotifierProvider<DiarioNotifier, Diario>(DiarioNotif
 /// Las entradas del diario de una fecha (`aaaa-mm-dd`) resueltas a alimentos.
 final consumosDelDiarioProvider = FutureProvider.family<List<List<Consumo>>, String>((ref, fecha) async {
   final diario = await ref.watch(diarioProvider.future);
-  return _resolver(ref, diario[fecha] ?? const []);
+  return _resolver(ref, diario[fecha] ?? const [], fecha);
 });
 
 /// Nutrientes de un día del diario contra lo que el cuerpo necesita.
 final analisisDiarioProvider = FutureProvider.family<List<ResultadoNutriente>?, String>((ref, fecha) async {
-  final perfil = await ref.watch(perfilProvider.future);
+  final perfil = await ref.watch(perfilDelDiaProvider(fecha).future);
   if (perfil == null || !perfil.tieneDatosCorporales) return null;
   final consumos = await ref.watch(consumosDelDiarioProvider(fecha).future);
   return analizarDia([for (final c in consumos) ...c], perfil);
@@ -280,5 +283,13 @@ final informeSemanalProvider = FutureProvider.family<InformeSemanal?, String>((r
     for (final f in fechas)
       [for (final c in await ref.watch(consumosDelDiarioProvider(claveFecha(f)).future)) ...c],
   ];
-  return armarInforme(fechas, porDia, perfil, metaDiaria(perfil));
+  // Con Health Connect cada día tiene su meta: se compara con el promedio
+  // de los días que ya pasaron.
+  final hoy = ref.watch(hoyProvider);
+  final metas = [
+    for (final f in fechas.where((f) => !f.isAfter(hoy)))
+      metaDiaria(await ref.watch(perfilDelDiaProvider(claveFecha(f)).future) ?? perfil),
+  ];
+  final meta = metas.isEmpty ? metaDiaria(perfil) : metas.reduce((a, b) => a + b) / metas.length;
+  return armarInforme(fechas, porDia, perfil, meta);
 });

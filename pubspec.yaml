@@ -42,6 +42,7 @@ dependencies:
   package_info_plus: ^10.2.2
   supabase_flutter: ^2.18.5
   google_sign_in: ^7.2.0
+  health: ^14.0.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

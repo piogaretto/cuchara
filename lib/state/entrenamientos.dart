@@ -1,0 +1,76 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../data/health_connect.dart';
+import '../logic/entrenamientos.dart';
+import '../models/diario.dart';
+import '../models/perfil.dart';
+import 'providers.dart';
+
+/// De dónde salen los entrenamientos. En las pruebas, uno de mentira.
+final fuenteEntrenamientosProvider = Provider<FuenteEntrenamientos>(
+  (ref) => defaultTargetPlatform == TargetPlatform.android && !kIsWeb
+      ? HealthConnectReal()
+      : const SinHealthConnect(),
+);
+
+/// Cómo está Health Connect en el teléfono. Se vuelve a mirar al volver a
+/// la app (la persona puede haber sacado el permiso desde los ajustes).
+final estadoHealthConnectProvider = FutureProvider<EstadoHealthConnect>(
+  (ref) => ref.watch(fuenteEntrenamientosProvider).estado(),
+);
+
+/// Si la persona eligió sumar sus entrenamientos de Health Connect.
+class HealthConnectActivoNotifier extends AsyncNotifier<bool> {
+  @override
+  Future<bool> build() => ref.read(repositorioPerfilProvider).cargarHealthConnect();
+
+  Future<void> poner(bool activo) async {
+    state = AsyncData(activo);
+    await ref.read(repositorioPerfilProvider).guardarHealthConnect(activo);
+  }
+}
+
+final healthConnectActivoProvider =
+    AsyncNotifierProvider<HealthConnectActivoNotifier, bool>(HealthConnectActivoNotifier.new);
+
+/// Los entrenamientos de un día (`aaaa-mm-dd`) según Health Connect. null si
+/// no está activado, no hay permiso o no se pudo leer: entonces vale el
+/// gasto extra que la persona puso a mano.
+final entrenamientosProvider = FutureProvider.family<ResumenEntrenamientos?, String>((ref, fecha) async {
+  if (!await ref.watch(healthConnectActivoProvider.future)) return null;
+  if (await ref.watch(estadoHealthConnectProvider.future) != EstadoHealthConnect.conPermiso) return null;
+  final perfil = await ref.watch(perfilProvider.future);
+  if (perfil == null) return null;
+  final dia = fechaDeClave(fecha);
+  final manana = DateTime(dia.year, dia.month, dia.day + 1);
+  try {
+    final (sesiones, activas) = await ref.watch(fuenteEntrenamientosProvider).leer(dia, manana);
+    return contarEntrenamientos(sesiones, activas, reposoPorHora: perfil.reposoPorHora);
+  } catch (e) {
+    debugPrint('Health Connect: $e');
+    return null;
+  }
+});
+
+/// El perfil de un día: con Health Connect, el gasto extra es lo que se
+/// entrenó ese día; sin él, el promedio que se puso a mano.
+final perfilDelDiaProvider = FutureProvider.family<Perfil?, String>((ref, fecha) async {
+  final perfil = await ref.watch(perfilProvider.future);
+  if (perfil == null) return null;
+  final entrenado = await ref.watch(entrenamientosProvider(fecha).future);
+  return entrenado == null ? perfil : perfil.conGastoExtra(entrenado.kcal);
+});
+
+/// El perfil de hoy (ver [perfilDelDiaProvider]).
+final perfilHoyProvider = FutureProvider<Perfil?>(
+  (ref) => ref.watch(perfilDelDiaProvider(claveFecha(ref.watch(hoyProvider))).future),
+);
+
+/// Vuelve a leer Health Connect (al volver a la app o al tocar Actualizar).
+/// Sin Health Connect activado no hay nada que releer.
+void refrescarEntrenamientos(WidgetRef ref) {
+  ref.invalidate(estadoHealthConnectProvider);
+  if (ref.read(healthConnectActivoProvider).value != true) return;
+  ref.invalidate(entrenamientosProvider);
+}

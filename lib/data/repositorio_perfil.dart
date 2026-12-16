@@ -17,6 +17,14 @@ class RepositorioPerfil {
   static const _claveGuiaParaVos = 'guia_para_vos_vista';
   static const _claveElecciones = 'eleccion_para_vos';
   static const _claveLogrosVistos = 'logros_vistos';
+  static const _claveHealthConnect = 'health_connect';
+
+  /// Si la persona quiere sumar sus entrenamientos de Health Connect.
+  Future<bool> cargarHealthConnect() async =>
+      (await SharedPreferences.getInstance()).getBool(_claveHealthConnect) ?? false;
+
+  Future<void> guardarHealthConnect(bool activo) async =>
+      (await SharedPreferences.getInstance()).setBool(_claveHealthConnect, activo);
 
   /// Los logros que ya se festejaron. null si nunca se guardó (la primera
   /// vez se marcan todos los que ya estaban, sin festejo).

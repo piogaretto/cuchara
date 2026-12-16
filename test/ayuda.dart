@@ -10,6 +10,9 @@ import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/preferencias.dart';
 import 'package:recetas/models/receta.dart';
 import 'package:recetas/state/providers.dart';
+import 'package:recetas/data/health_connect.dart';
+import 'package:recetas/state/entrenamientos.dart';
+import 'package:recetas/logic/entrenamientos.dart';
 
 /// Lee los JSON de verdad, pero desde disco (rootBundle cachea entre tests).
 class RecetasDelArchivo implements RepositorioRecetas {
@@ -44,6 +47,14 @@ class PerfilEnMemoria extends RepositorioPerfil {
   List<EntradaDia> dia;
 
   bool guiaVista = false;
+
+  bool healthConnect = false;
+
+  @override
+  Future<bool> cargarHealthConnect() async => healthConnect;
+
+  @override
+  Future<void> guardarHealthConnect(bool activo) async => healthConnect = activo;
 
   /// Por defecto ya "vistos" (vacío): las pruebas no esperan festejos.
   Set<String>? logrosVistos = {};
@@ -97,11 +108,48 @@ class PerfilEnMemoria extends RepositorioPerfil {
 /// necesitan a la vista (nombre de la comida → id). Se vacía en cada prueba.
 Map<String, String> eleccionesDePrueba = {};
 
-List<Override> datosDePrueba(Perfil? perfil, [Preferencias? preferencias, List<EntradaDia>? dia, Diario? diario]) => [
-      repositorioPerfilProvider.overrideWithValue(
-          PerfilEnMemoria(perfil, preferencias, dia, diario)..elecciones = {...eleccionesDePrueba}),
+List<Override> datosDePrueba(Perfil? perfil,
+        [Preferencias? preferencias, List<EntradaDia>? dia, Diario? diario, FuenteEntrenamientos? healthConnect]) =>
+    [
+      repositorioPerfilProvider.overrideWithValue(PerfilEnMemoria(perfil, preferencias, dia, diario)
+        ..elecciones = {...eleccionesDePrueba}
+        ..healthConnect = healthConnect != null),
       repositorioRecetasProvider.overrideWithValue(RecetasDelArchivo()),
+      fuenteEntrenamientosProvider.overrideWithValue(healthConnect ?? const SinHealthConnect()),
     ];
+
+/// Health Connect de mentira, con lo que anotaron las apps.
+class HealthConnectFalso implements FuenteEntrenamientos {
+  HealthConnectFalso({this.sesiones = const [], this.activas = const [], this.estadoInicial = EstadoHealthConnect.sinPermiso});
+
+  List<SesionEjercicio> sesiones;
+  List<RegistroCalorias> activas;
+  EstadoHealthConnect estadoInicial;
+  int lecturas = 0;
+
+  @override
+  Future<EstadoHealthConnect> estado() async => estadoInicial;
+
+  @override
+  Future<bool> pedirPermiso() async {
+    estadoInicial = EstadoHealthConnect.conPermiso;
+    return true;
+  }
+
+  @override
+  Future<void> instalar() async {}
+
+  @override
+  Future<(List<SesionEjercicio>, List<RegistroCalorias>)> leer(DateTime desde, DateTime hasta) async {
+    lecturas++;
+    return (
+      sesiones.where((s) => !s.inicio.isBefore(desde) && s.inicio.isBefore(hasta)).toList(),
+      activas.where((r) => r.fin.isAfter(desde) && r.inicio.isBefore(hasta)).toList(),
+    );
+  }
+}
+
+
 
 Catalogo catalogoDelArchivo() => parsearCatalogo(
       File('assets/alimentos.json').readAsStringSync(),
