@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:recetas/data/health_connect.dart';
 import 'package:recetas/logic/calculo_calorico.dart';
 import 'package:recetas/logic/entrenamientos.dart';
+import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/diario.dart';
+import 'package:recetas/models/receta.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/state/entrenamientos.dart';
 import 'package:recetas/state/providers.dart';
@@ -156,6 +158,43 @@ void main() {
       final c = contenedor(hc);
       final p = await c.read(perfilHoyProvider.future);
       expect(p!.gastoExtra, perfilEjemplo.gastoExtra);
+    });
+
+    test('entrenar después del desayuno agranda las comidas que faltan, no lo ya comido', () async {
+      final hc = HealthConnectFalso(estadoInicial: EstadoHealthConnect.conPermiso);
+      final c = contenedor(hc);
+      // Mantiene vivos los providers, como la app abierta.
+      c.listen(paraVosProvider, (_, _) {});
+      c.listen(analisisDiarioProvider(claveFecha(hoy)), (_, _) {});
+      final antes = (await c.read(paraVosProvider.future))!;
+      final desayuno = antes.recetas.firstWhere((a) => a.receta.tipoComida == TipoComida.desayuno);
+      final almuerzoAntes = antes.recetas.firstWhere((a) => a.receta.tipoComida == TipoComida.almuerzo);
+
+      await c.read(diarioProvider.notifier).agregar(claveFecha(hoy), EntradaReceta(recetaId: desayuno.receta.id));
+      final anotada = c.read(diarioProvider).value![claveFecha(hoy)]!.single as EntradaReceta;
+      expect(anotada.metaKcal, desayuno.meta);
+      double kcalComidas() => [
+            for (final x in c.read(consumosDelDiarioProvider(claveFecha(hoy))).value!) ...x,
+          ].fold<double>(0, (s, x) => s + x.alimento.kcalPor100 * x.cantidad / 100);
+      await c.read(consumosDelDiarioProvider(claveFecha(hoy)).future);
+      final comidoAntes = kcalComidas();
+
+      // Llega un entrenamiento de Hevy y se vuelve a leer Health Connect.
+      hc.sesiones = [SesionEjercicio(inicio: h(10), fin: h(11), origen: hevy, kcalTotales: 500)];
+      c.invalidate(entrenamientosProvider);
+      final despues = (await c.read(paraVosProvider.future))!;
+      final almuerzo = despues.recetas.firstWhere((a) => a.receta.id == almuerzoAntes.receta.id);
+      expect(almuerzo.meta, greaterThan(almuerzoAntes.meta + 50));
+      expect(almuerzo.metaProteina, isNotNull);
+
+      // El desayuno ya comido no cambia; Mi día compara con la meta nueva.
+      await c.read(consumosDelDiarioProvider(claveFecha(hoy)).future);
+      expect(kcalComidas(), closeTo(comidoAntes, 0.01));
+      final analisis = (await c.read(analisisDiarioProvider(claveFecha(hoy)).future))!;
+      final energia = analisis.firstWhere((r) => r.nutriente.clave == 'energia');
+      final perfilHoy = (await c.read(perfilHoyProvider.future))!;
+      expect(perfilHoy.gastoExtra, greaterThan(0));
+      expect(energia.total, closeTo(comidoAntes, 0.5));
     });
 
     test('un día sin entrenar, la meta es solo el gasto diario', () async {

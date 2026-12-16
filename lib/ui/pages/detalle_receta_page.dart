@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../logic/ajustador_receta.dart';
-import '../../logic/calculo_calorico.dart';
 import '../../logic/personalizador.dart';
 import '../../logic/presupuesto.dart';
 import '../../logic/texto.dart';
@@ -78,7 +77,11 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
         : personalizar(receta, preferencias, catalogo,
             presupuesto: presupuestoPorComida(perfil, receta.tipoComida));
     final ajustada = (pers != null && pers.disponible && perfil != null)
-        ? ajustarReceta(pers.receta, metaPorComida(perfil, receta.tipoComida), personalizacion: pers)
+        ? switch (ref.watch(metasHoyProvider).value?[receta.tipoComida]) {
+            // La misma meta que en Para vos (lo que falta del día).
+            final m? => ajustarReceta(pers.receta, m.kcal, metaProteina: m.proteina, personalizacion: pers),
+            _ => ajustarParaPerfil(pers.receta, perfil, personalizacion: pers),
+          }
         : null;
     final hayVersionParaVos =
         ajustada != null && (ajustada.fueAjustada || pers!.fuePersonalizada);

@@ -8,6 +8,8 @@ import '../logic/ajustador_receta.dart';
 import '../logic/analisis_dia.dart';
 import '../logic/calculo_calorico.dart';
 import '../logic/informe_semanal.dart';
+import '../logic/logros.dart';
+import '../logic/macros.dart';
 import '../logic/personalizador.dart';
 import '../logic/presupuesto.dart';
 import '../models/alimento.dart';
@@ -184,7 +186,7 @@ class ResultadoParaVos {
 
   /// En el orden de las comidas del día y, dentro de cada comida, primero
   /// las que entran en el presupuesto y después de la que mejor encaja en
-  /// las calorías a la que menos.
+  /// las calorías y la proteína a la que menos.
   final List<RecetaAjustada> recetas;
 
   /// Recetas que necesitan algo que la persona evita.
@@ -197,18 +199,22 @@ final paraVosProvider = FutureProvider<ResultadoParaVos?>((ref) async {
   final perfil = await ref.watch(perfilHoyProvider.future);
   if (perfil == null) return null;
   final personalizadas = await ref.watch(recetasPersonalizadasProvider.future);
+  // Lo que falta del día, repartido entre lo que todavía no se comió.
+  final metas = await ref.watch(metasHoyProvider.future) ?? metasDeHoy(perfil);
   final recetas = [
     for (final p in personalizadas.where((p) => p.disponible))
       ajustarReceta(
         p.receta,
-        metaPorComida(perfil, p.receta.tipoComida),
+        metas[p.receta.tipoComida]!.kcal,
+        metaProteina: metas[p.receta.tipoComida]!.proteina,
         personalizacion: p,
       ),
   ]..sort((a, b) {
       final porComida = a.receta.tipoComida.index.compareTo(b.receta.tipoComida.index);
       if (porComida != 0) return porComida;
       if (a.excedePresupuesto != b.excedePresupuesto) return a.excedePresupuesto ? 1 : -1;
-      return a.desvio.compareTo(b.desvio);
+      // Primero la que mejor llega a las kcal y a la proteína de la comida.
+      return a.encaje.compareTo(b.encaje);
     });
   return ResultadoParaVos(
     recetas: recetas,
@@ -249,7 +255,8 @@ final diaProvider = AsyncNotifierProvider<DiaNotifier, List<EntradaDia>>(DiaNoti
 
 /// Resuelve las entradas de un día a alimentos y cantidades.
 /// Las recetas "para vos" se ajustan a la meta de [fecha].
-Future<List<List<Consumo>>> _resolver(Ref ref, List<EntradaDia> entradas, String fecha) async {
+Future<List<List<Consumo>>> _resolver(Ref ref, List<EntradaDia> entradas, String fecha,
+    {Map<TipoComida, MetaComida>? metas}) async {
   final catalogo = await ref.watch(catalogoProvider.future);
   final recetas = await ref.watch(recetasDisponiblesProvider.future);
   final preferencias = await ref.watch(preferenciasProvider.future);
@@ -257,14 +264,37 @@ Future<List<List<Consumo>>> _resolver(Ref ref, List<EntradaDia> entradas, String
   final porId = {for (final r in recetas) r.id: r};
   return [
     for (final e in entradas)
-      consumosDe(e, recetas: porId, catalogo: catalogo, preferencias: preferencias, perfil: perfil),
+      consumosDe(e, recetas: porId, catalogo: catalogo, preferencias: preferencias, perfil: perfil, metas: metas),
   ];
 }
 
 /// Cada receta guardada resuelta a alimentos y cantidades (para sus kcal).
+/// Como en Para vos: con la meta de hoy de cada comida.
 final consumosGuardadasProvider = FutureProvider<List<List<Consumo>>>(
-  (ref) async => _resolver(ref, await ref.watch(diaProvider.future), claveFecha(ref.watch(hoyProvider))),
+  (ref) async => _resolver(ref, await ref.watch(diaProvider.future), claveFecha(ref.watch(hoyProvider)),
+      metas: await ref.watch(metasHoyProvider.future)),
 );
+
+/// Las metas de cada comida de hoy (ver [metasDeHoy]): con Health Connect
+/// la meta del día suma lo entrenado, y lo que falta se reparte entre las
+/// comidas que todavía no se comieron. null sin perfil.
+final metasHoyProvider = FutureProvider<Map<TipoComida, MetaComida>?>((ref) async {
+  final perfil = await ref.watch(perfilHoyProvider.future);
+  if (perfil == null) return null;
+  final hoy = claveFecha(ref.watch(hoyProvider));
+  final entradas = (await ref.watch(diarioProvider.future))[hoy] ?? const <EntradaDia>[];
+  final recetas = await ref.watch(recetasDisponiblesProvider.future);
+  final consumos = [for (final c in await ref.watch(consumosDelDiarioProvider(hoy).future)) ...c];
+  return _metas(perfil, entradas, recetas, consumos);
+});
+
+Map<TipoComida, MetaComida> _metas(Perfil perfil, List<EntradaDia> entradas, List<Receta> recetas, List<Consumo> consumos) =>
+    metasDeHoy(
+      perfil,
+      hechas: comidasAnotadas(entradas, {for (final r in recetas) r.id: r.tipoComida}),
+      kcalComidas: consumos.fold(0, (s, c) => s + c.alimento.kcalPor100 * c.cantidad / 100),
+      proteinaComida: consumos.fold(0, (s, c) => s + c.alimento.proteinaPor100 * c.cantidad / 100),
+    );
 
 /// La fecha de hoy. Se reemplaza en las pruebas para que no dependan del reloj.
 final hoyProvider = Provider<DateTime>((ref) => soloFecha(DateTime.now()));
@@ -277,9 +307,33 @@ class DiarioNotifier extends AsyncNotifier<Diario> {
 
   List<EntradaDia> _de(String fecha) => [...?state.value?[fecha]];
 
-  Future<void> agregar(String fecha, EntradaDia e) => _poner(fecha, _de(fecha)..add(e));
+  Future<void> agregar(String fecha, EntradaDia e) async => _poner(fecha, _de(fecha)..add(await _fijar(fecha, e)));
 
-  Future<void> agregarVarias(String fecha, List<EntradaDia> es) => _poner(fecha, _de(fecha)..addAll(es));
+  Future<void> agregarVarias(String fecha, List<EntradaDia> es) async =>
+      _poner(fecha, _de(fecha)..addAll([for (final e in es) await _fijar(fecha, e)]));
+
+  /// Una receta para vos que se anota hoy queda con las metas de este
+  /// momento: lo comido no cambia si después se entrena o se toca el perfil.
+  Future<EntradaDia> _fijar(String fecha, EntradaDia e) async {
+    if (e is! EntradaReceta || !e.paraVos || e.metaKcal != null) return e;
+    if (fecha != claveFecha(ref.read(hoyProvider))) return e;
+    // Las mismas cuentas que metasHoyProvider, pero sin leerlo: depende del
+    // diario, que es este notifier.
+    final perfil = await ref.read(perfilHoyProvider.future);
+    final recetas = await ref.read(recetasDisponiblesProvider.future);
+    final tipo = recetas.where((r) => r.id == e.recetaId).firstOrNull?.tipoComida;
+    if (perfil == null || tipo == null) return e;
+    final catalogo = await ref.read(catalogoProvider.future);
+    final preferencias = await ref.read(preferenciasProvider.future);
+    final porId = {for (final r in recetas) r.id: r};
+    final entradas = _de(fecha);
+    final consumos = [
+      for (final x in entradas)
+        ...consumosDe(x, recetas: porId, catalogo: catalogo, preferencias: preferencias, perfil: perfil),
+    ];
+    final meta = _metas(perfil, entradas, recetas, consumos)[tipo]!;
+    return e.conMetas(meta.kcal, meta.proteina);
+  }
 
   Future<void> reemplazar(String fecha, int i, EntradaDia e) => _poner(fecha, _de(fecha)..[i] = e);
 
