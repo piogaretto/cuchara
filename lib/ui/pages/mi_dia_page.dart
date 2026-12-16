@@ -15,6 +15,7 @@ import '../tema/tema.dart';
 import '../widgets/comunes.dart';
 import '../widgets/hoja_alimento.dart';
 import 'diario_page.dart';
+import '../widgets/hoja.dart';
 
 /// Cómo se cambia la lista de un día: el plan de Mi día o un día del diario.
 abstract interface class EditorDia {
@@ -79,6 +80,7 @@ class MiDiaPage extends ConsumerWidget {
               'abrí el diario.',
         ),
         const SliverPadding(padding: EdgeInsets.only(bottom: 32)),
+        const FinSeguro(),
       ],
     );
   }
@@ -235,7 +237,7 @@ String _nombre(EntradaDia e, Map<String, Receta> recetas, Catalogo? catalogo) =>
     };
 
 Future<void> _agregarReceta(BuildContext context, EditorDia editor) async {
-  final receta = await showModalBottomSheet<Receta>(
+  final receta = await mostrarHoja<Receta>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
@@ -263,7 +265,7 @@ Future<void> _editar(BuildContext context, EditorDia editor, int i, EntradaDia e
           ? editor.quitar(i)
           : editor.reemplazar(i, EntradaAlimento(alimentoId: alimentoId, cantidad: nueva));
     case EntradaReceta():
-      final nueva = await showModalBottomSheet<EntradaReceta?>(
+      final nueva = await mostrarHoja<EntradaReceta?>(
         context: context,
         showDragHandle: true,
         builder: (_) => _EditarReceta(entrada: e),
@@ -276,7 +278,7 @@ Future<void> _editar(BuildContext context, EditorDia editor, int i, EntradaDia e
 /// Pide una cantidad en la unidad del alimento. Devuelve 0 si se pidió quitar.
 Future<double?> _pedirCantidad(BuildContext context, Alimento a, double inicial, {bool permitirQuitar = false}) {
   final control = TextEditingController(text: cantidadLegible(inicial));
-  return showModalBottomSheet<double>(
+  return mostrarHoja<double>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,

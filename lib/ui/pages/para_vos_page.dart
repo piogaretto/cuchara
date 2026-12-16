@@ -18,6 +18,7 @@ import '../widgets/comunes.dart';
 import '../widgets/hoja_presupuesto.dart';
 import 'detalle_receta_page.dart';
 import 'logros_page.dart';
+import '../widgets/hoja.dart';
 
 class ParaVosPage extends ConsumerWidget {
   const ParaVosPage({super.key, required this.alIrAPerfil});
@@ -56,6 +57,7 @@ class ParaVosPage extends ConsumerWidget {
         const SliverAppBar.large(title: Text('Para vos')),
         cuerpo,
         const SliverPadding(padding: EdgeInsets.only(bottom: 24)),
+        const FinSeguro(),
       ],
     );
   }
@@ -335,7 +337,7 @@ class _BloqueComida extends ConsumerWidget {
     }
 
     Future<void> verOpciones() async {
-      final id = await showModalBottomSheet<String>(
+      final id = await mostrarHoja<String>(
         context: context,
         isScrollControlled: true,
         showDragHandle: true,

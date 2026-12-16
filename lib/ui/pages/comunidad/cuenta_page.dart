@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/comunidad.dart';
 import '../../../state/comunidad.dart';
+import '../../widgets/hoja.dart';
 
 /// Muestra el error tal cual se le puede decir a la persona.
 void avisar(BuildContext context, Object error) {
@@ -213,6 +214,7 @@ class _CuentaPageState extends ConsumerState<CuentaPage> {
               ),
             ),
           ),
+          const FinSeguro(),
         ],
       ),
     );

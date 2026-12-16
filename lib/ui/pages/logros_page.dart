@@ -6,6 +6,7 @@ import '../../state/juego.dart';
 import '../tema/tema.dart';
 import '../widgets/animaciones.dart';
 import '../widgets/insignia.dart';
+import '../widgets/hoja.dart';
 
 /// Nivel, racha y logros. Todo sale del diario: anotar lo que se come es
 /// lo único que hace falta para avanzar.
@@ -36,6 +37,7 @@ class LogrosPage extends ConsumerWidget {
                 Entrada(orden: i + 2, child: _FilaLogro(l, juego)),
               const SizedBox(height: 32),
             ]),
+          const FinSeguro(),
         ],
       ),
     );

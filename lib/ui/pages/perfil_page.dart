@@ -16,6 +16,7 @@ import 'logros_page.dart';
 import '../widgets/hoja_alimento.dart';
 import '../widgets/mi_precio.dart';
 import 'comunidad/seccion_cuenta.dart';
+import '../widgets/hoja.dart';
 
 class PerfilPage extends ConsumerStatefulWidget {
   const PerfilPage({super.key, required this.alGuardar});
@@ -344,6 +345,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
               ],
             ),
           ),
+          const FinSeguro(),
         ],
       ),
     );

@@ -15,6 +15,7 @@ import '../tema/tema.dart';
 import '../widgets/hoja_alimento.dart';
 import '../widgets/estrellas.dart';
 import 'comunidad/acciones_comunidad.dart';
+import '../widgets/hoja.dart';
 
 /// Una receta. Se recalcula sola cuando cambian el perfil o los alimentos
 /// que la persona evita, así lo que se toca acá se ve al instante.
@@ -250,6 +251,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
               ],
             ),
           ),
+          const FinSeguro(),
         ],
       ),
     );

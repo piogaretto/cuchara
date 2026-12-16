@@ -253,4 +253,36 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Avena cocida con manzana'), findsNothing);
   });
+
+  testWidgets('las hojas y las listas no quedan debajo de los botones del teléfono', (tester) async {
+    await tester.pumpWidget(ProviderScope(overrides: datosDePrueba(perfilEjemplo), child: const RecetasApp()));
+    _bordeABorde(tester);
+    await tester.pumpAndSettle();
+    final alto = tester.view.physicalSize.height / tester.view.devicePixelRatio;
+    const botones = 126 / 2.625;
+
+    await tester.tap(find.text('Sin límite de presupuesto'));
+    await tester.pumpAndSettle();
+    final campo = tester.getRect(find.ancestor(of: find.text('Otro monto'), matching: find.byType(TextField)));
+    expect(campo.bottom, lessThanOrEqualTo(alto - botones));
+    Navigator.of(tester.element(find.text('Otro monto'))).pop();
+    await tester.pumpAndSettle();
+
+    // Una página abierta encima: lo último de la lista sube por encima de los botones.
+    await tester.tap(find.byTooltip('Logros').first);
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -5000));
+    await tester.pumpAndSettle();
+    final ultimo = tester.getRect(find.text('Mes de cuchara').hitTestable().first);
+    expect(ultimo.bottom, lessThanOrEqualTo(alto - botones));
+  });
+}
+
+void _bordeABorde(WidgetTester tester) {
+  // Un teléfono de borde a borde: 1080 x 2340 con 48 dp de botones virtuales.
+  tester.view.physicalSize = const Size(1080, 2340);
+  tester.view.devicePixelRatio = 2.625;
+  tester.view.padding = const FakeViewPadding(top: 63, bottom: 126);
+  tester.view.viewPadding = const FakeViewPadding(top: 63, bottom: 126);
+  addTearDown(tester.view.reset);
 }

@@ -13,6 +13,7 @@ import '../widgets/estrellas.dart';
 import 'comunidad/cuenta_page.dart';
 import 'comunidad/editor_receta_page.dart';
 import 'detalle_receta_page.dart';
+import '../widgets/hoja.dart';
 
 enum Origen {
   todas('Todas'),
@@ -245,6 +246,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
           ),
           cuerpo,
           const SliverPadding(padding: EdgeInsets.only(bottom: 24)),
+          const FinSeguro(),
         ],
       ),
     );

@@ -7,6 +7,7 @@ import '../../widgets/comunes.dart';
 import '../detalle_receta_page.dart';
 import 'acciones_comunidad.dart';
 import 'editor_receta_page.dart';
+import '../../widgets/hoja.dart';
 
 enum ListaComunidad {
   mias('Mis recetas', 'Todavía no subiste ninguna. Tocá "Nueva receta" para empezar.'),
@@ -84,6 +85,7 @@ class ListaRecetasPage extends ConsumerWidget {
             SliverAppBar.large(title: Text(lista.titulo)),
             cuerpo,
             const SliverPadding(padding: EdgeInsets.only(bottom: 96)),
+            const FinSeguro(),
           ],
         ),
       ),

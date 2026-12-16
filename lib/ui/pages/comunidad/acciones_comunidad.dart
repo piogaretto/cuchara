@@ -6,6 +6,7 @@ import '../../../models/receta.dart';
 import '../../../state/comunidad.dart';
 import 'cuenta_page.dart';
 import 'editor_receta_page.dart';
+import '../../widgets/hoja.dart';
 
 /// "por Ana · Almuerzo" (o "En revisión") para las listas.
 String detalleComunidad(Receta r) => [
@@ -182,7 +183,7 @@ class AccionesComunidad extends ConsumerWidget {
   }
 
   Future<void> _reportar(BuildContext context, WidgetRef ref) async {
-    final elegido = await showModalBottomSheet<MotivoReporte>(
+    final elegido = await mostrarHoja<MotivoReporte>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
