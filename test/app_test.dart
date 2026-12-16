@@ -99,7 +99,13 @@ void main() {
   });
 
   testWidgets('un reemplazo elegido se ve en Para vos y en el detalle', (tester) async {
-    eleccionesDePrueba = {'desayuno': 'avena-banana'};
+    // Las otras comidas quedan fijas en recetas sin leche.
+    eleccionesDePrueba = {
+      'desayuno': 'avena-banana',
+      'almuerzo': 'bowl-pollo-arroz',
+      'merienda': 'yogur-granola',
+      'cena': 'tortilla-espinaca',
+    };
     await _iniciar(tester, perfilEjemplo, {
       'leche-descremada': const PreferenciaAlimento(motivo: Motivo.meCaeMal, reemplazoId: 'bebida-almendras'),
     });
@@ -204,8 +210,8 @@ void main() {
     await tester.tap(find.text('Mousse de chocolate'));
     await tester.pumpAndSettle();
     expect(find.text('4 porciones'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('80 g'), 200);
-    expect(find.text('80 g'), findsOneWidget); // proteína de soja, como en la receta
+    await tester.scrollUntilVisible(find.text('95 g'), 200);
+    expect(find.text('95 g'), findsOneWidget); // proteína de soja, como en la receta
     await tester.scrollUntilVisible(find.text('9 g'), 100);
     expect(find.text('9 g'), findsOneWidget); // cacao en vez de 20 g de chocolatada
   });

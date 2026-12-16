@@ -937,6 +937,242 @@
     "Refogue a cebola e o pimentão no azeite, junte o tomate e o grão-de-bico com cominho e páprica.",
     "Acrescente o espinafre, faça um buraco, coloque o ovo e cozinhe tampado por 4 minutos."
    ]
+  },
+  "avena-proteica-chocolate": {
+   "titulo": "Aveia proteica de chocolate",
+   "descripcion": "Aveia cozida com proteína de soja, leite em pó e cacau 100 %. Tem gosto de sobremesa e mais de 30 g de proteína.",
+   "pasos": [
+    "Misture em uma panela a aveia, a proteína, o leite em pó e o cacau.",
+    "Junte a água aos poucos, mexendo para não empelotar.",
+    "Cozinhe em fogo baixo por 5 minutos, sem parar de mexer, até engrossar.",
+    "Sirva com a banana em rodelas por cima."
+   ]
+  },
+  "panqueques-proteicos-avena": {
+   "titulo": "Panquecas proteicas de aveia",
+   "descripcion": "Panquecas de aveia, claras e proteína de soja, com banana e canela. Fofas e sem farinha.",
+   "pasos": [
+    "Bata no liquidificador a aveia, as claras, o ovo, a proteína e metade da banana com canela e uma pitada de fermento.",
+    "Deixe a massa descansar por 5 minutos.",
+    "Aqueça uma frigideira pincelada com o óleo e cozinhe as panquecas uma a uma, 2 minutos de cada lado.",
+    "Sirva com o resto da banana em rodelas."
+   ]
+  },
+  "tostadas-requeson-huevo-tomate": {
+   "titulo": "Torradas com requeijão, ovo e tomate",
+   "descripcion": "Pão integral torrado com ricota fresca, tomate e ovo na chapa. Um café da manhã salgado que sustenta.",
+   "pasos": [
+    "Toste o pão.",
+    "Prepare o ovo na chapa ou quente.",
+    "Passe a ricota nas torradas, junte o tomate em rodelas com sal, orégano e pimenta, e o ovo por cima."
+   ]
+  },
+  "avena-remojada-yogur-frutillas": {
+   "titulo": "Aveia dormida com iogurte e morangos",
+   "descripcion": "Aveia, iogurte, proteína e chia que passam a noite na geladeira. De manhã está pronta.",
+   "pasos": [
+    "Misture em um pote a aveia, a proteína, a chia, o iogurte e o leite.",
+    "Tampe e deixe na geladeira a noite toda (ou pelo menos 2 horas).",
+    "De manhã, junte os morangos picados."
+   ]
+  },
+  "revuelto-tofu-tostadas": {
+   "titulo": "Mexido de tofu com torradas",
+   "descripcion": "Tofu esfarelado com cebola, tomate, espinafre e cúrcuma. Como um ovo mexido, mas vegano.",
+   "pasos": [
+    "Refogue a cebola picada no azeite por 3 minutos.",
+    "Junte o tofu esfarelado com as mãos, uma pitada de cúrcuma, sal e pimenta, e cozinhe por 4 minutos.",
+    "Acrescente o tomate e o espinafre e cozinhe mais 2 minutos, até o espinafre murchar.",
+    "Sirva com o pão torrado."
+   ]
+  },
+  "budin-proteico-cacao": {
+   "titulo": "Bolo proteico de cacau",
+   "descripcion": "Bolo de aveia, banana e cacau com proteína de soja e ovo, sem açúcar adicionado. Oito porções.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C.",
+    "Amasse a banana e bata com os ovos, o óleo e a água.",
+    "Junte a aveia, a proteína, o leite em pó, o cacau e 1 colher de chá de fermento, e misture.",
+    "Despeje em uma forma de bolo inglês untada e asse por 35 minutos, até o palito sair seco.",
+    "Deixe esfriar e corte em 8 porções."
+   ]
+  },
+  "flan-proteico-vainilla": {
+   "titulo": "Pudim proteico de baunilha",
+   "descripcion": "Pudim caseiro de leite em pó, ovo e proteína de soja, com baunilha. Quatro porções bem proteicas.",
+   "pasos": [
+    "Bata no liquidificador o leite em pó, a proteína, os ovos, a baunilha e a água. Adoce a gosto com adoçante.",
+    "Despeje em 4 forminhas ou uma forma e asse em banho-maria a 170 °C por cerca de 40 minutos, até firmar.",
+    "Deixe esfriar e leve à geladeira por 2 horas antes de desenformar."
+   ]
+  },
+  "galletas-proteicas-mani": {
+   "titulo": "Biscoitos proteicos de aveia e amendoim",
+   "descripcion": "Biscoitos macios de aveia, banana, pasta de amendoim e proteína de soja. Três por porção.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C.",
+    "Amasse a banana e misture com o ovo e a pasta de amendoim.",
+    "Junte a aveia, a proteína e o cacau (se usar) com uma pitada de sal e canela.",
+    "Forme 18 biscoitos em uma assadeira com papel-manteiga e asse por 12 minutos.",
+    "Deixe esfriar: eles firmam ao esfriar."
+   ]
+  },
+  "licuado-proteico-frutillas": {
+   "titulo": "Vitamina proteica de morango",
+   "descripcion": "Leite, morangos, aveia e proteína de soja batidos com gelo. Rápida para depois do treino.",
+   "pasos": [
+    "Bata tudo com gelo por 30 segundos e beba na hora."
+   ]
+  },
+  "requeson-banana-avena": {
+   "titulo": "Ricota fresca com banana e aveia tostada",
+   "descripcion": "Ricota fresca cremosa com banana, aveia tostada e canela. Proteína do leite sem cozinhar nada.",
+   "pasos": [
+    "Toste a aveia em uma frigideira seca por 2 minutos, mexendo.",
+    "Sirva a ricota com a banana em rodelas, a aveia, canela e o mel se quiser."
+   ]
+  },
+  "huevos-duros-tomate": {
+   "titulo": "Ovos cozidos com tomate e orégano",
+   "descripcion": "Dois ovos cozidos com tomate, azeite e orégano. Dá para deixar prontos para a semana toda.",
+   "pasos": [
+    "Cozinhe os ovos por 10 minutos e passe para água fria.",
+    "Descasque, corte em quartos e sirva com o tomate, o azeite, sal e orégano."
+   ]
+  },
+  "barritas-avena-mani-soja": {
+   "titulo": "Barrinhas de aveia, amendoim e soja",
+   "descripcion": "Barrinhas sem forno de aveia, pasta de amendoim, proteína de soja e mel. Dez unidades para levar.",
+   "pasos": [
+    "Misture a aveia, a proteína e o leite em pó.",
+    "Aqueça de leve a pasta de amendoim com o mel e a água para amolecer.",
+    "Junte tudo até ter uma massa que gruda ao apertar (se estiver seca, junte água às colheradas).",
+    "Aperte bem em uma forma com papel-manteiga e leve à geladeira por 1 hora.",
+    "Corte em 10 barrinhas. Duram uma semana na geladeira."
+   ]
+  },
+  "galletas-arroz-queso-tomate": {
+   "titulo": "Biscoitos de arroz com queijo e tomate",
+   "descripcion": "Biscoitos de arroz com queijo magro e tomate. Um lanche crocante e leve.",
+   "pasos": [
+    "Coloque sobre cada biscoito uma fatia de queijo e uma rodela de tomate, com orégano e pimenta."
+   ]
+  },
+  "guiso-lentejas-soja-zapallo": {
+   "titulo": "Ensopado de lentilha, soja e abóbora",
+   "descripcion": "Ensopado bem caseiro de lentilha e proteína de soja com abóbora e cenoura, com um pouco de arroz. Rende quatro pratos.",
+   "pasos": [
+    "Deixe a lentilha de molho por 1 hora (ou use sem molho e cozinhe 10 minutos a mais).",
+    "Refogue a cebola e o pimentão no óleo com páprica, cominho e louro.",
+    "Junte a abóbora e a cenoura em cubos, o tomate, a lentilha, a soja e o arroz, e cubra com água ou caldo.",
+    "Cozinhe tampado em fogo baixo por 35 minutos, mexendo de vez em quando e juntando água se precisar."
+   ]
+  },
+  "ensalada-alubias-arroz-huevo": {
+   "titulo": "Salada de feijão-branco, arroz e ovo",
+   "descripcion": "Salada morna de feijão-branco, arroz, ovo cozido, tomate e cebola. Barata e boa para levar ao trabalho.",
+   "pasos": [
+    "Use feijão cozido (de molho na noite anterior e 50 minutos de fervura).",
+    "Cozinhe o arroz e os ovos (10 minutos); esfrie os ovos na água.",
+    "Pique o tomate e a cebola.",
+    "Misture tudo com o azeite, vinagre, sal e salsinha, e junte os ovos em quartos."
+   ]
+  },
+  "wok-fideos-soja-verduras": {
+   "titulo": "Yakissoba de soja e legumes",
+   "descripcion": "Macarrão salteado com proteína de soja, repolho, cenoura e pimentão, com shoyu e gengibre.",
+   "pasos": [
+    "Hidrate a soja por 10 minutos em caldo quente e escorra apertando bem.",
+    "Cozinhe o macarrão al dente.",
+    "Salteie a cebola, a cenoura em tiras e o pimentão no óleo em fogo alto por 4 minutos.",
+    "Junte o repolho em tiras finas e a soja, com shoyu, alho e gengibre, e salteie mais 3 minutos.",
+    "Acrescente o macarrão, misture bem e sirva."
+   ]
+  },
+  "porotos-negros-boniato-soja": {
+   "titulo": "Panela de feijão-preto, batata-doce e soja",
+   "descripcion": "Feijão-preto com proteína de soja, batata-doce e tomate, com cominho e páprica. Sobre um pouco de arroz.",
+   "pasos": [
+    "Use feijão cozido (de molho na noite anterior e 60 minutos de fervura).",
+    "Hidrate a soja por 10 minutos em caldo quente e escorra.",
+    "Refogue a cebola e o pimentão no óleo com cominho e páprica.",
+    "Junte a batata-doce em cubos, o tomate, a soja e o feijão com um copo de água e cozinhe tampado por 25 minutos.",
+    "Sirva com o arroz cozido."
+   ]
+  },
+  "arroz-pollo-verduras": {
+   "titulo": "Arroz com frango e legumes",
+   "descripcion": "O clássico de panela com sobrecoxa de frango sem pele, arroz, pimentão, cenoura e tomate.",
+   "pasos": [
+    "Tire a pele do frango e doure no óleo. Retire.",
+    "Refogue a cebola, o pimentão e a cenoura picados, junte o tomate e tempere com páprica, louro e sal.",
+    "Volte o frango à panela com o arroz e o dobro de água quente.",
+    "Cozinhe tampado em fogo baixo por 20 minutos, até o arroz absorver o líquido."
+   ]
+  },
+  "pastel-papa-soja": {
+   "titulo": "Escondidinho de batata com soja",
+   "descripcion": "Recheio de proteína de soja com cebola e pimentão, coberto com purê de batata e gratinado. Quatro porções.",
+   "pasos": [
+    "Hidrate a soja por 10 minutos em caldo quente e escorra apertando bem.",
+    "Refogue a cebola e o pimentão no óleo, junte o tomate e a soja com páprica, cominho e orégano, e cozinhe por 10 minutos.",
+    "Cozinhe as batatas e faça um purê com o leite e noz-moscada.",
+    "Coloque o recheio em um refratário, misture o ovo ao purê e cubra.",
+    "Rale o queijo por cima e gratine por 15 minutos a 200 °C."
+   ]
+  },
+  "milanesas-soja-ensalada": {
+   "titulo": "Milanesas de soja assadas com salada",
+   "descripcion": "Bifes empanados de proteína de soja e aveia, assados, com salada de alface e tomate.",
+   "pasos": [
+    "Hidrate a soja por 10 minutos em caldo quente e escorra apertando bem.",
+    "Misture com a aveia, um ovo, a cebola ralada, alho, salsinha e sal.",
+    "Forme 8 bifes, passe no outro ovo batido e na farinha de rosca.",
+    "Coloque em uma assadeira untada e asse por 25 minutos a 200 °C, virando na metade.",
+    "Sirva com a alface e o tomate, temperados com sal e vinagre."
+   ]
+  },
+  "tortilla-papa-soja-horno": {
+   "titulo": "Tortilha de batata assada com soja",
+   "descripcion": "Tortilha de batata e cebola assada, com claras e um pouco de soja para somar proteína sem mudar o sabor.",
+   "pasos": [
+    "Corte a batata em lâminas finas e a cebola em meia-lua. Cozinhe a batata por 6 minutos.",
+    "Hidrate a soja triturada fina por 10 minutos em água quente e escorra.",
+    "Refogue a cebola no azeite até ficar transparente.",
+    "Bata os ovos e as claras com sal e pimenta e misture com a batata, a cebola e a soja.",
+    "Despeje em um refratário untado e asse por 25 minutos a 190 °C, até firmar."
+   ]
+  },
+  "pollo-horno-zapallo-lentejas": {
+   "titulo": "Frango assado com abóbora e lentilha",
+   "descripcion": "Sobrecoxas assadas com abóbora e lentilha com cebola. Ferro, proteína e pouco trabalho.",
+   "pasos": [
+    "Tire a pele do frango e tempere com alho, páprica, alecrim e sal.",
+    "Coloque em uma assadeira com a abóbora em cubos e a cebola em gomos, regue com o azeite e asse por 45 minutos a 200 °C.",
+    "Enquanto isso, cozinhe a lentilha por 25 minutos e escorra.",
+    "Sirva o frango com a abóbora e a lentilha misturada com a cebola assada."
+   ]
+  },
+  "hamburguesas-seitan-porotos": {
+   "titulo": "Hambúrgueres de seitan e feijão",
+   "descripcion": "Hambúrgueres de glúten e feijão-preto na chapa, no pão com alface e tomate.",
+   "pasos": [
+    "Use feijão cozido e amasse com a cebola refogada, alho, cominho, páprica e sal.",
+    "Junte a aveia e o glúten e sove por 2 minutos com um fio de água, até a massa ficar elástica.",
+    "Forme 4 hambúrgueres finos e cozinhe na chapa com o óleo, 5 minutos de cada lado.",
+    "Sirva no pão com a alface e o tomate."
+   ]
+  },
+  "crema-zapallo-lentejas": {
+   "titulo": "Creme de abóbora com lentilha",
+   "descripcion": "Sopa creme de abóbora, cenoura e lentilha, espessa e suave, com pão integral torrado.",
+   "pasos": [
+    "Refogue a cebola no azeite por 3 minutos.",
+    "Junte a abóbora e a cenoura em cubos e a lentilha, e cubra com 1,2 litro de água ou caldo.",
+    "Cozinhe por 30 minutos, até a lentilha ficar bem macia.",
+    "Bata no liquidificador com o leite em pó, noz-moscada, sal e pimenta.",
+    "Sirva com o pão torrado."
+   ]
   }
  }
 }

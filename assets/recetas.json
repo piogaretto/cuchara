@@ -241,7 +241,7 @@
     "ingredientes": [
       {
         "alimento": "proteina-soja-50",
-        "cantidad": 80
+        "cantidad": 95
       },
       {
         "alimento": "leche-polvo-descremada",
@@ -260,7 +260,7 @@
       },
       {
         "alimento": "agua",
-        "cantidad": 383
+        "cantidad": 368
       }
     ],
     "pasos": [
@@ -4118,6 +4118,1214 @@
       "Usar garbanzos hervidos.",
       "Rehogar la cebolla y el morrón en el aceite, sumar el tomate y los garbanzos con comino y pimentón.",
       "Agregar la espinaca, hacer un hueco, poner el huevo y cocinar tapado 4 minutos."
+    ]
+  },
+  {
+    "id": "avena-proteica-chocolate",
+    "titulo": "Avena proteica de chocolate",
+    "descripcion": "Avena cocida con proteína de soja, leche en polvo y cacao amargo. Sabe a postre y tiene más de 30 g de proteína.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "económica",
+      "alto en proteína",
+      "vegetariana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 35,
+        "maximo": 100
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 30
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 20
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 6
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 70
+      },
+      {
+        "alimento": "agua",
+        "cantidad": 250
+      }
+    ],
+    "pasos": [
+      "Mezclar en una olla la avena, la proteína, la leche en polvo y el cacao.",
+      "Sumar el agua de a poco, revolviendo para que no queden grumos.",
+      "Cocinar a fuego bajo 5 minutos, sin dejar de revolver, hasta que espese.",
+      "Servir con la banana en rodajas por arriba."
+    ]
+  },
+  {
+    "id": "panqueques-proteicos-avena",
+    "titulo": "Panqueques proteicos de avena",
+    "descripcion": "Panqueques de avena, claras y proteína de soja, con banana y canela. Esponjosos y sin harina.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 20,
+    "etiquetas": [
+      "alto en proteína",
+      "vegetariana",
+      "económica"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 45,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 80
+      },
+      {
+        "alimento": "claras",
+        "cantidad": 100
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 15
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 60
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 3
+      }
+    ],
+    "pasos": [
+      "Licuar la avena, las claras, el huevo, la proteína y la mitad de la banana con canela y una pizca de polvo de hornear.",
+      "Dejar reposar la mezcla 5 minutos.",
+      "Calentar una sartén pincelada con el aceite y cocinar los panqueques de a uno, 2 minutos por lado.",
+      "Servir con el resto de la banana en rodajas."
+    ]
+  },
+  {
+    "id": "tostadas-requeson-huevo-tomate",
+    "titulo": "Tostadas con requesón, huevo y tomate",
+    "descripcion": "Pan integral tostado con requesón, tomate y huevo a la plancha. Un desayuno salado que llena.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "alto en proteína",
+      "vegetariana",
+      "rápido"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pan-integral",
+        "cantidad": 80,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 120
+      },
+      {
+        "alimento": "requeson",
+        "cantidad": 120
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 100
+      }
+    ],
+    "pasos": [
+      "Tostar el pan.",
+      "Cocinar el huevo a la plancha o pasado por agua.",
+      "Untar las tostadas con el requesón, sumar el tomate en rodajas con sal, orégano y pimienta, y el huevo arriba."
+    ]
+  },
+  {
+    "id": "avena-remojada-yogur-frutillas",
+    "titulo": "Avena remojada con yogur y frutillas",
+    "descripcion": "Avena, yogur, proteína y chía que se dejan en la heladera de noche. A la mañana está lista.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "alto en proteína",
+      "vegetariana",
+      "sin cocción"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 90
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 200
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 20
+      },
+      {
+        "alimento": "semillas-chia",
+        "cantidad": 8
+      },
+      {
+        "alimento": "frutillas",
+        "cantidad": 100
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 80
+      }
+    ],
+    "pasos": [
+      "Mezclar en un frasco la avena, la proteína, la chía, el yogur y la leche.",
+      "Tapar y dejar en la heladera toda la noche (o al menos 2 horas).",
+      "A la mañana, sumar las frutillas cortadas."
+    ]
+  },
+  {
+    "id": "revuelto-tofu-tostadas",
+    "titulo": "Revuelto de tofu con tostadas",
+    "descripcion": "Tofu desmenuzado con cebolla, tomate y espinaca, con cúrcuma. Como un revuelto de huevo, pero vegano.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 15,
+    "etiquetas": [
+      "vegana",
+      "alto en proteína",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "tofu-firme",
+        "cantidad": 150
+      },
+      {
+        "alimento": "pan-integral",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 110
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 80
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 50
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 50
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 5,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 10
+      }
+    ],
+    "pasos": [
+      "Rehogar la cebolla picada en el aceite 3 minutos.",
+      "Sumar el tofu desmenuzado con las manos, una pizca de cúrcuma, sal y pimienta, y cocinar 4 minutos.",
+      "Agregar el tomate y la espinaca y cocinar 2 minutos más, hasta que la espinaca se ablande.",
+      "Servir con el pan tostado."
+    ]
+  },
+  {
+    "id": "budin-proteico-cacao",
+    "titulo": "Budín proteico de cacao",
+    "descripcion": "Budín de avena, banana y cacao con proteína de soja y huevo, sin azúcar agregada. Ocho porciones.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 50,
+    "rinde": 8,
+    "etiquetas": [
+      "alto en proteína",
+      "vegetariana",
+      "económica"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 150,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 220
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 120
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 40
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 250
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 20
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 25
+      },
+      {
+        "alimento": "agua",
+        "cantidad": 150
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 180 °C.",
+      "Pisar la banana y batirla con los huevos, el aceite y el agua.",
+      "Sumar la avena, la proteína, la leche en polvo, el cacao y 1 cucharadita de polvo de hornear, y mezclar.",
+      "Volcar en un molde de budín aceitado y hornear 35 minutos, hasta que un palillo salga seco.",
+      "Dejar enfriar y cortar en 8 porciones."
+    ]
+  },
+  {
+    "id": "flan-proteico-vainilla",
+    "titulo": "Flan proteico de vainilla",
+    "descripcion": "Flan casero de leche en polvo, huevo y proteína de soja, con vainilla. Cuatro porciones bien proteicas.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "alto en proteína",
+      "postre",
+      "vegetariano"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 110,
+        "ajustable": true,
+        "minimo": 70,
+        "maximo": 140
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 60
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165
+      },
+      {
+        "alimento": "esencia-vainilla",
+        "cantidad": 5
+      },
+      {
+        "alimento": "agua",
+        "cantidad": 450
+      }
+    ],
+    "pasos": [
+      "Licuar la leche en polvo, la proteína, los huevos, la vainilla y el agua. Endulzar a gusto con edulcorante.",
+      "Volcar en 4 flaneras o un molde y cocinar a baño María en el horno a 170 °C, unos 40 minutos, hasta que esté firme.",
+      "Dejar enfriar y llevar a la heladera 2 horas antes de desmoldar."
+    ]
+  },
+  {
+    "id": "galletas-proteicas-mani",
+    "titulo": "Galletas proteicas de avena y maní",
+    "descripcion": "Galletas blandas de avena, banana, mantequilla de maní y proteína de soja. Tres por porción.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 25,
+    "rinde": 6,
+    "etiquetas": [
+      "alto en proteína",
+      "vegetariana",
+      "económica"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 180
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 90
+      },
+      {
+        "alimento": "mantequilla-mani",
+        "cantidad": 40,
+        "ajustable": true,
+        "minimo": 20,
+        "maximo": 60
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 200
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 5,
+        "opcional": true
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 180 °C.",
+      "Pisar la banana y mezclarla con el huevo y la mantequilla de maní.",
+      "Sumar la avena, la proteína y el cacao (si usás) con una pizca de sal y canela.",
+      "Formar 18 galletas en una placa con papel manteca y hornear 12 minutos.",
+      "Dejar enfriar: se ponen firmes al enfriarse."
+    ]
+  },
+  {
+    "id": "licuado-proteico-frutillas",
+    "titulo": "Licuado proteico de frutillas",
+    "descripcion": "Leche, frutillas, avena y proteína de soja licuados con hielo. Rápido para después de entrenar.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "alto en proteína",
+      "vegetariana",
+      "sin cocción",
+      "rápido"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 250
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 25
+      },
+      {
+        "alimento": "frutillas",
+        "cantidad": 120
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 45
+      }
+    ],
+    "pasos": [
+      "Licuar todo con hielo 30 segundos y tomar enseguida."
+    ]
+  },
+  {
+    "id": "requeson-banana-avena",
+    "titulo": "Requesón con banana y avena tostada",
+    "descripcion": "Requesón cremoso con banana, avena tostada y canela. Proteína de la leche sin cocinar nada.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "alto en proteína",
+      "vegetariana",
+      "rápido"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "requeson",
+        "cantidad": 170
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 90
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 45
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 6,
+        "opcional": true
+      }
+    ],
+    "pasos": [
+      "Tostar la avena en una sartén seca 2 minutos, revolviendo.",
+      "Servir el requesón con la banana en rodajas, la avena, canela y la miel si querés."
+    ]
+  },
+  {
+    "id": "huevos-duros-tomate",
+    "titulo": "Huevos duros con tomate y orégano",
+    "descripcion": "Dos huevos duros con tomate, aceite de oliva y orégano. Se dejan hechos para toda la semana.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 15,
+    "etiquetas": [
+      "alto en proteína",
+      "vegetariana",
+      "sin gluten",
+      "económica"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 150
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 3,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 6
+      }
+    ],
+    "pasos": [
+      "Hervir los huevos 10 minutos y pasarlos a agua fría.",
+      "Pelarlos, cortarlos en cuartos y servir con el tomate, el aceite, sal y orégano."
+    ]
+  },
+  {
+    "id": "barritas-avena-mani-soja",
+    "titulo": "Barritas de avena, maní y soja",
+    "descripcion": "Barritas sin horno de avena, mantequilla de maní, proteína de soja y miel. Diez unidades para llevar.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 15,
+    "rinde": 10,
+    "etiquetas": [
+      "alto en proteína",
+      "vegetariana",
+      "sin cocción",
+      "económica"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 180,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 240
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 130
+      },
+      {
+        "alimento": "mantequilla-mani",
+        "cantidad": 80,
+        "ajustable": true,
+        "minimo": 50,
+        "maximo": 110
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 60
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 40
+      },
+      {
+        "alimento": "agua",
+        "cantidad": 90
+      }
+    ],
+    "pasos": [
+      "Mezclar la avena, la proteína y la leche en polvo.",
+      "Calentar apenas la mantequilla de maní con la miel y el agua para que se aflojen.",
+      "Unir todo hasta tener una masa que se pegue al apretarla (si está seca, sumar agua de a cucharada).",
+      "Apretar bien en un molde con papel manteca y llevar a la heladera 1 hora.",
+      "Cortar en 10 barritas. Duran una semana en la heladera."
+    ]
+  },
+  {
+    "id": "galletas-arroz-queso-tomate",
+    "titulo": "Galletas de arroz con queso y tomate",
+    "descripcion": "Galletas de arroz con queso magro y tomate. Un picoteo crocante y liviano.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "vegetariana",
+      "sin gluten",
+      "rápido"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "galletas-arroz",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 40
+      },
+      {
+        "alimento": "queso-magro",
+        "cantidad": 40
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 80
+      }
+    ],
+    "pasos": [
+      "Poner sobre cada galleta una feta de queso y una rodaja de tomate, con orégano y pimienta."
+    ]
+  },
+  {
+    "id": "guiso-lentejas-soja-zapallo",
+    "titulo": "Guiso de lentejas, soja y zapallo",
+    "descripcion": "Guiso bien casero de lentejas y soja texturizada con zapallo y zanahoria, con un poco de arroz. Rinde cuatro platos.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 200
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 90
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 400
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 80
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 250
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 280
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 40
+      }
+    ],
+    "pasos": [
+      "Remojar las lentejas 1 hora (o usar sin remojo y cocinar 10 minutos más).",
+      "Rehogar la cebolla y el morrón en el aceite con pimentón, comino y laurel.",
+      "Sumar el zapallo y la zanahoria en cubos, el tomate, las lentejas, la soja y el arroz, y cubrir con agua o caldo.",
+      "Cocinar tapado a fuego bajo 35 minutos, revolviendo de vez en cuando y sumando agua si hace falta."
+    ]
+  },
+  {
+    "id": "ensalada-alubias-arroz-huevo",
+    "titulo": "Ensalada de alubias, arroz y huevo",
+    "descripcion": "Ensalada tibia de porotos alubia, arroz, huevo duro, tomate y cebolla. Barata y para llevar al trabajo.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 30,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "porotos-alubia",
+        "cantidad": 200
+      },
+      {
+        "alimento": "arroz-parboiled",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 320
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 220
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 400
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 100
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 40
+      }
+    ],
+    "pasos": [
+      "Usar porotos hervidos (remojo la noche anterior y 50 minutos de hervor).",
+      "Hervir el arroz y los huevos (10 minutos); enfriar los huevos en agua.",
+      "Picar el tomate y la cebolla.",
+      "Mezclar todo con el aceite, vinagre, sal y perejil, y sumar los huevos en cuartos."
+    ]
+  },
+  {
+    "id": "wok-fideos-soja-verduras",
+    "titulo": "Wok de fideos con soja y verduras",
+    "descripcion": "Fideos salteados con soja texturizada, repollo, zanahoria y morrón, con salsa de soja y jengibre.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 25,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "fideos-secos",
+        "cantidad": 240,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 400
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 130
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 300
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 100
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 35
+      }
+    ],
+    "pasos": [
+      "Hidratar la soja 10 minutos en caldo caliente y escurrirla apretando bien.",
+      "Hervir los fideos al dente.",
+      "Saltear la cebolla, la zanahoria en tiras y el morrón en el aceite a fuego fuerte, 4 minutos.",
+      "Sumar el repollo en tiras finas y la soja, con salsa de soja, ajo y jengibre, y saltear 3 minutos más.",
+      "Agregar los fideos, mezclar bien y servir."
+    ]
+  },
+  {
+    "id": "porotos-negros-boniato-soja",
+    "titulo": "Cazuela de porotos negros, boniato y soja",
+    "descripcion": "Porotos negros con soja, boniato y tomate, con comino y pimentón. Sobre un poco de arroz.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "porotos-negros",
+        "cantidad": 160
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 90
+      },
+      {
+        "alimento": "boniato",
+        "cantidad": 400
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 300
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 80
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 280
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 40
+      }
+    ],
+    "pasos": [
+      "Usar porotos hervidos (remojo la noche anterior y 60 minutos de hervor).",
+      "Hidratar la soja 10 minutos en caldo caliente y escurrirla.",
+      "Rehogar la cebolla y el morrón en el aceite con comino y pimentón.",
+      "Sumar el boniato en cubos, el tomate, la soja y los porotos con un vaso de agua y cocinar tapado 25 minutos.",
+      "Servir con el arroz hervido."
+    ]
+  },
+  {
+    "id": "arroz-pollo-verduras",
+    "titulo": "Arroz con pollo y verduras",
+    "descripcion": "El clásico de olla con muslos de pollo sin piel, arroz, morrón, zanahoria y tomate.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "muslo-pollo",
+        "cantidad": 600
+      },
+      {
+        "alimento": "arroz-parboiled",
+        "cantidad": 240,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 400
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 120
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 250
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 30
+      }
+    ],
+    "pasos": [
+      "Sacarle la piel al pollo y dorarlo en el aceite. Retirarlo.",
+      "Rehogar la cebolla, el morrón y la zanahoria picados, sumar el tomate y condimentar con pimentón, laurel y sal.",
+      "Volver el pollo a la olla con el arroz y el doble de agua caliente.",
+      "Cocinar tapado a fuego bajo 20 minutos, hasta que el arroz absorba el líquido."
+    ]
+  },
+  {
+    "id": "pastel-papa-soja",
+    "titulo": "Pastel de papa con soja",
+    "descripcion": "Relleno de soja texturizada con cebolla y morrón, cubierto con puré de papa y gratinado. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 150
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 900,
+        "ajustable": true,
+        "minimo": 500,
+        "maximo": 1400
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 250
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 100
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 200
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 150
+      },
+      {
+        "alimento": "queso-magro",
+        "cantidad": 40
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 30
+      }
+    ],
+    "pasos": [
+      "Hidratar la soja 10 minutos en caldo caliente y escurrirla apretando bien.",
+      "Rehogar la cebolla y el morrón en el aceite, sumar el tomate y la soja con pimentón, comino y orégano, y cocinar 10 minutos.",
+      "Hervir las papas y hacer un puré con la leche y nuez moscada.",
+      "Poner el relleno en una fuente, mezclar el huevo con el puré y cubrir.",
+      "Rallar el queso por arriba y gratinar 15 minutos a 200 °C."
+    ]
+  },
+  {
+    "id": "milanesas-soja-ensalada",
+    "titulo": "Milanesas de soja al horno con ensalada",
+    "descripcion": "Milanesas de soja texturizada y avena, al horno, con ensalada de lechuga y tomate.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 160
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 60
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "pan-rallado",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 100
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      },
+      {
+        "alimento": "lechuga",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 300
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 30
+      }
+    ],
+    "pasos": [
+      "Hidratar la soja 10 minutos en caldo caliente y escurrirla apretando bien.",
+      "Mezclarla con la avena, un huevo, la cebolla rallada, ajo, perejil y sal.",
+      "Formar 8 milanesas, pasarlas por el otro huevo batido y el pan rallado.",
+      "Ponerlas en una placa aceitada y hornear 25 minutos a 200 °C, dándolas vuelta a la mitad.",
+      "Servir con la lechuga y el tomate, condimentados con sal y vinagre."
+    ]
+  },
+  {
+    "id": "tortilla-papa-soja-horno",
+    "titulo": "Tortilla de papa al horno con soja",
+    "descripcion": "Tortilla de papa y cebolla al horno, con claras y un poco de soja para sumar proteína sin cambiar el gusto.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "papa",
+        "cantidad": 700,
+        "ajustable": true,
+        "minimo": 400,
+        "maximo": 1000
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 275
+      },
+      {
+        "alimento": "claras",
+        "cantidad": 200
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 50
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 250
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "Cortar la papa en láminas finas y la cebolla en pluma. Hervir la papa 6 minutos.",
+      "Hidratar la soja triturada fina 10 minutos en agua caliente y escurrirla.",
+      "Rehogar la cebolla en el aceite hasta que esté transparente.",
+      "Batir los huevos y las claras con sal y pimienta y mezclar con la papa, la cebolla y la soja.",
+      "Volcar en una fuente aceitada y hornear 25 minutos a 190 °C, hasta que esté firme."
+    ]
+  },
+  {
+    "id": "pollo-horno-zapallo-lentejas",
+    "titulo": "Pollo al horno con zapallo y lentejas",
+    "descripcion": "Muslos de pollo al horno con zapallo asado y lentejas con cebolla. Hierro, proteína y poco trabajo.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 55,
+    "rinde": 4,
+    "etiquetas": [
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína",
+      "nutritiva"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "muslo-pollo",
+        "cantidad": 600
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 800
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 120
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 35
+      }
+    ],
+    "pasos": [
+      "Sacarle la piel al pollo y condimentarlo con ajo, pimentón, romero y sal.",
+      "Ponerlo en una fuente con el zapallo en cubos y la cebolla en gajos, rociar con el aceite y hornear 45 minutos a 200 °C.",
+      "Mientras, hervir las lentejas 25 minutos y escurrirlas.",
+      "Servir el pollo con el zapallo y las lentejas mezcladas con la cebolla asada."
+    ]
+  },
+  {
+    "id": "hamburguesas-seitan-porotos",
+    "titulo": "Hamburguesas de seitán y porotos",
+    "descripcion": "Hamburguesas de gluten y porotos negros a la plancha, en pan con lechuga y tomate.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 120
+      },
+      {
+        "alimento": "porotos-negros",
+        "cantidad": 100
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 40
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      },
+      {
+        "alimento": "pan-blanco",
+        "cantidad": 240,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 320
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 200
+      },
+      {
+        "alimento": "lechuga",
+        "cantidad": 100
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 12,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 24
+      }
+    ],
+    "pasos": [
+      "Usar porotos hervidos y pisarlos con la cebolla rehogada, ajo, comino, pimentón y sal.",
+      "Sumar la avena y el gluten y amasar 2 minutos con un chorrito de agua, hasta que la masa esté elástica.",
+      "Formar 4 hamburguesas finas y cocinarlas en la plancha con el aceite, 5 minutos por lado.",
+      "Servir en el pan con la lechuga y el tomate."
+    ]
+  },
+  {
+    "id": "crema-zapallo-lentejas",
+    "titulo": "Crema de zapallo con lentejas",
+    "descripcion": "Sopa crema de zapallo, zanahoria y lentejas, espesa y suave, con pan integral tostado.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "nutritiva",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "zapallo",
+        "cantidad": 800
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 200
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 30
+      },
+      {
+        "alimento": "pan-integral",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 280
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "Rehogar la cebolla en el aceite 3 minutos.",
+      "Sumar el zapallo y la zanahoria en cubos y las lentejas, y cubrir con 1,2 litros de agua o caldo.",
+      "Cocinar 30 minutos, hasta que las lentejas estén bien tiernas.",
+      "Licuar con la leche en polvo, nuez moscada, sal y pimienta.",
+      "Servir con el pan tostado."
     ]
   }
 ]
