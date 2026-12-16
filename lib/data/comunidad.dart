@@ -7,6 +7,7 @@ import 'config_supabase.dart';
 import '../models/alimento.dart';
 import '../models/ingrediente.dart';
 import '../models/receta.dart';
+import '../l10n/traducir.dart';
 
 /// La persona con su cuenta de la comunidad.
 class Cuenta {
@@ -43,8 +44,9 @@ enum MotivoReporte {
   incorrecta('Datos o cantidades incorrectos'),
   otro('Otro motivo');
 
-  const MotivoReporte(this.etiqueta);
-  final String etiqueta;
+  const MotivoReporte(this._etiqueta);
+  final String _etiqueta;
+  String get etiqueta => _etiqueta.tr;
 }
 
 /// Un error para mostrarle a la persona tal cual.
@@ -125,7 +127,7 @@ class ComunidadDesactivada implements RepositorioComunidad {
   @override
   Stream<Cuenta?> cambiosDeCuenta() => Stream.value(null);
 
-  Never _no() => throw const ErrorComunidad('La comunidad no está disponible en esta versión.');
+  Never _no() => throw ErrorComunidad('La comunidad no está disponible en esta versión.'.tr);
 
   @override
   Future<void> ingresar(String email, String clave) async => _no();
@@ -241,7 +243,7 @@ class ComunidadSupabase implements RepositorioComunidad {
 
   String get _uid {
     final id = _db.auth.currentUser?.id;
-    if (id == null) throw const ErrorComunidad('Tenés que entrar con tu cuenta.');
+    if (id == null) throw ErrorComunidad('Tenés que entrar con tu cuenta.'.tr);
     return id;
   }
 
@@ -252,12 +254,12 @@ class ComunidadSupabase implements RepositorioComunidad {
       return _cuenta = Cuenta(
         id: user.id,
         email: user.email,
-        nombre: p?['nombre'] as String? ?? user.email ?? 'Vos',
+        nombre: p?['nombre'] as String? ?? user.email ?? 'Vos'.tr,
         esModerador: p?['es_moderador'] as bool? ?? false,
       );
     } catch (_) {
       // Sin conexión: igual está adentro, con lo que sabemos de la sesión.
-      return _cuenta = Cuenta(id: user.id, email: user.email, nombre: user.email ?? 'Vos');
+      return _cuenta = Cuenta(id: user.id, email: user.email, nombre: user.email ?? 'Vos'.tr);
     }
   }
 
@@ -278,25 +280,25 @@ class ComunidadSupabase implements RepositorioComunidad {
       throw ErrorComunidad(_mensajeAuth(e));
     } on PostgrestException catch (e) {
       // Los raise de la base (P0001) ya vienen escritos para la persona.
-      throw ErrorComunidad(e.code == 'P0001' ? e.message : 'No se pudo completar. Probá de nuevo en un rato.');
+      throw ErrorComunidad(e.code == 'P0001' ? e.message : 'No se pudo completar. Probá de nuevo en un rato.'.tr);
     } on ErrorComunidad {
       rethrow;
     } catch (_) {
-      throw const ErrorComunidad('No hay conexión. Probá de nuevo en un rato.');
+      throw ErrorComunidad('No hay conexión. Probá de nuevo en un rato.'.tr);
     }
   }
 
   String _mensajeAuth(AuthException e) {
     final m = e.message.toLowerCase();
     if (m.contains('token') && (m.contains('expired') || m.contains('invalid'))) {
-      return 'El código no es válido o ya venció. Pedí otro.';
+      return 'El código no es válido o ya venció. Pedí otro.'.tr;
     }
-    if (m.contains('invalid login')) return 'El email o la contraseña no coinciden.';
-    if (m.contains('already registered')) return 'Ya hay una cuenta con ese email. Probá entrar.';
-    if (m.contains('email not confirmed')) return 'Falta confirmar el email: revisá tu correo.';
-    if (m.contains('password')) return 'La contraseña tiene que tener al menos 6 caracteres.';
-    if (m.contains('rate limit')) return 'Demasiados intentos. Esperá unos minutos.';
-    return 'No se pudo entrar: ${e.message}';
+    if (m.contains('invalid login')) return 'El email o la contraseña no coinciden.'.tr;
+    if (m.contains('already registered')) return 'Ya hay una cuenta con ese email. Probá entrar.'.tr;
+    if (m.contains('email not confirmed')) return 'Falta confirmar el email: revisá tu correo.'.tr;
+    if (m.contains('password')) return 'La contraseña tiene que tener al menos 6 caracteres.'.tr;
+    if (m.contains('rate limit')) return 'Demasiados intentos. Esperá unos minutos.'.tr;
+    return 'No se pudo entrar: ${e.message}'.tr;
   }
 
   @override
@@ -330,7 +332,7 @@ class ComunidadSupabase implements RepositorioComunidad {
       await (_googleListo ??= google.initialize(serverClientId: googleWebClientId));
       final cuenta = await google.authenticate();
       final idToken = cuenta.authentication.idToken;
-      if (idToken == null) throw const ErrorComunidad('Google no devolvió la cuenta. Probá de nuevo.');
+      if (idToken == null) throw ErrorComunidad('Google no devolvió la cuenta. Probá de nuevo.'.tr);
       // Supabase comprueba la firma del token y que sea para nuestro cliente
       // web; la primera vez crea la cuenta (y el trigger, el perfil).
       await _traducir(() => _db.auth.signInWithIdToken(provider: OAuthProvider.google, idToken: idToken));
@@ -341,8 +343,8 @@ class ComunidadSupabase implements RepositorioComunidad {
       _googleListo = null;
       throw ErrorComunidad(e.code == GoogleSignInExceptionCode.clientConfigurationError ||
               e.code == GoogleSignInExceptionCode.providerConfigurationError
-          ? 'Entrar con Google todavía no está configurado en esta versión.'
-          : 'No se pudo entrar con Google. Probá de nuevo.');
+          ? 'Entrar con Google todavía no está configurado en esta versión.'.tr
+          : 'No se pudo entrar con Google. Probá de nuevo.'.tr);
     }
   }
 

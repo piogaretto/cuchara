@@ -2,55 +2,86 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
+import '../l10n/traducir.dart';
 import '../models/alimento.dart';
+import '../models/pais.dart';
 import '../models/receta.dart';
 
 /// Fuente de alimentos y recetas. Hoy hay una sola implementación que lee
 /// los JSON incluidos en la app; cuando existan recetas de usuarios se suma
 /// una implementación remota (Firebase/Supabase) sin tocar las pantallas.
+///
+/// [pais] elige los precios (en su moneda) y el idioma de los nombres de
+/// alimentos y recetas.
 abstract class RepositorioRecetas {
-  Future<Catalogo> catalogo();
-  Future<List<Receta>> todas(Catalogo catalogo);
+  Future<Catalogo> catalogo([Pais pais = Pais.uruguay]);
+  Future<List<Receta>> todas(Catalogo catalogo, [Pais pais = Pais.uruguay]);
 }
 
 class RepositorioRecetasAsset implements RepositorioRecetas {
   @override
-  Future<Catalogo> catalogo() async => parsearCatalogo(
+  Future<Catalogo> catalogo([Pais pais = Pais.uruguay]) async => parsearCatalogo(
         await rootBundle.loadString('assets/alimentos.json'),
-        await rootBundle.loadString('assets/precios.json'),
+        await rootBundle.loadString(pais.archivoPrecios),
+        await _contenido(pais),
       );
 
   @override
-  Future<List<Receta>> todas(Catalogo catalogo) async =>
-      parsearRecetas(await rootBundle.loadString('assets/recetas.json'), catalogo);
+  Future<List<Receta>> todas(Catalogo catalogo, [Pais pais = Pais.uruguay]) async =>
+      parsearRecetas(await rootBundle.loadString('assets/recetas.json'), catalogo, await _contenido(pais));
+
+  Future<String?> _contenido(Pais pais) async =>
+      pais.idioma == 'es' ? null : rootBundle.loadString('assets/contenido_${pais.idioma}.json');
 }
 
-/// [precios] es el contenido de `assets/precios.json`: pesos uruguayos por kg
-/// (o litro) de cada alimento, con su fuente y fecha.
-Catalogo parsearCatalogo(String texto, [String? precios]) {
+/// [precios] es el contenido de uno de los `assets/precios*.json`: precio por
+/// kg (o litro) de cada alimento en la moneda del país, con su fuente y
+/// fecha. [contenido] es `assets/contenido_pt.json` (nombres traducidos) o
+/// null para dejarlos en español.
+Catalogo parsearCatalogo(String texto, [String? precios, String? contenido]) {
   final datos = precios == null ? const <String, dynamic>{} : jsonDecode(precios) as Map<String, dynamic>;
   final porId = datos['precios'] as Map<String, dynamic>? ?? const {};
   final fuentes = datos['fuentes'] as Map<String, dynamic>? ?? const {};
+  final nombres = contenido == null
+      ? const <String, dynamic>{}
+      : (jsonDecode(contenido) as Map<String, dynamic>)['alimentos'] as Map<String, dynamic>;
   String? fuente(String? clave) {
     final f = fuentes[clave] as Map<String, dynamic>?;
     if (f == null) return null;
     final fecha = (f['fecha'] as String?)?.split('-').reversed.join('/');
-    return clave == 'estimado' ? 'estimado, sin precio publicado a la vista' : '${f['nombre']}, $fecha';
+    return clave == 'estimado' ? 'estimado, sin precio publicado a la vista'.tr : '${f['nombre']}, $fecha';
   }
 
   return Catalogo(
     (jsonDecode(texto) as List).map((e) {
-      final a = Alimento.fromJson(e as Map<String, dynamic>);
+      final json = e as Map<String, dynamic>;
+      final a = Alimento.fromJson(nombres[json['id']] == null ? json : {...json, 'nombre': nombres[json['id']]});
       final p = porId[a.id] as Map<String, dynamic>?;
       return p == null ? a : a.conPrecio((p['porKg'] as num).toDouble(), fuente(p['fuente'] as String?));
     }),
   );
 }
 
-List<Receta> parsearRecetas(String texto, Catalogo catalogo) {
+/// Con [contenido], el título, la descripción, los pasos y las etiquetas de
+/// cada receta salen de la traducción.
+List<Receta> parsearRecetas(String texto, Catalogo catalogo, [String? contenido]) {
   final lista = jsonDecode(texto) as List;
+  final traduccion = contenido == null ? null : jsonDecode(contenido) as Map<String, dynamic>;
+  final recetas = traduccion?['recetas'] as Map<String, dynamic>? ?? const {};
+  final etiquetas = traduccion?['etiquetas'] as Map<String, dynamic>? ?? const {};
   return lista
-      .map((e) => Receta.fromJson(e as Map<String, dynamic>, catalogo))
+      .map((e) {
+        final json = e as Map<String, dynamic>;
+        final t = recetas[json['id']] as Map<String, dynamic>?;
+        if (t == null) return Receta.fromJson(json, catalogo);
+        return Receta.fromJson({
+          ...json,
+          'titulo': t['titulo'],
+          'descripcion': t['descripcion'],
+          'pasos': t['pasos'],
+          'etiquetas': [for (final x in json['etiquetas'] as List? ?? const []) etiquetas[x] ?? x],
+        }, catalogo);
+      })
       .where((r) => r.estado == EstadoReceta.publicada)
       .toList();
 }

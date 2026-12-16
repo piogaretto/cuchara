@@ -1,9 +1,11 @@
+import '../l10n/traducir.dart';
 enum Motivo {
   noMeGusta('No me gusta'),
   meCaeMal('Me cae mal');
 
-  const Motivo(this.etiqueta);
-  final String etiqueta;
+  const Motivo(this._etiqueta);
+  final String _etiqueta;
+  String get etiqueta => _etiqueta.tr;
 }
 
 /// Qué hacer con un alimento que la persona no quiere comer.

@@ -3,6 +3,8 @@ import '../models/ingrediente.dart';
 import '../models/preferencias.dart';
 import '../models/receta.dart';
 import 'texto.dart';
+import '../l10n/traducir.dart';
+import '../models/pais.dart';
 
 /// Un ingrediente que se cambió o se sacó por una preferencia, o que se
 /// cambió por otro más barato para entrar en el presupuesto.
@@ -61,8 +63,8 @@ class RecetaPersonalizada {
   String get resumen => enumerar([
         for (final c in cambios)
           c.quitado
-              ? 'sin ${minuscula(c.original.nombre)}'
-              : '${minuscula(c.nuevo!.nombre)} en vez de ${minuscula(c.original.nombre)}',
+              ? 'sin ${minuscula(c.original.nombre)}'.tr
+              : '${minuscula(c.nuevo!.nombre)} en vez de ${minuscula(c.original.nombre)}'.tr,
       ]);
 
   /// Busca qué pasó con un ingrediente de la receta original.
@@ -134,8 +136,9 @@ RecetaPersonalizada personalizar(
   );
 }
 
-/// Ahorro mínimo, en pesos por porción, para que valga la pena cambiar.
-const _ahorroMinimo = 2.0;
+/// Ahorro mínimo por porción para que valga la pena cambiar: 2 pesos
+/// uruguayos, pasados a la moneda del país.
+double get _ahorroMinimo => 2.0 * paisActual.factor;
 
 /// Cambia, de a uno, ingredientes por otros más baratos de su grupo hasta
 /// que la porción cueste [presupuesto] o menos. En cada paso, si algún

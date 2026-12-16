@@ -1,4 +1,6 @@
 import 'dia.dart';
+import 'pais.dart';
+import '../l10n/traducir.dart';
 
 /// Lo que la persona registró que comió, día por día. La clave es la fecha
 /// en formato `aaaa-mm-dd`.
@@ -25,8 +27,12 @@ DateTime inicioDeSemana(DateTime d) {
 List<DateTime> diasDeSemana(DateTime lunes) =>
     [for (var i = 0; i < 7; i++) DateTime(lunes.year, lunes.month, lunes.day + i)];
 
-const _meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-const _dias = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
+List<String> get _meses => paisActual.idioma == 'pt'
+    ? const ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
+    : const ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+List<String> get _dias => paisActual.idioma == 'pt'
+    ? const ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom']
+    : const ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
 
 String diaCorto(DateTime d) => _dias[d.weekday - 1];
 
@@ -34,8 +40,8 @@ String diaCorto(DateTime d) => _dias[d.weekday - 1];
 String fechaLegible(DateTime d, DateTime hoy) {
   final f = soloFecha(d);
   final h = soloFecha(hoy);
-  if (f == h) return 'Hoy';
-  if (f == DateTime(h.year, h.month, h.day - 1)) return 'Ayer';
+  if (f == h) return 'Hoy'.tr;
+  if (f == DateTime(h.year, h.month, h.day - 1)) return 'Ayer'.tr;
   return '${diaCorto(f)} ${f.day} ${_meses[f.month - 1]}';
 }
 
@@ -43,6 +49,6 @@ String fechaLegible(DateTime d, DateTime hoy) {
 String semanaLegible(DateTime lunes) {
   final domingo = DateTime(lunes.year, lunes.month, lunes.day + 6);
   return lunes.month == domingo.month
-      ? '${lunes.day} al ${domingo.day} ${_meses[domingo.month - 1]}'
-      : '${lunes.day} ${_meses[lunes.month - 1]} al ${domingo.day} ${_meses[domingo.month - 1]}';
+      ? '${lunes.day} al ${domingo.day} ${_meses[domingo.month - 1]}'.tr
+      : '${lunes.day} ${_meses[lunes.month - 1]} al ${domingo.day} ${_meses[domingo.month - 1]}'.tr;
 }

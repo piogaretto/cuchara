@@ -1,3 +1,4 @@
+import '../models/pais.dart';
 import '../models/perfil.dart';
 import '../models/receta.dart';
 import 'calculo_calorico.dart';
@@ -18,18 +19,27 @@ double? presupuestoPorComida(Perfil? perfil, TipoComida tipo) {
   return d == null ? null : d * repartoPorComida[tipo]!;
 }
 
-/// "$ 1.250", sin decimales y sin que el renglón corte entre el signo y el
-/// número.
+/// Un monto en la moneda del país: "$ 1.250" en pesos, sin decimales; en
+/// reales con centavos por debajo de R$ 100 ("R$ 4,50"). Sin que el renglón
+/// corte entre el signo y el número.
 String pesos(double valor) {
+  if (paisActual.conCentavos && valor < 99.995) return _conDecimales(valor, 2);
   final entero = valor.round().toString();
-  final conPuntos = entero.replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '.');
-  return '\$\u00A0$conPuntos';
+  return '${paisActual.simbolo}\u00A0${_miles(entero)}';
 }
 
 /// Como [pesos], pero con un decimal debajo de $ 10, para que el precio de
 /// 5 g de aceite no diga "$ 0".
 String pesosDetalle(double valor) {
+  if (paisActual.conCentavos) return pesos(valor);
   if (valor >= 9.95) return pesos(valor);
-  final texto = valor.toStringAsFixed(1).replaceAll('.', ',');
-  return '\$\u00A0${texto.endsWith(',0') ? texto.substring(0, texto.length - 2) : texto}';
+  final texto = _conDecimales(valor, 1);
+  return texto.endsWith(',0') ? texto.substring(0, texto.length - 2) : texto;
+}
+
+String _miles(String entero) => entero.replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '.');
+
+String _conDecimales(double valor, int decimales) {
+  final partes = valor.toStringAsFixed(decimales).split('.');
+  return '${paisActual.simbolo}\u00A0${_miles(partes[0])},${partes[1]}';
 }

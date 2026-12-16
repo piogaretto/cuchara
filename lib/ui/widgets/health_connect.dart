@@ -7,6 +7,7 @@ import '../../models/diario.dart';
 import '../../state/entrenamientos.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
+import '../../l10n/traducir.dart';
 
 /// Sumar a la meta lo que se entrena, leído de Health Connect (Hevy,
 /// Samsung Health…). No aparece si el teléfono no tiene Health Connect.
@@ -27,9 +28,9 @@ class SeccionHealthConnect extends ConsumerWidget {
       await notifier.poner(true);
       refrescarEntrenamientos(ref);
     } else if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Sin permiso no podemos ver tus entrenamientos. '
-            'Podés darlo cuando quieras desde acá o desde Health Connect.'),
+            'Podés darlo cuando quieras desde acá o desde Health Connect.'.tr),
       ));
       refrescarEntrenamientos(ref);
     }
@@ -47,7 +48,7 @@ class SeccionHealthConnect extends ConsumerWidget {
     final List<Widget> detalle;
     if (estado == EstadoHealthConnect.hayQueInstalar) {
       detalle = [
-        Text('Para leer tus entrenamientos hace falta la app Health Connect de Google.', style: secundario),
+        Text('Para leer tus entrenamientos hace falta la app Health Connect de Google.'.tr, style: secundario),
         const SizedBox(height: 8),
         FilledButton.tonalIcon(
           onPressed: () async {
@@ -55,17 +56,17 @@ class SeccionHealthConnect extends ConsumerWidget {
             refrescarEntrenamientos(ref);
           },
           icon: const Icon(Icons.download_outlined),
-          label: const Text('Instalar Health Connect'),
+          label: Text('Instalar Health Connect'.tr),
         ),
       ];
     } else if (activo && estado == EstadoHealthConnect.sinPermiso) {
       detalle = [
-        Text('Health Connect ya no nos deja ver tus entrenamientos, así que usamos tu gasto extra.',
+        Text('Health Connect ya no nos deja ver tus entrenamientos, así que usamos tu gasto extra.'.tr,
             style: secundario),
         const SizedBox(height: 8),
         FilledButton.tonal(
           onPressed: () => _activar(context, ref, true),
-          child: const Text('Dar permiso de nuevo'),
+          child: Text('Dar permiso de nuevo'.tr),
         ),
       ];
     } else if (activo) {
@@ -75,7 +76,7 @@ class SeccionHealthConnect extends ConsumerWidget {
         Text(
           'Si entrenás con Hevy, Samsung Health u otra app que comparta con Health Connect, '
           'sumamos a tu meta las calorías de cada entrenamiento, el mismo día. '
-          'Solo leemos, no escribimos nada.',
+          'Solo leemos, no escribimos nada.'.tr,
           style: secundario,
         ),
       ];
@@ -87,8 +88,8 @@ class SeccionHealthConnect extends ConsumerWidget {
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           secondary: Icon(Icons.favorite_outline, color: esquema.primary),
-          title: const Text('Sumar mis entrenamientos'),
-          subtitle: const Text('Desde Health Connect'),
+          title: Text('Sumar mis entrenamientos'.tr),
+          subtitle: Text('Desde Health Connect'.tr),
           value: activo && estado == EstadoHealthConnect.conPermiso,
           onChanged: estado == EstadoHealthConnect.hayQueInstalar ? null : (v) => _activar(context, ref, v),
         ),
@@ -130,7 +131,7 @@ class _EntrenamientosDeHoy extends ConsumerWidget {
                 ),
               ),
               Text(
-                e.kcal < 1 && !e.estimado ? 'sin calorías' : '${e.estimado ? '~' : '+'}${e.kcal.round()} kcal',
+                e.kcal < 1 && !e.estimado ? 'sin calorías'.tr : '${e.estimado ? '~' : '+'}${e.kcal.round()} kcal',
                 style: tema.textTheme.bodyLarge?.copyWith(fontFeatures: cifras),
               ),
             ],
@@ -144,7 +145,7 @@ class _EntrenamientosDeHoy extends ConsumerWidget {
           const Padding(padding: EdgeInsets.all(8), child: LinearProgressIndicator())
         else if (r == null || r.entrenamientos.isEmpty)
           Text(
-            'Hoy todavía no hay entrenamientos. Cuando entrenes, aparecen acá y la meta sube sola.',
+            'Hoy todavía no hay entrenamientos. Cuando entrenes, aparecen acá y la meta sube sola.'.tr,
             style: secundario,
           )
         else ...[
@@ -152,25 +153,25 @@ class _EntrenamientosDeHoy extends ConsumerWidget {
           const Divider(height: 16),
           Text.rich(
             TextSpan(children: [
-              const TextSpan(text: 'Hoy suman '),
+              TextSpan(text: 'Hoy suman '.tr),
               TextSpan(
                 text: '${r.kcal.round()} kcal',
                 style: TextStyle(color: esquema.primary, fontWeight: FontWeight.w600),
               ),
-              const TextSpan(text: ' a tu gasto diario.'),
+              TextSpan(text: ' a tu gasto diario.'.tr),
             ]),
             style: tema.textTheme.bodyLarge?.copyWith(fontFeatures: cifras),
           ),
           if (r.entrenamientos.any((e) => e.estimado))
             Text(
-              '~: aproximado. La app anotó calorías totales y les restamos lo que gastás igual en reposo.',
+              '~: aproximado. La app anotó calorías totales y les restamos lo que gastás igual en reposo.'.tr,
               style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
             ),
         ],
         const SizedBox(height: 4),
         Text(
           'Caminar y moverte en el día ya está en tu gasto diario: solo sumamos entrenamientos. '
-          'Si dos apps anotan el mismo, cuenta una vez.',
+          'Si dos apps anotan el mismo, cuenta una vez.'.tr,
           style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
         ),
         Wrap(
@@ -179,11 +180,11 @@ class _EntrenamientosDeHoy extends ConsumerWidget {
             TextButton.icon(
               onPressed: () => refrescarEntrenamientos(ref),
               icon: const Icon(Icons.refresh, size: 18),
-              label: const Text('Actualizar'),
+              label: Text('Actualizar'.tr),
             ),
             TextButton(
               onPressed: () => _ayuda(context),
-              child: const Text('¿No aparece un entrenamiento?'),
+              child: Text('¿No aparece un entrenamiento?'.tr),
             ),
           ],
         ),
@@ -204,22 +205,22 @@ class _EntrenamientosDeHoy extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Que tus apps compartan con Health Connect', style: tema.textTheme.titleLarge),
+              Text('Que tus apps compartan con Health Connect'.tr, style: tema.textTheme.titleLarge),
               const SizedBox(height: 16),
               Text('Hevy', style: tema.textTheme.titleMedium),
               const SizedBox(height: 4),
-              const Text('Perfil → engranaje → Integraciones → Health Connect. Dale permiso para escribir '
-                  'entrenamientos y "Calorías totales quemadas".'),
+              Text('Perfil → engranaje → Integraciones → Health Connect. Dale permiso para escribir '
+                  'entrenamientos y "Calorías totales quemadas".'.tr),
               const SizedBox(height: 16),
               Text('Samsung Health', style: tema.textTheme.titleMedium),
               const SizedBox(height: 4),
-              const Text('Ajustes → Health Connect → Permisos de apps → Samsung Health: activá ejercicio y '
-                  'calorías. Después abrí Samsung Health una vez para que sincronice.'),
+              Text('Ajustes → Health Connect → Permisos de apps → Samsung Health: activá ejercicio y '
+                  'calorías. Después abrí Samsung Health una vez para que sincronice.'.tr),
               const SizedBox(height: 16),
-              Text('Otras apps', style: tema.textTheme.titleMedium),
+              Text('Otras apps'.tr, style: tema.textTheme.titleMedium),
               const SizedBox(height: 4),
-              const Text('En Ajustes del teléfono → Health Connect → Permisos de apps, cada app tiene que '
-                  'poder escribir "Ejercicio" y calorías. Cuchara solo necesita leerlos.'),
+              Text('En Ajustes del teléfono → Health Connect → Permisos de apps, cada app tiene que '
+                  'poder escribir "Ejercicio" y calorías. Cuchara solo necesita leerlos.'.tr),
             ],
           ),
         ),

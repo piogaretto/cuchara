@@ -14,14 +14,16 @@ import 'comunidad/cuenta_page.dart';
 import 'comunidad/editor_receta_page.dart';
 import 'detalle_receta_page.dart';
 import '../widgets/hoja.dart';
+import '../../l10n/traducir.dart';
 
 enum Origen {
   todas('Todas'),
   gente('De la gente'),
   cuchara('De Cuchara');
 
-  const Origen(this.etiqueta);
-  final String etiqueta;
+  const Origen(this._etiqueta);
+  final String _etiqueta;
+  String get etiqueta => _etiqueta.tr;
 }
 
 enum OrdenExplorar {
@@ -30,8 +32,9 @@ enum OrdenExplorar {
   livianas('Menos calorías', Icons.local_fire_department_outlined),
   baratas('Más baratas', Icons.savings_outlined);
 
-  const OrdenExplorar(this.etiqueta, this.icono);
-  final String etiqueta;
+  const OrdenExplorar(this._etiqueta, this.icono);
+  final String _etiqueta;
+  String get etiqueta => _etiqueta.tr;
   final IconData icono;
 }
 
@@ -83,7 +86,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
   }
 
   Future<void> _subir() async {
-    if (!await asegurarCuenta(context, ref, motivo: 'Entrá para compartir tus recetas.')) return;
+    if (!await asegurarCuenta(context, ref, motivo: 'Entrá para compartir tus recetas.'.tr)) return;
     if (!mounted) return;
     await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EditorRecetaPage(compartir: true)));
   }
@@ -109,7 +112,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
           : const <Receta>[];
       cuerpo = SliverMainAxisGroup(slivers: [
         if (destacadas.isNotEmpty) ...[
-          const SliverToBoxAdapter(child: EncabezadoSeccion('Las más valoradas')),
+          SliverToBoxAdapter(child: EncabezadoSeccion('Las más valoradas'.tr)),
           SliverList.builder(
             itemCount: destacadas.length,
             itemBuilder: (_, i) => Entrada(
@@ -125,7 +128,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
         ],
         SliverToBoxAdapter(
           child: _EncabezadoLista(
-            titulo: _filtrando ? 'Resultados' : 'Todas las recetas',
+            titulo: _filtrando ? 'Resultados'.tr : 'Todas las recetas'.tr,
             cantidad: lista.length,
             orden: hayComunidad ? _orden : null,
             onOrden: (o) => setState(() => _orden = o),
@@ -136,7 +139,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: Text(
-                'No pudimos traer las recetas de la gente. Mostramos las de Cuchara.',
+                'No pudimos traer las recetas de la gente. Mostramos las de Cuchara.'.tr,
                 style: tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.error),
               ),
             ),
@@ -160,7 +163,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
                 child: _FilaExplorar(
                   receta: r,
                   puntaje: puntajes[r.ref],
-                  aviso: evitados.isEmpty ? null : 'Lleva ${enumerar(evitados)}, que no comés',
+                  aviso: evitados.isEmpty ? null : 'Lleva ${enumerar(evitados)}, que no comés'.tr,
                   conAutor: hayComunidad,
                   onTap: () => _abrir(r),
                 ),
@@ -172,7 +175,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
       cuerpo = SliverFillRemaining(
         hasScrollBody: false,
         child: ErrorConReintento(
-          mensaje: 'No pudimos cargar las recetas.',
+          mensaje: 'No pudimos cargar las recetas.'.tr,
           onReintentar: () => ref.invalidate(recetasProvider),
         ),
       );
@@ -189,7 +192,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         slivers: [
           SliverAppBar.large(
-            title: const Text('Explorar'),
+            title: Text('Explorar'.tr),
             actions: [
               if (hayComunidad)
                 Padding(
@@ -197,7 +200,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
                   child: FilledButton.tonalIcon(
                     onPressed: _subir,
                     icon: const Icon(Icons.add),
-                    label: const Text('Compartir'),
+                    label: Text('Compartir'.tr),
                   ),
                 ),
             ],
@@ -206,7 +209,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: SearchBar(
-                hintText: hayComunidad ? 'Receta, ingrediente o persona' : 'Buscar receta o ingrediente',
+                hintText: hayComunidad ? 'Receta, ingrediente o persona'.tr : 'Buscar receta o ingrediente'.tr,
                 leading: const Icon(Icons.search),
                 elevation: const WidgetStatePropertyAll(0),
                 onChanged: (v) => setState(() => _busqueda = v.trim()),
@@ -260,19 +263,19 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Nada con eso todavía.', style: tema.textTheme.titleMedium),
+          Text('Nada con eso todavía.'.tr, style: tema.textTheme.titleMedium),
           const SizedBox(height: 4),
           Text(
             soloGente
-                ? 'La comunidad recién arranca. Compartí la primera receta.'
+                ? 'La comunidad recién arranca. Compartí la primera receta.'.tr
                 : _tipo == null
-                    ? 'Probá con otro ingrediente o con el nombre de la receta.'
-                    : 'Probá sacando el filtro de ${_tipo!.etiqueta.toLowerCase()}.',
+                    ? 'Probá con otro ingrediente o con el nombre de la receta.'.tr
+                    : 'Probá sacando el filtro de ${_tipo!.etiqueta.toLowerCase()}.'.tr,
             style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant),
           ),
           if (soloGente) ...[
             const SizedBox(height: 12),
-            FilledButton.tonalIcon(onPressed: _subir, icon: const Icon(Icons.add), label: const Text('Compartir una receta')),
+            FilledButton.tonalIcon(onPressed: _subir, icon: const Icon(Icons.add), label: Text('Compartir una receta'.tr)),
           ],
         ],
       ),
@@ -335,7 +338,7 @@ class _EncabezadoLista extends StatelessWidget {
 }
 
 /// Quién la hizo: "Cuchara" para las oficiales, "por Ana" para las de la gente.
-String _autor(Receta r) => r.esDeComunidad ? 'por ${r.autorNombre ?? 'alguien'}' : 'Cuchara';
+String _autor(Receta r) => r.esDeComunidad ? 'por ${r.autorNombre ?? 'alguien'.tr}'.tr : 'Cuchara';
 
 /// Una fila de la lista: nombre, autor y contexto, estrellas, kcal a la derecha.
 class _FilaExplorar extends StatelessWidget {

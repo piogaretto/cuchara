@@ -20,6 +20,7 @@ import '../widgets/comunes.dart';
 import '../widgets/hoja_alimento.dart';
 import 'diario_page.dart';
 import '../widgets/hoja.dart';
+import '../../l10n/traducir.dart';
 
 /// Cómo se cambia la lista de un día: las guardadas o un día del diario.
 abstract interface class EditorDia {
@@ -75,10 +76,10 @@ class MiDiaPage extends ConsumerWidget {
     return CustomScrollView(
       slivers: [
         SliverAppBar.large(
-          title: const Text('Mi día'),
+          title: Text('Mi día'.tr),
           actions: [
             IconButton(
-              tooltip: 'Diario',
+              tooltip: 'Diario'.tr,
               icon: const Icon(Icons.event_note_outlined),
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => DiarioPage(alIrAPerfil: alIrAPerfil)),
@@ -88,7 +89,7 @@ class MiDiaPage extends ConsumerWidget {
         ),
         const _Guardadas(),
         if (comido.isNotEmpty || (ref.watch(diaProvider).value?.isNotEmpty ?? false))
-          const SliverToBoxAdapter(child: EncabezadoSeccion('Comido hoy')),
+          SliverToBoxAdapter(child: EncabezadoSeccion('Comido hoy'.tr)),
         ...contenidoDelDia(
           context,
           ref,
@@ -99,7 +100,7 @@ class MiDiaPage extends ConsumerWidget {
           alIrAPerfil: alIrAPerfil,
           textoVacio: 'Todavía no anotaste nada hoy. Guardá recetas desde Para vos y marcalas '
               'acá cuando las comas, o sumá lo que comiste con los botones de abajo. '
-              'Cada comida anotada suma a tu racha.',
+              'Cada comida anotada suma a tu racha.'.tr,
         ),
         const SliverPadding(padding: EdgeInsets.only(bottom: 32)),
         const FinSeguro(),
@@ -133,16 +134,16 @@ class _Guardadas extends ConsumerWidget {
       final despues = await ref.read(comidasHechasHoyProvider.future);
       if (todas.isNotEmpty && todas.difference(antes).isNotEmpty && todas.difference(despues).isEmpty && context.mounted) {
         lanzarConfeti(context);
-        messenger.showSnackBar(const SnackBar(content: Text('¡Día redondo! Anotaste todas las comidas de hoy.')));
+        messenger.showSnackBar(SnackBar(content: Text('¡Día redondo! Anotaste todas las comidas de hoy.'.tr)));
       }
     }
 
     return SliverList.list(
       children: [
-        const EncabezadoSeccion('Guardadas'),
+        EncabezadoSeccion('Guardadas'.tr),
         for (var i = 0; i < guardadas.length; i++)
           InkWell(
-            onTap: () => _editar(context, editor, i, guardadas[i], catalogo, quitarTexto: 'Sacar de guardadas'),
+            onTap: () => _editar(context, editor, i, guardadas[i], catalogo, quitarTexto: 'Sacar de guardadas'.tr),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 16, 12),
               child: Row(
@@ -177,7 +178,7 @@ class _Guardadas extends ConsumerWidget {
                     builder: (boton) => FilledButton.tonalIcon(
                       onPressed: () => comer(boton, i),
                       icon: const Icon(Icons.check_circle_outline, size: 18),
-                      label: const Text('La comí'),
+                      label: Text('La comí'.tr),
                     ),
                   ),
                 ],
@@ -237,12 +238,12 @@ List<Widget> contenidoDelDia(
               FilledButton.tonalIcon(
                 onPressed: () => _agregarReceta(context, editor),
                 icon: const Icon(Icons.restaurant_menu),
-                label: const Text('Agregar receta'),
+                label: Text('Agregar receta'.tr),
               ),
               OutlinedButton.icon(
                 onPressed: () => _agregarAlimento(context, editor),
                 icon: const Icon(Icons.add),
-                label: const Text('Agregar alimento'),
+                label: Text('Agregar alimento'.tr),
               ),
             ],
           ),
@@ -255,8 +256,8 @@ List<Widget> contenidoDelDia(
           SliverToBoxAdapter(child: FaltaPerfil(perfil: perfil, alIrAPerfil: alIrAPerfil)),
         ],
       AsyncError() => [
-          const SliverToBoxAdapter(
-            child: Padding(padding: EdgeInsets.all(20), child: Text('No pudimos calcular los nutrientes.')),
+          SliverToBoxAdapter(
+            child: Padding(padding: EdgeInsets.all(20), child: Text('No pudimos calcular los nutrientes.'.tr)),
           ),
         ],
       _ => [const SliverToBoxAdapter(child: SizedBox.shrink())],
@@ -279,12 +280,12 @@ class FaltaPerfil extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('¿Cuánto necesita tu cuerpo?', style: tema.textTheme.titleLarge),
+          Text('¿Cuánto necesita tu cuerpo?'.tr, style: tema.textTheme.titleLarge),
           const SizedBox(height: 8),
           Text(
             perfil == null
-                ? 'Completá tu perfil con sexo, edad y peso para ver qué parte de cada nutriente cubrís.'
-                : 'Falta tu sexo, edad o peso en el perfil. Con eso calculamos lo que necesitás de cada nutriente.',
+                ? 'Completá tu perfil con sexo, edad y peso para ver qué parte de cada nutriente cubrís.'.tr
+                : 'Falta tu sexo, edad o peso en el perfil. Con eso calculamos lo que necesitás de cada nutriente.'.tr,
             style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 16),
@@ -293,7 +294,7 @@ class FaltaPerfil extends StatelessWidget {
               Navigator.of(context).popUntil((r) => r.isFirst);
               alIrAPerfil();
             },
-            child: const Text('Completar perfil'),
+            child: Text('Completar perfil'.tr),
           ),
         ],
       ),
@@ -325,10 +326,10 @@ List<Widget> seccionesDeNutrientes(BuildContext context, List<ResultadoNutriente
             ?notaExtra,
             'Requerimientos: Ingestas Dietéticas de Referencia (DRI) de las Academias '
                 'Nacionales de EE. UU. Proteína y aminoácidos según tu peso; carbohidratos '
-                'y grasas según tu meta de calorías (50 % y 30 %).',
-            'Composición de los alimentos: USDA SR28.',
+                'y grasas según tu meta de calorías (50 % y 30 %).'.tr,
+            'Composición de los alimentos: USDA SR28.'.tr,
             if (incompletos > 0)
-              'El asterisco marca nutrientes sin dato para algún alimento: el total real puede ser algo mayor.',
+              'El asterisco marca nutrientes sin dato para algún alimento: el total real puede ser algo mayor.'.tr,
           ].join(' '),
           style: tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.onSurfaceVariant),
         ),
@@ -338,8 +339,8 @@ List<Widget> seccionesDeNutrientes(BuildContext context, List<ResultadoNutriente
 }
 
 String _nombre(EntradaDia e, Map<String, Receta> recetas, Catalogo? catalogo) => switch (e) {
-      EntradaReceta(:final recetaId) => recetas[recetaId]?.titulo ?? 'Receta que ya no existe',
-      EntradaAlimento(:final alimentoId) => catalogo?.buscar(alimentoId)?.nombre ?? 'Alimento que ya no existe',
+      EntradaReceta(:final recetaId) => recetas[recetaId]?.titulo ?? 'Receta que ya no existe'.tr,
+      EntradaAlimento(:final alimentoId) => catalogo?.buscar(alimentoId)?.nombre ?? 'Alimento que ya no existe'.tr,
     };
 
 Future<void> _agregarReceta(BuildContext context, EditorDia editor) async {
@@ -361,12 +362,13 @@ Future<void> _agregarAlimento(BuildContext context, EditorDia editor) async {
 }
 
 Future<void> _editar(BuildContext context, EditorDia editor, int i, EntradaDia e, Catalogo? catalogo,
-    {String quitarTexto = 'Quitar del día'}) async {
+    {String? quitarTexto}) async {
+  final quitar = quitarTexto ?? 'Quitar del día'.tr;
   switch (e) {
     case EntradaAlimento(:final alimentoId, :final cantidad):
       final alimento = catalogo?.buscar(alimentoId);
       if (alimento == null) return editor.quitar(i);
-      final nueva = await _pedirCantidad(context, alimento, cantidad, quitarTexto: quitarTexto);
+      final nueva = await _pedirCantidad(context, alimento, cantidad, quitarTexto: quitar);
       if (nueva == null) return;
       return nueva == 0
           ? editor.quitar(i)
@@ -375,7 +377,7 @@ Future<void> _editar(BuildContext context, EditorDia editor, int i, EntradaDia e
       final nueva = await mostrarHoja<EntradaReceta?>(
         context: context,
         showDragHandle: true,
-        builder: (_) => _EditarReceta(entrada: e, quitarTexto: quitarTexto),
+        builder: (_) => _EditarReceta(entrada: e, quitarTexto: quitar),
       );
       if (nueva == null) return;
       return nueva.porciones == 0 ? editor.quitar(i) : editor.reemplazar(i, nueva);
@@ -408,7 +410,7 @@ Future<double?> _pedirCantidad(BuildContext context, Alimento a, double inicial,
               autofocus: true,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
-              decoration: InputDecoration(labelText: 'Cantidad', suffixText: a.unidad),
+              decoration: InputDecoration(labelText: 'Cantidad'.tr, suffixText: a.unidad),
               onSubmitted: (_) => listo(),
             ),
             const SizedBox(height: 16),
@@ -417,7 +419,7 @@ Future<double?> _pedirCantidad(BuildContext context, Alimento a, double inicial,
                 if (quitarTexto != null)
                   TextButton(onPressed: () => Navigator.of(context).pop(0.0), child: Text(quitarTexto)),
                 const Spacer(),
-                FilledButton(onPressed: listo, child: const Text('Listo')),
+                FilledButton(onPressed: listo, child: Text('Listo'.tr)),
               ],
             ),
           ],
@@ -446,7 +448,7 @@ class _FilaEntrada extends StatelessWidget {
   Widget build(BuildContext context) {
     final detalle = switch (entrada) {
       EntradaReceta(:final porciones, :final paraVos) =>
-        '${cantidadLegible(porciones)} ${porciones == 1 ? 'porción' : 'porciones'} · ${paraVos ? 'versión para vos' : 'receta original'}',
+        '${cantidadLegible(porciones)} ${porciones == 1 ? 'porción'.tr : 'porciones'.tr} · ${paraVos ? 'versión para vos'.tr : 'receta original'.tr}',
       EntradaAlimento(:final cantidad) => '${cantidadLegible(cantidad)} $unidad',
     };
     return FilaReceta(titulo: nombre, detalle: detalle, kcal: kcal, onTap: onTap);
@@ -478,9 +480,9 @@ class _EditarRecetaState extends State<_EditarReceta> {
         children: [
           Row(
             children: [
-              Expanded(child: Text('Porciones', style: tema.textTheme.titleMedium)),
+              Expanded(child: Text('Porciones'.tr, style: tema.textTheme.titleMedium)),
               IconButton.outlined(
-                tooltip: 'Media porción menos',
+                tooltip: 'Media porción menos'.tr,
                 onPressed: _e.porciones > 0.5 ? () => setState(() => _e = _e.copyWith(porciones: _e.porciones - 0.5)) : null,
                 icon: const Icon(Icons.remove),
               ),
@@ -493,7 +495,7 @@ class _EditarRecetaState extends State<_EditarReceta> {
                 ),
               ),
               IconButton.outlined(
-                tooltip: 'Media porción más',
+                tooltip: 'Media porción más'.tr,
                 onPressed: _e.porciones < 10 ? () => setState(() => _e = _e.copyWith(porciones: _e.porciones + 0.5)) : null,
                 icon: const Icon(Icons.add),
               ),
@@ -501,9 +503,9 @@ class _EditarRecetaState extends State<_EditarReceta> {
           ),
           const SizedBox(height: 16),
           SegmentedButton<bool>(
-            segments: const [
-              ButtonSegment(value: true, label: Text('Para vos')),
-              ButtonSegment(value: false, label: Text('Original')),
+            segments: [
+              ButtonSegment(value: true, label: Text('Para vos'.tr)),
+              ButtonSegment(value: false, label: Text('Original'.tr)),
             ],
             selected: {_e.paraVos},
             onSelectionChanged: (s) => setState(() => _e = _e.copyWith(paraVos: s.first)),
@@ -516,7 +518,7 @@ class _EditarRecetaState extends State<_EditarReceta> {
                 child: Text(widget.quitarTexto),
               ),
               const Spacer(),
-              FilledButton(onPressed: () => Navigator.of(context).pop(_e), child: const Text('Listo')),
+              FilledButton(onPressed: () => Navigator.of(context).pop(_e), child: Text('Listo'.tr)),
             ],
           ),
         ],
@@ -583,15 +585,15 @@ class BarraNutriente extends StatelessWidget {
 
     String? nota;
     if (r.pasaMaximo) {
-      nota = 'Pasa el máximo tolerable (${_cifra(r.meta.maximo!)} ${n.unidad}).';
+      nota = 'Pasa el máximo tolerable (${_cifra(r.meta.maximo!)} ${n.unidad}).'.tr;
     } else if (r.pasaLimite) {
-      nota = r.meta.valor == 0 ? 'Conviene evitarlas.' : 'Pasa el límite recomendado.';
+      nota = r.meta.valor == 0 ? 'Conviene evitarlas.'.tr : 'Pasa el límite recomendado.'.tr;
     } else if (r.meta.tipo == TipoMeta.limitar) {
-      nota = 'Límite, no meta.';
+      nota = 'Límite, no meta.'.tr;
     }
 
     return Semantics(
-      label: '${n.nombre}: $cantidad${fraccion == null ? '' : ', ${(fraccion * 100).round()} por ciento'}',
+      label: '${n.nombre}: $cantidad${fraccion == null ? '' : ', ${(fraccion * 100).round()} por ciento'.tr}',
       excludeSemantics: true,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
@@ -701,7 +703,7 @@ class _Anillos extends StatelessWidget {
       final color = colorDeNutriente(r.nutriente, tema.brightness);
       return Expanded(
         child: Semantics(
-          label: '$etiqueta: ${(f * 100).round()} por ciento',
+          label: '$etiqueta: ${(f * 100).round()} por ciento'.tr,
           excludeSemantics: true,
           child: Column(
             children: [
@@ -728,10 +730,10 @@ class _Anillos extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 24, 12, 0),
       child: Row(
         children: [
-          anillo('energia', 'Energía'),
-          anillo('proteina', 'Proteína'),
-          anillo('carbohidratos', 'Carbos'),
-          anillo('grasa', 'Grasas'),
+          anillo('energia', 'Energía'.tr),
+          anillo('proteina', 'Proteína'.tr),
+          anillo('carbohidratos', 'Carbos'.tr),
+          anillo('grasa', 'Grasas'.tr),
         ],
       ),
     );

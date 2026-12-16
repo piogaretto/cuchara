@@ -22,6 +22,7 @@ import '../widgets/hoja_presupuesto.dart';
 import 'detalle_receta_page.dart';
 import 'logros_page.dart';
 import '../widgets/hoja.dart';
+import '../../l10n/traducir.dart';
 
 class ParaVosPage extends ConsumerWidget {
   const ParaVosPage({super.key, required this.alIrAPerfil});
@@ -37,7 +38,7 @@ class ParaVosPage extends ConsumerWidget {
       (AsyncError(), _) || (_, AsyncError()) => SliverFillRemaining(
           hasScrollBody: false,
           child: ErrorConReintento(
-            mensaje: 'No pudimos cargar tus recetas.',
+            mensaje: 'No pudimos cargar tus recetas.'.tr,
             onReintentar: () {
               ref.invalidate(recetasProvider);
               ref.invalidate(perfilProvider);
@@ -58,7 +59,7 @@ class ParaVosPage extends ConsumerWidget {
 
     return CustomScrollView(
       slivers: [
-        const SliverAppBar.large(title: Text('Para vos')),
+        SliverAppBar.large(title: Text('Para vos'.tr)),
         cuerpo,
         const SliverPadding(padding: EdgeInsets.only(bottom: 24)),
         const FinSeguro(),
@@ -111,12 +112,12 @@ class _Lista extends ConsumerWidget {
             Expanded(
               child: Text(
                 n == 1
-                    ? 'Una receta no aparece: lleva ${enumerar(alimentos)}.'
-                    : '$n recetas no aparecen: llevan ${enumerar(alimentos)}.',
+                    ? 'Una receta no aparece: lleva ${enumerar(alimentos)}.'.tr
+                    : '$n recetas no aparecen: llevan ${enumerar(alimentos)}.'.tr,
                 style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant),
               ),
             ),
-            TextButton(onPressed: alIrAPerfil, child: const Text('Ver')),
+            TextButton(onPressed: alIrAPerfil, child: Text('Ver'.tr)),
           ],
         ),
       ));
@@ -124,7 +125,7 @@ class _Lista extends ConsumerWidget {
     if (resultado.recetas.isEmpty) {
       hijos.add(Padding(
         padding: const EdgeInsets.fromLTRB(20, 32, 20, 0),
-        child: Text('No quedan recetas con lo que comés. Probá elegir reemplazos.',
+        child: Text('No quedan recetas con lo que comés. Probá elegir reemplazos.'.tr,
             style: tema.textTheme.titleMedium),
       ));
     }
@@ -164,7 +165,7 @@ class _ResumenDia extends ConsumerWidget {
           Row(
             children: [
               Semantics(
-                label: '$hechas de $total comidas hechas hoy',
+                label: '$hechas de $total comidas hechas hoy'.tr,
                 excludeSemantics: true,
                 child: AnilloProgreso(
                   valor: hechas / total,
@@ -174,11 +175,11 @@ class _ResumenDia extends ConsumerWidget {
                       Rebote(
                         clave: hechas,
                         child: Text(
-                          hechas == total ? '¡Listo!' : '$hechas/$total',
+                          hechas == total ? '¡Listo!'.tr : '$hechas/$total',
                           style: tema.textTheme.titleLarge?.copyWith(fontFeatures: cifras, color: esquema.primary),
                         ),
                       ),
-                      Text('comidas', style: tema.textTheme.labelSmall?.copyWith(color: esquema.onSurfaceVariant)),
+                      Text('comidas'.tr, style: tema.textTheme.labelSmall?.copyWith(color: esquema.onSurfaceVariant)),
                     ],
                   ),
                 ),
@@ -188,7 +189,7 @@ class _ResumenDia extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Tu meta de hoy',
+                    Text('Tu meta de hoy'.tr,
                         style: tema.textTheme.labelLarge?.copyWith(color: esquema.onSurfaceVariant)),
                     NumeroAnimado(
                       metaDiaria(perfilHoy).round(),
@@ -203,7 +204,7 @@ class _ResumenDia extends ConsumerWidget {
                       [
                         perfil.objetivo.etiqueta,
                         if (entrenado != null)
-                          entrenado.kcal < 1 ? 'sin entrenar aún' : '+${entrenado.kcal.round()} kcal entrenando',
+                          entrenado.kcal < 1 ? 'sin entrenar aún'.tr : '+${entrenado.kcal.round()} kcal entrenando'.tr,
                       ].join(' · '),
                       style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant, fontFeatures: cifras),
                     ),
@@ -212,7 +213,7 @@ class _ResumenDia extends ConsumerWidget {
               ),
               IconButton.filledTonal(
                 onPressed: alIrAPerfil,
-                tooltip: 'Cambiar',
+                tooltip: 'Cambiar'.tr,
                 icon: const Icon(Icons.tune),
               ),
             ],
@@ -223,31 +224,31 @@ class _ResumenDia extends ConsumerWidget {
             runSpacing: 4,
             children: [
               ActionChip(
-                tooltip: 'Racha',
+                tooltip: 'Racha'.tr,
                 avatar: Icon(
                   Icons.local_fire_department,
                   size: 18,
                   color: racha > 0 && (juego?.estadisticas.rachaHoy ?? false) ? esquema.primary : esquema.outline,
                 ),
                 label: Text(
-                  racha == 1 ? '1 día' : '$racha días',
+                  racha == 1 ? '1 día'.tr : '$racha días'.tr,
                   style: const TextStyle(fontFeatures: cifras),
                 ),
                 onPressed: verLogros,
               ),
               if (juego != null)
                 ActionChip(
-                  tooltip: 'Logros',
+                  tooltip: 'Logros'.tr,
                   avatar: const Icon(Icons.emoji_events_outlined, size: 18),
-                  label: Text('Nivel ${juego.nivel.numero}'),
+                  label: Text('Nivel ${juego.nivel.numero}'.tr),
                   onPressed: verLogros,
                 ),
               ActionChip(
                 avatar: const Icon(Icons.savings_outlined, size: 18),
                 label: Text(
                   diario == null
-                      ? 'Sin límite de presupuesto'
-                      : '${pesos(perfil.presupuestoMensual!)} al mes',
+                      ? 'Sin límite de presupuesto'.tr
+                      : '${pesos(perfil.presupuestoMensual!)} al mes'.tr,
                   style: const TextStyle(fontFeatures: cifras),
                 ),
                 onPressed: () => mostrarHojaPresupuesto(context),
@@ -283,13 +284,13 @@ class _Guia extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'Cada receta ya viene con las cantidades para tu meta. Tocá una para cocinarla.',
+                  'Cada receta ya viene con las cantidades para tu meta. Tocá una para cocinarla.'.tr,
                   style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSecondaryContainer),
                 ),
               ),
               IconButton(
                 onPressed: onCerrar,
-                tooltip: 'Entendido',
+                tooltip: 'Entendido'.tr,
                 icon: Icon(Icons.close, color: esquema.onSecondaryContainer),
               ),
             ],
@@ -340,8 +341,8 @@ class _BloqueComida extends ConsumerWidget {
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(
           content: Text(guardada
-              ? 'La sacaste de Mi día.'
-              : 'Guardada en Mi día. Cuando la comas, marcala ahí y suma a tu racha.'),
+              ? 'La sacaste de Mi día.'.tr
+              : 'Guardada en Mi día. Cuando la comas, marcala ahí y suma a tu racha.'.tr),
         ));
     }
 
@@ -391,7 +392,7 @@ class _BloqueComida extends ConsumerWidget {
                     children: [
                       Text(comida.etiqueta, style: tema.textTheme.titleLarge),
                       Text(
-                        'meta ${elegida.meta.round()} kcal',
+                        'meta ${elegida.meta.round()} kcal'.tr,
                         style: tema.textTheme.bodySmall?.copyWith(
                           color: esquema.onSurfaceVariant,
                           fontFeatures: cifras,
@@ -402,12 +403,12 @@ class _BloqueComida extends ConsumerWidget {
                 ),
                 if (recetas.length > 1) ...[
                   IconButton(
-                    tooltip: 'Otra opción',
+                    tooltip: 'Otra opción'.tr,
                     onPressed: sortear,
                     icon: const Icon(Icons.casino_outlined),
                   ),
                   IconButton(
-                    tooltip: 'Ver las ${recetas.length} opciones',
+                    tooltip: 'Ver las ${recetas.length} opciones'.tr,
                     onPressed: verOpciones,
                     icon: const Icon(Icons.format_list_bulleted),
                   ),
@@ -472,7 +473,7 @@ class _BotonGuardar extends StatelessWidget {
     return Semantics(
       button: true,
       toggled: guardada,
-      label: guardada ? 'Guardada en Mi día. Tocá para sacarla' : 'Guardar en Mi día',
+      label: guardada ? 'Guardada en Mi día. Tocá para sacarla'.tr : 'Guardar en Mi día'.tr,
       excludeSemantics: true,
       child: AnimatedContainer(
         duration: duracion(context, 250),
@@ -497,7 +498,7 @@ class _BotonGuardar extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  guardada ? 'Guardada en Mi día' : 'Guardar en Mi día',
+                  guardada ? 'Guardada en Mi día'.tr : 'Guardar en Mi día'.tr,
                   style: tema.textTheme.labelLarge?.copyWith(color: color),
                 ),
               ],
@@ -528,7 +529,7 @@ class _Opciones extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-            child: Text('Opciones para ${minuscula(comida.etiqueta)}', style: tema.textTheme.titleLarge),
+            child: Text('Opciones para ${minuscula(comida.etiqueta)}'.tr, style: tema.textTheme.titleLarge),
           ),
           for (final a in recetas)
             _FilaParaVos(
@@ -560,9 +561,9 @@ class _FilaParaVos extends StatelessWidget {
     final tema = Theme.of(context);
     final esquema = tema.colorScheme;
     final marcas = [
-      if (a.personalizacion?.cambios.any((c) => !c.porPrecio) ?? false) 'Con reemplazo',
-      if (a.personalizacion?.fueAbaratada ?? false) 'Más barata',
-      if (a.fueAjustada) 'Ajustada',
+      if (a.personalizacion?.cambios.any((c) => !c.porPrecio) ?? false) 'Con reemplazo'.tr,
+      if (a.personalizacion?.fueAbaratada ?? false) 'Más barata'.tr,
+      if (a.fueAjustada) 'Ajustada'.tr,
     ];
     return InkWell(
       onTap: onTap ??
@@ -589,7 +590,7 @@ class _FilaParaVos extends StatelessWidget {
                     children: [
                       for (final m in marcas) _Marca(m),
                       Text(
-                        a.excedePresupuesto ? '${pesos(a.costo)}, pasa tu presupuesto' : pesos(a.costo),
+                        a.excedePresupuesto ? '${pesos(a.costo)}, pasa tu presupuesto'.tr : pesos(a.costo),
                         style: tema.textTheme.bodySmall?.copyWith(
                           color: a.excedePresupuesto ? esquema.error : esquema.onSurfaceVariant,
                           fontFeatures: cifras,
@@ -668,13 +669,13 @@ class _SinPerfil extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Recetas con las cantidades justas para vos.', style: tema.textTheme.headlineSmall),
+          Text('Recetas con las cantidades justas para vos.'.tr, style: tema.textTheme.headlineSmall),
           const SizedBox(height: 28),
-          paso(1, 'Contanos cuánto gastás por día y tu objetivo.'),
-          paso(2, 'Te armamos el día: desayuno, almuerzo, merienda y cena.'),
-          paso(3, 'Cada receta llega con las cantidades ya ajustadas.'),
+          paso(1, 'Contanos cuánto gastás por día y tu objetivo.'.tr),
+          paso(2, 'Te armamos el día: desayuno, almuerzo, merienda y cena.'.tr),
+          paso(3, 'Cada receta llega con las cantidades ya ajustadas.'.tr),
           const SizedBox(height: 12),
-          FilledButton(onPressed: alIrAPerfil, child: const Text('Cargar mis datos')),
+          FilledButton(onPressed: alIrAPerfil, child: Text('Cargar mis datos'.tr)),
         ],
       ),
     );

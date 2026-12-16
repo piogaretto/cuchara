@@ -7,6 +7,7 @@ import '../../state/providers.dart';
 import 'informe_semanal_page.dart';
 import 'mi_dia_page.dart';
 import '../widgets/hoja.dart';
+import '../../l10n/traducir.dart';
 
 /// El diario: lo que se comió, día por día. Hoy es lo mismo que Mi día;
 /// acá se pueden ver y corregir los días anteriores y sacar el informe.
@@ -36,14 +37,14 @@ class _DiarioPageState extends ConsumerState<DiarioPage> {
       body: CustomScrollView(
         slivers: [
           SliverAppBar.large(
-            title: const Text('Diario'),
+            title: Text('Diario'.tr),
             actions: [
               TextButton.icon(
                 onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                   builder: (_) => InformeSemanalPage(semana: inicioDeSemana(_fecha), alIrAPerfil: widget.alIrAPerfil),
                 )),
                 icon: const Icon(Icons.insights_outlined),
-                label: const Text('Informe semanal'),
+                label: Text('Informe semanal'.tr),
               ),
             ],
           ),
@@ -53,7 +54,7 @@ class _DiarioPageState extends ConsumerState<DiarioPage> {
               child: Row(
                 children: [
                   IconButton(
-                    tooltip: 'Día anterior',
+                    tooltip: 'Día anterior'.tr,
                     onPressed: () => _mover(-1),
                     icon: const Icon(Icons.chevron_left),
                   ),
@@ -65,7 +66,7 @@ class _DiarioPageState extends ConsumerState<DiarioPage> {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Día siguiente',
+                    tooltip: 'Día siguiente'.tr,
                     onPressed: _fecha.isBefore(hoy) ? () => _mover(1) : null,
                     icon: const Icon(Icons.chevron_right),
                   ),
@@ -82,7 +83,7 @@ class _DiarioPageState extends ConsumerState<DiarioPage> {
             editor: EditorDiario(notifier, clave),
             alIrAPerfil: widget.alIrAPerfil,
             textoVacio: 'Anotá lo que comiste este día. Con varios días anotados, el informe '
-                'semanal te muestra el promedio de cada nutriente.',
+                'semanal te muestra el promedio de cada nutriente.'.tr,
           ),
           const SliverPadding(padding: EdgeInsets.only(bottom: 32)),
           const FinSeguro(),

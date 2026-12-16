@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../logic/presupuesto.dart';
 import '../tema/tema.dart';
+import '../../l10n/traducir.dart';
 
 /// Una receta en una lista: nombre, una línea de contexto y las kcal
 /// alineadas a la derecha en columna.
@@ -168,7 +169,7 @@ class ErrorConReintento extends StatelessWidget {
           children: [
             Text(mensaje, textAlign: TextAlign.center),
             const SizedBox(height: 16),
-            OutlinedButton(onPressed: onReintentar, child: const Text('Reintentar')),
+            OutlinedButton(onPressed: onReintentar, child: Text('Reintentar'.tr)),
           ],
         ),
       ),
