@@ -3162,5 +3162,962 @@
       "Licuar el yogur con la espinaca y la banana hasta que quede verde y cremoso.",
       "Servir en un bowl con la avena, las frutillas, la chía y las almendras picadas."
     ]
+  },
+  {
+    "id": "tarta-soja-zapallo",
+    "titulo": "Tarta de soja y zapallo",
+    "descripcion": "Masa casera rellena de soja texturizada, zapallo y cebolla. Una tarta, cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 280,
+        "ajustable": true,
+        "minimo": 180,
+        "maximo": 480
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 45,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 70
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 100
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 300
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 250
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      }
+    ],
+    "pasos": [
+      "Para la masa, mezclar la harina con 35 ml de aceite, sal y unos 140 ml de agua tibia. Amasar y dejar descansar 15 minutos.",
+      "Hidratar la soja 10 minutos en caldo caliente y escurrirla apretando bien.",
+      "Hervir el zapallo en cubos 10 minutos y pisarlo.",
+      "Rehogar la cebolla en el resto del aceite y mezclar con la soja, el zapallo, el huevo, nuez moscada y sal.",
+      "Forrar una tartera con la masa, rellenar, tapar con el resto de la masa y hornear 35 minutos a 200 °C."
+    ]
+  },
+  {
+    "id": "chili-soja-porotos",
+    "titulo": "Chili de soja y porotos con arroz",
+    "descripcion": "Guiso picante de soja texturizada y porotos colorados con tomate y morrón, sobre arroz.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 120
+      },
+      {
+        "alimento": "porotos-colorados",
+        "cantidad": 120
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 280,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 560
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 250
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 250
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 60
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 40
+      }
+    ],
+    "pasos": [
+      "Usar porotos hervidos (remojo la noche anterior y 50 minutos de hervor).",
+      "Hidratar la soja 10 minutos en caldo caliente y escurrirla apretando bien.",
+      "Rehogar la cebolla y el morrón en el aceite con comino, pimentón y ají molido.",
+      "Sumar la soja, los porotos y el tomate picado con medio vaso de agua y cocinar 15 minutos.",
+      "Servir sobre el arroz hervido."
+    ]
+  },
+  {
+    "id": "hamburguesas-soja-arroz",
+    "titulo": "Hamburguesas de soja y arroz",
+    "descripcion": "Hamburguesas al horno de soja texturizada, arroz y zanahoria, con puré de zapallo.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 140
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 360
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 200
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 300
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 45
+      }
+    ],
+    "pasos": [
+      "Hidratar la soja 10 minutos en caldo caliente y escurrirla apretando bien.",
+      "Hervir el arroz 15 minutos.",
+      "Mezclar la soja con el arroz, la avena, el huevo, la zanahoria rallada, la cebolla picada, ajo y sal. Formar 8 hamburguesas.",
+      "Hornearlas en una placa aceitada 12 minutos por lado a 200 °C.",
+      "Servir con el zapallo hervido y pisado."
+    ]
+  },
+  {
+    "id": "estofado-soja-papas",
+    "titulo": "Estofado de soja con papas",
+    "descripcion": "El estofado de la abuela con soja en vez de carne: papa, zanahoria, arvejas y laurel.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 140
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 600
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 250
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 200
+      },
+      {
+        "alimento": "arvejas-partidas",
+        "cantidad": 80
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 400
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 45
+      }
+    ],
+    "pasos": [
+      "Hervir las arvejas 25 minutos.",
+      "Hidratar la soja 10 minutos en caldo caliente y escurrirla apretando bien.",
+      "Rehogar la cebolla y la zanahoria en el aceite, sumar el tomate, la papa en cubos, el arroz y 800 ml de caldo.",
+      "Agregar la soja, las arvejas y laurel y cocinar 20 minutos, hasta que la papa esté tierna."
+    ]
+  },
+  {
+    "id": "seitan-salsa-polenta",
+    "titulo": "Seitán en salsa con polenta",
+    "descripcion": "Bifes de seitán en salsa de tomate y cebolla sobre polenta cremosa.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 45,
+    "rinde": 2,
+    "etiquetas": [
+      "vegana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 80
+      },
+      {
+        "alimento": "polenta",
+        "cantidad": 140,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 300
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 160
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 100
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 12,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 24
+      }
+    ],
+    "pasos": [
+      "Mezclar el gluten con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
+      "Rehogar la cebolla y la zanahoria en el aceite, sumar el tomate y cocinar 8 minutos con orégano.",
+      "Agregar el seitán en bifes a la salsa y cocinar tapado 5 minutos.",
+      "Hervir 600 ml de agua con sal, echar la polenta en lluvia y cocinar 5 minutos. Servir con el seitán y la salsa."
+    ]
+  },
+  {
+    "id": "seitan-arroz-primavera",
+    "titulo": "Arroz primavera con seitán",
+    "descripcion": "Arroz salteado con seitán en cubos, zanahoria, repollo y huevo.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 40,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 80
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 180,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 380
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 200
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 14,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 26
+      }
+    ],
+    "pasos": [
+      "Mezclar el gluten con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
+      "Hervir el arroz 15 minutos.",
+      "Saltear en el aceite el seitán en cubos, la zanahoria en bastones y el repollo en tiras, 5 minutos.",
+      "Sumar el huevo batido y revolver hasta que cuaje. Agregar el arroz y salsa de soja y saltear 2 minutos."
+    ]
+  },
+  {
+    "id": "sandwich-seitan",
+    "titulo": "Sándwich de seitán en pan proteico",
+    "descripcion": "Fetas de seitán a la plancha en pan proteico casero, con lechuga, tomate y zanahoria rallada.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 15,
+    "etiquetas": [
+      "vegana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 60
+      },
+      {
+        "alimento": "harina-integral",
+        "cantidad": 60
+      },
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 40,
+        "ajustable": true,
+        "minimo": 20,
+        "maximo": 100
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 6
+      },
+      {
+        "alimento": "lechuga",
+        "cantidad": 40
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 80
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 50
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 6,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 14
+      }
+    ],
+    "pasos": [
+      "Usar 3 fetas del pan proteico casero (la receta está en meriendas) y seitán ya hervido (40 g de gluten por persona).",
+      "Dorar el seitán en fetas finas en la plancha con el aceite.",
+      "Armar el sándwich con la lechuga, el tomate y la zanahoria rallada, con mostaza a gusto."
+    ]
+  },
+  {
+    "id": "revuelto-gramajo-liviano",
+    "titulo": "Revuelto de papa, huevo y cebolla",
+    "descripcion": "Un revuelto Gramajo casero y liviano: papas al horno en vez de fritas, huevo y cebolla.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 35,
+    "rinde": 2,
+    "etiquetas": [
+      "vegetariana",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "papa",
+        "cantidad": 400,
+        "ajustable": true,
+        "minimo": 200,
+        "maximo": 800
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "arvejas-partidas",
+        "cantidad": 40
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 14,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 26
+      }
+    ],
+    "pasos": [
+      "Hervir las arvejas 25 minutos.",
+      "Cortar la papa en bastones finos y hornearla con la mitad del aceite 25 minutos a 220 °C.",
+      "Rehogar la cebolla en el resto del aceite, sumar las arvejas, la papa y los huevos batidos y revolver hasta que cuajen."
+    ]
+  },
+  {
+    "id": "avena-salada-huevo",
+    "titulo": "Avena salada con huevo y tomate",
+    "descripcion": "Avena cocida en caldo con huevo pochado, tomate y cebolla de verdeo. Un desayuno salado distinto.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 70,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 130
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 80
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 4
+      }
+    ],
+    "pasos": [
+      "Cocinar la avena en 250 ml de caldo 5 minutos.",
+      "Hacer un hueco, romper el huevo adentro, tapar y cocinar 3 minutos más.",
+      "Servir con el tomate picado, el aceite, pimienta y verdeo."
+    ]
+  },
+  {
+    "id": "tortitas-avena-zanahoria",
+    "titulo": "Tortitas de avena y zanahoria",
+    "descripcion": "Tortitas saladas de avena, zanahoria y huevo a la plancha: merienda con algo salado.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 20,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 280
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 120
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 8
+      }
+    ],
+    "pasos": [
+      "Mezclar la avena con la zanahoria rallada, el huevo, sal, comino y un chorrito de agua.",
+      "Formar 12 tortitas y cocinarlas en una sartén con unas gotas de aceite, 3 minutos por lado."
+    ]
+  },
+  {
+    "id": "licuado-banana-avena",
+    "titulo": "Licuado de banana y avena",
+    "descripcion": "Leche, banana y avena licuadas con canela: una merienda que llena por poca plata.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 3,
+    "etiquetas": [
+      "vegetariana",
+      "sin cocción",
+      "rápido"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 150
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 50
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 25,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 60
+      }
+    ],
+    "pasos": [
+      "Licuar todo con hielo y canela 30 segundos."
+    ]
+  },
+  {
+    "id": "lentejas-guisadas-arroz",
+    "titulo": "Lentejas guisadas con calabaza y arroz",
+    "descripcion": "Un guiso de lentejas clásico, más espeso, con zapallo, zanahoria y arroz.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 240
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 480
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 200
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 250
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 45
+      }
+    ],
+    "pasos": [
+      "Rehogar la cebolla y la zanahoria picadas en el aceite.",
+      "Sumar las lentejas, el zapallo en cubos y 1,5 litros de agua. Cocinar 25 minutos.",
+      "Agregar el arroz y cocinar 15 minutos más con pimentón, comino y laurel."
+    ]
+  },
+  {
+    "id": "salmon-quinoa-palta",
+    "titulo": "Bowl de salmón, quinoa y palta",
+    "descripcion": "Salmón a la plancha con quinoa, palta, espinaca, zanahoria y semillas. Omega-3, vitamina D, potasio y magnesio.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 25,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "sin gluten",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "salmon",
+        "cantidad": 120
+      },
+      {
+        "alimento": "quinoa",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 110
+      },
+      {
+        "alimento": "palta",
+        "cantidad": 50
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 60
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 80
+      },
+      {
+        "alimento": "semillas-chia",
+        "cantidad": 8
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 5,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 12
+      }
+    ],
+    "pasos": [
+      "Hervir la quinoa lavada 12 minutos.",
+      "Cocinar el salmón en la plancha 3 minutos por lado.",
+      "Armar el bowl con la espinaca, la quinoa, la zanahoria rallada, la palta y el salmón.",
+      "Terminar con la chía, el aceite, limón y sal."
+    ]
+  },
+  {
+    "id": "carne-magra-verduras",
+    "titulo": "Carne magra salteada con brócoli y boniato",
+    "descripcion": "Carne picada magra salteada con brócoli y morrón, con boniato al horno. Hierro, zinc, B12, vitamina A y C.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 35,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "sin gluten",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "carne-picada-magra",
+        "cantidad": 130
+      },
+      {
+        "alimento": "boniato",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 380
+      },
+      {
+        "alimento": "brocoli",
+        "cantidad": 150
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 60
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 60
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 40
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 6,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 14
+      }
+    ],
+    "pasos": [
+      "Hornear el boniato en cubos 25 minutos a 210 °C.",
+      "Dorar la carne con la cebolla en el aceite, sumar el brócoli y el morrón y saltear 5 minutos.",
+      "Agregar la espinaca al final y servir con el boniato."
+    ]
+  },
+  {
+    "id": "tostadas-ricota-huevo",
+    "titulo": "Tostadas integrales con ricota, huevo y espinaca",
+    "descripcion": "Pan integral con ricota, espinaca salteada y huevo. Calcio, colina, folato y proteína para arrancar.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "vegetariana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pan-integral",
+        "cantidad": 70,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 130
+      },
+      {
+        "alimento": "ricota-magra",
+        "cantidad": 60
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 60
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 80
+      },
+      {
+        "alimento": "semillas-chia",
+        "cantidad": 5
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 3
+      }
+    ],
+    "pasos": [
+      "Tostar el pan y untarlo con la ricota.",
+      "Saltear la espinaca 1 minuto en el aceite y hacer el huevo a la plancha.",
+      "Armar las tostadas con la espinaca, el huevo, el tomate y la chía."
+    ]
+  },
+  {
+    "id": "merluza-pure-brocoli",
+    "titulo": "Merluza al limón con puré de boniato y brócoli",
+    "descripcion": "Merluza con puré de boniato, brócoli y semillas de lino: liviano y muy completo.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 30,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "merluza",
+        "cantidad": 160
+      },
+      {
+        "alimento": "boniato",
+        "cantidad": 220,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 420
+      },
+      {
+        "alimento": "brocoli",
+        "cantidad": 150
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 40
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 8
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 40
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 6,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 14
+      }
+    ],
+    "pasos": [
+      "Hervir el boniato 15 minutos y pisarlo con la leche.",
+      "Cocinar el brócoli al vapor 6 minutos.",
+      "Hacer la merluza en una sartén con el aceite, 3 minutos por lado, con limón.",
+      "Servir con el puré, el brócoli, la espinaca cruda y el lino molido."
+    ]
+  },
+  {
+    "id": "pudding-chia-yogur",
+    "titulo": "Pudding de chía con yogur y frutas",
+    "descripcion": "Chía hidratada en leche con yogur griego, frutillas, banana y almendras. Se deja hecho la noche anterior.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "vegetariana",
+      "sin cocción"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "semillas-chia",
+        "cantidad": 12
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 80
+      },
+      {
+        "alimento": "yogur-griego",
+        "cantidad": 100
+      },
+      {
+        "alimento": "frutillas",
+        "cantidad": 80
+      },
+      {
+        "alimento": "almendras",
+        "cantidad": 6,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 15
+      }
+    ],
+    "pasos": [
+      "Mezclar la chía con la leche y dejar en la heladera toda la noche (o 2 horas).",
+      "Servir con el yogur, las frutillas picadas y las almendras."
+    ]
+  },
+  {
+    "id": "ensalada-pollo-quinoa",
+    "titulo": "Ensalada de pollo, quinoa y frutas",
+    "descripcion": "Pechuga a la plancha con quinoa, rúcula, espinaca, frutillas, nueces y palta.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 25,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "sin gluten",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pechuga-pollo",
+        "cantidad": 130
+      },
+      {
+        "alimento": "quinoa",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 110
+      },
+      {
+        "alimento": "rucula",
+        "cantidad": 40
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 40
+      },
+      {
+        "alimento": "frutillas",
+        "cantidad": 80
+      },
+      {
+        "alimento": "nueces",
+        "cantidad": 12
+      },
+      {
+        "alimento": "palta",
+        "cantidad": 40
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 6,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 14
+      }
+    ],
+    "pasos": [
+      "Hervir la quinoa 12 minutos y enfriarla.",
+      "Cocinar la pechuga a la plancha y cortarla en tiras.",
+      "Mezclar las hojas con la quinoa, las frutillas, la palta y las nueces.",
+      "Sumar el pollo y condimentar con el aceite, limón y sal."
+    ]
+  },
+  {
+    "id": "garbanzos-espinaca-huevo",
+    "titulo": "Garbanzos con espinaca y huevo",
+    "descripcion": "Garbanzos guisados con espinaca, tomate y comino, con un huevo arriba. Hierro, folato y fibra.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 20,
+    "etiquetas": [
+      "nutritiva",
+      "vegetariana",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "garbanzos",
+        "cantidad": 70,
+        "ajustable": true,
+        "minimo": 35,
+        "maximo": 130
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 120
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 150
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 80
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 50
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 16
+      }
+    ],
+    "pasos": [
+      "Usar garbanzos hervidos.",
+      "Rehogar la cebolla y el morrón en el aceite, sumar el tomate y los garbanzos con comino y pimentón.",
+      "Agregar la espinaca, hacer un hueco, poner el huevo y cocinar tapado 4 minutos."
+    ]
   }
 ]

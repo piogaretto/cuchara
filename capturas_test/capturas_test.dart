@@ -321,6 +321,18 @@ void main() {
       await _ir(t, find.text('Tu presupuesto'), arriba: true);
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/12_perfil_presupuesto_$n.png'));
     });
+    testWidgets('logros $n', (t) async {
+      // Hoy ya están el desayuno y el almuerzo; atrás, cuatro días de racha.
+      final diario = {
+        ..._diario,
+        '2026-12-17': const [EntradaReceta(recetaId: 'avena-banana'), EntradaReceta(recetaId: 'bowl-pollo-arroz')],
+      };
+      await _app(t, _perfil, b, _prefs, null, null, diario);
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/19_para_vos_racha_$n.png'));
+      await t.tap(find.byTooltip('Logros').first);
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/20_logros_$n.png'));
+    });
     testWidgets('sin perfil $n', (t) async {
       await _app(t, null, b);
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/0_sin_perfil_$n.png'));

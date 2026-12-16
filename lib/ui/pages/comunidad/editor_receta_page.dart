@@ -14,6 +14,7 @@ import '../../../state/providers.dart';
 import '../../tema/tema.dart';
 import '../../widgets/comunes.dart';
 import 'cuenta_page.dart';
+import '../../widgets/hoja.dart';
 
 /// Un ingrediente mientras se edita.
 class _Ing {
@@ -98,7 +99,7 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
 
   Future<void> _agregarIngrediente() async {
     final ya = {for (final i in _ingredientes) i.alimento.id};
-    final elegido = await showModalBottomSheet<Alimento>(
+    final elegido = await mostrarHoja<Alimento>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
@@ -333,6 +334,7 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                 ],
               ),
             ),
+            const FinSeguro(),
           ],
         ),
       ),

@@ -5,13 +5,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../logic/presupuesto.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
+import 'hoja.dart';
 
 /// Montos rápidos por mes, de ajustado a holgado (pesos uruguayos).
 const montosSugeridos = [4000.0, 6000.0, 9000.0, 13000.0, 20000.0];
 
 /// Hoja para cambiar el presupuesto sin salir de Para vos. Cada toque se
 /// guarda al momento, así la lista de atrás se actualiza mientras se elige.
-Future<void> mostrarHojaPresupuesto(BuildContext context) => showModalBottomSheet<void>(
+Future<void> mostrarHojaPresupuesto(BuildContext context) => mostrarHoja<void>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,

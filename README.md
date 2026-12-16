@@ -123,6 +123,17 @@ aminoácidos esenciales.
   aparece con un asterisco.
 - Las tablas son para mayores de 14 años, sin embarazo ni lactancia.
 
+## Racha, nivel y logros
+
+En Para vos cada comida tiene **La comí**: anota la receta en el diario de hoy
+y llena el anillo del día. Con todas las comidas hechas hay confeti. Todo sale
+del diario (`lib/logic/logros.dart`):
+
+- **Racha**: días seguidos con algo anotado; sigue viva hasta que termina hoy.
+- **Puntos**: 10 por comida (hasta 6 por día), 30 por día redondo (desayuno,
+  almuerzo, merienda y cena) y 20 por logro. Los puntos dan el nivel.
+- **Logros**: 11 medallas; las nuevas se festejan una sola vez.
+
 ## Presupuesto
 
 En Perfil se puede poner cuánto querés gastar en comida por mes. Se reparte

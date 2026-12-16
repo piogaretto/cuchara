@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,11 +10,15 @@ import '../../logic/presupuesto.dart';
 import '../../logic/texto.dart';
 import '../../models/perfil.dart';
 import '../../models/receta.dart';
+import '../../state/juego.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
+import '../widgets/animaciones.dart';
 import '../widgets/comunes.dart';
 import '../widgets/hoja_presupuesto.dart';
 import 'detalle_receta_page.dart';
+import 'logros_page.dart';
+import '../widgets/hoja.dart';
 
 class ParaVosPage extends ConsumerWidget {
   const ParaVosPage({super.key, required this.alIrAPerfil});
@@ -52,6 +57,7 @@ class ParaVosPage extends ConsumerWidget {
         const SliverAppBar.large(title: Text('Para vos')),
         cuerpo,
         const SliverPadding(padding: EdgeInsets.only(bottom: 24)),
+        const FinSeguro(),
       ],
     );
   }
@@ -76,11 +82,14 @@ class _Lista extends ConsumerWidget {
     }
 
     final hijos = <Widget>[
-      _ResumenDia(perfil: perfil, alIrAPerfil: alIrAPerfil),
+      Entrada(child: _ResumenDia(perfil: perfil, comidas: grupos.keys.toSet(), alIrAPerfil: alIrAPerfil)),
       if (!guiaVista && resultado.recetas.isNotEmpty)
         _Guia(onCerrar: () => ref.read(guiaParaVosVistaProvider.notifier).cerrar()),
-      for (final MapEntry(key: comida, value: recetas) in grupos.entries)
-        _BloqueComida(comida: comida, recetas: recetas),
+      for (final (i, MapEntry(key: comida, value: recetas)) in grupos.entries.indexed)
+        Entrada(
+          orden: i + 1,
+          child: _BloqueComida(comida: comida, recetas: recetas, todas: grupos.keys.toSet()),
+        ),
     ];
 
     if (resultado.ocultas.isNotEmpty) {
@@ -119,60 +128,120 @@ class _Lista extends ConsumerWidget {
   }
 }
 
-/// La meta del día en grande, con lo demás en una línea chica.
-class _ResumenDia extends StatelessWidget {
-  const _ResumenDia({required this.perfil, required this.alIrAPerfil});
+/// El progreso del día en un anillo (comidas hechas), la meta en grande y,
+/// abajo, la racha, el nivel y el presupuesto.
+class _ResumenDia extends ConsumerWidget {
+  const _ResumenDia({required this.perfil, required this.comidas, required this.alIrAPerfil});
 
   final Perfil perfil;
+  final Set<TipoComida> comidas;
   final VoidCallback alIrAPerfil;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final tema = Theme.of(context);
     final esquema = tema.colorScheme;
     final diario = presupuestoDiario(perfil);
+    final hechas = (ref.watch(comidasHechasHoyProvider).value ?? const {}).intersection(comidas).length;
+    final juego = ref.watch(juegoProvider).value;
+    final racha = juego?.estadisticas.racha ?? 0;
+    final total = comidas.isEmpty ? 1 : comidas.length;
+
+    void verLogros() => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LogrosPage()));
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 12, 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Tu meta de hoy',
-                    style: tema.textTheme.labelLarge?.copyWith(color: esquema.onSurfaceVariant)),
-                Text(
-                  '${metaDiaria(perfil).round()} kcal',
-                  style: tema.textTheme.displaySmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -1,
-                    color: esquema.primary,
-                    fontFeatures: cifras,
+          Row(
+            children: [
+              Semantics(
+                label: '$hechas de $total comidas hechas hoy',
+                excludeSemantics: true,
+                child: AnilloProgreso(
+                  valor: hechas / total,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Rebote(
+                        clave: hechas,
+                        child: Text(
+                          hechas == total ? '¡Listo!' : '$hechas/$total',
+                          style: tema.textTheme.titleLarge?.copyWith(fontFeatures: cifras, color: esquema.primary),
+                        ),
+                      ),
+                      Text('comidas', style: tema.textTheme.labelSmall?.copyWith(color: esquema.onSurfaceVariant)),
+                    ],
                   ),
                 ),
-                Text(
-                  perfil.objetivo.etiqueta,
-                  style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant),
+              ),
+              const SizedBox(width: 18),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Tu meta de hoy',
+                        style: tema.textTheme.labelLarge?.copyWith(color: esquema.onSurfaceVariant)),
+                    NumeroAnimado(
+                      metaDiaria(perfil).round(),
+                      sufijo: ' kcal',
+                      style: tema.textTheme.headlineMedium!.copyWith(
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -1,
+                        color: esquema.primary,
+                      ),
+                    ),
+                    Text(
+                      perfil.objetivo.etiqueta,
+                      style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 4),
-                ActionChip(
-                  avatar: const Icon(Icons.savings_outlined, size: 18),
-                  label: Text(
-                    diario == null
-                        ? 'Sin límite de presupuesto'
-                        : '${pesos(perfil.presupuestoMensual!)} al mes · ${pesos(diario)} por día',
-                    style: const TextStyle(fontFeatures: cifras),
-                  ),
-                  onPressed: () => mostrarHojaPresupuesto(context),
-                ),
-              ],
-            ),
+              ),
+              IconButton.filledTonal(
+                onPressed: alIrAPerfil,
+                tooltip: 'Cambiar',
+                icon: const Icon(Icons.tune),
+              ),
+            ],
           ),
-          IconButton.filledTonal(
-            onPressed: alIrAPerfil,
-            tooltip: 'Cambiar',
-            icon: const Icon(Icons.tune),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              ActionChip(
+                tooltip: 'Racha',
+                avatar: Icon(
+                  Icons.local_fire_department,
+                  size: 18,
+                  color: racha > 0 && (juego?.estadisticas.rachaHoy ?? false) ? esquema.primary : esquema.outline,
+                ),
+                label: Text(
+                  racha == 1 ? '1 día' : '$racha días',
+                  style: const TextStyle(fontFeatures: cifras),
+                ),
+                onPressed: verLogros,
+              ),
+              if (juego != null)
+                ActionChip(
+                  tooltip: 'Logros',
+                  avatar: const Icon(Icons.emoji_events_outlined, size: 18),
+                  label: Text('Nivel ${juego.nivel.numero}'),
+                  onPressed: verLogros,
+                ),
+              ActionChip(
+                avatar: const Icon(Icons.savings_outlined, size: 18),
+                label: Text(
+                  diario == null
+                      ? 'Sin límite de presupuesto'
+                      : '${pesos(perfil.presupuestoMensual!)} al mes',
+                  style: const TextStyle(fontFeatures: cifras),
+                ),
+                onPressed: () => mostrarHojaPresupuesto(context),
+              ),
+            ],
           ),
         ],
       ),
@@ -231,10 +300,13 @@ IconData iconoDeComida(TipoComida c) => switch (c) {
 /// Una comida del día: encabezado con ícono y meta, y una sola receta.
 /// Los dados sortean otra de las que encajan; la lista las muestra todas.
 class _BloqueComida extends ConsumerWidget {
-  const _BloqueComida({required this.comida, required this.recetas});
+  const _BloqueComida({required this.comida, required this.recetas, required this.todas});
 
   final TipoComida comida;
   final List<RecetaAjustada> recetas;
+
+  /// Las comidas que muestra Para vos hoy: con todas hechas, hay festejo.
+  final Set<TipoComida> todas;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -244,6 +316,20 @@ class _BloqueComida extends ConsumerWidget {
     final indice = recetas.indexWhere((a) => a.receta.id == elegidaId).clamp(0, recetas.length - 1);
     final elegida = recetas[indice];
     final notifier = ref.read(eleccionesProvider.notifier);
+    final hechasHoy = ref.watch(comidasHechasHoyProvider).value ?? const <TipoComida>{};
+    final hecha = hechasHoy.contains(comida);
+
+    Future<void> marcar(BuildContext boton) async {
+      final ahora = !hecha;
+      HapticFeedback.lightImpact();
+      if (ahora) mostrarPuntos(boton, 10);
+      final messenger = ScaffoldMessenger.of(context);
+      await marcarComida(ref, comida, (elegida.personalizacion?.original ?? elegida.receta).id, hecha: ahora);
+      if (ahora && todas.difference({...hechasHoy, comida}).isEmpty && context.mounted) {
+        lanzarConfeti(context);
+        messenger.showSnackBar(const SnackBar(content: Text('¡Día redondo! Anotaste todas las comidas de hoy.')));
+      }
+    }
 
     void sortear() {
       final otras = [for (final a in recetas) if (a != elegida) a];
@@ -251,7 +337,7 @@ class _BloqueComida extends ConsumerWidget {
     }
 
     Future<void> verOpciones() async {
-      final id = await showModalBottomSheet<String>(
+      final id = await mostrarHoja<String>(
         context: context,
         isScrollControlled: true,
         showDragHandle: true,
@@ -270,11 +356,19 @@ class _BloqueComida extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(4, 0, 0, 12),
             child: Row(
               children: [
-                CircleAvatar(
-                  radius: 18,
-                  backgroundColor: esquema.primaryContainer,
-                  foregroundColor: esquema.onPrimaryContainer,
-                  child: Icon(iconoDeComida(comida), size: 20),
+                AnimatedSwitcher(
+                  duration: duracion(context, 350),
+                  transitionBuilder: (hijo, a) => ScaleTransition(
+                    scale: CurvedAnimation(parent: a, curve: Curves.elasticOut),
+                    child: hijo,
+                  ),
+                  child: CircleAvatar(
+                    key: ValueKey(hecha),
+                    radius: 18,
+                    backgroundColor: hecha ? esquema.primary : esquema.primaryContainer,
+                    foregroundColor: hecha ? esquema.onPrimary : esquema.onPrimaryContainer,
+                    child: Icon(hecha ? Icons.check : iconoDeComida(comida), size: 20),
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -307,13 +401,37 @@ class _BloqueComida extends ConsumerWidget {
               ],
             ),
           ),
-          Material(
-            color: esquema.surfaceContainerLow,
-            borderRadius: BorderRadius.circular(20),
-            clipBehavior: Clip.antiAlias,
-            child: AnimatedSwitcher(
-              duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 200),
-              child: _FilaParaVos(elegida, key: ValueKey(elegida.receta.id)),
+          AnimatedContainer(
+            duration: duracion(context, 300),
+            curve: Curves.easeOut,
+            decoration: BoxDecoration(
+              color: esquema.surfaceContainerLow,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: hecha ? esquema.primary : Colors.transparent, width: 2),
+            ),
+            child: Material(
+              type: MaterialType.transparency,
+              borderRadius: BorderRadius.circular(18),
+              clipBehavior: Clip.antiAlias,
+              child: Column(
+                children: [
+                  AnimatedSwitcher(
+                    duration: duracion(context, 280),
+                    transitionBuilder: (hijo, a) => FadeTransition(
+                      opacity: a,
+                      child: SlideTransition(
+                        position: Tween(begin: const Offset(0.06, 0), end: Offset.zero).animate(a),
+                        child: hijo,
+                      ),
+                    ),
+                    child: _FilaParaVos(elegida, key: ValueKey(elegida.receta.id)),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                    child: Builder(builder: (boton) => _BotonComi(hecha: hecha, onPressed: () => marcar(boton))),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
@@ -323,6 +441,59 @@ class _BloqueComida extends ConsumerWidget {
 }
 
 final _azar = Random();
+
+/// "La comí": anota la receta en el diario de hoy. Hecha, se pinta de
+/// cobalto con un rebote; tocarla de nuevo la desanota.
+class _BotonComi extends StatelessWidget {
+  const _BotonComi({required this.hecha, required this.onPressed});
+
+  final bool hecha;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final esquema = tema.colorScheme;
+    final color = hecha ? esquema.onPrimary : esquema.primary;
+    return Semantics(
+      button: true,
+      toggled: hecha,
+      label: hecha ? 'Anotada en tu diario. Tocá para desanotarla' : 'La comí',
+      excludeSemantics: true,
+      child: AnimatedContainer(
+        duration: duracion(context, 250),
+        curve: Curves.easeOut,
+        height: 44,
+        decoration: BoxDecoration(
+          color: hecha ? esquema.primary : Colors.transparent,
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: esquema.primary, width: 1.5),
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(22),
+            onTap: onPressed,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Rebote(
+                  clave: hecha,
+                  child: Icon(hecha ? Icons.check_circle : Icons.check_circle_outline, size: 20, color: color),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  hecha ? '¡La comí! +10' : 'La comí',
+                  style: tema.textTheme.labelLarge?.copyWith(color: color),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 /// Todas las recetas que encajan en una comida, para elegir una.
 class _Opciones extends StatelessWidget {

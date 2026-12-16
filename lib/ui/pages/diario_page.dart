@@ -6,6 +6,7 @@ import '../../models/diario.dart';
 import '../../state/providers.dart';
 import 'informe_semanal_page.dart';
 import 'mi_dia_page.dart';
+import '../widgets/hoja.dart';
 
 class _EditorDiario implements EditorDia {
   const _EditorDiario(this.n, this.fecha);
@@ -115,6 +116,7 @@ class _DiarioPageState extends ConsumerState<DiarioPage> {
                 'semanal te muestra el promedio de cada nutriente.',
           ),
           const SliverPadding(padding: EdgeInsets.only(bottom: 32)),
+          const FinSeguro(),
         ],
       ),
     );

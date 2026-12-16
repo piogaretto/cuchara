@@ -113,10 +113,13 @@ class KcalYPrecio extends StatelessWidget {
 
 /// Encabezado de un grupo dentro de una lista.
 class EncabezadoSeccion extends StatelessWidget {
-  const EncabezadoSeccion(this.titulo, {super.key, this.extra});
+  const EncabezadoSeccion(this.titulo, {super.key, this.extra, this.color});
 
   final String titulo;
   final String? extra;
+
+  /// Si está, un punto de ese color antes del título.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -125,6 +128,13 @@ class EncabezadoSeccion extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 28, 20, 4),
       child: Row(
         children: [
+          if (color != null) ...[
+            DecoratedBox(
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+              child: const SizedBox.square(dimension: 10),
+            ),
+            const SizedBox(width: 8),
+          ],
           Text(titulo, style: tema.textTheme.titleSmall?.copyWith(color: tema.colorScheme.primary)),
           const Spacer(),
           if (extra != null)

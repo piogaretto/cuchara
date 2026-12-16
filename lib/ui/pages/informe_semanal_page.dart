@@ -8,6 +8,7 @@ import '../../models/diario.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import 'mi_dia_page.dart';
+import '../widgets/hoja.dart';
 
 /// Promedios de la semana del diario: calorías de cada día y cuánto se
 /// cubrió, en promedio, de cada nutriente.
@@ -112,6 +113,7 @@ class _InformeSemanalPageState extends ConsumerState<InformeSemanalPage> {
             _ => [const SliverToBoxAdapter(child: SizedBox.shrink())],
           },
           const SliverPadding(padding: EdgeInsets.only(bottom: 32)),
+          const FinSeguro(),
         ],
       ),
     );

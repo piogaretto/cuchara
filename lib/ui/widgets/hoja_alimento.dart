@@ -8,10 +8,11 @@ import '../../models/preferencias.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import 'mi_precio.dart';
+import 'hoja.dart';
 
 /// Abre la hoja para decir qué pasa con un alimento.
 Future<void> mostrarHojaAlimento(BuildContext context, Alimento alimento) {
-  return showModalBottomSheet<void>(
+  return mostrarHoja<void>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
@@ -22,7 +23,7 @@ Future<void> mostrarHojaAlimento(BuildContext context, Alimento alimento) {
 
 /// Buscador del catálogo. Devuelve el alimento elegido, o null.
 Future<Alimento?> elegirAlimento(BuildContext context, {bool ocultarEvitados = false}) {
-  return showModalBottomSheet<Alimento>(
+  return mostrarHoja<Alimento>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,

@@ -12,9 +12,11 @@ import '../../models/receta.dart';
 import '../../state/providers.dart';
 import '../../logic/texto.dart';
 import '../tema/tema.dart';
+import 'logros_page.dart';
 import '../widgets/hoja_alimento.dart';
 import '../widgets/mi_precio.dart';
 import 'comunidad/seccion_cuenta.dart';
+import '../widgets/hoja.dart';
 
 class PerfilPage extends ConsumerStatefulWidget {
   const PerfilPage({super.key, required this.alGuardar});
@@ -171,7 +173,16 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
       child: CustomScrollView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         slivers: [
-          const SliverAppBar.large(title: Text('Tu perfil')),
+          SliverAppBar.large(
+            title: const Text('Tu perfil'),
+            actions: [
+              IconButton(
+                tooltip: 'Logros',
+                onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LogrosPage())),
+                icon: const Icon(Icons.emoji_events_outlined),
+              ),
+            ],
+          ),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
             sliver: SliverList.list(
@@ -334,6 +345,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
               ],
             ),
           ),
+          const FinSeguro(),
         ],
       ),
     );

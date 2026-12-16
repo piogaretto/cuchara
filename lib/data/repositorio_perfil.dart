@@ -16,6 +16,15 @@ class RepositorioPerfil {
   static const _claveMisPrecios = 'mis_precios';
   static const _claveGuiaParaVos = 'guia_para_vos_vista';
   static const _claveElecciones = 'eleccion_para_vos';
+  static const _claveLogrosVistos = 'logros_vistos';
+
+  /// Los logros que ya se festejaron. null si nunca se guardó (la primera
+  /// vez se marcan todos los que ya estaban, sin festejo).
+  Future<Set<String>?> cargarLogrosVistos() async =>
+      (await SharedPreferences.getInstance()).getStringList(_claveLogrosVistos)?.toSet();
+
+  Future<void> guardarLogrosVistos(Set<String> ids) async =>
+      (await SharedPreferences.getInstance()).setStringList(_claveLogrosVistos, ids.toList()..sort());
 
   /// La receta elegida para cada comida en Para vos (nombre de la comida → id).
   Future<Map<String, String>> cargarElecciones() async {
