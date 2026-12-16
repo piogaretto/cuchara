@@ -11,8 +11,13 @@ import '../../l10n/traducir.dart';
 
 /// Sumar a la meta lo que se entrena, leído de Health Connect (Hevy,
 /// Samsung Health…). No aparece si el teléfono no tiene Health Connect.
+///
+/// [compacto] (en el perfil) deja solo el interruptor y lo que pide una
+/// acción; los entrenamientos del día, instalar y la ayuda van en Ajustes.
 class SeccionHealthConnect extends ConsumerWidget {
-  const SeccionHealthConnect({super.key});
+  const SeccionHealthConnect({super.key, this.compacto = false});
+
+  final bool compacto;
 
   Future<void> _activar(BuildContext context, WidgetRef ref, bool activar) async {
     final notifier = ref.read(healthConnectActivoProvider.notifier);
@@ -45,8 +50,11 @@ class SeccionHealthConnect extends ConsumerWidget {
     if (estado == null || estado == EstadoHealthConnect.noDisponible) return const SizedBox.shrink();
     final secundario = tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant);
 
+    if (compacto && estado == EstadoHealthConnect.hayQueInstalar) return const SizedBox.shrink();
     final List<Widget> detalle;
-    if (estado == EstadoHealthConnect.hayQueInstalar) {
+    if (compacto && !(activo && estado == EstadoHealthConnect.sinPermiso)) {
+      detalle = const [];
+    } else if (estado == EstadoHealthConnect.hayQueInstalar) {
       detalle = [
         Text('Para leer tus entrenamientos hace falta la app Health Connect de Google.'.tr, style: secundario),
         const SizedBox(height: 8),
@@ -89,7 +97,7 @@ class SeccionHealthConnect extends ConsumerWidget {
           contentPadding: EdgeInsets.zero,
           secondary: Icon(Icons.favorite_outline, color: esquema.primary),
           title: Text('Sumar mis entrenamientos'.tr),
-          subtitle: Text('Desde Health Connect'.tr),
+          subtitle: Text(compacto ? 'Desde Health Connect (Hevy, Samsung Health…)'.tr : 'Desde Health Connect'.tr),
           value: activo && estado == EstadoHealthConnect.conPermiso,
           onChanged: estado == EstadoHealthConnect.hayQueInstalar ? null : (v) => _activar(context, ref, v),
         ),

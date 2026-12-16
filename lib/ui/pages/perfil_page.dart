@@ -18,8 +18,9 @@ import '../../logic/texto.dart';
 import '../tema/tema.dart';
 import 'logros_page.dart';
 import '../widgets/hoja_alimento.dart';
-import '../widgets/mi_precio.dart';
 import 'comunidad/seccion_cuenta.dart';
+import 'ajustes_page.dart';
+import '../widgets/comunes.dart';
 import '../widgets/hoja.dart';
 import '../../l10n/traducir.dart';
 
@@ -191,176 +192,191 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                 onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LogrosPage())),
                 icon: const Icon(Icons.emoji_events_outlined),
               ),
+              IconButton(
+                tooltip: 'Ajustes'.tr,
+                onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AjustesPage())),
+                icon: const Icon(Icons.settings_outlined),
+              ),
             ],
           ),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
             sliver: SliverList.list(
               children: [
-                Text(
-                  'Con esto calculamos cuánto te conviene comer en cada comida y '
-                  'qué nutrientes necesita tu cuerpo por día.'.tr,
-                  style: tema.textTheme.bodyLarge?.copyWith(color: esquema.onSurfaceVariant),
-                ),
-                const SizedBox(height: 24),
-                Text('Tu cuerpo'.tr, style: tema.textTheme.titleMedium),
-                const SizedBox(height: 12),
-                SegmentedButton<Sexo>(
-                  showSelectedIcon: false,
-                  emptySelectionAllowed: true,
-                  segments: [
-                    for (final x in Sexo.values) ButtonSegment(value: x, label: Text(x.etiqueta)),
-                  ],
-                  selected: {?_sexo},
-                  onSelectionChanged: (s) => setState(() => _sexo = s.isEmpty ? null : s.first),
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                const TarjetaCuenta(),
+                Bloque(
+                  titulo: 'Tu cuerpo'.tr,
+                  icono: Icons.accessibility_new,
+                  bajada: 'Con esto calculamos cuánto te conviene comer en cada comida y '
+                      'qué nutrientes necesita tu cuerpo por día.'.tr,
                   children: [
-                    Expanded(
-                      child: TextFormField(
-                        controller: _edad,
-                        keyboardType: TextInputType.number,
-                        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                        decoration: InputDecoration(labelText: 'Edad'.tr, suffixText: 'años'.tr),
-                        validator: _rango(14, 100, 'años'.tr),
-                      ),
+                    SegmentedButton<Sexo>(
+                      showSelectedIcon: false,
+                      emptySelectionAllowed: true,
+                      segments: [
+                        for (final x in Sexo.values) ButtonSegment(value: x, label: Text(x.etiqueta)),
+                      ],
+                      selected: {?_sexo},
+                      onSelectionChanged: (s) => setState(() => _sexo = s.isEmpty ? null : s.first),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: TextFormField(
-                        controller: _peso,
-                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                        inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
-                        decoration: InputDecoration(labelText: 'Peso'.tr, suffixText: 'kg'),
-                        validator: _rango(30, 300, 'kg'),
-                      ),
+                    const SizedBox(height: 16),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: TextFormField(
+                            controller: _edad,
+                            keyboardType: TextInputType.number,
+                            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                            decoration: InputDecoration(labelText: 'Edad'.tr, suffixText: 'años'.tr),
+                            validator: _rango(14, 100, 'años'.tr),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: TextFormField(
+                            controller: _peso,
+                            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                            inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
+                            decoration: InputDecoration(labelText: 'Peso'.tr, suffixText: 'kg'),
+                            validator: _rango(30, 300, 'kg'),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: TextFormField(
+                            controller: _altura,
+                            keyboardType: TextInputType.number,
+                            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                            decoration: InputDecoration(labelText: 'Altura'.tr, suffixText: 'cm'),
+                            validator: _rango(120, 230, 'cm'),
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: TextFormField(
-                        controller: _altura,
-                        keyboardType: TextInputType.number,
-                        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                        decoration: InputDecoration(labelText: 'Altura'.tr, suffixText: 'cm'),
-                        validator: _rango(120, 230, 'cm'),
-                      ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Las tablas de requerimientos son para mayores de 14 años, sin embarazo ni lactancia.'.tr,
+                      style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
                     ),
                   ],
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  'Las tablas de requerimientos son para mayores de 14 años, sin embarazo ni lactancia.'.tr,
-                  style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
-                ),
-                const SizedBox(height: 28),
-                Text('Tu gasto'.tr, style: tema.textTheme.titleMedium),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: _base,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  textInputAction: TextInputAction.next,
-                  decoration: InputDecoration(
-                    labelText: 'Gasto diario'.tr,
-                    suffixText: 'kcal',
-                    helperText: 'Lo que gastás en un día normal, sin entrenar.'.tr,
-                  ),
-                  validator: _validarBase,
-                ),
-                if (_cuerpo.metabolismoBasal case final basal?)
-                  _Estimacion(
-                    basal: basal,
-                    onUsar: (v) => setState(() => _base.text = v.round().toString()),
-                  ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: _extra,
-                  enabled: conHealthConnect == null,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  decoration: InputDecoration(
-                    labelText: 'Gasto extra (opcional)'.tr,
-                    suffixText: 'kcal',
-                    helperText: conHealthConnect != null
-                        ? 'Ahora sale de tus entrenamientos de cada día.'.tr
-                        : 'Entrenamiento o deporte, en promedio por día.'.tr,
-                  ),
-                  validator: _validarExtra,
-                ),
-                const SizedBox(height: 8),
-                const SeccionHealthConnect(),
-                const SizedBox(height: 28),
-                Text('Objetivo'.tr, style: tema.textTheme.titleMedium),
-                const SizedBox(height: 12),
-                SegmentedButton<Objetivo>(
-                  showSelectedIcon: false,
-                  segments: [
-                    for (final o in Objetivo.values)
-                      ButtonSegment(value: o, label: Text(_corto(o))),
-                  ],
-                  selected: {_objetivo},
-                  onSelectionChanged: (s) => setState(() => _objetivo = s.first),
-                ),
-                const SizedBox(height: 28),
-                Text('Actividad'.tr, style: tema.textTheme.titleMedium),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                Bloque(
+                  titulo: 'Tu gasto'.tr,
+                  icono: Icons.local_fire_department_outlined,
                   children: [
-                    for (final a in Actividad.values)
-                      ChoiceChip(
-                        label: Text(a.etiqueta),
-                        selected: _actividad == a,
-                        onSelected: (_) => setState(() => _actividad = a),
+                    TextFormField(
+                      controller: _base,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      textInputAction: TextInputAction.next,
+                      decoration: InputDecoration(
+                        labelText: 'Gasto diario'.tr,
+                        suffixText: 'kcal',
+                        helperText: 'Lo que gastás en un día normal, sin entrenar.'.tr,
                       ),
+                      validator: _validarBase,
+                    ),
+                    if (_cuerpo.metabolismoBasal case final basal?)
+                      _Estimacion(
+                        basal: basal,
+                        onUsar: (v) => setState(() => _base.text = v.round().toString()),
+                      ),
+                    const SizedBox(height: 16),
+                    TextFormField(
+                      controller: _extra,
+                      enabled: conHealthConnect == null,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      decoration: InputDecoration(
+                        labelText: 'Gasto extra (opcional)'.tr,
+                        suffixText: 'kcal',
+                        helperText: conHealthConnect != null
+                            ? 'Ahora sale de tus entrenamientos de cada día.'.tr
+                            : 'Entrenamiento o deporte, en promedio por día.'.tr,
+                      ),
+                      validator: _validarExtra,
+                    ),
+                    const SizedBox(height: 4),
+                    const SeccionHealthConnect(compacto: true),
                   ],
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  _actividad.descripcion,
-                  style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
+                Bloque(
+                  titulo: 'Objetivo y actividad'.tr,
+                  icono: Icons.flag_outlined,
+                  children: [
+                    SegmentedButton<Objetivo>(
+                      showSelectedIcon: false,
+                      segments: [
+                        for (final o in Objetivo.values)
+                          ButtonSegment(value: o, label: Text(_corto(o))),
+                      ],
+                      selected: {_objetivo},
+                      onSelectionChanged: (s) => setState(() => _objetivo = s.first),
+                    ),
+                    const SizedBox(height: 20),
+                    Text('Actividad'.tr, style: tema.textTheme.titleSmall),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final a in Actividad.values)
+                          ChoiceChip(
+                            label: Text(a.etiqueta),
+                            selected: _actividad == a,
+                            onSelected: (_) => setState(() => _actividad = a),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      _actividad.descripcion,
+                      style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
+                    ),
+                    const SizedBox(height: 16),
+                    _Proteina(
+                      porKg: _proteinaPorKg ?? _actividad.proteinaSugerida(_objetivo),
+                      sugerida: _actividad.proteinaSugerida(_objetivo),
+                      aMano: _proteinaPorKg != null,
+                      pesoKg: _numero(_peso),
+                      onCambio: (v) => setState(() => _proteinaPorKg = v),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 16),
-                _Proteina(
-                  porKg: _proteinaPorKg ?? _actividad.proteinaSugerida(_objetivo),
-                  sugerida: _actividad.proteinaSugerida(_objetivo),
-                  aMano: _proteinaPorKg != null,
-                  pesoKg: _numero(_peso),
-                  onCambio: (v) => setState(() => _proteinaPorKg = v),
+                Bloque(
+                  titulo: 'Tu presupuesto'.tr,
+                  icono: Icons.savings_outlined,
+                  children: [
+                    TextFormField(
+                      controller: _presupuesto,
+                      onChanged: _presupuestoCambio,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      decoration: InputDecoration(
+                        labelText: 'Para comida, por mes (opcional)'.tr,
+                        prefixText: '${paisActual.simbolo} ',
+                        helperText: 'Lo que querés gastar vos, en ${paisActual.nombreMoneda.tr}. Se aplica al instante: si es poco, '
+                            'cambiamos lo caro por soja, gluten, arroz, avena o legumbres.'.tr,
+                        helperMaxLines: 3,
+                      ),
+                      validator: _rango(paisActual.presupuestoMinimo, paisActual.presupuestoMaximo, paisActual.nombreMoneda.tr),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 28),
-                Text('Tu país'.tr, style: tema.textTheme.titleMedium),
-                const SizedBox(height: 12),
-                const _ElegirPais(),
-                const SizedBox(height: 28),
-                Text('Tu presupuesto'.tr, style: tema.textTheme.titleMedium),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: _presupuesto,
-                  onChanged: _presupuestoCambio,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  decoration: InputDecoration(
-                    labelText: 'Para comida, por mes (opcional)'.tr,
-                    prefixText: '${paisActual.simbolo} ',
-                    helperText: 'Lo que querés gastar vos, en ${paisActual.nombreMoneda.tr}. Se aplica al instante: si es poco, '
-                        'cambiamos lo caro por soja, gluten, arroz, avena o legumbres.'.tr,
-                    helperMaxLines: 3,
-                  ),
-                  validator: _rango(paisActual.presupuestoMinimo, paisActual.presupuestoMaximo, paisActual.nombreMoneda.tr),
+                Bloque(
+                  titulo: 'Tu meta'.tr,
+                  icono: Icons.restaurant_outlined,
+                  destacado: true,
+                  children: [
+                    if (vista != null) ...[
+                      _Resumen(perfil: vista, hoy: conHealthConnect != null),
+                      const SizedBox(height: 20),
+                    ],
+                    FilledButton(onPressed: _guardar, child: Text('Guardar y ver mis recetas'.tr)),
+                  ],
                 ),
-                const SizedBox(height: 28),
-                if (vista != null) _Resumen(perfil: vista, hoy: conHealthConnect != null),
-                const SizedBox(height: 24),
-                FilledButton(onPressed: _guardar, child: Text('Guardar y ver mis recetas'.tr)),
-                const SizedBox(height: 48),
                 const _AlimentosEvitados(),
-                const SizedBox(height: 40),
-                const _MisPrecios(),
-                const SeccionCuenta(),
               ],
             ),
           ),
@@ -451,8 +467,6 @@ class _AlimentosEvitados extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tema = Theme.of(context);
-    final esquema = tema.colorScheme;
     final catalogo = ref.watch(catalogoProvider).value;
     final preferencias = ref.watch(preferenciasProvider).value ?? const {};
     if (catalogo == null) return const SizedBox.shrink();
@@ -462,18 +476,13 @@ class _AlimentosEvitados extends ConsumerWidget {
         .toList()
       ..sort((a, b) => catalogo.obtener(a.key).nombre.compareTo(catalogo.obtener(b.key).nombre));
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Bloque(
+      titulo: 'Alimentos que no comés'.tr,
+      icono: Icons.no_food_outlined,
+      bajada: entradas.isEmpty
+          ? 'Si algo no te gusta o te cae mal, lo cambiamos por algo parecido o lo sacamos de tus recetas.'.tr
+          : 'Tocá uno para cambiar qué hacemos con él.'.tr,
       children: [
-        Text('Alimentos que no comés'.tr, style: tema.textTheme.titleLarge),
-        const SizedBox(height: 4),
-        Text(
-          entradas.isEmpty
-              ? 'Si algo no te gusta o te cae mal, lo cambiamos por algo parecido o lo sacamos de tus recetas.'.tr
-              : 'Tocá uno para cambiar qué hacemos con él.'.tr,
-          style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant),
-        ),
-        const SizedBox(height: 8),
         for (final e in entradas)
           ListTile(
             contentPadding: EdgeInsets.zero,
@@ -482,7 +491,7 @@ class _AlimentosEvitados extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => mostrarHojaAlimento(context, catalogo.obtener(e.key)),
           ),
-        const SizedBox(height: 8),
+        if (entradas.isNotEmpty) const SizedBox(height: 8),
         OutlinedButton.icon(
           onPressed: () => mostrarBuscadorAlimentos(context),
           icon: const Icon(Icons.add),
@@ -497,106 +506,6 @@ class _AlimentosEvitados extends ConsumerWidget {
         PreferenciaAlimento(sinReemplazo: true) => 'sin reemplazo'.tr,
         _ => 'lo reemplaza la app'.tr,
       }}';
-}
-
-/// Los precios que la persona cambió porque donde compra son otros.
-class _MisPrecios extends ConsumerWidget {
-  const _MisPrecios();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final tema = Theme.of(context);
-    final esquema = tema.colorScheme;
-    final catalogo = ref.watch(catalogoBaseProvider).value;
-    final mios = ref.watch(misPreciosProvider).value ?? const {};
-    if (catalogo == null) return const SizedBox.shrink();
-
-    final entradas = mios.entries.where((e) => catalogo.buscar(e.key) != null).toList()
-      ..sort((a, b) => catalogo.obtener(a.key).nombre.compareTo(catalogo.obtener(b.key).nombre));
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text('Tus precios'.tr, style: tema.textTheme.titleLarge),
-        const SizedBox(height: 4),
-        Text(
-          'Usamos precios de ${paisActual.dondePrecios.tr}. Si donde comprás algo sale distinto, '
-          'cargá lo que pagás y las cuentas se hacen con eso.'.tr,
-          style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant),
-        ),
-        const SizedBox(height: 8),
-        for (final e in entradas)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(catalogo.obtener(e.key).nombre),
-            subtitle: Text(
-              '${pesos(e.value)} el ${porUnidad(catalogo.obtener(e.key))}'
-              '${catalogo.obtener(e.key).precioPorKg == null ? '' : ' · referencia ${pesos(catalogo.obtener(e.key).precioPorKg!)}'.tr}'.tr,
-              style: TextStyle(fontFeatures: cifras),
-            ),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => editarMiPrecio(context, ref, catalogo.obtener(e.key), e.value),
-          ),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          onPressed: () async {
-            final elegido = await elegirAlimento(context);
-            if (elegido != null && context.mounted) await editarMiPrecio(context, ref, elegido, mios[elegido.id]);
-          },
-          icon: const Icon(Icons.sell_outlined),
-          label: Text('Cargar un precio'.tr),
-        ),
-      ],
-    );
-  }
-}
-
-/// País de la app: de él salen la moneda, los precios de referencia y el
-/// idioma. Por defecto se toma del teléfono (idioma y región, sin pedir la
-/// ubicación); acá se puede fijar otro.
-class _ElegirPais extends ConsumerWidget {
-  const _ElegirPais();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final tema = Theme.of(context);
-    final elegido = ref.watch(paisElegidoProvider).value;
-    final detectado = ref.watch(paisDetectadoProvider);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        DropdownMenu<Pais?>(
-          key: const ValueKey('elegir-pais'),
-          expandedInsets: EdgeInsets.zero,
-          initialSelection: elegido,
-          leadingIcon: const Icon(Icons.public),
-          dropdownMenuEntries: [
-            DropdownMenuEntry(value: null, label: 'Automático (${detectado.nombre.tr})'.tr),
-            for (final p in Pais.values) DropdownMenuEntry(value: p, label: p.nombre.tr),
-          ],
-          onSelected: (p) => _cambiar(ref, p),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          'Cambia la moneda, los precios de referencia y el idioma de la app.'.tr,
-          style: tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.onSurfaceVariant),
-        ),
-      ],
-    );
-  }
-
-  /// Guarda el país y pasa el presupuesto a la nueva moneda, para que no
-  /// queden 6.000 pesos convertidos en 6.000 reales.
-  Future<void> _cambiar(WidgetRef ref, Pais? elegido) async {
-    final antes = paisActual;
-    final Pais despues = elegido ?? ref.read<Pais>(paisDetectadoProvider);
-    final perfil = ref.read(perfilProvider).value;
-    final mensual = perfil?.presupuestoMensual;
-    if (perfil != null && mensual != null && antes != despues) {
-      await ref.read(perfilProvider.notifier).guardar(perfil.conPresupuesto(despues.convertir(mensual, antes)));
-    }
-    await ref.read(paisElegidoProvider.notifier).elegir(elegido);
-  }
 }
 
 /// Sugiere un gasto diario a partir del cuerpo, para quien no lo sabe.

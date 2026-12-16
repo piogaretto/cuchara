@@ -584,4 +584,12 @@ const traduccionesPt = <String, String>{
   '{} en Mi día. Marcala ahí cuando la comas.': '{} no Meu dia. Marque lá quando comer.',
   'Una porción guardada': 'Uma porção salva',
   '{} porciones guardadas': '{} porções salvas',
+  // Perfil ordenado y Ajustes.
+  'Ajustes': 'Configurações',
+  'Objetivo y actividad': 'Objetivo e atividade',
+  'Tu meta': 'Sua meta',
+  'Entrenamientos': 'Treinos',
+  'Tu cuenta': 'Sua conta',
+  'Se borran tu cuenta y las recetas que subiste.': 'Sua conta e as receitas que você enviou são apagadas.',
+  'Desde Health Connect (Hevy, Samsung Health…)': 'Pelo Health Connect (Hevy, Samsung Health…)',
 };
