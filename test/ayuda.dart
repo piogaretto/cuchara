@@ -124,7 +124,11 @@ List<Override> datosDePrueba(Perfil? perfil,
         [Preferencias? preferencias, List<EntradaDia>? dia, Diario? diario, FuenteEntrenamientos? healthConnect, Pais? pais]) =>
     [
       repositorioPerfilProvider.overrideWithValue(PerfilEnMemoria(perfil, preferencias, dia, diario)
-        ..elecciones = {...eleccionesDePrueba}
+        // Las elecciones valen por el día: se cargan como de hoy.
+        ..elecciones = {
+          if (eleccionesDePrueba.isNotEmpty) '_fecha': claveFecha(soloFecha(DateTime.now())),
+          ...eleccionesDePrueba,
+        }
         ..healthConnect = healthConnect != null
         ..pais = pais),
       // El país detectado no depende del idioma de la máquina que corre las pruebas.

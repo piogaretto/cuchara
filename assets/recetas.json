@@ -76,9 +76,18 @@
         "ajustable": true,
         "minimo": 0,
         "maximo": 25
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 20
       }
     ],
     "pasos": [
+      "Disolver la proteína de soja en la leche fría antes de calentar.",
       "Cocinar la avena con la leche a fuego bajo, revolviendo, 5 minutos.",
       "Servir con la banana en rodajas y la mantequilla de maní por arriba."
     ]
@@ -545,9 +554,18 @@
         "opcional": true,
         "minimo": 0,
         "maximo": 25
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 20
       }
     ],
     "pasos": [
+      "Disolver la proteína de soja en la leche fría antes de calentar.",
       "Calentar la leche con la avena a fuego bajo, 5 minutos, revolviendo.",
       "Agregar la manzana rallada y canela a gusto y cocinar 1 minuto más.",
       "Servir con el maní picado arriba."
@@ -1077,9 +1095,18 @@
       {
         "alimento": "huevos",
         "cantidad": 165
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 120
       }
     ],
     "pasos": [
+      "Hidratar la soja texturizada 10 minutos en agua caliente y escurrirla; se suma al relleno con la acelga.",
       "Para la masa, mezclar la harina con 40 ml de aceite, sal y unos 150 ml de agua tibia. Amasar y dejar descansar 15 minutos.",
       "Lavar la acelga, hervirla 3 minutos, escurrirla bien y picarla.",
       "Rehogar la cebolla en el resto del aceite, sumar la acelga y condimentar con sal, pimienta y nuez moscada. Dejar entibiar y mezclar con los huevos batidos.",
@@ -1129,9 +1156,18 @@
         "ajustable": true,
         "minimo": 6,
         "maximo": 22
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 60
       }
     ],
     "pasos": [
+      "Hidratar la soja texturizada 10 minutos en agua caliente y escurrirla; se suma a las verduras al saltearlas.",
       "Hervir el arroz 15 minutos y dejarlo enfriar (o usar arroz de ayer).",
       "Saltear en el aceite la cebolla, la zanahoria en bastones y el repollo en tiras, 4 minutos.",
       "Correr las verduras a un costado, echar los huevos batidos y revolverlos hasta que cuajen.",
@@ -1172,9 +1208,18 @@
       {
         "alimento": "aceite-girasol",
         "cantidad": 6
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 40
       }
     ],
     "pasos": [
+      "Licuar la proteína de soja con el resto de la mezcla.",
       "Licuar o pisar la avena con el huevo, la banana y la leche hasta tener una pasta espesa.",
       "Calentar una sartén con unas gotas de aceite y echar un sexto de la mezcla.",
       "Cocinar 2 minutos de cada lado. Repetir con el resto.",
@@ -1208,9 +1253,18 @@
         "alimento": "mani",
         "cantidad": 12,
         "opcional": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 60
       }
     ],
     "pasos": [
+      "Mezclar la proteína de soja con la avena.",
       "Pisar las bananas bien maduras con un tenedor.",
       "Mezclar con la avena, el maní picado y canela.",
       "Formar 12 galletas en una placa con papel manteca.",
@@ -1310,9 +1364,18 @@
         "ajustable": true,
         "minimo": 20,
         "maximo": 60
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 120
       }
     ],
     "pasos": [
+      "Hidratar la soja texturizada 10 minutos en agua caliente y escurrirla; se suma con el arroz.",
       "Hervir las lentejas 15 minutos en agua con sal.",
       "Sumar el arroz y la zanahoria en cubitos, cubrir con agua y cocinar 18 minutos más, tapado. Los últimos 3 minutos, agregar la acelga picada.",
       "Mientras, dorar la cebolla en pluma con el aceite a fuego medio-bajo, 20 minutos, hasta que quede bien marrón.",
@@ -1462,9 +1525,18 @@
         "alimento": "mani",
         "cantidad": 16,
         "opcional": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 40
       }
     ],
     "pasos": [
+      "Disolver la proteína de soja en un poco de leche fría y sumarla al arroz los últimos 5 minutos.",
       "Cocinar el arroz en la leche a fuego bajo, con canela y cáscara de limón, 30 minutos, revolviendo seguido.",
       "Pisar la mitad de la banana y mezclarla con el arroz.",
       "Servir con la otra mitad en rodajas y el maní picado arriba."
@@ -1499,9 +1571,18 @@
       {
         "alimento": "cacao-amargo",
         "cantidad": 4
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 20
       }
     ],
     "pasos": [
+      "Disolver la proteína de soja en la leche fría junto con el cacao.",
       "Calentar la leche con la avena y el cacao a fuego bajo, 5 minutos, revolviendo.",
       "Pisar la banana y mezclarla con la avena fuera del fuego."
     ]
@@ -1536,9 +1617,18 @@
       {
         "alimento": "mandarina",
         "cantidad": 800
+      },
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 120
       }
     ],
     "pasos": [
+      "Mezclar el gluten de trigo con las harinas y sumar un chorrito más de agua.",
       "Mezclar las harinas con 10 g de levadura seca, sal y 320 ml de agua tibia. Sumar el aceite y amasar 10 minutos.",
       "Dejar levar tapado 1 hora, hasta que duplique.",
       "Desgasificar, poner en un molde aceitado y dejar levar 20 minutos más.",
@@ -2632,9 +2722,18 @@
         "ajustable": true,
         "minimo": 10,
         "maximo": 40
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 120
       }
     ],
     "pasos": [
+      "Hidratar la soja texturizada 10 minutos en agua caliente y escurrirla; se suma al tuco con las lentejas.",
       "Hervir las papas con cáscara, pelarlas y pisarlas en caliente.",
       "Mezclar con el huevo, sal y la harina de a poco hasta tener una masa que no se pegue. Hacer cilindros y cortar los ñoquis.",
       "Para el tuco, hervir las lentejas 20 minutos. Rehogar la cebolla y la zanahoria, sumar el tomate y las lentejas y cocinar 15 minutos.",
@@ -2683,9 +2782,18 @@
         "ajustable": true,
         "minimo": 12,
         "maximo": 45
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 120
       }
     ],
     "pasos": [
+      "Hidratar la soja texturizada 10 minutos en agua caliente y escurrirla; se suma con los porotos.",
       "Dejar los porotos en remojo la noche anterior y hervirlos 50 minutos.",
       "Rehogar la cebolla, el morrón y la zanahoria picados en el aceite con comino y ajo.",
       "Sumar los porotos con un poco de su caldo y cocinar 10 minutos, pisando algunos para espesar.",
@@ -2733,9 +2841,18 @@
         "ajustable": true,
         "minimo": 6,
         "maximo": 24
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 60
       }
     ],
     "pasos": [
+      "Hidratar la soja texturizada 10 minutos en agua caliente y escurrirla; se suma a la salsa con las lentejas.",
       "Hervir las lentejas 20 minutos.",
       "Rehogar la cebolla y la zanahoria picadas, sumar el tomate y las lentejas y cocinar 10 minutos con orégano y laurel.",
       "Hervir los fideos y servir con la salsa."
@@ -2770,9 +2887,18 @@
       {
         "alimento": "semillas-lino",
         "cantidad": 8
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 20
       }
     ],
     "pasos": [
+      "Disolver la proteína de soja en la leche fría antes de calentar.",
       "Cocinar la avena con la leche y la manzana en cubos 5 minutos, con canela.",
       "Servir con el lino molido arriba."
     ]
@@ -2811,9 +2937,18 @@
       {
         "alimento": "aceite-girasol",
         "cantidad": 30
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 120
       }
     ],
     "pasos": [
+      "Mezclar la proteína de soja con la harina.",
       "Pisar las bananas y batirlas con los huevos y el aceite.",
       "Sumar la avena, la harina, 1 cucharadita de polvo de hornear y canela.",
       "Volcar en un molde de budín aceitado y hornear 40 minutos a 180 °C.",
@@ -2888,9 +3023,18 @@
         "ajustable": true,
         "minimo": 15,
         "maximo": 70
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 120
       }
     ],
     "pasos": [
+      "Hidratar la soja texturizada 10 minutos en agua caliente y escurrirla; se suma a la mezcla con los zapallitos.",
       "Rallar los zapallitos y la cebolla.",
       "Mezclar con los huevos, la harina, 1 cucharadita de polvo de hornear, sal y nuez moscada.",
       "Volcar en una fuente aceitada y hornear 40 minutos a 200 °C, hasta que dore."
@@ -3626,9 +3770,18 @@
       {
         "alimento": "aceite-girasol",
         "cantidad": 4
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 20
       }
     ],
     "pasos": [
+      "Disolver la proteína de soja en el caldo antes de sumar la avena.",
       "Cocinar la avena en 250 ml de caldo 5 minutos.",
       "Hacer un hueco, romper el huevo adentro, tapar y cocinar 3 minutos más.",
       "Servir con el tomate picado, el aceite, pimienta y verdeo."
@@ -3664,9 +3817,18 @@
       {
         "alimento": "aceite-girasol",
         "cantidad": 8
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 60
       }
     ],
     "pasos": [
+      "Mezclar la proteína de soja con la avena.",
       "Mezclar la avena con la zanahoria rallada, el huevo, sal, comino y un chorrito de agua.",
       "Formar 12 tortitas y cocinarlas en una sartén con unas gotas de aceite, 3 minutos por lado."
     ]
@@ -3697,9 +3859,18 @@
         "ajustable": true,
         "minimo": 10,
         "maximo": 60
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 20
       }
     ],
     "pasos": [
+      "Licuar la proteína de soja con el resto.",
       "Licuar todo con hielo y canela 30 segundos."
     ]
   },
@@ -3745,9 +3916,18 @@
         "ajustable": true,
         "minimo": 12,
         "maximo": 45
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 120
       }
     ],
     "pasos": [
+      "Hidratar la soja texturizada 10 minutos en agua caliente y escurrirla; se suma con el arroz.",
       "Rehogar la cebolla y la zanahoria picadas en el aceite.",
       "Sumar las lentejas, el zapallo en cubos y 1,5 litros de agua. Cocinar 25 minutos.",
       "Agregar el arroz y cocinar 15 minutos más con pimentón, comino y laurel."

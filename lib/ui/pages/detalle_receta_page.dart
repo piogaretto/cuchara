@@ -77,17 +77,22 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
         : personalizar(receta, preferencias, catalogo,
             presupuesto: presupuestoPorComida(perfil, receta.tipoComida));
     final ajustada = (pers != null && pers.disponible && perfil != null)
-        ? switch (ref.watch(metasHoyProvider).value?[receta.tipoComida]) {
-            // La misma meta que en Para vos (lo que falta del día).
-            final m? => ajustarReceta(pers.receta, m.kcal, metaProteina: m.proteina, personalizacion: pers),
-            _ => ajustarParaPerfil(pers.receta, perfil, personalizacion: pers),
-          }
+        // La misma meta que en Para vos (lo que falta del día).
+        ? adaptarParaPerfil(receta, perfil,
+            preferencias: preferencias,
+            catalogo: catalogo!,
+            meta: ref.watch(metasHoyProvider).value?[receta.tipoComida])
         : null;
     final hayVersionParaVos =
-        ajustada != null && (ajustada.fueAjustada || pers!.fuePersonalizada);
+        ajustada != null && (ajustada.fueAjustada || ajustada.personalizacion!.fuePersonalizada);
     final paraVos = _verParaVos && hayVersionParaVos;
 
-    final filas = paraVos ? _filasParaVos(ajustada, pers!) : _filasOriginales(receta);
+    // El primer paso de una receta con refuerzo de proteína explica cómo
+    // se suma: solo se muestra si esta versión lo lleva.
+    final usaRefuerzo = paraVos && ajustada.ingredientes.any((i) => esRefuerzo(i.ingrediente) && i.cantidad > 0);
+    final pasos = receta.ingredientes.any(esRefuerzo) && !usaRefuerzo ? receta.pasos.skip(1).toList() : receta.pasos;
+
+    final filas = paraVos ? _filasParaVos(ajustada, ajustada.personalizacion!) : _filasOriginales(receta);
     double suma(double Function(_Fila) f) => filas.fold<double>(0, (s, i) => s + f(i)) * _porciones;
 
     final contexto = [
@@ -234,12 +239,12 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                     style: secundario),
                 const SizedBox(height: 32),
                 Text('Preparación'.tr, style: tema.textTheme.titleLarge),
-                if (paraVos && pers!.fuePersonalizada) ...[
+                if (paraVos && ajustada.personalizacion!.fuePersonalizada) ...[
                   const SizedBox(height: 8),
-                  Text(_notaPasos(pers), style: secundario),
+                  Text(_notaPasos(ajustada.personalizacion!), style: secundario),
                 ],
                 const SizedBox(height: 12),
-                for (var k = 0; k < receta.pasos.length; k++)
+                for (var k = 0; k < pasos.length; k++)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 16),
                     child: Row(
@@ -252,7 +257,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                             style: tema.textTheme.titleMedium?.copyWith(color: esquema.primary, fontFeatures: cifras),
                           ),
                         ),
-                        Expanded(child: Text(receta.pasos[k], style: tema.textTheme.bodyLarge)),
+                        Expanded(child: Text(pasos[k], style: tema.textTheme.bodyLarge)),
                       ],
                     ),
                   ),
@@ -266,7 +271,9 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
   }
 
   List<_Fila> _filasOriginales(Receta r) => [
-        for (final i in r.ingredientes) _Fila(original: i, mostrado: i, cantidad: i.cantidad),
+        // Un refuerzo de proteína en 0 no se muestra.
+        for (final i in r.ingredientes)
+          if (!esRefuerzo(i)) _Fila(original: i, mostrado: i, cantidad: i.cantidad),
       ];
 
   /// Recorre la receta original para que el orden no cambie: los quitados
@@ -281,6 +288,8 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
         continue;
       }
       final aj = a.ingredientes[k++];
+      // El refuerzo de proteína aparece solo si se sumó.
+      if (esRefuerzo(original) && aj.cantidad == 0) continue;
       filas.add(_Fila(
         original: original,
         mostrado: aj.ingrediente,
@@ -425,7 +434,9 @@ class _FilaIngrediente extends StatelessWidget {
         'En vez de ${minuscula(cambio.original.nombre)}'.tr,
       if (paraVos && cambio != null && cambio.porPrecio)
         'En vez de ${minuscula(cambio.original.nombre)}, para tu presupuesto'.tr,
-      if (paraVos && fila.cambioCantidad)
+      // Un refuerzo de proteína no estaba en la receta: se sumó.
+      if (paraVos && fila.cambioCantidad && esRefuerzo(fila.original)) 'Sumada para llegar a tu proteína'.tr,
+      if (paraVos && fila.cambioCantidad && !esRefuerzo(fila.original))
         'Original: ${cantidadLegible(fila.original.cantidad * porciones)} $unidad'.tr,
       if (!paraVos && preferencia != null) preferencia!.motivo.etiqueta,
     ];

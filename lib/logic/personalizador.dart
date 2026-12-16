@@ -90,11 +90,16 @@ class RecetaPersonalizada {
 /// cambian ingredientes por otros del mismo grupo más baratos (pollo por soja
 /// texturizada, arroz integral por blanco…) hasta que entre o no haya más
 /// cambios posibles. Con un presupuesto holgado no se toca nada.
+///
+/// [apuntarA] baja el precio al que se apunta al abaratar, sin cambiar el
+/// presupuesto de la comida: lo usa [adaptarParaPerfil] cuando la receta,
+/// una vez ajustada, sale más cara que la base.
 RecetaPersonalizada personalizar(
   Receta receta,
   Preferencias preferencias,
   Catalogo catalogo, {
   double? presupuesto,
+  double? apuntarA,
 }) {
   final ingredientes = <Ingrediente>[];
   final cambios = <CambioPorPreferencia>[];
@@ -124,7 +129,7 @@ RecetaPersonalizada personalizar(
   }
 
   if (presupuesto != null && bloqueantes.isEmpty) {
-    _abaratar(ingredientes, cambios, presupuesto, preferencias, catalogo);
+    _abaratar(ingredientes, cambios, apuntarA ?? presupuesto, preferencias, catalogo, receta.titulo);
   }
 
   return RecetaPersonalizada(
@@ -146,14 +151,32 @@ double get _ahorroMinimo => 2.0 * paisActual.factor;
 /// menor ahorro: con un presupuesto medio, pollo entero antes que soja); si
 /// ninguno alcanza, el que más ahorra. No toca lo que ya cambió una
 /// preferencia ni usa alimentos que la persona evita.
+///
+/// Para que el plato siga siendo el que dice el nombre, no cambia lo que
+/// está en el título (los fideos de "Fideos con boloñesa", la banana de
+/// "Avena con cacao y banana"), salvo la proteína principal, que se cambia
+/// por la misma proteína (pollo por soja) y es lo que más ahorra.
 void _abaratar(
   List<Ingrediente> ingredientes,
   List<CambioPorPreferencia> cambios,
   double presupuesto,
   Preferencias preferencias,
   Catalogo catalogo,
+  String titulo,
 ) {
   final tocados = {for (final c in cambios) c.nuevo?.alimento.id};
+  // Palabras del título, también en singular ("zapallitos" → "zapallito").
+  final enTitulo = {
+    for (final p in normalizar(titulo).split(RegExp('[^a-z]+')))
+      if (p.length > 2) ...[p, p.replaceFirst(RegExp(r'e?s$'), ''), p.replaceFirst(RegExp(r's$'), '')],
+  };
+  bool daNombre(Ingrediente i) =>
+      !gruposProteicos.contains(i.alimento.grupo) &&
+      enTitulo.contains(normalizar(i.alimento.nombre).split(RegExp('[^a-z]+')).first);
+  // El gluten amasado con harina es la masa (pan proteico, pizza): con soja
+  // texturizada no leva ni se estira.
+  final hayMasa = ingredientes.any((i) => i.alimento.grupo == 'harina');
+  bool esMasa(Ingrediente i) => hayMasa && i.alimento.id == 'gluten-trigo';
   double costo() => ingredientes.fold(0, (s, i) => s + i.costo);
 
   while (costo() > presupuesto) {
@@ -162,7 +185,7 @@ void _abaratar(
     (int, Ingrediente, double)? mayor;
     for (var k = 0; k < ingredientes.length; k++) {
       final ing = ingredientes[k];
-      if (tocados.contains(ing.alimento.id) || ing.alimento.precioPorKg == null) continue;
+      if (tocados.contains(ing.alimento.id) || ing.alimento.precioPorKg == null || daNombre(ing) || esMasa(ing)) continue;
       for (final alt in catalogo.alternativas(ing.alimento.id)) {
         if (alt.precioPorKg == null || preferencias.containsKey(alt.id)) continue;
         final nuevo = ing.equivalenteCon(alt);

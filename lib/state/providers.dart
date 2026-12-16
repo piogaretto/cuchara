@@ -129,12 +129,21 @@ class GuiaParaVosNotifier extends AsyncNotifier<bool> {
 
 /// Qué receta se muestra en cada comida de Para vos. Sin elección, la que
 /// mejor encaja (la primera).
+/// La receta que la persona eligió para cada comida de hoy, con los dados o
+/// de la lista. Valen por el día: al otro día Para vos vuelve a mostrar la
+/// que mejor encaja, así no queda pegada una que se eligió con otras metas.
 class EleccionesNotifier extends AsyncNotifier<Map<String, String>> {
+  static const _fecha = '_fecha';
+
   @override
-  Future<Map<String, String>> build() => ref.read(repositorioPerfilProvider).cargarElecciones();
+  Future<Map<String, String>> build() async {
+    final guardadas = await ref.read(repositorioPerfilProvider).cargarElecciones();
+    final hoy = claveFecha(ref.watch(hoyProvider));
+    return guardadas[_fecha] == hoy ? guardadas : {};
+  }
 
   Future<void> elegir(TipoComida comida, String recetaId) async {
-    final nuevas = {...?state.value, comida.name: recetaId};
+    final nuevas = {...?state.value, comida.name: recetaId, _fecha: claveFecha(ref.read(hoyProvider))};
     state = AsyncData(nuevas);
     await ref.read(repositorioPerfilProvider).guardarElecciones(nuevas);
   }
@@ -184,9 +193,9 @@ final recetasPersonalizadasProvider = FutureProvider<List<RecetaPersonalizada>>(
 class ResultadoParaVos {
   const ResultadoParaVos({required this.recetas, required this.ocultas});
 
-  /// En el orden de las comidas del día y, dentro de cada comida, primero
-  /// las que entran en el presupuesto y después de la que mejor encaja en
-  /// las calorías y la proteína a la que menos.
+  /// En el orden de las comidas del día y, dentro de cada comida, de la que
+  /// mejor encaja a la que menos, mirando las kcal, la proteína y el
+  /// presupuesto juntos ([RecetaAjustada.puntaje]).
   final List<RecetaAjustada> recetas;
 
   /// Recetas que necesitan algo que la persona evita.
@@ -199,22 +208,25 @@ final paraVosProvider = FutureProvider<ResultadoParaVos?>((ref) async {
   final perfil = await ref.watch(perfilHoyProvider.future);
   if (perfil == null) return null;
   final personalizadas = await ref.watch(recetasPersonalizadasProvider.future);
+  final catalogo = await ref.watch(catalogoProvider.future);
+  final preferencias = await ref.watch(preferenciasProvider.future);
   // Lo que falta del día, repartido entre lo que todavía no se comió.
   final metas = await ref.watch(metasHoyProvider.future) ?? metasDeHoy(perfil);
   final recetas = [
     for (final p in personalizadas.where((p) => p.disponible))
-      ajustarReceta(
-        p.receta,
-        metas[p.receta.tipoComida]!.kcal,
-        metaProteina: metas[p.receta.tipoComida]!.proteina,
-        personalizacion: p,
+      adaptarParaPerfil(
+        p.original,
+        perfil,
+        preferencias: preferencias,
+        catalogo: catalogo,
+        meta: metas[p.original.tipoComida],
       ),
   ]..sort((a, b) {
       final porComida = a.receta.tipoComida.index.compareTo(b.receta.tipoComida.index);
       if (porComida != 0) return porComida;
-      if (a.excedePresupuesto != b.excedePresupuesto) return a.excedePresupuesto ? 1 : -1;
-      // Primero la que mejor llega a las kcal y a la proteína de la comida.
-      return a.encaje.compareTo(b.encaje);
+      // Primero la que mejor llega a las kcal y a la proteína sin pasarse
+      // del presupuesto.
+      return a.puntaje.compareTo(b.puntaje);
     });
   return ResultadoParaVos(
     recetas: recetas,

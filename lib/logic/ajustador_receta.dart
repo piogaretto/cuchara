@@ -1,9 +1,12 @@
+import '../models/alimento.dart';
 import '../models/ingrediente.dart';
 import '../models/perfil.dart';
+import '../models/preferencias.dart';
 import 'calculo_calorico.dart';
 import 'macros.dart';
 import '../models/receta.dart';
 import 'personalizador.dart';
+import 'presupuesto.dart';
 import 'texto.dart';
 import '../l10n/traducir.dart';
 
@@ -58,8 +61,16 @@ class RecetaAjustada {
 
   /// Se pasa de lo que la persona quiere gastar en esta comida (con un 10 %
   /// de margen, porque los precios son aproximados).
-  bool get excedePresupuesto =>
-      personalizacion?.presupuesto != null && costo > personalizacion!.presupuesto! * 1.1;
+  bool get excedePresupuesto => excesoPresupuesto > 0;
+
+  /// Cuánto se pasa del presupuesto de la comida, más allá del 10 % de
+  /// margen: 0 si entra, 0,5 si cuesta la mitad más que eso.
+  double get excesoPresupuesto {
+    final p = personalizacion?.presupuesto;
+    if (p == null || p <= 0) return 0;
+    final exceso = costo / (p * 1.1) - 1;
+    return exceso > 0.001 ? exceso : 0;
+  }
 
   /// Distancia relativa a la meta (0 = exacta).
   double get desvio => meta == 0 ? 0 : (kcal - meta).abs() / meta;
@@ -78,6 +89,15 @@ class RecetaAjustada {
   /// Qué tan bien encaja en la comida: la distancia a las kcal más lo que
   /// le falta de proteína. 0 = perfecta. Pasarse de proteína no resta.
   double get encaje => desvio + faltaProteina;
+
+  /// Qué tan buena opción es para esta comida, mirando las tres cosas: las
+  /// kcal, la proteína y el presupuesto. 0 = perfecta. Pasarse del
+  /// presupuesto pesa el doble: si cuesta un 25 % más de lo que entra, es
+  /// como si le faltara la mitad de la proteína.
+  double get puntaje => encaje + 2 * excesoPresupuesto;
+
+  /// Llega a las kcal y a la proteína de la comida.
+  bool get alcanzoMetas => alcanzoMeta && alcanzoProteina;
   bool get fueAjustada => ingredientes.any((i) => i.cambio);
 
   /// Qué se tocó, en palabras: "menos granola y sin miel".
@@ -85,7 +105,9 @@ class RecetaAjustada {
     final partes = <String>[];
     for (final i in ingredientes.where((i) => i.cambio)) {
       final nombre = minuscula(i.ingrediente.nombre);
-      if (i.cantidad == 0) {
+      if (i.cantidadOriginal == 0) {
+        partes.add('con $nombre'.tr);
+      } else if (i.cantidad == 0) {
         partes.add('sin $nombre'.tr);
       } else if (i.cantidad < i.cantidadOriginal) {
         partes.add('menos $nombre'.tr);
@@ -112,6 +134,50 @@ const gruposQueSubenProteina = {
 /// Cuánto puede crecer como mucho una fuente de proteína que en la receta
 /// es fija: la mitad más, para que el plato siga siendo el mismo.
 const topeSubaProteina = 1.5;
+
+/// Un refuerzo de proteína: un ingrediente opcional que en la receta va en
+/// 0 (la proteína de soja de la avena, el gluten del pan) y que solo se
+/// suma si a la comida le falta proteína, hasta su máximo. Sirve sobre todo
+/// con poco presupuesto, cuando lo que entra son las recetas baratas, que
+/// suelen quedarse cortas de proteína.
+bool esRefuerzo(Ingrediente i) => i.opcional && i.ajustable && i.cantidad == 0 && i.maximo > 0;
+
+/// La receta lista para esa comida: con lo que la persona no come
+/// cambiado, ajustada a las kcal y la proteína ([meta] o, sin eso, la
+/// normal del perfil) y, si cargó presupuesto, dentro de él.
+///
+/// Abaratar se hace sobre la receta base, pero ajustar puede agrandar las
+/// cantidades (más proteína, más kcal) y volver a pasarla del presupuesto.
+/// Entonces, si la versión ajustada se pasa, se vuelve a abaratar apuntando
+/// más abajo, en proporción, y se ajusta de nuevo, mientras mejore. Así una
+/// receta con pollo que queda cara al subir la proteína pasa a soja o
+/// gluten, con la misma proteína, y entra.
+RecetaAjustada adaptarParaPerfil(
+  Receta receta,
+  Perfil perfil, {
+  required Preferencias preferencias,
+  required Catalogo catalogo,
+  MetaComida? meta,
+}) {
+  final tipo = receta.tipoComida;
+  final m = meta ?? MetaComida(metaPorComida(perfil, tipo), metaProteinaPorComida(perfil, tipo));
+  final presupuesto = presupuestoPorComida(perfil, tipo);
+  RecetaAjustada adaptar(double? apuntarA) {
+    final p = personalizar(receta, preferencias, catalogo, presupuesto: presupuesto, apuntarA: apuntarA);
+    return ajustarReceta(p.receta, m.kcal, metaProteina: m.proteina, personalizacion: p);
+  }
+
+  var a = adaptar(null);
+  if (presupuesto == null || presupuesto <= 0 || !a.personalizacion!.disponible) return a;
+  var apuntar = presupuesto;
+  for (var i = 0; i < 4 && a.costo > presupuesto; i++) {
+    apuntar *= presupuesto / a.costo;
+    final otra = adaptar(apuntar);
+    if (otra.puntaje >= a.puntaje - 0.001) break;
+    a = otra;
+  }
+  return a;
+}
 
 /// Ajusta la receta a lo que le toca a esa comida según el perfil: las kcal
 /// y, si hay peso cargado, la proteína.
@@ -153,19 +219,24 @@ RecetaAjustada ajustarReceta(
   double proteina() =>
       [for (var k = 0; k < ings.length; k++) cantidades[k] * ings[k].proteinaPor100 / 100].fold(0, (a, b) => a + b);
 
+  // Los refuerzos de proteína no se mueven por las kcal: solo por la
+  // proteína, más abajo.
   final ajustables = [
     for (var k = 0; k < ings.length; k++)
-      if (ings[k].ajustable && ings[k].kcalPorUnidad > 0) k,
+      if (ings[k].ajustable && ings[k].kcalPorUnidad > 0 && !esRefuerzo(ings[k])) k,
   ];
 
   _acercarKcal(ings, cantidades, minimos, maximos, ajustables, meta, tolerancia, kcal);
 
   if (metaProteina != null && metaProteina > 0 && proteina() < metaProteina) {
-    // Fuentes de proteína que pueden crecer, la más magra primero.
+    // Fuentes de proteína que pueden crecer, la más magra primero. Los
+    // refuerzos, al final: primero se agranda lo que la receta ya tiene.
+    bool fuente(Ingrediente i) => gruposQueSubenProteina.contains(i.alimento.grupo) && i.proteinaPor100 >= 8;
+    int masMagra(int a, int b) => _proteinaPorKcal(ings[b]).compareTo(_proteinaPorKcal(ings[a]));
     final fuentes = [
-      for (var k = 0; k < ings.length; k++)
-        if (gruposQueSubenProteina.contains(ings[k].alimento.grupo) && ings[k].proteinaPor100 >= 8) k,
-    ]..sort((a, b) => _proteinaPorKcal(ings[b]).compareTo(_proteinaPorKcal(ings[a])));
+      ...[for (var k = 0; k < ings.length; k++) if (fuente(ings[k]) && !esRefuerzo(ings[k])) k]..sort(masMagra),
+      ...[for (var k = 0; k < ings.length; k++) if (fuente(ings[k]) && esRefuerzo(ings[k])) k]..sort(masMagra),
+    ];
     final subidas = <int>{};
     for (final k in fuentes) {
       final falta = metaProteina - proteina();
@@ -254,3 +325,15 @@ double _redondear(double cantidad) =>
 /// Como [_redondear], pero sin quedar por debajo.
 double _redondearArriba(double cantidad) =>
     cantidad >= 20 ? (cantidad / 5).ceil() * 5.0 : cantidad.ceilToDouble();
+
+/// Entre qué recetas sortean los dados de una comida: las que encajan casi
+/// tan bien como la mejor (hasta 0,10 más de [RecetaAjustada.puntaje], o sea
+/// a lo sumo un 10 % lejos de las kcal, de la proteína o del presupuesto),
+/// y al menos las 3 primeras, para que los dados siempre tengan algo
+/// distinto que mostrar. [ordenadas] viene de la mejor a la peor.
+List<RecetaAjustada> paraSortear(List<RecetaAjustada> ordenadas) {
+  if (ordenadas.length <= 3) return ordenadas;
+  final tope = ordenadas.first.puntaje + 0.10;
+  final buenas = ordenadas.where((a) => a.puntaje <= tope).toList();
+  return buenas.length >= 3 ? buenas : ordenadas.take(3).toList();
+}
