@@ -4,6 +4,7 @@ import '../models/perfil.dart';
 import '../models/preferencias.dart';
 import '../models/receta.dart';
 import 'ajustador_receta.dart';
+import 'macros.dart';
 import 'nutrientes.dart';
 import 'personalizador.dart';
 import 'presupuesto.dart';
@@ -24,24 +25,32 @@ List<Consumo> consumosDe(
   required Catalogo catalogo,
   required Preferencias preferencias,
   Perfil? perfil,
+  Map<TipoComida, MetaComida>? metas,
 }) {
   switch (entrada) {
     case EntradaAlimento(:final alimentoId, :final cantidad):
       final a = catalogo.buscar(alimentoId);
       return a == null ? const [] : [Consumo(a, cantidad)];
-    case EntradaReceta(:final recetaId, :final porciones, :final paraVos):
+    case EntradaReceta(:final recetaId, :final porciones, :final paraVos, :final metaKcal, :final metaProteina):
       final receta = recetas[recetaId];
       if (receta == null) return const [];
       if (paraVos) {
         final p = personalizar(receta, preferencias, catalogo,
             presupuesto: presupuestoPorComida(perfil, receta.tipoComida));
         if (p.disponible) {
-          final ingredientes = perfil == null
+          // Con metas fijas (ya se comió), las de ese momento; si no, la
+          // meta de hoy de esa comida o, sin eso, la normal del perfil.
+          final meta = metaKcal != null
+              ? MetaComida(metaKcal, metaProteina)
+              : metas?[receta.tipoComida];
+          final ajustada = meta != null
+              ? ajustarReceta(p.receta, meta.kcal, metaProteina: meta.proteina)
+              : perfil == null
+                  ? null
+                  : ajustarParaPerfil(p.receta, perfil);
+          final ingredientes = ajustada == null
               ? [for (final i in p.receta.ingredientes) Consumo(i.alimento, i.cantidad)]
-              : [
-                  for (final i in ajustarParaPerfil(p.receta, perfil).ingredientes)
-                    Consumo(i.ingrediente.alimento, i.cantidad),
-                ];
+              : [for (final i in ajustada.ingredientes) Consumo(i.ingrediente.alimento, i.cantidad)];
           return [for (final c in ingredientes) Consumo(c.alimento, c.cantidad * porciones)];
         }
       }

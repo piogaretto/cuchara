@@ -52,3 +52,54 @@ double? metaProteinaPorComida(Perfil perfil, TipoComida tipo) {
   if (perfil.pesoKg == null) return null;
   return macrosDe(perfil).proteina * repartoProteina[tipo]!;
 }
+
+/// Lo que le toca a una comida: kcal y, si hay peso, gramos de proteína.
+class MetaComida {
+  const MetaComida(this.kcal, this.proteina);
+
+  final double kcal;
+  final double? proteina;
+}
+
+/// Las metas de cada comida de hoy. Lo que falta del día (la meta, que sube
+/// si se entrena, menos lo que ya se comió) se reparte entre las comidas
+/// que todavía no se comieron, en las mismas proporciones de siempre. Así,
+/// si se entrena después del desayuno, el almuerzo, la merienda y la cena
+/// crecen; si se comió de más, achican. Cada una queda entre la mitad y
+/// casi el doble de lo normal, para que el plato siga siendo un plato. Las
+/// comidas ya hechas y los días sin nada anotado quedan como siempre.
+Map<TipoComida, MetaComida> metasDeHoy(
+  Perfil perfil, {
+  Set<TipoComida> hechas = const {},
+  double kcalComidas = 0,
+  double proteinaComida = 0,
+}) {
+  MetaComida normal(TipoComida t) => MetaComida(metaPorComida(perfil, t), metaProteinaPorComida(perfil, t));
+  // El snack es la alternativa a la merienda: ocupa su lugar.
+  TipoComida lugar(TipoComida t) => t == TipoComida.snack ? TipoComida.merienda : t;
+  final hechasLugar = {for (final h in hechas) lugar(h)};
+  const principales = [TipoComida.desayuno, TipoComida.almuerzo, TipoComida.merienda, TipoComida.cena];
+  final pendientes = [for (final t in principales) if (!hechasLugar.contains(t)) t];
+  if (pendientes.isEmpty || (kcalComidas <= 0 && hechas.isEmpty)) {
+    return {for (final t in TipoComida.values) t: normal(t)};
+  }
+  final parteKcal = pendientes.fold<double>(0, (s, t) => s + repartoPorComida[t]!);
+  final parteProt = pendientes.fold<double>(0, (s, t) => s + repartoProteina[t]!);
+  final restaKcal = metaDiaria(perfil) - kcalComidas;
+  final totalProt = perfil.pesoKg == null ? null : macrosDe(perfil).proteina;
+  return {
+    for (final t in TipoComida.values)
+      t: hechasLugar.contains(lugar(t))
+          ? normal(t)
+          : MetaComida(
+              (restaKcal * repartoPorComida[t]! / parteKcal)
+                  .clamp(normal(t).kcal * 0.5, normal(t).kcal * 1.75)
+                  .toDouble(),
+              totalProt == null
+                  ? null
+                  : ((totalProt - proteinaComida) * repartoProteina[t]! / parteProt)
+                      .clamp(normal(t).proteina! * 0.5, normal(t).proteina! * 2)
+                      .toDouble(),
+            ),
+  };
+}

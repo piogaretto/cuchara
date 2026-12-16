@@ -176,4 +176,31 @@ void main() {
       }
     });
   });
+
+  group('metas de hoy', () {
+    const p = Perfil(gastoBase: 2000, pesoKg: 65, actividad: Actividad.fuerza);
+    test('sin nada comido son las de siempre', () {
+      final m = metasDeHoy(p);
+      expect(m[TipoComida.almuerzo]!.kcal, metaPorComida(p, TipoComida.almuerzo));
+      expect(m[TipoComida.cena]!.proteina, metaProteinaPorComida(p, TipoComida.cena));
+    });
+
+    test('lo que falta del día se reparte entre lo que no se comió', () {
+      // Desayuno de 500 kcal y 30 g; después entrenó 600 kcal.
+      final m = metasDeHoy(p.conGastoExtra(600),
+          hechas: {TipoComida.desayuno}, kcalComidas: 500, proteinaComida: 30);
+      // Quedan 2100 kcal para el 75 % del día: almuerzo 35/75.
+      expect(m[TipoComida.almuerzo]!.kcal, closeTo(2100 * 0.35 / 0.75, 0.01));
+      expect(m[TipoComida.desayuno]!.kcal, metaPorComida(p.conGastoExtra(600), TipoComida.desayuno));
+      final total = [TipoComida.almuerzo, TipoComida.merienda, TipoComida.cena]
+          .fold<double>(0, (s, t) => s + m[t]!.kcal);
+      expect(total, closeTo(2100, 0.01));
+      expect(m[TipoComida.snack]!.kcal, m[TipoComida.merienda]!.kcal);
+    });
+
+    test('si se comió de más, achica pero no menos de la mitad', () {
+      final m = metasDeHoy(p, hechas: {TipoComida.desayuno}, kcalComidas: 1900);
+      expect(m[TipoComida.cena]!.kcal, metaPorComida(p, TipoComida.cena) * 0.5);
+    });
+  });
 }

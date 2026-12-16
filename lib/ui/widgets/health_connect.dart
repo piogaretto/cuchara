@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -237,8 +239,11 @@ class _EntrenamientosDeHoy extends ConsumerWidget {
   }
 }
 
-/// Vuelve a leer los entrenamientos cada vez que la persona vuelve a la app:
-/// puede haber entrenado con Hevy o Samsung Health mientras tanto.
+/// Vuelve a leer los entrenamientos cada vez que la persona vuelve a la app
+/// (puede haber entrenado con Hevy o Samsung Health mientras tanto) y, con
+/// la app abierta, cada pocos minutos: los relojes y Hevy a veces mandan el
+/// entrenamiento a Health Connect un rato después. Mi día y Para vos se
+/// actualizan solos con la meta nueva.
 class RefrescarAlVolver extends ConsumerStatefulWidget {
   const RefrescarAlVolver({super.key, required this.child});
 
@@ -249,21 +254,39 @@ class RefrescarAlVolver extends ConsumerStatefulWidget {
 }
 
 class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with WidgetsBindingObserver {
+  static const cadaCuanto = Duration(minutes: 3);
+  Timer? _reloj;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _arrancar();
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _reloj?.cancel();
     super.dispose();
+  }
+
+  /// Solo con Health Connect activado: sin él no hay nada que releer.
+  void _arrancar() {
+    _reloj?.cancel();
+    _reloj = Timer.periodic(cadaCuanto, (_) {
+      if (ref.read(healthConnectActivoProvider).value == true) refrescarEntrenamientos(ref);
+    });
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) refrescarEntrenamientos(ref);
+    if (state == AppLifecycleState.resumed) {
+      refrescarEntrenamientos(ref);
+      _arrancar();
+    } else if (state == AppLifecycleState.paused) {
+      _reloj?.cancel();
+    }
   }
 
   @override

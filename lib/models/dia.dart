@@ -9,6 +9,8 @@ sealed class EntradaDia {
             recetaId: json['receta'] as String,
             porciones: (json['porciones'] as num).toDouble(),
             paraVos: json['paraVos'] as bool? ?? true,
+            metaKcal: (json['metaKcal'] as num?)?.toDouble(),
+            metaProteina: (json['metaProteina'] as num?)?.toDouble(),
           ),
         _ => EntradaAlimento(
             alimentoId: json['alimento'] as String,
@@ -18,7 +20,13 @@ sealed class EntradaDia {
 }
 
 class EntradaReceta extends EntradaDia {
-  const EntradaReceta({required this.recetaId, this.porciones = 1, this.paraVos = true});
+  const EntradaReceta({
+    required this.recetaId,
+    this.porciones = 1,
+    this.paraVos = true,
+    this.metaKcal,
+    this.metaProteina,
+  });
 
   final String recetaId;
   final double porciones;
@@ -26,15 +34,39 @@ class EntradaReceta extends EntradaDia {
   /// true: la versión adaptada (preferencias y calorías). false: la original.
   final bool paraVos;
 
+  /// Las metas (kcal y gramos de proteína) a las que estaba ajustada cuando
+  /// se anotó en el diario. Lo que ya se comió no cambia si después la meta
+  /// del día sube (un entrenamiento) o se toca el perfil. null: se ajusta a
+  /// la meta de ahora (lo guardado sin comer, o lo anotado antes de esto).
+  final double? metaKcal;
+  final double? metaProteina;
+
   EntradaReceta copyWith({double? porciones, bool? paraVos}) => EntradaReceta(
         recetaId: recetaId,
         porciones: porciones ?? this.porciones,
         paraVos: paraVos ?? this.paraVos,
+        metaKcal: metaKcal,
+        metaProteina: metaProteina,
+      );
+
+  /// La misma entrada con las metas fijas.
+  EntradaReceta conMetas(double kcal, double? proteina) => EntradaReceta(
+        recetaId: recetaId,
+        porciones: porciones,
+        paraVos: paraVos,
+        metaKcal: kcal,
+        metaProteina: proteina,
       );
 
   @override
-  Map<String, dynamic> toJson() =>
-      {'tipo': 'receta', 'receta': recetaId, 'porciones': porciones, 'paraVos': paraVos};
+  Map<String, dynamic> toJson() => {
+        'tipo': 'receta',
+        'receta': recetaId,
+        'porciones': porciones,
+        'paraVos': paraVos,
+        if (metaKcal != null) 'metaKcal': metaKcal,
+        if (metaProteina != null) 'metaProteina': metaProteina,
+      };
 }
 
 class EntradaAlimento extends EntradaDia {
