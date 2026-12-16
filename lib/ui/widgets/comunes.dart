@@ -176,3 +176,64 @@ class ErrorConReintento extends StatelessWidget {
     );
   }
 }
+
+/// Un área de una pantalla larga, con fondo propio para que se lea separada
+/// de las demás: título con ícono, una bajada opcional y su contenido.
+class Bloque extends StatelessWidget {
+  const Bloque({
+    super.key,
+    required this.titulo,
+    required this.icono,
+    required this.children,
+    this.bajada,
+    this.destacado = false,
+  });
+
+  final String titulo;
+  final IconData icono;
+  final String? bajada;
+  final List<Widget> children;
+
+  /// Con borde de acento: para el resultado de lo que se cargó arriba.
+  final bool destacado;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final esquema = tema.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Material(
+        color: destacado ? esquema.surface : esquema.surfaceContainerLow,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: destacado ? BorderSide(color: esquema.primary, width: 1.5) : BorderSide.none,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Icon(icono, size: 20, color: esquema.primary),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(titulo, style: tema.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                  ),
+                ],
+              ),
+              if (bajada != null) ...[
+                const SizedBox(height: 6),
+                Text(bajada!, style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant)),
+              ],
+              const SizedBox(height: 16),
+              ...children,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

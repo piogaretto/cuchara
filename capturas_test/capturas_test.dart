@@ -245,7 +245,7 @@ void main() {
       await _app(t, _perfil, b, _prefs);
       await t.tap(find.text('Perfil'));
       await t.pumpAndSettle();
-      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -1400));
+      await _ir(t, find.text('Agregar alimento'));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/8_perfil_alimentos_$n.png'));
     });
@@ -290,9 +290,10 @@ void main() {
           _comunidad(cuenta: const Cuenta(id: 'yo', nombre: 'Juan', email: 'juan@ejemplo.com', esModerador: true)));
       await t.tap(find.text('Perfil'));
       await t.pumpAndSettle();
-      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -2400));
-      await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/16_perfil_cuenta_$n.png'));
+      await t.tap(find.byTooltip('Ajustes'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/16b_ajustes_$n.png'));
     });
     testWidgets('mi dia $n', (t) async {
       await _app(t, _perfil, b, null, _guardadas, null, {'2026-12-17': _dia});
@@ -333,8 +334,7 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.text('Perfil'));
       await t.pumpAndSettle();
-      await _ir(t, find.text('Seu país'));
-      await t.drag(find.byType(CustomScrollView).first, const Offset(0, 450));
+      await t.tap(find.byTooltip('Configurações'));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/32_brasil_perfil_pais_$n.png'));
     });
@@ -397,10 +397,11 @@ void main() {
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/21_para_vos_entrenamientos_$n.png'));
       await t.tap(find.text('Perfil'));
       await t.pumpAndSettle();
-      await _ir(t, find.text('Sumar mis entrenamientos'));
-      await t.drag(find.byType(CustomScrollView).first, const Offset(0, 300));
+      await t.tap(find.byTooltip('Ajustes'));
       await t.pumpAndSettle();
-      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/22_perfil_health_connect_$n.png'));
+      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -500));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/22_ajustes_health_connect_$n.png'));
     });
     testWidgets('health connect sin activar $n', (t) async {
       await _app(t, _perfil, b, null, null, null, null, HealthConnectFalso());
