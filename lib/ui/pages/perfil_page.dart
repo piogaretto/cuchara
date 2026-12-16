@@ -9,7 +9,10 @@ import '../../logic/presupuesto.dart';
 import '../../models/perfil.dart';
 import '../../models/preferencias.dart';
 import '../../models/receta.dart';
+import '../../models/diario.dart';
+import '../../state/entrenamientos.dart';
 import '../../state/providers.dart';
+import '../widgets/health_connect.dart';
 import '../../logic/texto.dart';
 import '../tema/tema.dart';
 import 'logros_page.dart';
@@ -165,7 +168,12 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
 
     if (perfil.isLoading) return const Center(child: CircularProgressIndicator());
     _completarDesde(perfil.value);
-    final vista = _perfilActual();
+    // Con Health Connect, el gasto extra de hoy es lo entrenado hoy.
+    final conHealthConnect = ref.watch(entrenamientosProvider(claveFecha(ref.watch(hoyProvider)))).value;
+    final vista = switch ((_perfilActual(), conHealthConnect)) {
+      (final p?, final e?) => p.conGastoExtra(e.kcal),
+      (final p, _) => p,
+    };
 
     return Form(
       key: _form,
@@ -267,15 +275,20 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                 const SizedBox(height: 16),
                 TextFormField(
                   controller: _extra,
+                  enabled: conHealthConnect == null,
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     labelText: 'Gasto extra (opcional)',
                     suffixText: 'kcal',
-                    helperText: 'Entrenamiento o deporte, en promedio por día.',
+                    helperText: conHealthConnect != null
+                        ? 'Ahora sale de tus entrenamientos de cada día.'
+                        : 'Entrenamiento o deporte, en promedio por día.',
                   ),
                   validator: _validarExtra,
                 ),
+                const SizedBox(height: 8),
+                const SeccionHealthConnect(),
                 const SizedBox(height: 28),
                 Text('Objetivo', style: tema.textTheme.titleMedium),
                 const SizedBox(height: 12),
@@ -334,7 +347,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                   validator: _rango(1500, 200000, 'pesos'),
                 ),
                 const SizedBox(height: 28),
-                if (vista != null) _Resumen(perfil: vista),
+                if (vista != null) _Resumen(perfil: vista, hoy: conHealthConnect != null),
                 const SizedBox(height: 24),
                 FilledButton(onPressed: _guardar, child: const Text('Guardar y ver mis recetas')),
                 const SizedBox(height: 48),
@@ -360,9 +373,12 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
 
 /// Cómo se llega a la meta, con la cuenta a la vista.
 class _Resumen extends StatelessWidget {
-  const _Resumen({required this.perfil});
+  const _Resumen({required this.perfil, this.hoy = false});
 
   final Perfil perfil;
+
+  /// La meta es la de hoy (con lo entrenado según Health Connect).
+  final bool hoy;
 
   @override
   Widget build(BuildContext context) {
@@ -383,7 +399,7 @@ class _Resumen extends StatelessWidget {
           TextSpan(children: [
             const TextSpan(text: 'Tu meta: '),
             TextSpan(
-              text: '${metaDiaria(perfil).round()} kcal por día',
+              text: hoy ? '${metaDiaria(perfil).round()} kcal hoy' : '${metaDiaria(perfil).round()} kcal por día',
               style: TextStyle(color: esquema.primary, fontFeatures: cifras),
             ),
           ]),
@@ -391,7 +407,8 @@ class _Resumen extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          'Gastás ${total.round()} kcal$ajuste.'
+          '${hoy ? 'Hoy gastás' : 'Gastás'} ${total.round()} kcal'
+          '${hoy && perfil.gastoExtra >= 1 ? ' (${perfil.gastoExtra.round()} entrenando)' : ''}$ajuste.'
           '${presupuestoDiario(perfil) == null ? '' : ' Para comer, ${pesos(presupuestoDiario(perfil)!)} por día.'}',
           style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant, fontFeatures: cifras),
         ),

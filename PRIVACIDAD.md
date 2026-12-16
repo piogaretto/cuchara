@@ -1,6 +1,6 @@
 # Política de privacidad de Cuchara
 
-_Última actualización: 15 de diciembre de 2026_
+_Última actualización: 16 de diciembre de 2026_
 
 Cuchara es una app de recetas saludables. Esta página explica qué datos usa y para qué.
 
@@ -9,6 +9,15 @@ Cuchara es una app de recetas saludables. Esta página explica qué datos usa y 
 Tu perfil (edad, peso, altura, actividad, objetivo, presupuesto), tus preferencias
 de alimentos y lo que anotás en Mi día se guardan en el teléfono. No se mandan a
 ningún servidor.
+
+## Health Connect (opcional)
+
+Si en Perfil activás **Sumar mis entrenamientos**, Cuchara lee de Health Connect
+tus entrenamientos y las calorías que gastaste en ellos (los permisos de leer
+ejercicio, calorías totales y calorías activas), solo para sumarlas a tu meta del
+día. Esos datos se usan en el teléfono: no se guardan aparte ni se mandan a ningún
+servidor. Cuchara no escribe nada en Health Connect. Podés sacar el permiso cuando
+quieras desde Perfil o desde los ajustes de Health Connect.
 
 ## Lo que se guarda en el servidor, si creás una cuenta
 

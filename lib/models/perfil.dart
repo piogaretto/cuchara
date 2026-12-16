@@ -98,6 +98,25 @@ class Perfil {
         proteinaPorKg: proteinaPorKg,
       );
 
+  /// El mismo perfil con otro gasto extra (ej.: lo entrenado hoy según
+  /// Health Connect).
+  Perfil conGastoExtra(double extra) => Perfil(
+        gastoBase: gastoBase,
+        gastoExtra: extra,
+        objetivo: objetivo,
+        sexo: sexo,
+        edad: edad,
+        pesoKg: pesoKg,
+        alturaCm: alturaCm,
+        presupuestoMensual: presupuestoMensual,
+        actividad: actividad,
+        proteinaPorKg: proteinaPorKg,
+      );
+
+  /// kcal que el cuerpo gasta por hora en reposo. Con los datos del cuerpo,
+  /// Mifflin-St Jeor; si no, el gasto diario sin el 20 % de la vida diaria.
+  double get reposoPorHora => (metabolismoBasal ?? gastoBase / 1.2) / 24;
+
   /// Alcanza para calcular requerimientos de nutrientes.
   bool get tieneDatosCorporales => sexo != null && edad != null && pesoKg != null;
 

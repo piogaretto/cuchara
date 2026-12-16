@@ -10,6 +10,7 @@ import '../../models/dia.dart';
 import '../../models/ingrediente.dart';
 import '../../models/preferencias.dart';
 import '../../models/receta.dart';
+import '../../state/entrenamientos.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import '../widgets/hoja_alimento.dart';
@@ -67,7 +68,8 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
     // Con el catálogo de ahora: si la persona cambió un precio, se ve acá.
     final receta = catalogo == null ? widget.receta : widget.receta.segun(catalogo);
     final preferencias = ref.watch(preferenciasProvider).value ?? const <String, PreferenciaAlimento>{};
-    final perfil = ref.watch(perfilProvider).value;
+    // Con Health Connect, la meta de hoy suma lo entrenado.
+    final perfil = ref.watch(perfilHoyProvider).value ?? ref.watch(perfilProvider).value;
 
     final pers = catalogo == null
         ? null

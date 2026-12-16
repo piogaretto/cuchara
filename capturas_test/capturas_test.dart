@@ -17,6 +17,9 @@ import 'package:recetas/models/ingrediente.dart';
 import 'package:recetas/models/receta.dart';
 import 'package:recetas/state/comunidad.dart';
 import 'package:recetas/state/providers.dart';
+import 'package:recetas/state/entrenamientos.dart';
+import 'package:recetas/data/health_connect.dart';
+import 'package:recetas/logic/entrenamientos.dart';
 
 import '../test/ayuda.dart';
 import '../test/comunidad_en_memoria.dart';
@@ -36,13 +39,14 @@ Future<void> _fuentes() async {
 }
 
 Future<void> _app(WidgetTester t, Perfil? p, Brightness b,
-    [Preferencias? prefs, List<EntradaDia>? dia, RepositorioComunidad? comunidad, Diario? diario]) async {
+    [Preferencias? prefs, List<EntradaDia>? dia, RepositorioComunidad? comunidad, Diario? diario,
+    FuenteEntrenamientos? healthConnect]) async {
   t.view.physicalSize = const Size(1080, 2340);
   t.view.devicePixelRatio = 2.625;
   t.platformDispatcher.platformBrightnessTestValue = b;
   await t.pumpWidget(ProviderScope(
     overrides: [
-      ...datosDePrueba(p, prefs, dia, diario),
+      ...datosDePrueba(p, prefs, dia, diario, healthConnect),
       hoyProvider.overrideWithValue(DateTime(2026, 12, 17)),
       if (comunidad != null) repositorioComunidadProvider.overrideWithValue(comunidad),
     ],
@@ -332,6 +336,40 @@ void main() {
       await t.tap(find.byTooltip('Logros').first);
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/20_logros_$n.png'));
+    });
+    testWidgets('health connect $n', (t) async {
+      // Bici a la mañana en Samsung Health y pesas a la tarde en Hevy.
+      DateTime h(int hora, [int min = 0]) => DateTime(2026, 12, 17, hora, min);
+      final hc = HealthConnectFalso(
+        estadoInicial: EstadoHealthConnect.conPermiso,
+        sesiones: [
+          SesionEjercicio(inicio: h(7, 30), fin: h(8, 15), origen: 'com.sec.android.app.shealth', nombre: 'Bici'),
+          SesionEjercicio(inicio: h(18), fin: h(19, 10), origen: 'com.hevy', nombre: 'Fuerza', kcalTotales: 380),
+        ],
+        activas: [
+          RegistroCalorias(inicio: h(7, 30), fin: h(8, 15), origen: 'com.sec.android.app.shealth', kcal: 310),
+        ],
+      );
+      await _app(t, _perfil, b, null, null, null, null, hc);
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/21_para_vos_entrenamientos_$n.png'));
+      await t.tap(find.text('Perfil'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Sumar mis entrenamientos'));
+      await t.drag(find.byType(CustomScrollView).first, const Offset(0, 300));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/22_perfil_health_connect_$n.png'));
+    });
+    testWidgets('health connect sin activar $n', (t) async {
+      await _app(t, _perfil, b, null, null, null, null, HealthConnectFalso());
+      // Lo carga el repositorio como activado si hay fuente: acá se apaga.
+      final c = ProviderScope.containerOf(t.element(find.byType(RecetasApp)));
+      await c.read(healthConnectActivoProvider.notifier).poner(false);
+      await t.tap(find.text('Perfil'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Sumar mis entrenamientos'));
+      await t.drag(find.byType(CustomScrollView).first, const Offset(0, 300));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/22b_perfil_health_connect_apagado_$n.png'));
     });
     testWidgets('sin perfil $n', (t) async {
       await _app(t, null, b);
