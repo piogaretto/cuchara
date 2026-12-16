@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:recetas/logic/ajustador_receta.dart';
 import 'package:recetas/logic/calculo_calorico.dart';
+import 'package:recetas/logic/macros.dart';
 import 'package:recetas/logic/texto.dart';
 import 'package:recetas/models/alimento.dart';
 import 'package:recetas/models/ingrediente.dart';
@@ -99,5 +100,80 @@ void main() {
         expect(i.cantidad, inInclusiveRange(i.ingrediente.minimo, i.ingrediente.maximo));
       }
     }
+  });
+
+  group('proteína', () {
+    const proteico = Alimento(
+        id: 'pollo', nombre: 'Pollo', grupo: 'proteina-principal', unidad: 'g', kcalPor100: 120, proteinaPor100: 22.5);
+    const arroz = Alimento(
+        id: 'arroz', nombre: 'Arroz', grupo: 'cereal', unidad: 'g', kcalPor100: 360, proteinaPor100: 7);
+    const aceite = Alimento(id: 'aceite', nombre: 'Aceite', grupo: 'aceite', unidad: 'ml', kcalPor100: 884);
+    Receta receta() => const Receta(
+          id: 'r',
+          titulo: 'Prueba',
+          descripcion: '',
+          tipoComida: TipoComida.almuerzo,
+          pasos: [],
+          ingredientes: [
+            Ingrediente(alimento: proteico, cantidad: 100), // 22,5 g, fijo
+            Ingrediente(alimento: arroz, cantidad: 70, ajustable: true, minimo: 30, maximo: 100),
+            Ingrediente(alimento: aceite, cantidad: 10, ajustable: true, minimo: 3, maximo: 15),
+          ],
+        );
+
+    test('si falta proteína agranda la fuente de proteína y saca kcal de lo demás', () {
+      final sin = ajustarReceta(receta(), 500);
+      final con = ajustarReceta(receta(), 500, metaProteina: 32);
+      expect(sin.proteina, lessThan(30));
+      expect(con.alcanzoProteina, isTrue);
+      expect(con.proteina, greaterThanOrEqualTo(32 * 0.9));
+      expect(con.ingredientes[0].cantidad, greaterThan(100));
+      // El pollo no pasa de la mitad más.
+      expect(con.ingredientes[0].cantidad, lessThanOrEqualTo(150));
+      // Las kcal siguen en la meta: bajaron el aceite o el arroz.
+      expect(con.alcanzoMeta, isTrue);
+      expect(con.ingredientes[2].cantidad + con.ingredientes[1].cantidad,
+          lessThan(sin.ingredientes[2].cantidad + sin.ingredientes[1].cantidad));
+      expect(con.resumenCambios, contains('más pollo'));
+    });
+
+    test('si ya llega a la proteína no cambia nada por ella', () {
+      final a = ajustarReceta(receta(), 500);
+      final b = ajustarReceta(receta(), 500, metaProteina: 20);
+      expect([for (final i in b.ingredientes) i.cantidad], [for (final i in a.ingredientes) i.cantidad]);
+      expect(b.faltaProteina, 0);
+    });
+
+    test('hay un tope: no se duplica el plato para llegar', () {
+      final a = ajustarReceta(receta(), 500, metaProteina: 80);
+      expect(a.ingredientes[0].cantidad, 150);
+      expect(a.alcanzoProteina, isFalse);
+      expect(a.faltaProteina, greaterThan(0));
+    });
+
+    test('la proteína del día se reparte entre las comidas', () {
+      const p = Perfil(gastoBase: 2200, pesoKg: 65, actividad: Actividad.fuerza);
+      final total = macrosDe(p).proteina;
+      expect(total, closeTo(117, 0.1)); // 1,8 g/kg
+      final dia = [TipoComida.desayuno, TipoComida.almuerzo, TipoComida.merienda, TipoComida.cena]
+          .fold<double>(0, (s, t) => s + metaProteinaPorComida(p, t)!);
+      expect(dia, closeTo(total, 0.1));
+      expect(metaProteinaPorComida(const Perfil(gastoBase: 2000), TipoComida.cena), isNull);
+    });
+
+    test('con las recetas de verdad, Para vos llega a la proteína de cada comida', () {
+      final recetas = parsearRecetas(File('assets/recetas.json').readAsStringSync(), catalogoDelArchivo());
+      const p = Perfil(gastoBase: 2200, gastoExtra: 300, pesoKg: 65, actividad: Actividad.fuerza);
+      for (final tipo in [TipoComida.desayuno, TipoComida.almuerzo, TipoComida.merienda, TipoComida.cena]) {
+        final opciones = [for (final r in recetas.where((r) => r.tipoComida == tipo)) ajustarParaPerfil(r, p)]
+          ..sort((a, b) => a.encaje.compareTo(b.encaje));
+        final mejor = opciones.first;
+        expect(mejor.alcanzoProteina, isTrue, reason: '$tipo: ${mejor.receta.id} ${mejor.proteina}/${mejor.metaProteina}');
+        expect(mejor.desvio, lessThan(0.15), reason: '$tipo: ${mejor.receta.id} ${mejor.kcal}/${mejor.meta}');
+        for (final i in mejor.ingredientes) {
+          expect(i.cantidad, greaterThanOrEqualTo(i.ingrediente.minimo));
+        }
+      }
+    });
   });
 }

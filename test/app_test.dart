@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:recetas/logic/macros.dart';
 import 'package:recetas/main.dart';
 import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/perfil.dart';
@@ -31,7 +32,7 @@ void main() {
   testWidgets('con perfil, Para vos muestra recetas ajustadas', (tester) async {
     await _iniciar(tester, perfilEjemplo);
     expect(find.text('2000 kcal'), findsOneWidget);
-    expect(find.text('meta 500 kcal'), findsOneWidget); // desayuno
+    expect(find.textContaining('meta 500 kcal'), findsOneWidget); // desayuno
     expect(find.text('Ajustada'), findsWidgets);
     // La explicación de la primera vez se cierra y no vuelve.
     expect(find.textContaining('Cada receta ya viene'), findsOneWidget);
@@ -235,6 +236,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('\$\u00A04.000 al mes'), findsOneWidget);
     expect(find.text('Más barata'), findsWidgets);
+  });
+
+  testWidgets('cambiar las kcal en el perfil cambia Para vos sin tocar Guardar', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    expect(find.text('2000 kcal'), findsOneWidget);
+    await tester.tap(find.text('Perfil'));
+    await tester.pumpAndSettle();
+    final campo = find.widgetWithText(TextFormField, 'Gasto diario');
+    await tester.scrollUntilVisible(campo, 200, scrollable: find.byType(Scrollable).first);
+    await tester.enterText(campo, '2500');
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Para vos'));
+    await tester.pumpAndSettle();
+    // (2500 + 500) × 0,8
+    expect(find.text('2400 kcal'), findsOneWidget);
+    expect(find.textContaining('meta 600 kcal y '), findsOneWidget); // desayuno
+  });
+
+  testWidgets('Para vos muestra la proteína del día y de cada comida', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    final proteina = macrosDe(perfilEjemplo).proteina;
+    expect(find.text('y ${proteina.round()} g de proteína'), findsOneWidget);
+    expect(find.text('meta 500 kcal y ${(proteina * 0.25).round()} g de proteína'), findsOneWidget);
   });
 
   testWidgets('Para vos muestra una receta por comida; los dados y la lista la cambian', (tester) async {

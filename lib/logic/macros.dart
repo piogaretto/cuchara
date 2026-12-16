@@ -1,4 +1,5 @@
 import '../models/perfil.dart';
+import '../models/receta.dart';
 import 'calculo_calorico.dart';
 
 /// Cómo se reparten las calorías de la meta entre los tres macronutrientes,
@@ -31,4 +32,23 @@ Macros macrosDe(Perfil p) {
     carbohidratos: carbos(partGrasa).clamp(0, double.infinity),
     grasa: energia * partGrasa / 9,
   );
+}
+
+/// Qué parte de la proteína del día va a cada comida. Más pareja que las
+/// calorías: el músculo aprovecha mejor la proteína repartida en varias
+/// comidas, unos 0,4 g/kg en cada una (Schoenfeld y Aragon 2018). La
+/// merienda, que tiene pocas kcal, igual lleva algo.
+const Map<TipoComida, double> repartoProteina = {
+  TipoComida.desayuno: 0.25,
+  TipoComida.almuerzo: 0.30,
+  TipoComida.merienda: 0.15,
+  TipoComida.cena: 0.30,
+  TipoComida.snack: 0.15, // alternativa a la merienda, no se suma
+};
+
+/// Gramos de proteína para una porción de esa comida. null si el perfil no
+/// tiene peso (sin peso no hay meta de proteína).
+double? metaProteinaPorComida(Perfil perfil, TipoComida tipo) {
+  if (perfil.pesoKg == null) return null;
+  return macrosDe(perfil).proteina * repartoProteina[tipo]!;
 }

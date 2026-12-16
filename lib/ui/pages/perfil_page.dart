@@ -48,7 +48,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
   double? _proteinaPorKg;
   Sexo? _sexo;
   bool _cargado = false;
-  Timer? _guardarPresupuesto;
+  Timer? _guardarCambios;
 
   @override
   void dispose() {
@@ -58,7 +58,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
     _peso.dispose();
     _altura.dispose();
     _presupuesto.dispose();
-    _guardarPresupuesto?.cancel();
+    _guardarCambios?.cancel();
     super.dispose();
   }
 
@@ -131,22 +131,36 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
     );
   }
 
-  /// El presupuesto se aplica solo, sin tocar "Guardar": así Para vos cambia
-  /// apenas se escribe un número válido (o se borra).
-  void _presupuestoCambio(String texto) {
-    _guardarPresupuesto?.cancel();
-    _guardarPresupuesto = Timer(const Duration(milliseconds: 600), () {
+  /// Todo lo que se pueda validar se valida sin mostrar errores: el
+  /// formulario los muestra recién al tocar el botón.
+  bool get _valido =>
+      _validarBase(_base.text) == null &&
+      _validarExtra(_extra.text) == null &&
+      _rango(14, 100, '')(_edad.text) == null &&
+      _rango(30, 300, '')(_peso.text) == null &&
+      _rango(120, 230, '')(_altura.text) == null &&
+      _rango(paisActual.presupuestoMinimo, paisActual.presupuestoMaximo, '')(_presupuesto.text) == null;
+
+  /// Los cambios se aplican solos, sin tocar "Guardar": así Para vos (las
+  /// kcal, la proteína, el presupuesto) cambia apenas se escribe un número
+  /// válido. Solo si ya hay perfil: la primera vez se guarda con el botón.
+  void _cambio([VoidCallback? f]) {
+    setState(f ?? () {});
+    _guardarCambios?.cancel();
+    _guardarCambios = Timer(const Duration(milliseconds: 500), () {
       final guardado = ref.read(perfilProvider).value;
-      if (guardado == null || !mounted) return;
-      final valor = _numero(_presupuesto);
-      if (valor != null && (valor < paisActual.presupuestoMinimo || valor > paisActual.presupuestoMaximo)) return;
-      if (valor == guardado.presupuestoMensual) return;
-      ref.read(perfilProvider.notifier).guardar(guardado.conPresupuesto(valor));
+      if (guardado == null || !mounted || !_valido) return;
+      final nuevo = _perfilActual();
+      if (nuevo == null || _iguales(nuevo, guardado)) return;
+      ref.read(perfilProvider.notifier).guardar(nuevo);
     });
   }
 
+  static bool _iguales(Perfil a, Perfil b) => a.toJson().toString() == b.toJson().toString();
+
   Future<void> _guardar() async {
     if (!_form.currentState!.validate()) return;
+    _guardarCambios?.cancel();
     await ref.read(perfilProvider.notifier).guardar(_perfilActual()!);
     if (!mounted) return;
     FocusScope.of(context).unfocus();
@@ -180,7 +194,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
 
     return Form(
       key: _form,
-      onChanged: () => setState(() {}),
+      onChanged: _cambio,
       child: CustomScrollView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         slivers: [
@@ -217,7 +231,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                         for (final x in Sexo.values) ButtonSegment(value: x, label: Text(x.etiqueta)),
                       ],
                       selected: {?_sexo},
-                      onSelectionChanged: (s) => setState(() => _sexo = s.isEmpty ? null : s.first),
+                      onSelectionChanged: (s) => _cambio(() => _sexo = s.isEmpty ? null : s.first),
                     ),
                     const SizedBox(height: 16),
                     Row(
@@ -280,7 +294,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                     if (_cuerpo.metabolismoBasal case final basal?)
                       _Estimacion(
                         basal: basal,
-                        onUsar: (v) => setState(() => _base.text = v.round().toString()),
+                        onUsar: (v) => _cambio(() => _base.text = v.round().toString()),
                       ),
                     const SizedBox(height: 16),
                     TextFormField(
@@ -312,7 +326,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                           ButtonSegment(value: o, label: Text(_corto(o))),
                       ],
                       selected: {_objetivo},
-                      onSelectionChanged: (s) => setState(() => _objetivo = s.first),
+                      onSelectionChanged: (s) => _cambio(() => _objetivo = s.first),
                     ),
                     const SizedBox(height: 20),
                     Text('Actividad'.tr, style: tema.textTheme.titleSmall),
@@ -325,7 +339,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                           ChoiceChip(
                             label: Text(a.etiqueta),
                             selected: _actividad == a,
-                            onSelected: (_) => setState(() => _actividad = a),
+                            onSelected: (_) => _cambio(() => _actividad = a),
                           ),
                       ],
                     ),
@@ -340,7 +354,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                       sugerida: _actividad.proteinaSugerida(_objetivo),
                       aMano: _proteinaPorKg != null,
                       pesoKg: _numero(_peso),
-                      onCambio: (v) => setState(() => _proteinaPorKg = v),
+                      onCambio: (v) => _cambio(() => _proteinaPorKg = v),
                     ),
                   ],
                 ),
@@ -350,7 +364,6 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                   children: [
                     TextFormField(
                       controller: _presupuesto,
-                      onChanged: _presupuestoCambio,
                       keyboardType: TextInputType.number,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       decoration: InputDecoration(
@@ -373,7 +386,18 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                       _Resumen(perfil: vista, hoy: conHealthConnect != null),
                       const SizedBox(height: 20),
                     ],
-                    FilledButton(onPressed: _guardar, child: Text('Guardar y ver mis recetas'.tr)),
+                    FilledButton(
+                      onPressed: _guardar,
+                      child: Text(perfil.value == null ? 'Guardar y ver mis recetas'.tr : 'Ver mis recetas'.tr),
+                    ),
+                    if (perfil.value != null) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        'Los cambios se aplican solos, al instante.'.tr,
+                        style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
                   ],
                 ),
                 const _AlimentosEvitados(),

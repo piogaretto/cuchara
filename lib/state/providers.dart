@@ -184,7 +184,7 @@ class ResultadoParaVos {
 
   /// En el orden de las comidas del día y, dentro de cada comida, primero
   /// las que entran en el presupuesto y después de la que mejor encaja en
-  /// las calorías a la que menos.
+  /// las calorías y la proteína a la que menos.
   final List<RecetaAjustada> recetas;
 
   /// Recetas que necesitan algo que la persona evita.
@@ -199,16 +199,13 @@ final paraVosProvider = FutureProvider<ResultadoParaVos?>((ref) async {
   final personalizadas = await ref.watch(recetasPersonalizadasProvider.future);
   final recetas = [
     for (final p in personalizadas.where((p) => p.disponible))
-      ajustarReceta(
-        p.receta,
-        metaPorComida(perfil, p.receta.tipoComida),
-        personalizacion: p,
-      ),
+      ajustarParaPerfil(p.receta, perfil, personalizacion: p),
   ]..sort((a, b) {
       final porComida = a.receta.tipoComida.index.compareTo(b.receta.tipoComida.index);
       if (porComida != 0) return porComida;
       if (a.excedePresupuesto != b.excedePresupuesto) return a.excedePresupuesto ? 1 : -1;
-      return a.desvio.compareTo(b.desvio);
+      // Primero la que mejor llega a las kcal y a la proteína de la comida.
+      return a.encaje.compareTo(b.encaje);
     });
   return ResultadoParaVos(
     recetas: recetas,

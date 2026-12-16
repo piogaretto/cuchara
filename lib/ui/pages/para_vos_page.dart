@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../logic/ajustador_receta.dart';
 import '../../logic/calculo_calorico.dart';
+import '../../logic/macros.dart';
 import '../../logic/presupuesto.dart';
 import '../../logic/texto.dart';
 import '../../models/dia.dart';
@@ -153,6 +154,8 @@ class _ResumenDia extends ConsumerWidget {
     final total = comidas.isEmpty ? 1 : comidas.length;
     // Con Health Connect, la meta suma lo que ya se entrenó hoy.
     final perfilHoy = ref.watch(perfilHoyProvider).value ?? perfil;
+    // Sin peso no hay meta de proteína.
+    final macrosHoy = perfilHoy.pesoKg == null ? null : macrosDe(perfilHoy);
     final entrenado = ref.watch(entrenamientosProvider(claveFecha(ref.watch(hoyProvider)))).value;
 
     void verLogros() => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LogrosPage()));
@@ -200,6 +203,11 @@ class _ResumenDia extends ConsumerWidget {
                         color: esquema.primary,
                       ),
                     ),
+                    if (macrosHoy != null)
+                      Text(
+                        'y ${macrosHoy.proteina.round()} g de proteína'.tr,
+                        style: tema.textTheme.titleSmall?.copyWith(color: esquema.primary, fontFeatures: cifras),
+                      ),
                     Text(
                       [
                         perfil.objetivo.etiqueta,
@@ -392,7 +400,9 @@ class _BloqueComida extends ConsumerWidget {
                     children: [
                       Text(comida.etiqueta, style: tema.textTheme.titleLarge),
                       Text(
-                        'meta ${elegida.meta.round()} kcal'.tr,
+                        elegida.metaProteina == null
+                            ? 'meta ${elegida.meta.round()} kcal'.tr
+                            : 'meta ${elegida.meta.round()} kcal y ${elegida.metaProteina!.round()} g de proteína'.tr,
                         style: tema.textTheme.bodySmall?.copyWith(
                           color: esquema.onSurfaceVariant,
                           fontFeatures: cifras,
@@ -589,6 +599,14 @@ class _FilaParaVos extends StatelessWidget {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       for (final m in marcas) _Marca(m),
+                      if (a.metaProteina != null)
+                        Text(
+                          '${a.proteina.round()} g de proteína'.tr,
+                          style: tema.textTheme.bodySmall?.copyWith(
+                            color: a.alcanzoProteina ? esquema.onSurfaceVariant : esquema.tertiary,
+                            fontFeatures: cifras,
+                          ),
+                        ),
                       Text(
                         a.excedePresupuesto ? '${pesos(a.costo)}, pasa tu presupuesto'.tr : pesos(a.costo),
                         style: tema.textTheme.bodySmall?.copyWith(

@@ -4,7 +4,6 @@ import '../models/perfil.dart';
 import '../models/preferencias.dart';
 import '../models/receta.dart';
 import 'ajustador_receta.dart';
-import 'calculo_calorico.dart';
 import 'nutrientes.dart';
 import 'personalizador.dart';
 import 'presupuesto.dart';
@@ -40,7 +39,7 @@ List<Consumo> consumosDe(
           final ingredientes = perfil == null
               ? [for (final i in p.receta.ingredientes) Consumo(i.alimento, i.cantidad)]
               : [
-                  for (final i in ajustarReceta(p.receta, metaPorComida(perfil, receta.tipoComida)).ingredientes)
+                  for (final i in ajustarParaPerfil(p.receta, perfil).ingredientes)
                     Consumo(i.ingrediente.alimento, i.cantidad),
                 ];
           return [for (final c in ingredientes) Consumo(c.alimento, c.cantidad * porciones)];
