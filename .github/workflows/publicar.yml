@@ -9,6 +9,15 @@
 #   RECETAS_KEYSTORE_PASSWORD
 #   RECETAS_KEY_ALIAS
 #   RECETAS_KEY_PASSWORD
+#
+# Descargas públicas con el código privado: si está la variable DESCARGAS_REPO
+# (p. ej. piogaretto/cuchara-descargas, un repo público que solo tiene Releases)
+# y el secreto DESCARGAS_TOKEN (token con permiso "Contents: write" solo sobre
+# ese repo), el APK y version.json también se suben ahí, y version.json apunta
+# a esa copia. Las apps miran primero ese repo (lib/actualizacion/).
+#
+# Con "play" marcado, además arma el AAB para Play Store (sabor play, sin
+# actualización propia) y lo deja en la Release de este repo, no en el público.
 name: Publicar versión
 
 on:
@@ -23,6 +32,10 @@ on:
         description: "Qué cambió (lo ven tus amigos al actualizar)"
         required: false
         default: ""
+      play:
+        description: "Armar también el AAB para Play Store"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -98,17 +111,34 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
-          flutter build apk --release \
+          flutter build apk --release --flavor directo \
             --build-name=${{ steps.version.outputs.nombre }} \
             --build-number=${{ steps.version.outputs.codigo }} \
             --dart-define=SUPABASE_URL="$SUPABASE_URL" \
             --dart-define=SUPABASE_KEY="$SUPABASE_KEY"
-          cp build/app/outputs/flutter-apk/app-release.apk recetas.apk
+          cp build/app/outputs/flutter-apk/app-directo-release.apk recetas.apk
+
+      - name: Compilar AAB para Play Store
+        if: inputs.play
+        env:
+          RECETAS_KEYSTORE_PATH: ${{ runner.temp }}/recetas.jks
+          RECETAS_KEYSTORE_PASSWORD: ${{ secrets.RECETAS_KEYSTORE_PASSWORD }}
+          RECETAS_KEY_ALIAS: ${{ secrets.RECETAS_KEY_ALIAS }}
+          RECETAS_KEY_PASSWORD: ${{ secrets.RECETAS_KEY_PASSWORD }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: |
+          flutter build appbundle --release --flavor play \
+            --build-name=${{ steps.version.outputs.nombre }} \
+            --build-number=${{ steps.version.outputs.codigo }} \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_KEY="$SUPABASE_KEY"
+          cp build/app/outputs/bundle/playRelease/app-play-release.aab cuchara-play.aab
 
       - name: version.json
         env:
           NOTAS: ${{ inputs.notas }}
-          REPO: ${{ github.repository }}
+          REPO: ${{ vars.DESCARGAS_REPO || github.repository }}
           TAG: ${{ steps.version.outputs.tag }}
           NOMBRE: ${{ steps.version.outputs.nombre }}
           CODIGO: ${{ steps.version.outputs.codigo }}
@@ -124,12 +154,31 @@ jobs:
             > version.json
           cat version.json
 
+      - name: Subir al repo público de descargas
+        if: vars.DESCARGAS_REPO != ''
+        env:
+          GH_TOKEN: ${{ secrets.DESCARGAS_TOKEN }}
+          NOTAS: ${{ inputs.notas }}
+          DESCARGAS_REPO: ${{ vars.DESCARGAS_REPO }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Está DESCARGAS_REPO pero falta el secreto DESCARGAS_TOKEN."
+            exit 1
+          fi
+          gh release create "${{ steps.version.outputs.tag }}" recetas.apk version.json \
+            --repo "$DESCARGAS_REPO" \
+            --title "Cuchara ${{ steps.version.outputs.nombre }}" \
+            --notes "${NOTAS:-Versión nueva.}" \
+            --latest
+
       - name: Crear Release
         env:
           GH_TOKEN: ${{ github.token }}
           NOTAS: ${{ inputs.notas }}
         run: |
-          gh release create "${{ steps.version.outputs.tag }}" recetas.apk version.json \
+          extra=()
+          [ -f cuchara-play.aab ] && extra+=(cuchara-play.aab)
+          gh release create "${{ steps.version.outputs.tag }}" recetas.apk version.json "${extra[@]}" \
             --title "Cuchara ${{ steps.version.outputs.nombre }}" \
             --notes "${NOTAS:-Versión nueva.}" \
             --latest

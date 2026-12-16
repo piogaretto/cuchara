@@ -1,0 +1,13 @@
+Copyright (c) 2026 piogaretto. Todos los derechos reservados.
+
+Este código, sus recetas, datos, diseño, logo y demás contenido son propiedad
+de su autor. No se otorga ninguna licencia: no se permite copiarlos,
+modificarlos, distribuirlos, publicarlos ni usarlos para crear otras apps sin
+permiso escrito del autor.
+
+La app Cuchara se puede descargar e instalar para uso personal desde sus
+canales oficiales (Releases del repo de descargas y, más adelante, Google Play).
+
+Partes de terceros conservan sus propias licencias: la tipografía Figtree
+(SIL Open Font License, assets/fonts) y los paquetes de Dart/Flutter listados
+en pubspec.lock.
