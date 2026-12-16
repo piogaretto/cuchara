@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:recetas/models/pais.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/diario.dart';
@@ -40,13 +41,13 @@ Future<void> _fuentes() async {
 
 Future<void> _app(WidgetTester t, Perfil? p, Brightness b,
     [Preferencias? prefs, List<EntradaDia>? dia, RepositorioComunidad? comunidad, Diario? diario,
-    FuenteEntrenamientos? healthConnect]) async {
+    FuenteEntrenamientos? healthConnect, Pais? pais]) async {
   t.view.physicalSize = const Size(1080, 2340);
   t.view.devicePixelRatio = 2.625;
   t.platformDispatcher.platformBrightnessTestValue = b;
   await t.pumpWidget(ProviderScope(
     overrides: [
-      ...datosDePrueba(p, prefs, dia, diario, healthConnect),
+      ...datosDePrueba(p, prefs, dia, diario, healthConnect, pais),
       hoyProvider.overrideWithValue(DateTime(2026, 12, 17)),
       if (comunidad != null) repositorioComunidadProvider.overrideWithValue(comunidad),
     ],
@@ -123,6 +124,16 @@ const _conPresupuesto = Perfil(
   alturaCm: 178,
   presupuestoMensual: 5000,
 );
+Perfil _presupuesto(double mensual) => Perfil(
+      gastoBase: 2000,
+      gastoExtra: 500,
+      objetivo: Objetivo.bajar,
+      sexo: Sexo.hombre,
+      edad: 30,
+      pesoKg: 75,
+      alturaCm: 178,
+      presupuestoMensual: mensual,
+    );
 /// Una semana con cinco días anotados (miércoles 17 es "hoy").
 final _diario = <String, List<EntradaDia>>{
   '2026-12-14': const [EntradaReceta(recetaId: 'avena-banana'), EntradaReceta(recetaId: 'bowl-pollo-arroz'), EntradaReceta(recetaId: 'yogur-granola')],
@@ -308,6 +319,34 @@ void main() {
       await t.drag(find.byType(CustomScrollView).last, const Offset(0, -700));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/18b_informe_semanal_$n.png'));
+    });
+    testWidgets('brasil $n', (t) async {
+      await _app(t, _presupuesto(500), b, null, null, null, null, null, Pais.brasil);
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/30_brasil_para_voce_$n.png'));
+      await _ir(t, find.text('Bowl de frango com arroz integral'));
+      await t.tap(find.text('Bowl de frango com arroz integral'));
+      await t.pumpAndSettle();
+      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -500));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/31_brasil_receita_$n.png'));
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await t.tap(find.text('Perfil'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Seu país'));
+      await t.drag(find.byType(CustomScrollView).first, const Offset(0, 450));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/32_brasil_perfil_pais_$n.png'));
+    });
+    testWidgets('argentina $n', (t) async {
+      await _app(t, _presupuesto(150000), b, null, null, null, null, null, Pais.argentina);
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/33_argentina_para_vos_$n.png'));
+      await _ir(t, find.text('Bowl de pollo con arroz integral'));
+      await t.tap(find.text('Bowl de pollo con arroz integral'));
+      await t.pumpAndSettle();
+      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -500));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/34_argentina_receta_$n.png'));
     });
     testWidgets('para vos presupuesto $n', (t) async {
       await _app(t, _conPresupuesto, b);

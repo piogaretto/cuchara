@@ -121,11 +121,14 @@ class PerfilEnMemoria extends RepositorioPerfil {
 Map<String, String> eleccionesDePrueba = {};
 
 List<Override> datosDePrueba(Perfil? perfil,
-        [Preferencias? preferencias, List<EntradaDia>? dia, Diario? diario, FuenteEntrenamientos? healthConnect]) =>
+        [Preferencias? preferencias, List<EntradaDia>? dia, Diario? diario, FuenteEntrenamientos? healthConnect, Pais? pais]) =>
     [
       repositorioPerfilProvider.overrideWithValue(PerfilEnMemoria(perfil, preferencias, dia, diario)
         ..elecciones = {...eleccionesDePrueba}
-        ..healthConnect = healthConnect != null),
+        ..healthConnect = healthConnect != null
+        ..pais = pais),
+      // El país detectado no depende del idioma de la máquina que corre las pruebas.
+      paisDetectadoProvider.overrideWithValue(Pais.uruguay),
       repositorioRecetasProvider.overrideWithValue(RecetasDelArchivo()),
       fuenteEntrenamientosProvider.overrideWithValue(healthConnect ?? const SinHealthConnect()),
     ];
