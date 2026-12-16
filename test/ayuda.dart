@@ -6,6 +6,7 @@ import 'package:recetas/data/repositorio_recetas.dart';
 import 'package:recetas/models/alimento.dart';
 import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/diario.dart';
+import 'package:recetas/models/pais.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/preferencias.dart';
 import 'package:recetas/models/receta.dart';
@@ -17,15 +18,18 @@ import 'package:recetas/logic/entrenamientos.dart';
 /// Lee los JSON de verdad, pero desde disco (rootBundle cachea entre tests).
 class RecetasDelArchivo implements RepositorioRecetas {
   @override
-  Future<Catalogo> catalogo() async =>
-      parsearCatalogo(
-      File('assets/alimentos.json').readAsStringSync(),
-      File('assets/precios.json').readAsStringSync(),
-    );
+  Future<Catalogo> catalogo([Pais pais = Pais.uruguay]) async => parsearCatalogo(
+        File('assets/alimentos.json').readAsStringSync(),
+        File(pais.archivoPrecios).readAsStringSync(),
+        _contenido(pais),
+      );
 
   @override
-  Future<List<Receta>> todas(Catalogo catalogo) async =>
-      parsearRecetas(File('assets/recetas.json').readAsStringSync(), catalogo);
+  Future<List<Receta>> todas(Catalogo catalogo, [Pais pais = Pais.uruguay]) async =>
+      parsearRecetas(File('assets/recetas.json').readAsStringSync(), catalogo, _contenido(pais));
+
+  String? _contenido(Pais pais) =>
+      pais.idioma == 'es' ? null : File('assets/contenido_${pais.idioma}.json').readAsStringSync();
 }
 
 class PerfilEnMemoria extends RepositorioPerfil {
@@ -74,10 +78,18 @@ class PerfilEnMemoria extends RepositorioPerfil {
   Map<String, double> misPrecios = {};
 
   @override
-  Future<Map<String, double>> cargarMisPrecios() async => misPrecios;
+  Future<Map<String, double>> cargarMisPrecios([Pais pais = Pais.uruguay]) async => misPrecios;
 
   @override
-  Future<void> guardarMisPrecios(Map<String, double> p) async => misPrecios = p;
+  Future<void> guardarMisPrecios(Map<String, double> p, [Pais pais = Pais.uruguay]) async => misPrecios = p;
+
+  Pais? pais;
+
+  @override
+  Future<Pais?> cargarPais() async => pais;
+
+  @override
+  Future<void> guardarPais(Pais? p) async => pais = p;
 
   @override
   Future<bool> cargarGuiaVista() async => guiaVista;

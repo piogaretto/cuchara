@@ -7,6 +7,7 @@ import 'package:ota_update/ota_update.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import 'actualizacion.dart';
+import '../l10n/traducir.dart';
 
 /// Al abrir la app se fija si hay una versión nueva publicada y, si la hay,
 /// ofrece instalarla. Solo corre en Android y en compilaciones release:
@@ -73,7 +74,7 @@ class _DialogoActualizacionState extends State<_DialogoActualizacion> {
           destinationFilename: 'recetas.apk',
           sha256checksum: widget.version.sha256,
         )
-        .listen(_alEvento, onError: (Object e) => _fallo('No se pudo descargar.'));
+        .listen(_alEvento, onError: (Object e) => _fallo('No se pudo descargar.'.tr));
   }
 
   void _alEvento(OtaEvent e) {
@@ -87,13 +88,13 @@ class _DialogoActualizacionState extends State<_DialogoActualizacion> {
         Navigator.of(context).pop();
       case OtaStatus.PERMISSION_NOT_GRANTED_ERROR:
         _fallo('Hace falta permitir que Cuchara instale apps. '
-            'Activalo en el aviso de Android y volvé a tocar Actualizar.');
+            'Activalo en el aviso de Android y volvé a tocar Actualizar.'.tr);
       case OtaStatus.CHECKSUM_ERROR:
-        _fallo('El archivo llegó dañado. Probá de nuevo.');
+        _fallo('El archivo llegó dañado. Probá de nuevo.'.tr);
       case OtaStatus.CANCELED:
-        _fallo('Descarga cancelada.');
+        _fallo('Descarga cancelada.'.tr);
       default:
-        _fallo('No se pudo actualizar (${e.value ?? e.status.name}).');
+        _fallo('No se pudo actualizar (${e.value ?? e.status.name}).'.tr);
     }
   }
 
@@ -118,12 +119,12 @@ class _DialogoActualizacionState extends State<_DialogoActualizacion> {
     final tema = Theme.of(context);
     final v = widget.version;
     return AlertDialog(
-      title: Text('Hay una versión nueva'),
+      title: Text('Hay una versión nueva'.tr),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Tenés la ${widget.versionActual}; ya está la ${v.nombre}.',
+          Text('Tenés la ${widget.versionActual}; ya está la ${v.nombre}.'.tr,
               style: tema.textTheme.bodyMedium),
           if (v.notas.isNotEmpty) ...[
             const SizedBox(height: 12),
@@ -149,11 +150,11 @@ class _DialogoActualizacionState extends State<_DialogoActualizacion> {
             if (_descargando) OtaUpdate().cancel();
             Navigator.of(context).pop();
           },
-          child: Text(_descargando ? 'Cancelar' : 'Más tarde'),
+          child: Text(_descargando ? 'Cancelar'.tr : 'Más tarde'.tr),
         ),
         FilledButton(
           onPressed: _descargando ? null : _actualizar,
-          child: const Text('Actualizar'),
+          child: Text('Actualizar'.tr),
         ),
       ],
     );

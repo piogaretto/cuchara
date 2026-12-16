@@ -15,6 +15,7 @@ import '../../tema/tema.dart';
 import '../../widgets/comunes.dart';
 import 'cuenta_page.dart';
 import '../../widgets/hoja.dart';
+import '../../../l10n/traducir.dart';
 
 /// Un ingrediente mientras se edita.
 class _Ing {
@@ -112,13 +113,13 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
   Future<void> _guardar({required bool enviar}) async {
     final valido = _form.currentState!.validate();
     if (_ingredientes.isEmpty) {
-      avisar(context, const ErrorComunidad('Agregá al menos un ingrediente.'));
+      avisar(context, ErrorComunidad('Agregá al menos un ingrediente.'.tr));
       return;
     }
     if (!valido) return;
     final pasos = [for (final p in _pasos) if (p.text.trim().isNotEmpty) p.text.trim()];
     if (pasos.isEmpty) {
-      avisar(context, const ErrorComunidad('Escribí al menos un paso.'));
+      avisar(context, ErrorComunidad('Escribí al menos un paso.'.tr));
       return;
     }
     final catalogo = await ref.read(catalogoProvider.future);
@@ -144,8 +145,8 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(enviar
-            ? 'Guardada. La revisamos y, cuando esté aprobada, aparece en Explorar.'
-            : 'Guardada solo para vos. Ya aparece en Para vos y en Mi día.'),
+            ? 'Guardada. La revisamos y, cuando esté aprobada, aparece en Explorar.'.tr
+            : 'Guardada solo para vos. Ya aparece en Para vos y en Mi día.'.tr),
       ));
       Navigator.of(context).pop(true);
     } catch (e) {
@@ -167,18 +168,18 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
         key: _form,
         child: CustomScrollView(
           slivers: [
-            SliverAppBar.large(title: Text(widget.receta == null ? 'Nueva receta' : 'Editar receta')),
+            SliverAppBar.large(title: Text(widget.receta == null ? 'Nueva receta'.tr : 'Editar receta'.tr)),
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
               sliver: SliverList.list(
                 children: [
                   if (rechazo != null) ...[
-                    Text('No se aprobó: $rechazo', style: tema.textTheme.bodyMedium?.copyWith(color: esquema.error)),
+                    Text('No se aprobó: $rechazo'.tr, style: tema.textTheme.bodyMedium?.copyWith(color: esquema.error)),
                     const SizedBox(height: 16),
                   ],
                   Text(
                     'Escribí las cantidades de la receta entera y cuántas porciones rinde. '
-                    'La app calcula cada porción y la adapta a cada persona.',
+                    'La app calcula cada porción y la adapta a cada persona.'.tr,
                     style: secundario,
                   ),
                   const SizedBox(height: 20),
@@ -186,8 +187,8 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                     controller: _titulo,
                     textCapitalization: TextCapitalization.sentences,
                     maxLength: 80,
-                    decoration: const InputDecoration(labelText: 'Nombre de la receta'),
-                    validator: (v) => (v?.trim().length ?? 0) < 3 ? 'Ponele un nombre' : null,
+                    decoration: InputDecoration(labelText: 'Nombre de la receta'.tr),
+                    validator: (v) => (v?.trim().length ?? 0) < 3 ? 'Ponele un nombre'.tr : null,
                   ),
                   const SizedBox(height: 8),
                   TextFormField(
@@ -196,10 +197,10 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                     maxLength: 400,
                     maxLines: 3,
                     minLines: 1,
-                    decoration: const InputDecoration(labelText: 'En una frase, ¿qué es?'),
+                    decoration: InputDecoration(labelText: 'En una frase, ¿qué es?'.tr),
                   ),
                   const SizedBox(height: 16),
-                  Text('Comida', style: tema.textTheme.titleMedium),
+                  Text('Comida'.tr, style: tema.textTheme.titleMedium),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
@@ -223,7 +224,7 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                           controller: _rinde,
                           keyboardType: TextInputType.number,
                           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                          decoration: const InputDecoration(labelText: 'Rinde', suffixText: 'porc.'),
+                          decoration: InputDecoration(labelText: 'Rinde'.tr, suffixText: 'porc.'.tr),
                           onChanged: (_) => setState(() {}),
                           validator: (v) {
                             final n = int.tryParse(v ?? '') ?? 0;
@@ -238,11 +239,11 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                           controller: _tiempo,
                           keyboardType: TextInputType.number,
                           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                          decoration: const InputDecoration(labelText: 'Minutos', suffixText: 'min'),
+                          decoration: InputDecoration(labelText: 'Minutos'.tr, suffixText: 'min'),
                           validator: (v) {
                             if (v == null || v.isEmpty) return null;
                             final n = int.tryParse(v) ?? 0;
-                            return n < 1 || n > 600 ? 'Entre 1 y 600' : null;
+                            return n < 1 || n > 600 ? 'Entre 1 y 600'.tr : null;
                           },
                         ),
                       ),
@@ -251,23 +252,23 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _etiquetas,
-                    decoration: const InputDecoration(
-                      labelText: 'Etiquetas',
-                      helperText: 'Separadas por coma: sin tacc, vegana',
+                    decoration: InputDecoration(
+                      labelText: 'Etiquetas'.tr,
+                      helperText: 'Separadas por coma: sin tacc, vegana'.tr,
                     ),
                   ),
                   const SizedBox(height: 28),
                   Row(
                     children: [
-                      Expanded(child: Text('Ingredientes', style: tema.textTheme.titleLarge)),
+                      Expanded(child: Text('Ingredientes'.tr, style: tema.textTheme.titleLarge)),
                       Kcal(_kcal),
-                      Text(' · ${pesos(_costo)} por porción', style: secundario?.copyWith(fontFeatures: cifras)),
+                      Text(' · ${pesos(_costo)} por porción'.tr, style: secundario?.copyWith(fontFeatures: cifras)),
                     ],
                   ),
                   const SizedBox(height: 4),
                   Text(
                     'Marcá "se ajusta" en lo que se puede achicar o agrandar (arroz, aceite) '
-                    'y "opcional" en lo que se puede sacar.',
+                    'y "opcional" en lo que se puede sacar.'.tr,
                     style: secundario,
                   ),
                   for (final (n, ing) in _ingredientes.indexed) _filaIngrediente(n, ing),
@@ -275,10 +276,10 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                   OutlinedButton.icon(
                     onPressed: _agregarIngrediente,
                     icon: const Icon(Icons.add),
-                    label: const Text('Agregar ingrediente'),
+                    label: Text('Agregar ingrediente'.tr),
                   ),
                   const SizedBox(height: 28),
-                  Text('Pasos', style: tema.textTheme.titleLarge),
+                  Text('Pasos'.tr, style: tema.textTheme.titleLarge),
                   for (final (n, c) in _pasos.indexed)
                     Padding(
                       padding: const EdgeInsets.only(top: 12),
@@ -287,10 +288,10 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                         textCapitalization: TextCapitalization.sentences,
                         maxLines: null,
                         decoration: InputDecoration(
-                          labelText: 'Paso ${n + 1}',
+                          labelText: 'Paso ${n + 1}'.tr,
                           suffixIcon: _pasos.length > 1
                               ? IconButton(
-                                  tooltip: 'Quitar paso',
+                                  tooltip: 'Quitar paso'.tr,
                                   icon: const Icon(Icons.close),
                                   onPressed: () => setState(() => _pasos.removeAt(n).dispose()),
                                 )
@@ -304,16 +305,16 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                     child: TextButton.icon(
                       onPressed: _pasos.length >= 30 ? null : () => setState(() => _pasos.add(TextEditingController())),
                       icon: const Icon(Icons.add),
-                      label: const Text('Otro paso'),
+                      label: Text('Otro paso'.tr),
                     ),
                   ),
                   const SizedBox(height: 32),
-                  Text('¿Quién la ve?', style: tema.textTheme.titleMedium),
+                  Text('¿Quién la ve?'.tr, style: tema.textTheme.titleMedium),
                   const SizedBox(height: 12),
                   SegmentedButton<bool>(
-                    segments: const [
-                      ButtonSegment(value: false, icon: Icon(Icons.lock_outline), label: Text('Solo yo')),
-                      ButtonSegment(value: true, icon: Icon(Icons.public), label: Text('Todos')),
+                    segments: [
+                      ButtonSegment(value: false, icon: Icon(Icons.lock_outline), label: Text('Solo yo'.tr)),
+                      ButtonSegment(value: true, icon: Icon(Icons.public), label: Text('Todos'.tr)),
                     ],
                     selected: {_compartir},
                     showSelectedIcon: false,
@@ -322,14 +323,14 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                   const SizedBox(height: 8),
                   Text(
                     _compartir
-                        ? 'La revisamos y, cuando esté aprobada, aparece en Explorar para todos. Mientras tanto ya la tenés vos.'
-                        : 'Queda para vos: aparece en Para vos y en Mi día, adaptada a tu objetivo. Podés compartirla cuando quieras.',
+                        ? 'La revisamos y, cuando esté aprobada, aparece en Explorar para todos. Mientras tanto ya la tenés vos.'.tr
+                        : 'Queda para vos: aparece en Para vos y en Mi día, adaptada a tu objetivo. Podés compartirla cuando quieras.'.tr,
                     style: secundario,
                   ),
                   const SizedBox(height: 24),
                   FilledButton(
                     onPressed: _ocupado ? null : () => _guardar(enviar: _compartir),
-                    child: Text(_compartir ? 'Guardar y compartir' : 'Guardar para mí'),
+                    child: Text(_compartir ? 'Guardar y compartir'.tr : 'Guardar para mí'.tr),
                   ),
                 ],
               ),
@@ -368,12 +369,12 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                   onChanged: (_) => setState(() {}),
                   validator: (_) {
                     final v = ing.valor;
-                    return v == null || v <= 0 || v > 20000 ? 'Cantidad' : null;
+                    return v == null || v <= 0 || v > 20000 ? 'Cantidad'.tr : null;
                   },
                 ),
               ),
               IconButton(
-                tooltip: 'Quitar ${minuscula(ing.alimento.nombre)}',
+                tooltip: 'Quitar ${minuscula(ing.alimento.nombre)}'.tr,
                 icon: const Icon(Icons.close),
                 onPressed: () => setState(() => _ingredientes.removeAt(n).cantidad.dispose()),
               ),
@@ -383,12 +384,12 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
             spacing: 8,
             children: [
               FilterChip(
-                label: const Text('Se ajusta'),
+                label: Text('Se ajusta'.tr),
                 selected: ing.ajustable,
                 onSelected: (v) => setState(() => ing.ajustable = v),
               ),
               FilterChip(
-                label: const Text('Opcional'),
+                label: Text('Opcional'.tr),
                 selected: ing.opcional,
                 onSelected: (v) => setState(() => ing.opcional = v),
               ),
@@ -432,7 +433,7 @@ class _ElegirAlimentoState extends ConsumerState<_ElegirAlimento> {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             child: SearchBar(
               autoFocus: true,
-              hintText: '¿Qué ingrediente?',
+              hintText: '¿Qué ingrediente?'.tr,
               leading: const Icon(Icons.search),
               elevation: const WidgetStatePropertyAll(0),
               onChanged: (v) => setState(() => _q = v.trim()),
@@ -446,7 +447,7 @@ class _ElegirAlimentoState extends ConsumerState<_ElegirAlimento> {
                   return Padding(
                     padding: const EdgeInsets.all(20),
                     child: Text(
-                      '¿No está? Por ahora solo se puede usar lo del catálogo, así calculamos bien las calorías.',
+                      '¿No está? Por ahora solo se puede usar lo del catálogo, así calculamos bien las calorías.'.tr,
                       style: secundario,
                     ),
                   );
@@ -454,7 +455,7 @@ class _ElegirAlimentoState extends ConsumerState<_ElegirAlimento> {
                 final a = lista[i];
                 return ListTile(
                   title: Text(a.nombre),
-                  trailing: Text('${a.kcalPor100.round()} kcal / 100 ${a.unidad}', style: secundario),
+                  trailing: Text('${a.kcalPor100.round()} kcal / 100 ${a.unidad}'.tr, style: secundario),
                   onTap: () => Navigator.of(context).pop(a),
                 );
               },

@@ -8,7 +8,7 @@ library;
 
 /// Un entrenamiento que anotó alguna app.
 class SesionEjercicio {
-  const SesionEjercicio({
+  SesionEjercicio({
     required this.inicio,
     required this.fin,
     required this.origen,

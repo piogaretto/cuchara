@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../state/comunidad.dart';
 import 'cuenta_page.dart';
 import 'lista_recetas_page.dart';
+import '../../../l10n/traducir.dart';
 
 /// Al pie del perfil: entrar, o mis recetas, guardadas, moderación y salir.
 /// No se muestra si la app no tiene comunidad.
@@ -23,17 +24,17 @@ class SeccionCuenta extends ConsumerWidget {
 
     final hijos = <Widget>[
       const SizedBox(height: 48),
-      Text('Comunidad', style: tema.textTheme.titleLarge),
+      Text('Comunidad'.tr, style: tema.textTheme.titleLarge),
       const SizedBox(height: 4),
     ];
 
     if (cuenta == null) {
       hijos.addAll([
-        Text('Entrá para subir tus recetas, guardar las de otros y calificarlas.', style: secundario),
+        Text('Entrá para subir tus recetas, guardar las de otros y calificarlas.'.tr, style: secundario),
         const SizedBox(height: 12),
         OutlinedButton(
           onPressed: () => asegurarCuenta(context, ref),
-          child: const Text('Entrar o crear cuenta'),
+          child: Text('Entrar o crear cuenta'.tr),
         ),
       ]);
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: hijos);
@@ -45,14 +46,14 @@ class SeccionCuenta extends ConsumerWidget {
       ListTile(
         contentPadding: EdgeInsets.zero,
         leading: const Icon(Icons.menu_book_outlined),
-        title: const Text('Mis recetas'),
+        title: Text('Mis recetas'.tr),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => abrir(ListaComunidad.mias),
       ),
       ListTile(
         contentPadding: EdgeInsets.zero,
         leading: const Icon(Icons.bookmark_border),
-        title: const Text('Guardadas'),
+        title: Text('Guardadas'.tr),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => abrir(ListaComunidad.guardadas),
       ),
@@ -60,7 +61,7 @@ class SeccionCuenta extends ConsumerWidget {
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.fact_check_outlined),
-          title: const Text('Para revisar'),
+          title: Text('Para revisar'.tr),
           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
             if (pendientes > 0) Badge.count(count: pendientes),
             const Icon(Icons.chevron_right),
@@ -72,13 +73,13 @@ class SeccionCuenta extends ConsumerWidget {
         children: [
           TextButton(
             onPressed: () => ref.read(repositorioComunidadProvider).salir(),
-            child: const Text('Cerrar sesión'),
+            child: Text('Cerrar sesión'.tr),
           ),
           const Spacer(),
           TextButton(
             style: TextButton.styleFrom(foregroundColor: tema.colorScheme.error),
             onPressed: () => _borrarCuenta(context, ref),
-            child: const Text('Borrar cuenta'),
+            child: Text('Borrar cuenta'.tr),
           ),
         ],
       ),
@@ -90,14 +91,14 @@ class SeccionCuenta extends ConsumerWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('¿Borrar tu cuenta?'),
-        content: const Text(
+        title: Text('¿Borrar tu cuenta?'.tr),
+        content: Text(
           'Se borran tu cuenta y todas las recetas que subiste. '
-          'Tu perfil y tus alimentos quedan en este teléfono.',
+          'Tu perfil y tus alimentos quedan en este teléfono.'.tr,
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('Cancelar')),
-          FilledButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('Borrar')),
+          TextButton(onPressed: () => Navigator.of(c).pop(false), child: Text('Cancelar'.tr)),
+          FilledButton(onPressed: () => Navigator.of(c).pop(true), child: Text('Borrar'.tr)),
         ],
       ),
     );

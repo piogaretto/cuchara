@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../logic/presupuesto.dart';
+import '../../models/pais.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import 'hoja.dart';
+import '../../l10n/traducir.dart';
 
-/// Montos rápidos por mes, de ajustado a holgado (pesos uruguayos).
-const montosSugeridos = [4000.0, 6000.0, 9000.0, 13000.0, 20000.0];
 
 /// Hoja para cambiar el presupuesto sin salir de Para vos. Cada toque se
 /// guarda al momento, así la lista de atrás se actualiza mientras se elige.
@@ -54,12 +54,12 @@ class _HojaPresupuestoState extends ConsumerState<_HojaPresupuesto> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('¿Cuánto querés gastar en comida por mes?', style: tema.textTheme.titleLarge),
+          Text('¿Cuánto querés gastar en comida por mes?'.tr, style: tema.textTheme.titleLarge),
           const SizedBox(height: 4),
           Text(
             diario == null
-                ? 'Sin límite: las recetas quedan como son.'
-                : 'Unos ${pesos(diario)} por día. Lo que se pasa lo cambiamos por algo más barato.',
+                ? 'Sin límite: las recetas quedan como son.'.tr
+                : 'Unos ${pesos(diario)} por día. Lo que se pasa lo cambiamos por algo más barato.'.tr,
             style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant, fontFeatures: cifras),
           ),
           const SizedBox(height: 16),
@@ -68,11 +68,11 @@ class _HojaPresupuestoState extends ConsumerState<_HojaPresupuesto> {
             runSpacing: 8,
             children: [
               ChoiceChip(
-                label: const Text('Sin límite'),
+                label: Text('Sin límite'.tr),
                 selected: actual == null,
                 onSelected: (_) => _poner(null),
               ),
-              for (final m in montosSugeridos)
+              for (final m in paisActual.montosSugeridos)
                 ChoiceChip(
                   label: Text(pesos(m), style: const TextStyle(fontFeatures: cifras)),
                   selected: actual == m,
@@ -86,11 +86,11 @@ class _HojaPresupuestoState extends ConsumerState<_HojaPresupuesto> {
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             decoration: InputDecoration(
-              labelText: 'Otro monto',
-              prefixText: '\$ ',
-              helperText: 'Entre \$ 1.500 y \$ 200.000.',
+              labelText: 'Otro monto'.tr,
+              prefixText: '${paisActual.simbolo} ',
+              helperText: 'Entre ${pesos(paisActual.presupuestoMinimo)} y ${pesos(paisActual.presupuestoMaximo)}.'.tr,
               suffixIcon: IconButton(
-                tooltip: 'Usar este monto',
+                tooltip: 'Usar este monto'.tr,
                 icon: const Icon(Icons.check),
                 onPressed: _usarOtro,
               ),
@@ -104,7 +104,7 @@ class _HojaPresupuestoState extends ConsumerState<_HojaPresupuesto> {
 
   void _usarOtro() {
     final v = double.tryParse(_otro.text);
-    if (v == null || v < 1500 || v > 200000) return;
+    if (v == null || v < paisActual.presupuestoMinimo || v > paisActual.presupuestoMaximo) return;
     _poner(v);
     FocusScope.of(context).unfocus();
   }

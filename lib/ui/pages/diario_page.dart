@@ -7,6 +7,7 @@ import '../../state/providers.dart';
 import 'informe_semanal_page.dart';
 import 'mi_dia_page.dart';
 import '../widgets/hoja.dart';
+import '../../l10n/traducir.dart';
 
 class _EditorDiario implements EditorDia {
   const _EditorDiario(this.n, this.fecha);
@@ -53,14 +54,14 @@ class _DiarioPageState extends ConsumerState<DiarioPage> {
       body: CustomScrollView(
         slivers: [
           SliverAppBar.large(
-            title: const Text('Diario'),
+            title: Text('Diario'.tr),
             actions: [
               TextButton.icon(
                 onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                   builder: (_) => InformeSemanalPage(semana: inicioDeSemana(_fecha), alIrAPerfil: widget.alIrAPerfil),
                 )),
                 icon: const Icon(Icons.insights_outlined),
-                label: const Text('Informe semanal'),
+                label: Text('Informe semanal'.tr),
               ),
             ],
           ),
@@ -70,7 +71,7 @@ class _DiarioPageState extends ConsumerState<DiarioPage> {
               child: Row(
                 children: [
                   IconButton(
-                    tooltip: 'Día anterior',
+                    tooltip: 'Día anterior'.tr,
                     onPressed: () => _mover(-1),
                     icon: const Icon(Icons.chevron_left),
                   ),
@@ -82,7 +83,7 @@ class _DiarioPageState extends ConsumerState<DiarioPage> {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Día siguiente',
+                    tooltip: 'Día siguiente'.tr,
                     onPressed: _fecha.isBefore(hoy) ? () => _mover(1) : null,
                     icon: const Icon(Icons.chevron_right),
                   ),
@@ -99,7 +100,7 @@ class _DiarioPageState extends ConsumerState<DiarioPage> {
                   child: OutlinedButton.icon(
                     onPressed: () => notifier.agregarVarias(clave, plan),
                     icon: const Icon(Icons.content_copy_outlined),
-                    label: const Text('Anotar lo de Mi día'),
+                    label: Text('Anotar lo de Mi día'.tr),
                   ),
                 ),
               ),
@@ -113,7 +114,7 @@ class _DiarioPageState extends ConsumerState<DiarioPage> {
             editor: _EditorDiario(notifier, clave),
             alIrAPerfil: widget.alIrAPerfil,
             textoVacio: 'Anotá lo que comiste este día. Con varios días anotados, el informe '
-                'semanal te muestra el promedio de cada nutriente.',
+                'semanal te muestra el promedio de cada nutriente.'.tr,
           ),
           const SliverPadding(padding: EdgeInsets.only(bottom: 32)),
           const FinSeguro(),

@@ -9,6 +9,7 @@ import '../../state/providers.dart';
 import '../tema/tema.dart';
 import 'mi_precio.dart';
 import 'hoja.dart';
+import '../../l10n/traducir.dart';
 
 /// Abre la hoja para decir qué pasa con un alimento.
 Future<void> mostrarHojaAlimento(BuildContext context, Alimento alimento) {
@@ -110,7 +111,7 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
           const SizedBox(height: 24),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Text('¿Qué hacemos?', style: tema.textTheme.titleMedium),
+            child: Text('¿Qué hacemos?'.tr, style: tema.textTheme.titleMedium),
           ),
           const SizedBox(height: 4),
           RadioGroup<String>(
@@ -119,22 +120,22 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
             child: Column(
               children: [
                 if (alternativas.isNotEmpty)
-                  const RadioListTile<String>(
+                  RadioListTile<String>(
                     value: _auto,
                     contentPadding: EdgeInsets.symmetric(horizontal: 12),
-                    title: Text('Que la app lo reemplace'),
+                    title: Text('Que la app lo reemplace'.tr),
                     subtitle: Text(
                       'En cada receta usamos lo que mejor encaje: algo del mismo tipo, '
-                      'parecido en proteína y calorías, y más barato si cargaste presupuesto.',
+                      'parecido en proteína y calorías, y más barato si cargaste presupuesto.'.tr,
                     ),
                   ),
                 RadioListTile<String>(
                   value: _evitar,
                   contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-                  title: const Text('Sacarlo, sin reemplazo'),
+                  title: Text('Sacarlo, sin reemplazo'.tr),
                   subtitle: Text(
                     'Si la receta funciona sin $nombre, se saca. Si lo necesita, '
-                    'la receta deja de aparecer en Para vos.',
+                    'la receta deja de aparecer en Para vos.'.tr,
                   ),
                 ),
                 if (alternativas.isNotEmpty)
@@ -143,18 +144,18 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
                     tilePadding: const EdgeInsets.symmetric(horizontal: 24),
                     shape: const Border(),
                     collapsedShape: const Border(),
-                    title: Text('Elegir el reemplazo yo', style: tema.textTheme.bodyLarge),
-                    subtitle: Text('Opcional', style: TextStyle(color: esquema.onSurfaceVariant)),
+                    title: Text('Elegir el reemplazo yo'.tr, style: tema.textTheme.bodyLarge),
+                    subtitle: Text('Opcional'.tr, style: TextStyle(color: esquema.onSurfaceVariant)),
                     children: [
                       for (final a in alternativas)
                         RadioListTile<String>(
                           value: a.id,
                           contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-                          title: Text('Cambiar por ${minuscula(a.nombre)}'),
+                          title: Text('Cambiar por ${minuscula(a.nombre)}'.tr),
                           subtitle: Text(
                             '${a.kcalPor100.round()} kcal cada 100 ${a.unidad} · '
                             '${_comparar(a.kcalPor100, widget.alimento.kcalPor100)}'
-                            '${a.precioPorKg == null ? '' : ' · ${pesos(a.precioPorKg!)} el ${a.unidad == 'ml' ? 'litro' : 'kilo'}'}',
+                            '${a.precioPorKg == null ? '' : ' · ${pesos(a.precioPorKg!)} el ${a.unidad == 'ml' ? 'litro'.tr : 'kilo'.tr}'.tr}'.tr,
                             style: TextStyle(fontFeatures: cifras, color: esquema.onSurfaceVariant),
                           ),
                         ),
@@ -167,7 +168,7 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Text(
-                'No tenemos un reemplazo que cumpla el mismo papel en la receta.',
+                'No tenemos un reemplazo que cumpla el mismo papel en la receta.'.tr,
                 style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
               ),
             ),
@@ -182,7 +183,7 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
                       await ref.read(preferenciasProvider.notifier).quitar(widget.alimento.id);
                       if (context.mounted) Navigator.of(context).pop();
                     },
-                    child: const Text('Ya lo como'),
+                    child: Text('Ya lo como'.tr),
                   ),
                 const Spacer(),
                 FilledButton(
@@ -199,7 +200,7 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
                         );
                     if (context.mounted) Navigator.of(context).pop();
                   },
-                  child: const Text('Guardar'),
+                  child: Text('Guardar'.tr),
                 ),
               ],
             ),
@@ -210,11 +211,11 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
   }
 
   String _comparar(double otro, double base) {
-    if (base == 0) return 'parecido';
+    if (base == 0) return 'parecido'.tr;
     final r = otro / base;
-    if (r < 0.8) return 'más liviano';
-    if (r > 1.25) return 'más calórico';
-    return 'parecido en calorías';
+    if (r < 0.8) return 'más liviano'.tr;
+    if (r > 1.25) return 'más calórico'.tr;
+    return 'parecido en calorías'.tr;
   }
 }
 
@@ -250,7 +251,7 @@ class _BuscadorAlimentosState extends ConsumerState<_BuscadorAlimentos> {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             child: SearchBar(
               autoFocus: true,
-              hintText: '¿Qué alimento?',
+              hintText: '¿Qué alimento?'.tr,
               leading: const Icon(Icons.search),
               elevation: const WidgetStatePropertyAll(0),
               onChanged: (v) => setState(() => _q = v.trim()),
@@ -262,7 +263,7 @@ class _BuscadorAlimentosState extends ConsumerState<_BuscadorAlimentos> {
               itemBuilder: (context, i) => ListTile(
                 title: Text(lista[i].nombre),
                 trailing: Text(
-                  '${lista[i].kcalPor100.round()} kcal / 100 ${lista[i].unidad}',
+                  '${lista[i].kcalPor100.round()} kcal / 100 ${lista[i].unidad}'.tr,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(fontFeatures: cifras),
                 ),
                 onTap: () => Navigator.of(context).pop(lista[i]),

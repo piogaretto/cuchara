@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart' show IconData, Icons;
 import '../models/dia.dart';
 import '../models/diario.dart';
 import '../models/receta.dart';
+import '../l10n/traducir.dart';
 
 /// Las cuatro comidas que hacen un "día redondo". El snack es aparte.
 const comidasPrincipales = [TipoComida.desayuno, TipoComida.almuerzo, TipoComida.merienda, TipoComida.cena];
@@ -156,7 +157,7 @@ Nivel nivelDe(int puntos) {
   final (desde, nombre) = _niveles[i];
   return Nivel(
     i + 1,
-    nombre,
+    nombre.tr,
     desde,
     i + 1 < _niveles.length ? _niveles[i + 1].$1 : null,
   );
@@ -165,16 +166,18 @@ Nivel nivelDe(int puntos) {
 class Logro {
   const Logro({
     required this.id,
-    required this.titulo,
-    required this.descripcion,
+    required this._titulo,
+    required this._descripcion,
     required this.icono,
     required this.meta,
     required this.valor,
   });
 
   final String id;
-  final String titulo;
-  final String descripcion;
+  final String _titulo;
+  final String _descripcion;
+  String get titulo => _titulo.tr;
+  String get descripcion => _descripcion.tr;
   final IconData icono;
   final int meta;
   final int Function(Estadisticas) valor;

@@ -1,3 +1,5 @@
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/repositorio_perfil.dart';
@@ -11,11 +13,13 @@ import '../logic/presupuesto.dart';
 import '../models/alimento.dart';
 import '../models/dia.dart';
 import '../models/diario.dart';
+import '../models/pais.dart';
 import '../models/perfil.dart';
 import '../models/preferencias.dart';
 import '../models/receta.dart';
 import 'comunidad.dart';
 import 'entrenamientos.dart';
+import '../l10n/traducir.dart';
 
 final repositorioRecetasProvider =
     Provider<RepositorioRecetas>((ref) => RepositorioRecetasAsset());
@@ -23,16 +27,46 @@ final repositorioRecetasProvider =
 final repositorioPerfilProvider =
     Provider<RepositorioPerfil>((ref) => RepositorioPerfil());
 
-/// El catálogo con los precios de referencia (súper de Montevideo).
-final catalogoBaseProvider = FutureProvider<Catalogo>(
-  (ref) => ref.watch(repositorioRecetasProvider).catalogo(),
-);
+/// El país según el idioma y la región del teléfono.
+final paisDetectadoProvider = Provider<Pais>((ref) => Pais.detectar(PlatformDispatcher.instance.locales));
 
-/// Precios que cargó la persona: lo que paga ella donde compra, en pesos
-/// el kilo o litro. Mandan sobre los de referencia en todas las cuentas.
-class MisPreciosNotifier extends AsyncNotifier<Map<String, double>> {
+/// El país que la persona eligió en el perfil; null mientras sea automático.
+class PaisElegidoNotifier extends AsyncNotifier<Pais?> {
   @override
-  Future<Map<String, double>> build() => ref.read(repositorioPerfilProvider).cargarMisPrecios();
+  Future<Pais?> build() => ref.read(repositorioPerfilProvider).cargarPais();
+
+  Future<void> elegir(Pais? pais) async {
+    state = AsyncData(pais);
+    await ref.read(repositorioPerfilProvider).guardarPais(pais);
+  }
+}
+
+final paisElegidoProvider = AsyncNotifierProvider<PaisElegidoNotifier, Pais?>(PaisElegidoNotifier.new);
+
+/// El país con el que funciona la app: el elegido o, si no, el detectado.
+/// De él salen la moneda, los precios y el idioma.
+final paisProvider = FutureProvider<Pais>((ref) async {
+  final elegido = await ref.watch(paisElegidoProvider.future);
+  return elegido ?? ref.watch<Pais>(paisDetectadoProvider);
+});
+
+/// El catálogo con los precios de referencia del país.
+final catalogoBaseProvider = FutureProvider<Catalogo>((ref) async {
+  final pais = await ref.watch(paisProvider.future);
+  return ref.watch(repositorioRecetasProvider).catalogo(pais);
+});
+
+/// Precios que cargó la persona: lo que paga ella donde compra, el kilo o
+/// litro en la moneda del país. Mandan sobre los de referencia en todas las
+/// cuentas. Cada país tiene los suyos.
+class MisPreciosNotifier extends AsyncNotifier<Map<String, double>> {
+  Pais _pais = Pais.uruguay;
+
+  @override
+  Future<Map<String, double>> build() async {
+    _pais = await ref.watch(paisProvider.future);
+    return ref.read(repositorioPerfilProvider).cargarMisPrecios(_pais);
+  }
 
   Future<void> poner(String alimentoId, double porKg) => _guardar({...?state.value, alimentoId: porKg});
 
@@ -40,7 +74,7 @@ class MisPreciosNotifier extends AsyncNotifier<Map<String, double>> {
 
   Future<void> _guardar(Map<String, double> nuevos) async {
     state = AsyncData(nuevos);
-    await ref.read(repositorioPerfilProvider).guardarMisPrecios(nuevos);
+    await ref.read(repositorioPerfilProvider).guardarMisPrecios(nuevos, _pais);
   }
 }
 
@@ -48,7 +82,7 @@ final misPreciosProvider =
     AsyncNotifierProvider<MisPreciosNotifier, Map<String, double>>(MisPreciosNotifier.new);
 
 /// Fuente que se muestra en un precio que cargó la persona.
-const fuenteMiPrecio = 'tu precio';
+String get fuenteMiPrecio => 'tu precio'.tr;
 
 /// El catálogo que usa toda la app: el de referencia con los precios de la
 /// persona encima.
@@ -63,7 +97,8 @@ final catalogoProvider = FutureProvider<Catalogo>((ref) async {
 
 final recetasProvider = FutureProvider<List<Receta>>((ref) async {
   final catalogo = await ref.watch(catalogoProvider.future);
-  return ref.watch(repositorioRecetasProvider).todas(catalogo);
+  final pais = await ref.watch(paisProvider.future);
+  return ref.watch(repositorioRecetasProvider).todas(catalogo, pais);
 });
 
 class PerfilNotifier extends AsyncNotifier<Perfil?> {

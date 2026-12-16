@@ -6,8 +6,9 @@ import '../../logic/presupuesto.dart';
 import '../../models/alimento.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
+import '../../l10n/traducir.dart';
 
-String porUnidad(Alimento a) => a.unidad == 'ml' ? 'litro' : 'kilo';
+String porUnidad(Alimento a) => a.unidad == 'ml' ? 'litro'.tr : 'kilo'.tr;
 
 /// Precio de un alimento, con la opción de poner el que paga la persona.
 ///
@@ -35,13 +36,13 @@ class PrecioDelAlimento extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (mio != null) ...[
-                Text('Tu precio: ${pesos(mio)} el ${porUnidad(actual)}', style: tema.textTheme.bodyMedium),
+                Text('Tu precio: ${pesos(mio)} el ${porUnidad(actual)}'.tr, style: tema.textTheme.bodyMedium),
                 if (referencia.precioPorKg != null)
-                  Text('Referencia: ${pesos(referencia.precioPorKg!)} (${referencia.fuentePrecio})', style: estilo),
+                  Text('Referencia: ${pesos(referencia.precioPorKg!)} (${referencia.fuentePrecio})'.tr, style: estilo),
               ] else if (referencia.precioPorKg case final precio? when precio > 0)
                 Text(
                   'Unos ${pesos(precio)} el ${porUnidad(actual)}'
-                  '${referencia.fuentePrecio == null ? '' : ' (${referencia.fuentePrecio})'}',
+                  '${referencia.fuentePrecio == null ? '' : ' (${referencia.fuentePrecio})'}'.tr,
                   style: estilo,
                 ),
             ],
@@ -49,7 +50,7 @@ class PrecioDelAlimento extends ConsumerWidget {
         ),
         TextButton(
           onPressed: () => editarMiPrecio(context, ref, actual, mio),
-          child: Text(mio == null ? 'Lo pago distinto' : 'Cambiar'),
+          child: Text(mio == null ? 'Lo pago distinto'.tr : 'Cambiar'.tr),
         ),
       ],
     );
@@ -104,7 +105,7 @@ class _DialogoMiPrecioState extends ConsumerState<_DialogoMiPrecio> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('¿Cuánto lo pagás donde comprás?'),
+          Text('¿Cuánto lo pagás donde comprás?'.tr),
           const SizedBox(height: 16),
           Row(
             children: [
@@ -115,7 +116,7 @@ class _DialogoMiPrecioState extends ConsumerState<_DialogoMiPrecio> {
                   autofocus: true,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   inputFormatters: numeros,
-                  decoration: const InputDecoration(prefixText: '\$ ', labelText: 'Pagás'),
+                  decoration: InputDecoration(prefixText: '\$ ', labelText: 'Pagás'.tr),
                   onChanged: (_) => setState(() {}),
                 ),
               ),
@@ -126,7 +127,7 @@ class _DialogoMiPrecioState extends ConsumerState<_DialogoMiPrecio> {
                   controller: _cantidad,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   inputFormatters: numeros,
-                  decoration: InputDecoration(suffixText: u, labelText: 'Por'),
+                  decoration: InputDecoration(suffixText: u, labelText: 'Por'.tr),
                   onChanged: (_) => setState(() {}),
                 ),
               ),
@@ -135,8 +136,8 @@ class _DialogoMiPrecioState extends ConsumerState<_DialogoMiPrecio> {
           const SizedBox(height: 12),
           Text(
             porKg == null
-                ? 'Poné el precio y cuánto trae el paquete.'
-                : 'Sale ${pesos(porKg)} el ${porUnidad(widget.alimento)}.',
+                ? 'Poné el precio y cuánto trae el paquete.'.tr
+                : 'Sale ${pesos(porKg)} el ${porUnidad(widget.alimento)}.'.tr,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(fontFeatures: cifras),
           ),
         ],
@@ -148,7 +149,7 @@ class _DialogoMiPrecioState extends ConsumerState<_DialogoMiPrecio> {
               await ref.read(misPreciosProvider.notifier).quitar(widget.alimento.id);
               if (context.mounted) Navigator.of(context).pop();
             },
-            child: const Text('Usar el de referencia'),
+            child: Text('Usar el de referencia'.tr),
           ),
         FilledButton(
           onPressed: porKg == null
@@ -157,7 +158,7 @@ class _DialogoMiPrecioState extends ConsumerState<_DialogoMiPrecio> {
                   await ref.read(misPreciosProvider.notifier).poner(widget.alimento.id, porKg);
                   if (context.mounted) Navigator.of(context).pop();
                 },
-          child: const Text('Guardar'),
+          child: Text('Guardar'.tr),
         ),
       ],
     );

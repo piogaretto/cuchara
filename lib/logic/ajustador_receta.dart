@@ -2,6 +2,7 @@ import '../models/ingrediente.dart';
 import '../models/receta.dart';
 import 'personalizador.dart';
 import 'texto.dart';
+import '../l10n/traducir.dart';
 
 /// Un ingrediente con la cantidad que propone el ajustador.
 class IngredienteAjustado {
@@ -63,11 +64,11 @@ class RecetaAjustada {
     for (final i in ingredientes.where((i) => i.cambio)) {
       final nombre = minuscula(i.ingrediente.nombre);
       if (i.cantidad == 0) {
-        partes.add('sin $nombre');
+        partes.add('sin $nombre'.tr);
       } else if (i.cantidad < i.cantidadOriginal) {
-        partes.add('menos $nombre');
+        partes.add('menos $nombre'.tr);
       } else {
-        partes.add('más $nombre');
+        partes.add('más $nombre'.tr);
       }
     }
     return enumerar(partes);

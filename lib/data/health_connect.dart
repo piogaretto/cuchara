@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:health/health.dart';
 
 import '../logic/entrenamientos.dart';
+import '../l10n/traducir.dart';
 
 /// En qué estado está Health Connect en este teléfono.
 enum EstadoHealthConnect {
@@ -84,7 +85,7 @@ class HealthConnectReal implements FuenteEntrenamientos {
       final ok = await _health.hasPermissions(_tipos, permissions: _acceso);
       return ok == true ? EstadoHealthConnect.conPermiso : EstadoHealthConnect.sinPermiso;
     } catch (e) {
-      debugPrint('Health Connect: $e');
+      debugPrint('Health Connect: $e'.tr);
       return EstadoHealthConnect.noDisponible;
     }
   }
@@ -97,7 +98,7 @@ class HealthConnectReal implements FuenteEntrenamientos {
       // Lo que vale es lo que quedó: la persona puede dar solo una parte.
       return await _health.hasPermissions(_tipos, permissions: _acceso) == true;
     } catch (e) {
-      debugPrint('Health Connect: $e');
+      debugPrint('Health Connect: $e'.tr);
       return false;
     }
   }
@@ -144,34 +145,34 @@ String nombreDeporte(HealthWorkoutActivityType t) => switch (t) {
       HealthWorkoutActivityType.WEIGHTLIFTING ||
       HealthWorkoutActivityType.TRADITIONAL_STRENGTH_TRAINING ||
       HealthWorkoutActivityType.FUNCTIONAL_STRENGTH_TRAINING =>
-        'Fuerza',
-      HealthWorkoutActivityType.CALISTHENICS => 'Calistenia',
-      HealthWorkoutActivityType.BIKING || HealthWorkoutActivityType.HAND_CYCLING => 'Bici',
-      HealthWorkoutActivityType.BIKING_STATIONARY => 'Bici fija',
-      HealthWorkoutActivityType.RUNNING || HealthWorkoutActivityType.RUNNING_TREADMILL => 'Correr',
-      HealthWorkoutActivityType.WALKING || HealthWorkoutActivityType.WALKING_TREADMILL => 'Caminata',
-      HealthWorkoutActivityType.HIKING => 'Senderismo',
+        'Fuerza'.tr,
+      HealthWorkoutActivityType.CALISTHENICS => 'Calistenia'.tr,
+      HealthWorkoutActivityType.BIKING || HealthWorkoutActivityType.HAND_CYCLING => 'Bici'.tr,
+      HealthWorkoutActivityType.BIKING_STATIONARY => 'Bici fija'.tr,
+      HealthWorkoutActivityType.RUNNING || HealthWorkoutActivityType.RUNNING_TREADMILL => 'Correr'.tr,
+      HealthWorkoutActivityType.WALKING || HealthWorkoutActivityType.WALKING_TREADMILL => 'Caminata'.tr,
+      HealthWorkoutActivityType.HIKING => 'Senderismo'.tr,
       HealthWorkoutActivityType.SWIMMING ||
       HealthWorkoutActivityType.SWIMMING_POOL ||
       HealthWorkoutActivityType.SWIMMING_OPEN_WATER =>
-        'Natación',
-      HealthWorkoutActivityType.SOCCER => 'Fútbol',
-      HealthWorkoutActivityType.BASKETBALL => 'Básquetbol',
-      HealthWorkoutActivityType.TENNIS || HealthWorkoutActivityType.PADDLE_SPORTS => 'Tenis o pádel',
+        'Natación'.tr,
+      HealthWorkoutActivityType.SOCCER => 'Fútbol'.tr,
+      HealthWorkoutActivityType.BASKETBALL => 'Básquetbol'.tr,
+      HealthWorkoutActivityType.TENNIS || HealthWorkoutActivityType.PADDLE_SPORTS => 'Tenis o pádel'.tr,
       HealthWorkoutActivityType.YOGA => 'Yoga',
       HealthWorkoutActivityType.PILATES => 'Pilates',
       HealthWorkoutActivityType.HIGH_INTENSITY_INTERVAL_TRAINING => 'HIIT',
-      HealthWorkoutActivityType.ROWING || HealthWorkoutActivityType.ROWING_MACHINE => 'Remo',
-      HealthWorkoutActivityType.ELLIPTICAL => 'Elíptica',
+      HealthWorkoutActivityType.ROWING || HealthWorkoutActivityType.ROWING_MACHINE => 'Remo'.tr,
+      HealthWorkoutActivityType.ELLIPTICAL => 'Elíptica'.tr,
       HealthWorkoutActivityType.DANCING ||
       HealthWorkoutActivityType.CARDIO_DANCE ||
       HealthWorkoutActivityType.SOCIAL_DANCE =>
-        'Baile',
+        'Baile'.tr,
       HealthWorkoutActivityType.BOXING ||
       HealthWorkoutActivityType.KICKBOXING ||
       HealthWorkoutActivityType.MARTIAL_ARTS =>
-        'Artes marciales',
-      _ => 'Entrenamiento',
+        'Artes marciales'.tr,
+      _ => 'Entrenamiento'.tr,
     };
 
 /// Nombre corto de la app que anotó el entrenamiento.

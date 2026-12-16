@@ -1,6 +1,7 @@
 import '../models/perfil.dart';
 import 'calculo_calorico.dart';
 import 'macros.dart';
+import '../l10n/traducir.dart';
 
 enum Seccion {
   general('General'),
@@ -9,8 +10,9 @@ enum Seccion {
   minerales('Minerales'),
   aminoacidos('Aminoácidos esenciales');
 
-  const Seccion(this.etiqueta);
-  final String etiqueta;
+  const Seccion(this._etiqueta);
+  final String _etiqueta;
+  String get etiqueta => _etiqueta.tr;
 }
 
 /// Cómo leer el porcentaje de un nutriente.
@@ -40,11 +42,12 @@ class Meta {
 }
 
 class Nutriente {
-  const Nutriente(this.clave, this.nombre, this.unidad, this.seccion, this._meta, {this.suma});
+  const Nutriente(this.clave, this._nombre, this.unidad, this.seccion, this._meta, {this.suma});
 
   /// Clave en `alimentos.json`. Si [suma] está, el valor es la suma de esas claves.
   final String clave;
-  final String nombre;
+  final String _nombre;
+  String get nombre => _nombre.tr;
 
   /// g, mg, µg o kcal. Los datos del catálogo vienen en esta misma unidad.
   final String unidad;

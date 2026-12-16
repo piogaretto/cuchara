@@ -8,15 +8,18 @@ import '../detalle_receta_page.dart';
 import 'acciones_comunidad.dart';
 import 'editor_receta_page.dart';
 import '../../widgets/hoja.dart';
+import '../../../l10n/traducir.dart';
 
 enum ListaComunidad {
   mias('Mis recetas', 'Todavía no subiste ninguna. Tocá "Nueva receta" para empezar.'),
   guardadas('Guardadas', 'Guardá recetas de la comunidad desde Explorar y aparecen acá y en Para vos.'),
   moderacion('Para revisar', 'No hay recetas esperando revisión.');
 
-  const ListaComunidad(this.titulo, this.vacia);
-  final String titulo;
-  final String vacia;
+  const ListaComunidad(this._titulo, this._vacia);
+  final String _titulo;
+  String get titulo => _titulo.tr;
+  final String _vacia;
+  String get vacia => _vacia.tr;
 }
 
 /// Mis recetas, guardadas o la cola de moderación.
@@ -61,7 +64,7 @@ class ListaRecetasPage extends ConsumerWidget {
       AsyncError() => SliverFillRemaining(
           hasScrollBody: false,
           child: ErrorConReintento(
-            mensaje: 'No pudimos cargar las recetas.',
+            mensaje: 'No pudimos cargar las recetas.'.tr,
             onReintentar: () => ref.invalidate(_provider),
           ),
         ),
@@ -75,7 +78,7 @@ class ListaRecetasPage extends ConsumerWidget {
                 MaterialPageRoute(builder: (_) => const EditorRecetaPage()),
               ),
               icon: const Icon(Icons.add),
-              label: const Text('Nueva receta'),
+              label: Text('Nueva receta'.tr),
             )
           : null,
       body: RefreshIndicator(

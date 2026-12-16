@@ -1,5 +1,6 @@
 import 'alimento.dart';
 import 'ingrediente.dart';
+import '../l10n/traducir.dart';
 
 enum TipoComida {
   desayuno('Desayuno'),
@@ -8,8 +9,9 @@ enum TipoComida {
   cena('Cena'),
   snack('Snack');
 
-  const TipoComida(this.etiqueta);
-  final String etiqueta;
+  const TipoComida(this._etiqueta);
+  final String _etiqueta;
+  String get etiqueta => _etiqueta.tr;
 }
 
 /// De dónde viene la receta: las oficiales vienen con la app; las de
@@ -25,8 +27,9 @@ enum EstadoReceta {
   publicada('Publicada'),
   rechazada('Rechazada');
 
-  const EstadoReceta(this.etiqueta);
-  final String etiqueta;
+  const EstadoReceta(this._etiqueta);
+  final String _etiqueta;
+  String get etiqueta => _etiqueta.tr;
 }
 
 class Receta {

@@ -4,10 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/comunidad.dart';
 import '../../../state/comunidad.dart';
 import '../../widgets/hoja.dart';
+import '../../../l10n/traducir.dart';
 
 /// Muestra el error tal cual se le puede decir a la persona.
 void avisar(BuildContext context, Object error) {
-  final texto = error is ErrorComunidad ? error.mensaje : 'Algo salió mal. Probá de nuevo.';
+  final texto = error is ErrorComunidad ? error.mensaje : 'Algo salió mal. Probá de nuevo.'.tr;
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(texto)));
@@ -99,7 +100,7 @@ class _CuentaPageState extends ConsumerState<CuentaPage> {
   Future<void> _olvide() async {
     final email = _email.text.trim();
     if (!email.contains('@')) {
-      avisar(context, const ErrorComunidad('Escribí tu email arriba y volvé a tocar acá.'));
+      avisar(context, ErrorComunidad('Escribí tu email arriba y volvé a tocar acá.'.tr));
       return;
     }
     try {
@@ -121,7 +122,7 @@ class _CuentaPageState extends ConsumerState<CuentaPage> {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          SliverAppBar.large(title: Text(_nueva ? 'Crear cuenta' : 'Entrar')),
+          SliverAppBar.large(title: Text(_nueva ? 'Crear cuenta'.tr : 'Entrar'.tr)),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
             sliver: SliverToBoxAdapter(
@@ -133,13 +134,13 @@ class _CuentaPageState extends ConsumerState<CuentaPage> {
                     children: [
                       Text(
                         widget.motivo ??
-                            'Con una cuenta subís tus recetas, guardás las que te gustan y las ves adaptadas en Para vos.',
+                            'Con una cuenta subís tus recetas, guardás las que te gustan y las ves adaptadas en Para vos.'.tr,
                         style: secundario,
                       ),
                       if (_confirmar != null) ...[
                         const SizedBox(height: 16),
                         Text(
-                          'Te mandamos un correo a $_confirmar. Abrí el enlace y después entrá acá.',
+                          'Te mandamos un correo a $_confirmar. Abrí el enlace y después entrá acá.'.tr,
                           style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.primary),
                         ),
                       ],
@@ -153,7 +154,7 @@ class _CuentaPageState extends ConsumerState<CuentaPage> {
                               const Expanded(child: Divider()),
                               Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                                child: Text('o con tu email', style: secundario),
+                                child: Text('o con tu email'.tr, style: secundario),
                               ),
                               const Expanded(child: Divider()),
                             ],
@@ -165,13 +166,13 @@ class _CuentaPageState extends ConsumerState<CuentaPage> {
                           controller: _nombre,
                           textCapitalization: TextCapitalization.words,
                           autofillHints: const [AutofillHints.name],
-                          decoration: const InputDecoration(
-                            labelText: 'Tu nombre',
-                            helperText: 'Es lo que ven los demás en tus recetas',
+                          decoration: InputDecoration(
+                            labelText: 'Tu nombre'.tr,
+                            helperText: 'Es lo que ven los demás en tus recetas'.tr,
                           ),
                           validator: (v) {
                             final n = v?.trim().length ?? 0;
-                            return n < 2 || n > 40 ? 'Entre 2 y 40 letras' : null;
+                            return n < 2 || n > 40 ? 'Entre 2 y 40 letras'.tr : null;
                           },
                         ),
                         const SizedBox(height: 16),
@@ -182,31 +183,31 @@ class _CuentaPageState extends ConsumerState<CuentaPage> {
                         autofillHints: const [AutofillHints.email],
                         decoration: const InputDecoration(labelText: 'Email'),
                         validator: (v) =>
-                            RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v?.trim() ?? '') ? null : 'Revisá el email',
+                            RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v?.trim() ?? '') ? null : 'Revisá el email'.tr,
                       ),
                       const SizedBox(height: 16),
                       TextFormField(
                         controller: _clave,
                         obscureText: true,
                         autofillHints: [_nueva ? AutofillHints.newPassword : AutofillHints.password],
-                        decoration: const InputDecoration(labelText: 'Contraseña'),
-                        validator: (v) => (v?.length ?? 0) < 8 ? 'Al menos 8 caracteres' : null,
+                        decoration: InputDecoration(labelText: 'Contraseña'.tr),
+                        validator: (v) => (v?.length ?? 0) < 8 ? 'Al menos 8 caracteres'.tr : null,
                         onFieldSubmitted: (_) => _enviar(),
                       ),
                       const SizedBox(height: 24),
                       FilledButton(
                         onPressed: _ocupado ? null : _enviar,
-                        child: Text(_nueva ? 'Crear cuenta' : 'Entrar'),
+                        child: Text(_nueva ? 'Crear cuenta'.tr : 'Entrar'.tr),
                       ),
                       const SizedBox(height: 8),
                       TextButton(
                         onPressed: _ocupado ? null : () => setState(() => _nueva = !_nueva),
-                        child: Text(_nueva ? 'Ya tengo cuenta' : 'No tengo cuenta, crear una'),
+                        child: Text(_nueva ? 'Ya tengo cuenta'.tr : 'No tengo cuenta, crear una'.tr),
                       ),
                       if (!_nueva)
                         TextButton(
                           onPressed: _ocupado ? null : _olvide,
-                          child: const Text('Me olvidé la contraseña'),
+                          child: Text('Me olvidé la contraseña'.tr),
                         ),
                     ],
                   ),
@@ -232,7 +233,7 @@ class BotonGoogle extends StatelessWidget {
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
         icon: const SizedBox.square(dimension: 20, child: CustomPaint(painter: _G())),
-        label: const Text('Continuar con Google'),
+        label: Text('Continuar con Google'.tr),
       );
 }
 
@@ -301,35 +302,35 @@ class _NuevaClaveState extends ConsumerState<_NuevaClave> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Nueva contraseña'),
+      title: Text('Nueva contraseña'.tr),
       content: Form(
         key: _form,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Te mandamos un código a ${widget.email}.'),
+            Text('Te mandamos un código a ${widget.email}.'.tr),
             const SizedBox(height: 16),
             TextFormField(
               controller: _codigo,
               keyboardType: TextInputType.number,
               autofillHints: const [AutofillHints.oneTimeCode],
-              decoration: const InputDecoration(labelText: 'Código'),
-              validator: (v) => (v?.trim().length ?? 0) < 6 ? 'Revisá el código' : null,
+              decoration: InputDecoration(labelText: 'Código'.tr),
+              validator: (v) => (v?.trim().length ?? 0) < 6 ? 'Revisá el código'.tr : null,
             ),
             const SizedBox(height: 16),
             TextFormField(
               controller: _clave,
               obscureText: true,
               autofillHints: const [AutofillHints.newPassword],
-              decoration: const InputDecoration(labelText: 'Contraseña nueva'),
-              validator: (v) => (v?.length ?? 0) < 8 ? 'Al menos 8 caracteres' : null,
+              decoration: InputDecoration(labelText: 'Contraseña nueva'.tr),
+              validator: (v) => (v?.length ?? 0) < 8 ? 'Al menos 8 caracteres'.tr : null,
             ),
           ],
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Cancelar')),
-        FilledButton(onPressed: _ocupado ? null : _confirmar, child: const Text('Cambiar')),
+        TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text('Cancelar'.tr)),
+        FilledButton(onPressed: _ocupado ? null : _confirmar, child: Text('Cambiar'.tr)),
       ],
     );
   }

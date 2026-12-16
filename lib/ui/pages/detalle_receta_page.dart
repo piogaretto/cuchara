@@ -7,6 +7,7 @@ import '../../logic/personalizador.dart';
 import '../../logic/presupuesto.dart';
 import '../../logic/texto.dart';
 import '../../models/dia.dart';
+import '../../models/pais.dart';
 import '../../models/ingrediente.dart';
 import '../../models/preferencias.dart';
 import '../../models/receta.dart';
@@ -17,6 +18,7 @@ import '../widgets/hoja_alimento.dart';
 import '../widgets/estrellas.dart';
 import 'comunidad/acciones_comunidad.dart';
 import '../widgets/hoja.dart';
+import '../../l10n/traducir.dart';
 
 /// Una receta. Se recalcula sola cuando cambian el perfil o los alimentos
 /// que la persona evita, así lo que se toca acá se ve al instante.
@@ -100,7 +102,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
             title: Text(receta.titulo),
             actions: [
               IconButton(
-                tooltip: 'Sumar a Mi día',
+                tooltip: 'Sumar a Mi día'.tr,
                 icon: const Icon(Icons.playlist_add),
                 onPressed: () async {
                   await ref.read(diaProvider.notifier).agregar(EntradaReceta(
@@ -111,7 +113,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                     content: Text(
-                      '${_porciones == 1 ? 'Una porción sumada' : '$_porciones porciones sumadas'} a Mi día',
+                      '${_porciones == 1 ? 'Una porción sumada'.tr : '$_porciones porciones sumadas'.tr} a Mi día'.tr,
                     ),
                   ));
                 },
@@ -133,15 +135,15 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                   const SizedBox(height: 20),
                   _Aviso(
                     'Lleva ${enumerar([for (final i in pers.bloqueantes) minuscula(i.nombre)])}, '
-                    'que no comés. Por eso no aparece en Para vos. Si elegís un reemplazo, vuelve.',
+                    'que no comés. Por eso no aparece en Para vos. Si elegís un reemplazo, vuelve.'.tr,
                   ),
                 ],
                 if (hayVersionParaVos) ...[
                   const SizedBox(height: 20),
                   SegmentedButton<bool>(
-                    segments: const [
-                      ButtonSegment(value: true, label: Text('Para vos')),
-                      ButtonSegment(value: false, label: Text('Original')),
+                    segments: [
+                      ButtonSegment(value: true, label: Text('Para vos'.tr)),
+                      ButtonSegment(value: false, label: Text('Original'.tr)),
                     ],
                     selected: {paraVos},
                     onSelectionChanged: (s) => setState(() => _verParaVos = s.first),
@@ -149,8 +151,8 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                   const SizedBox(height: 8),
                   Text(
                     paraVos
-                        ? 'Para tu meta de ${ajustada.meta.round()} kcal: ${_resumen(ajustada)}.'
-                        : 'La receta como fue escrita, ${receta.kcal.round()} kcal.',
+                        ? 'Para tu meta de ${ajustada.meta.round()} kcal: ${_resumen(ajustada)}.'.tr
+                        : 'La receta como fue escrita, ${receta.kcal.round()} kcal.'.tr,
                     style: secundario,
                   ),
                 ],
@@ -159,44 +161,44 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                   animar: animar,
                   valores: [
                     ('kcal', suma((i) => i.kcal), ''),
-                    ('proteína', suma((i) => i.proteina), ' g'),
-                    ('carbohidratos', suma((i) => i.carbohidratos), ' g'),
-                    ('grasa', suma((i) => i.grasa), ' g'),
+                    ('proteína'.tr, suma((i) => i.proteina), ' g'),
+                    ('carbohidratos'.tr, suma((i) => i.carbohidratos), ' g'),
+                    ('grasa'.tr, suma((i) => i.grasa), ' g'),
                   ],
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '${_porciones == 1 ? 'Por porción' : _porciones == receta.rinde ? 'La receta entera: $_porciones porciones' : 'Para $_porciones porciones'}'
+                  '${_porciones == 1 ? 'Por porción'.tr : _porciones == receta.rinde ? 'La receta entera: $_porciones porciones'.tr : 'Para $_porciones porciones'.tr}'
                   ', unos ${pesos(suma((i) => i.costo))} en el súper.'
-                  '${paraVos && ajustada.excedePresupuesto ? ' Se pasa de lo que querés gastar en ${receta.tipoComida.etiqueta.toLowerCase()} (${pesos(ajustada.personalizacion!.presupuesto! * _porciones)}).' : ''}',
+                  '${paraVos && ajustada.excedePresupuesto ? ' Se pasa de lo que querés gastar en ${receta.tipoComida.etiqueta.toLowerCase()} (${pesos(ajustada.personalizacion!.presupuesto! * _porciones)}).'.tr : ''}'.tr,
                   textAlign: TextAlign.center,
                   style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
                 ),
                 const SizedBox(height: 32),
                 Row(
                   children: [
-                    Expanded(child: Text('Ingredientes', style: tema.textTheme.titleLarge)),
+                    Expanded(child: Text('Ingredientes'.tr, style: tema.textTheme.titleLarge)),
                     IconButton.outlined(
-                      tooltip: 'Una porción menos',
+                      tooltip: 'Una porción menos'.tr,
                       onPressed: _porciones > 1 ? () => setState(() => _porciones--) : null,
                       icon: const Icon(Icons.remove),
                     ),
                     SizedBox(
                       width: 92,
                       child: Text(
-                        '$_porciones ${_porciones == 1 ? 'porción' : 'porciones'}',
+                        '$_porciones ${_porciones == 1 ? 'porción'.tr : 'porciones'.tr}',
                         textAlign: TextAlign.center,
                         style: tema.textTheme.labelLarge?.copyWith(fontFeatures: cifras),
                       ),
                     ),
                     IconButton.outlined(
-                      tooltip: 'Una porción más',
+                      tooltip: 'Una porción más'.tr,
                       onPressed: _porciones < 12 ? () => setState(() => _porciones++) : null,
                       icon: const Icon(Icons.add),
                     ),
                   ],
                 ),
-                Text('Tocá un ingrediente si no te gusta o te cae mal.', style: secundario),
+                Text('Tocá un ingrediente si no te gusta o te cae mal.'.tr, style: secundario),
                 const SizedBox(height: 8),
                 for (final f in filas)
                   _FilaIngrediente(
@@ -212,7 +214,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                   children: [
                     Expanded(
                       child: Text(
-                        'Total, ${_porciones == 1 ? 'por porción' : 'para $_porciones porciones'}',
+                        'Total, ${_porciones == 1 ? 'por porción'.tr : 'para $_porciones porciones'.tr}'.tr,
                         style: tema.textTheme.titleMedium,
                       ),
                     ),
@@ -224,10 +226,10 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                     ),
                   ],
                 ),
-                Text('Precios de súper en Uruguay. Tocá un ingrediente para ver de dónde sale el suyo.',
+                Text('Precios de ${paisActual.dondePrecios.tr}. Tocá un ingrediente para ver de dónde sale el suyo.'.tr,
                     style: secundario),
                 const SizedBox(height: 32),
-                Text('Preparación', style: tema.textTheme.titleLarge),
+                Text('Preparación'.tr, style: tema.textTheme.titleLarge),
                 if (paraVos && pers!.fuePersonalizada) ...[
                   const SizedBox(height: 8),
                   Text(_notaPasos(pers), style: secundario),
@@ -291,26 +293,26 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
       if (a.personalizacion?.fuePersonalizada ?? false) a.personalizacion!.resumen,
       if (a.fueAjustada) a.resumenCambios,
     ];
-    return partes.isEmpty ? 'queda tal cual' : partes.join('; ');
+    return partes.isEmpty ? 'queda tal cual'.tr : partes.join('; ');
   }
 
   String _notaPasos(RecetaPersonalizada p) {
     final frases = [
       for (final c in p.cambios)
         c.quitado
-            ? 'Salteá ${minuscula(c.original.nombre)}.'
+            ? 'Salteá ${minuscula(c.original.nombre)}.'.tr
             : 'Donde dice ${minuscula(c.original.nombre)}, usá ${minuscula(c.nuevo!.nombre)}'
-                '${_comoUsar[c.nuevo!.alimento.id] ?? ''}.',
+                '${_comoUsar[c.nuevo!.alimento.id] ?? ''}.'.tr,
     ];
     return frases.join(' ');
   }
 }
 
 /// Cómo preparar los reemplazos baratos que no se usan tal cual.
-const _comoUsar = {
-  'soja-texturizada': ' (hidratala 10 minutos en caldo o agua caliente y escurrila bien)',
-  'gluten-trigo': ' (mezclalo con el mismo peso de caldo, amasá y hervilo 30 minutos: es seitán)',
-  'polenta': ' (cocinala en 4 veces su volumen de agua)',
+Map<String, String> get _comoUsar => {
+  'soja-texturizada': ' (hidratala 10 minutos en caldo o agua caliente y escurrila bien)'.tr,
+  'gluten-trigo': ' (mezclalo con el mismo peso de caldo, amasá y hervilo 30 minutos: es seitán)'.tr,
+  'polenta': ' (cocinala en 4 veces su volumen de agua)'.tr,
 };
 
 class _Aviso extends StatelessWidget {
@@ -414,13 +416,13 @@ class _FilaIngrediente extends StatelessWidget {
 
     final notas = <String>[
       if (paraVos && cambio != null && cambio.quitado)
-        'La sacamos: ${cambio.motivo!.etiqueta.toLowerCase()}',
+        'La sacamos: ${cambio.motivo!.etiqueta.toLowerCase()}'.tr,
       if (paraVos && cambio != null && !cambio.quitado && !cambio.porPrecio)
-        'En vez de ${minuscula(cambio.original.nombre)}',
+        'En vez de ${minuscula(cambio.original.nombre)}'.tr,
       if (paraVos && cambio != null && cambio.porPrecio)
-        'En vez de ${minuscula(cambio.original.nombre)}, para tu presupuesto',
+        'En vez de ${minuscula(cambio.original.nombre)}, para tu presupuesto'.tr,
       if (paraVos && fila.cambioCantidad)
-        'Original: ${cantidadLegible(fila.original.cantidad * porciones)} $unidad',
+        'Original: ${cantidadLegible(fila.original.cantidad * porciones)} $unidad'.tr,
       if (!paraVos && preferencia != null) preferencia!.motivo.etiqueta,
     ];
 
@@ -469,7 +471,7 @@ class _FilaIngrediente extends StatelessWidget {
                     formato: pesosDetalle,
                     estilo: tema.textTheme.bodyLarge?.copyWith(fontFeatures: cifras),
                   ),
-                  Text('${pesos(porKg)} el ${unidad == 'ml' ? 'litro' : 'kilo'}', style: notaEstilo),
+                  Text('${pesos(porKg)} el ${unidad == 'ml' ? 'litro'.tr : 'kilo'.tr}'.tr, style: notaEstilo),
                 ],
               ),
             ],

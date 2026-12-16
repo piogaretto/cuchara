@@ -9,6 +9,7 @@ import '../../state/providers.dart';
 import '../tema/tema.dart';
 import 'mi_dia_page.dart';
 import '../widgets/hoja.dart';
+import '../../l10n/traducir.dart';
 
 /// Promedios de la semana del diario: calorías de cada día y cuánto se
 /// cubrió, en promedio, de cada nutriente.
@@ -39,16 +40,16 @@ class _InformeSemanalPageState extends ConsumerState<InformeSemanalPage> {
       body: CustomScrollView(
         slivers: [
           SliverAppBar.large(
-            title: const Text('Informe semanal'),
+            title: Text('Informe semanal'.tr),
             actions: [
               if (informe.value case final i? when i.diasRegistrados > 0)
                 IconButton(
-                  tooltip: 'Copiar informe',
+                  tooltip: 'Copiar informe'.tr,
                   icon: const Icon(Icons.copy_all_outlined),
                   onPressed: () async {
                     await Clipboard.setData(ClipboardData(text: informeEnTexto(i, _lunes)));
                     if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Informe copiado')));
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Informe copiado'.tr)));
                     }
                   },
                 ),
@@ -60,7 +61,7 @@ class _InformeSemanalPageState extends ConsumerState<InformeSemanalPage> {
               child: Row(
                 children: [
                   IconButton(
-                    tooltip: 'Semana anterior',
+                    tooltip: 'Semana anterior'.tr,
                     onPressed: () => _mover(-1),
                     icon: const Icon(Icons.chevron_left),
                   ),
@@ -68,7 +69,7 @@ class _InformeSemanalPageState extends ConsumerState<InformeSemanalPage> {
                     child: Text(semanaLegible(_lunes), textAlign: TextAlign.center, style: tema.textTheme.titleLarge),
                   ),
                   IconButton(
-                    tooltip: 'Semana siguiente',
+                    tooltip: 'Semana siguiente'.tr,
                     onPressed: inicioDeSemana(hoy).isAfter(_lunes) ? () => _mover(1) : null,
                     icon: const Icon(Icons.chevron_right),
                   ),
@@ -87,7 +88,7 @@ class _InformeSemanalPageState extends ConsumerState<InformeSemanalPage> {
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
                   child: Text(
-                    'Esta semana no tiene días anotados en el diario.',
+                    'Esta semana no tiene días anotados en el diario.'.tr,
                     style: tema.textTheme.bodyLarge?.copyWith(color: tema.colorScheme.onSurfaceVariant),
                   ),
                 ),
@@ -102,12 +103,12 @@ class _InformeSemanalPageState extends ConsumerState<InformeSemanalPage> {
                 i.promedios,
                 notaExtra:
                     'Promedio por día de los ${i.diasRegistrados} días anotados; '
-                    'los días sin nada anotado no cuentan.',
+                    'los días sin nada anotado no cuentan.'.tr,
               ),
             ],
             AsyncError() => [
-              const SliverToBoxAdapter(
-                child: Padding(padding: EdgeInsets.all(20), child: Text('No pudimos armar el informe.')),
+              SliverToBoxAdapter(
+                child: Padding(padding: EdgeInsets.all(20), child: Text('No pudimos armar el informe.'.tr)),
               ),
             ],
             _ => [const SliverToBoxAdapter(child: SizedBox.shrink())],
@@ -145,8 +146,8 @@ class _Resumen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
       child: Row(
         children: [
-          dato('${i.diasRegistrados} de 7', 'días anotados'),
-          dato('${i.kcalPromedio.round()}', 'kcal por día, en promedio\n(meta ${i.metaKcal.round()})'),
+          dato('${i.diasRegistrados} de 7'.tr, 'días anotados'.tr),
+          dato('${i.kcalPromedio.round()}', 'kcal por día, en promedio\n(meta ${i.metaKcal.round()})'.tr),
         ],
       ),
     );
@@ -167,7 +168,7 @@ class _GraficoKcal extends StatelessWidget {
     final tope = [i.metaKcal * 1.25, for (final d in i.dias) d.kcal].reduce((a, b) => a > b ? a : b);
     final yMeta = alto * i.metaKcal / tope;
     return Semantics(
-      label: 'Calorías de cada día',
+      label: 'Calorías de cada día'.tr,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 28, 20, 0),
         child: Column(
@@ -185,7 +186,7 @@ class _GraficoKcal extends StatelessWidget {
                   Positioned(
                     right: 0,
                     bottom: yMeta + 4,
-                    child: Text('meta', style: tema.textTheme.labelSmall?.copyWith(color: esquema.onSurfaceVariant)),
+                    child: Text('meta'.tr, style: tema.textTheme.labelSmall?.copyWith(color: esquema.onSurfaceVariant)),
                   ),
                   Positioned.fill(
                     child: Row(
@@ -253,7 +254,7 @@ class _Destacados extends StatelessWidget {
       return Padding(
         padding: const EdgeInsets.fromLTRB(20, 28, 20, 0),
         child: Text(
-          'Llegaste a más del 70 % de todo y no te pasaste de ningún límite.',
+          'Llegaste a más del 70 % de todo y no te pasaste de ningún límite.'.tr,
           style: tema.textTheme.titleMedium,
         ),
       );
@@ -292,8 +293,8 @@ class _Destacados extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (faltan.isNotEmpty) bloque('Te faltó', Icons.trending_down, esquema.primary, faltan),
-        if (excesos.isNotEmpty) bloque('Te pasaste', Icons.warning_amber_outlined, esquema.error, excesos),
+        if (faltan.isNotEmpty) bloque('Te faltó'.tr, Icons.trending_down, esquema.primary, faltan),
+        if (excesos.isNotEmpty) bloque('Te pasaste'.tr, Icons.warning_amber_outlined, esquema.error, excesos),
       ],
     );
   }
@@ -303,14 +304,14 @@ class _Destacados extends StatelessWidget {
 String informeEnTexto(InformeSemanal i, DateTime lunes) {
   String pct(ResultadoNutriente r) => r.fraccion == null ? '' : ' (${(r.fraccion! * 100).round()} %)';
   final lineas = [
-    'Informe semanal de Cuchara: ${semanaLegible(lunes)}',
-    '${i.diasRegistrados} de 7 días anotados. Promedio: ${i.kcalPromedio.round()} kcal por día (meta ${i.metaKcal.round()}).',
+    'Informe semanal de Cuchara: ${semanaLegible(lunes)}'.tr,
+    '${i.diasRegistrados} de 7 días anotados. Promedio: ${i.kcalPromedio.round()} kcal por día (meta ${i.metaKcal.round()}).'.tr,
     for (final d in i.dias)
-      '${diaCorto(d.fecha)} ${d.fecha.day}: ${d.registrado ? '${d.kcal.round()} kcal' : 'sin anotar'}',
-    if (i.faltantes().isNotEmpty) 'Te faltó: ${i.faltantes().map((r) => '${r.nutriente.nombre}${pct(r)}').join(', ')}.',
-    if (i.excesos().isNotEmpty) 'Te pasaste: ${i.excesos().map((r) => '${r.nutriente.nombre}${pct(r)}').join(', ')}.',
+      '${diaCorto(d.fecha)} ${d.fecha.day}: ${d.registrado ? '${d.kcal.round()} kcal' : 'sin anotar'.tr}',
+    if (i.faltantes().isNotEmpty) 'Te faltó: ${i.faltantes().map((r) => '${r.nutriente.nombre}${pct(r)}').join(', ')}.'.tr,
+    if (i.excesos().isNotEmpty) 'Te pasaste: ${i.excesos().map((r) => '${r.nutriente.nombre}${pct(r)}').join(', ')}.'.tr,
     '',
-    'Promedio por día de cada nutriente:',
+    'Promedio por día de cada nutriente:'.tr,
     for (final r in i.promedios)
       '${r.nutriente.nombre}: ${r.total.toStringAsFixed(r.total >= 10 ? 0 : 1)} ${r.nutriente.unidad}${pct(r)}',
   ];

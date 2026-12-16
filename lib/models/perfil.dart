@@ -1,10 +1,12 @@
+import '../l10n/traducir.dart';
 enum Objetivo {
   bajar('Bajar de peso', 0.80),
   mantener('Mantener', 1.00),
   subir('Subir de peso', 1.12);
 
-  const Objetivo(this.etiqueta, this.factor);
-  final String etiqueta;
+  const Objetivo(this._etiqueta, this.factor);
+  final String _etiqueta;
+  String get etiqueta => _etiqueta.tr;
 
   /// Multiplicador sobre el gasto total del día.
   final double factor;
@@ -19,9 +21,11 @@ enum Actividad {
   fuerza('Fuerza', 'Pesas, calistenia o crossfit, 3 veces por semana o más.'),
   resistencia('Resistencia', 'Correr, bici o natación, varias horas por semana.');
 
-  const Actividad(this.etiqueta, this.descripcion);
-  final String etiqueta;
-  final String descripcion;
+  const Actividad(this._etiqueta, this._descripcion);
+  final String _etiqueta;
+  String get etiqueta => _etiqueta.tr;
+  final String _descripcion;
+  String get descripcion => _descripcion.tr;
 
   /// Gramos de proteína por kilo de peso que se sugieren por defecto.
   /// Poca: RDA (0,8). Moderada: 1,2, el piso para activos (ACSM/AND/DC 2016).
@@ -41,8 +45,9 @@ enum Sexo {
   mujer('Mujer'),
   hombre('Hombre');
 
-  const Sexo(this.etiqueta);
-  final String etiqueta;
+  const Sexo(this._etiqueta);
+  final String _etiqueta;
+  String get etiqueta => _etiqueta.tr;
 }
 
 class Perfil {

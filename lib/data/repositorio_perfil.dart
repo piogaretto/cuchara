@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/dia.dart';
 import '../models/diario.dart';
+import '../models/pais.dart';
 import '../models/perfil.dart';
 import '../models/preferencias.dart';
 
@@ -18,6 +19,24 @@ class RepositorioPerfil {
   static const _claveElecciones = 'eleccion_para_vos';
   static const _claveLogrosVistos = 'logros_vistos';
   static const _claveHealthConnect = 'health_connect';
+  static const _clavePais = 'pais';
+
+  /// El país que eligió la persona; null si nunca eligió (automático).
+  Future<Pais?> cargarPais() async => Pais.porCodigo((await SharedPreferences.getInstance()).getString(_clavePais));
+
+  Future<void> guardarPais(Pais? pais) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (pais == null) {
+      await prefs.remove(_clavePais);
+    } else {
+      await prefs.setString(_clavePais, pais.codigo);
+    }
+  }
+
+  /// Los precios propios de Uruguay quedan en la clave de siempre; los de
+  /// otros países, aparte, porque están en otra moneda.
+  static String _claveMisPreciosDe(Pais pais) =>
+      pais == Pais.uruguay ? _claveMisPrecios : '${_claveMisPrecios}_${pais.codigo}';
 
   /// Si la persona quiere sumar sus entrenamientos de Health Connect.
   Future<bool> cargarHealthConnect() async =>
@@ -81,17 +100,18 @@ class RepositorioPerfil {
     );
   }
 
-  /// Lo que la persona paga por cada alimento, en pesos el kilo o litro.
-  Future<Map<String, double>> cargarMisPrecios() async {
-    final texto = (await SharedPreferences.getInstance()).getString(_claveMisPrecios);
+  /// Lo que la persona paga por cada alimento, el kilo o litro en la moneda
+  /// de [pais].
+  Future<Map<String, double>> cargarMisPrecios([Pais pais = Pais.uruguay]) async {
+    final texto = (await SharedPreferences.getInstance()).getString(_claveMisPreciosDe(pais));
     if (texto == null) return {};
     return {
       for (final e in (jsonDecode(texto) as Map<String, dynamic>).entries) e.key: (e.value as num).toDouble(),
     };
   }
 
-  Future<void> guardarMisPrecios(Map<String, double> precios) async {
-    await (await SharedPreferences.getInstance()).setString(_claveMisPrecios, jsonEncode(precios));
+  Future<void> guardarMisPrecios(Map<String, double> precios, [Pais pais = Pais.uruguay]) async {
+    await (await SharedPreferences.getInstance()).setString(_claveMisPreciosDe(pais), jsonEncode(precios));
   }
 
   Future<List<EntradaDia>> cargarDia() async {

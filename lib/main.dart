@@ -6,6 +6,8 @@ import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 import 'actualizacion/verificador_actualizacion.dart';
 import 'data/comunidad.dart';
 import 'data/config_supabase.dart';
+import 'models/pais.dart';
+import 'state/providers.dart';
 import 'state/comunidad.dart';
 import 'ui/pages/explorar_page.dart';
 import 'ui/pages/logros_page.dart';
@@ -16,6 +18,7 @@ import 'ui/tema/tema.dart';
 import 'ui/widgets/animaciones.dart';
 import 'ui/widgets/festejo_logros.dart';
 import 'ui/widgets/health_connect.dart';
+import 'l10n/traducir.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,39 +30,63 @@ Future<void> main() async {
   runApp(ProviderScope(overrides: overrides, child: const RecetasApp()));
 }
 
-class RecetasApp extends StatelessWidget {
+class RecetasApp extends ConsumerStatefulWidget {
   const RecetasApp({super.key});
 
   @override
+  ConsumerState<RecetasApp> createState() => _RecetasAppState();
+}
+
+class _RecetasAppState extends ConsumerState<RecetasApp> {
+  /// La pestaña abierta, para volver a ella cuando la app se rearma al
+  /// cambiar de país (eso pasa desde Perfil).
+  int _pestana = 0;
+
+  @override
   Widget build(BuildContext context) {
+    // El país fija la moneda y el idioma. Los formatos y las traducciones
+    // lo leen de [paisActual]; al cambiar, la clave rearma toda la app.
+    final Pais pais = ref.watch(paisProvider).value ?? ref.watch<Pais>(paisDetectadoProvider);
+    paisActual = pais;
     return MaterialApp(
+      key: ValueKey(pais),
       title: 'Cuchara',
       debugShowCheckedModeBanner: false,
       theme: construirTema(Brightness.light),
       darkTheme: construirTema(Brightness.dark),
       themeMode: ThemeMode.system,
-      home: const VerificadorActualizacion(child: RefrescarAlVolver(child: Inicio())),
+      home: VerificadorActualizacion(
+        child: RefrescarAlVolver(
+          child: Inicio(pestanaInicial: _pestana, alCambiarPestana: (i) => _pestana = i),
+        ),
+      ),
     );
   }
 }
 
 class Inicio extends StatefulWidget {
-  const Inicio({super.key});
+  const Inicio({super.key, this.pestanaInicial = 0, this.alCambiarPestana});
+
+  final int pestanaInicial;
+  final ValueChanged<int>? alCambiarPestana;
 
   @override
   State<Inicio> createState() => _InicioState();
 }
 
 class _InicioState extends State<Inicio> {
-  int _indice = 0;
+  late int _indice = widget.pestanaInicial;
 
-  void _irA(int indice) => setState(() => _indice = indice);
+  void _irA(int indice) {
+    setState(() => _indice = indice);
+    widget.alCambiarPestana?.call(indice);
+  }
 
-  static const _destinos = [
-    (Icons.restaurant_outlined, Icons.restaurant, 'Para vos'),
-    (Icons.search_outlined, Icons.search, 'Explorar'),
-    (Icons.donut_large_outlined, Icons.donut_large, 'Mi día'),
-    (Icons.person_outline, Icons.person, 'Perfil'),
+  static List<(IconData, IconData, String)> get _destinos => [
+    (Icons.restaurant_outlined, Icons.restaurant, 'Para vos'.tr),
+    (Icons.search_outlined, Icons.search, 'Explorar'.tr),
+    (Icons.donut_large_outlined, Icons.donut_large, 'Mi día'.tr),
+    (Icons.person_outline, Icons.person, 'Perfil'.tr),
   ];
 
   @override

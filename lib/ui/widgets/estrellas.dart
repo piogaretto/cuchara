@@ -6,6 +6,7 @@ import '../../models/receta.dart';
 import '../../state/comunidad.dart';
 import '../pages/comunidad/cuenta_page.dart';
 import '../tema/tema.dart';
+import '../../l10n/traducir.dart';
 
 /// El ámbar de las estrellas: una yema más tostada, que se lee sobre blanco.
 Color colorEstrella(BuildContext context) =>
@@ -82,7 +83,7 @@ class CalificarReceta extends ConsumerWidget {
 
   final Receta receta;
 
-  static const _frases = ['', 'No me gustó', 'Meh', 'Está bien', 'Muy rica', '¡Un golazo!'];
+  static List<String> get _frases => ['', 'No me gustó'.tr, 'Meh'.tr, 'Está bien'.tr, 'Muy rica'.tr, '¡Un golazo!'.tr];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -97,7 +98,7 @@ class CalificarReceta extends ConsumerWidget {
     final color = colorEstrella(context);
 
     Future<void> calificar(int n) async {
-      if (!await asegurarCuenta(context, ref, motivo: 'Entrá para calificar recetas.')) return;
+      if (!await asegurarCuenta(context, ref, motivo: 'Entrá para calificar recetas.'.tr)) return;
       try {
         await ref.read(interaccionesProvider.notifier).calificar(receta.ref, n);
       } catch (e) {
@@ -125,7 +126,7 @@ class CalificarReceta extends ConsumerWidget {
                   style: tema.textTheme.headlineMedium?.copyWith(fontFeatures: cifras, height: 1.1),
                 ),
                 Text(
-                  switch (puntaje.cantidad) { 0 => 'sin votos', 1 => '1 voto', final n => '$n votos' },
+                  switch (puntaje.cantidad) { 0 => 'sin votos'.tr, 1 => '1 voto'.tr, final n => '$n votos'.tr },
                   style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
                 ),
               ],
@@ -139,10 +140,10 @@ class CalificarReceta extends ConsumerWidget {
                   padding: const EdgeInsets.only(left: 8),
                   child: Text(
                     mia
-                        ? 'Así la calificaron'
+                        ? 'Así la calificaron'.tr
                         : propia == null
-                            ? '¿Qué te pareció?'
-                            : 'Tu nota: ${_frases[propia]}',
+                            ? '¿Qué te pareció?'.tr
+                            : 'Tu nota: ${_frases[propia]}'.tr,
                     style: tema.textTheme.labelLarge?.copyWith(color: esquema.onSurfaceVariant),
                   ),
                 ),
@@ -156,7 +157,7 @@ class CalificarReceta extends ConsumerWidget {
                     children: [
                       for (var i = 1; i <= 5; i++)
                         IconButton(
-                          tooltip: '$i ${i == 1 ? 'estrella' : 'estrellas'}',
+                          tooltip: '$i ${i == 1 ? 'estrella'.tr : 'estrellas'.tr}',
                           visualDensity: VisualDensity.compact,
                           onPressed: () => calificar(i),
                           icon: Icon(

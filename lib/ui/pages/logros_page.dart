@@ -7,6 +7,7 @@ import '../tema/tema.dart';
 import '../widgets/animaciones.dart';
 import '../widgets/insignia.dart';
 import '../widgets/hoja.dart';
+import '../../l10n/traducir.dart';
 
 /// Nivel, racha y logros. Todo sale del diario: anotar lo que se come es
 /// lo único que hace falta para avanzar.
@@ -19,7 +20,7 @@ class LogrosPage extends ConsumerWidget {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          const SliverAppBar.large(title: Text('Logros')),
+          SliverAppBar.large(title: Text('Logros'.tr)),
           if (juego == null)
             const SliverFillRemaining(child: Center(child: CircularProgressIndicator()))
           else
@@ -29,7 +30,7 @@ class LogrosPage extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 28, 20, 4),
                 child: Text(
-                  '${juego.logrados.length} de ${logros.length} logros',
+                  '${juego.logrados.length} de ${logros.length} logros'.tr,
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary),
                 ),
               ),
@@ -95,14 +96,14 @@ class _Nivel extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Nivel ${n.numero}', style: tema.textTheme.labelLarge?.copyWith(color: texto.withValues(alpha: 0.8))),
+                        Text('Nivel ${n.numero}'.tr, style: tema.textTheme.labelLarge?.copyWith(color: texto.withValues(alpha: 0.8))),
                         Text(n.nombre, style: tema.textTheme.headlineSmall?.copyWith(color: texto)),
                       ],
                     ),
                   ),
                   NumeroAnimado(
                     j.puntos,
-                    sufijo: ' pts',
+                    sufijo: ' pts'.tr,
                     style: tema.textTheme.titleMedium!.copyWith(color: texto),
                   ),
                 ],
@@ -125,8 +126,8 @@ class _Nivel extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 n.hasta == null
-                    ? 'Llegaste al nivel más alto.'
-                    : 'Te faltan ${n.hasta! - j.puntos} puntos para el nivel ${n.numero + 1}.',
+                    ? 'Llegaste al nivel más alto.'.tr
+                    : 'Te faltan ${n.hasta! - j.puntos} puntos para el nivel ${n.numero + 1}.'.tr,
                 style: tema.textTheme.bodyMedium?.copyWith(color: texto, fontFeatures: cifras),
               ),
             ],
@@ -161,10 +162,10 @@ class _Rachas extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          dato(Icons.local_fire_department, e.racha, 'días de racha', vivo: e.racha > 0),
-          dato(Icons.emoji_events_outlined, e.mejorRacha, 'mejor racha'),
-          dato(Icons.brightness_7_outlined, e.diasRedondos, 'días redondos'),
-          dato(Icons.restaurant_outlined, e.comidas, 'comidas anotadas'),
+          dato(Icons.local_fire_department, e.racha, 'días de racha'.tr, vivo: e.racha > 0),
+          dato(Icons.emoji_events_outlined, e.mejorRacha, 'mejor racha'.tr),
+          dato(Icons.brightness_7_outlined, e.diasRedondos, 'días redondos'.tr),
+          dato(Icons.restaurant_outlined, e.comidas, 'comidas anotadas'.tr),
         ],
       ),
     );

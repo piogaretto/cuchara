@@ -5,6 +5,7 @@ import '../../logic/logros.dart';
 import '../../state/juego.dart';
 import 'animaciones.dart';
 import 'insignia.dart';
+import '../../l10n/traducir.dart';
 
 /// Mira los logros y festeja los que aparecen por primera vez: confeti y
 /// un aviso arriba con la medalla. La primera vez que corre (recién
@@ -121,11 +122,11 @@ class _AvisoState extends State<_Aviso> with SingleTickerProviderStateMixin {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          mas > 0 ? '¡${widget.nuevos.length} logros nuevos!' : '¡Logro nuevo!',
+                          mas > 0 ? '¡${widget.nuevos.length} logros nuevos!'.tr : '¡Logro nuevo!'.tr,
                           style: tema.textTheme.labelLarge?.copyWith(color: esquema.inversePrimary),
                         ),
                         Text(
-                          mas > 0 ? '${l.titulo} y $mas más' : l.titulo,
+                          mas > 0 ? '${l.titulo} y $mas más'.tr : l.titulo,
                           style: tema.textTheme.titleMedium?.copyWith(color: esquema.onInverseSurface),
                         ),
                       ],

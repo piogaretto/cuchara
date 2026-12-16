@@ -6,6 +6,7 @@ import '../logic/entrenamientos.dart';
 import '../models/diario.dart';
 import '../models/perfil.dart';
 import 'providers.dart';
+import '../l10n/traducir.dart';
 
 /// De dónde salen los entrenamientos. En las pruebas, uno de mentira.
 final fuenteEntrenamientosProvider = Provider<FuenteEntrenamientos>(
@@ -48,7 +49,7 @@ final entrenamientosProvider = FutureProvider.family<ResumenEntrenamientos?, Str
     final (sesiones, activas) = await ref.watch(fuenteEntrenamientosProvider).leer(dia, manana);
     return contarEntrenamientos(sesiones, activas, reposoPorHora: perfil.reposoPorHora);
   } catch (e) {
-    debugPrint('Health Connect: $e');
+    debugPrint('Health Connect: $e'.tr);
     return null;
   }
 });
