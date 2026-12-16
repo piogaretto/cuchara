@@ -9,24 +9,8 @@ import 'mi_dia_page.dart';
 import '../widgets/hoja.dart';
 import '../../l10n/traducir.dart';
 
-class _EditorDiario implements EditorDia {
-  const _EditorDiario(this.n, this.fecha);
-
-  final DiarioNotifier n;
-  final String fecha;
-
-  @override
-  Future<void> agregar(EntradaDia e) => n.agregar(fecha, e);
-
-  @override
-  Future<void> reemplazar(int i, EntradaDia e) => n.reemplazar(fecha, i, e);
-
-  @override
-  Future<void> quitar(int i) => n.quitar(fecha, i);
-}
-
-/// El diario: lo que se comió de verdad, anotado día por día. Es opcional;
-/// sirve para sacar promedios cuando no se come lo mismo todos los días.
+/// El diario: lo que se comió, día por día. Hoy es lo mismo que Mi día;
+/// acá se pueden ver y corregir los días anteriores y sacar el informe.
 class DiarioPage extends ConsumerStatefulWidget {
   const DiarioPage({super.key, required this.alIrAPerfil});
 
@@ -47,7 +31,6 @@ class _DiarioPageState extends ConsumerState<DiarioPage> {
     final hoy = ref.watch(hoyProvider);
     final clave = claveFecha(_fecha);
     final entradas = ref.watch(diarioProvider).value?[clave] ?? const <EntradaDia>[];
-    final plan = ref.watch(diaProvider).value ?? const <EntradaDia>[];
     final notifier = ref.read(diarioProvider.notifier);
 
     return Scaffold(
@@ -91,27 +74,13 @@ class _DiarioPageState extends ConsumerState<DiarioPage> {
               ),
             ),
           ),
-          if (entradas.isEmpty && plan.isNotEmpty)
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: OutlinedButton.icon(
-                    onPressed: () => notifier.agregarVarias(clave, plan),
-                    icon: const Icon(Icons.content_copy_outlined),
-                    label: Text('Anotar lo de Mi día'.tr),
-                  ),
-                ),
-              ),
-            ),
           ...contenidoDelDia(
             context,
             ref,
             entradas: entradas,
             consumos: ref.watch(consumosDelDiarioProvider(clave)).value,
             analisis: ref.watch(analisisDiarioProvider(clave)),
-            editor: _EditorDiario(notifier, clave),
+            editor: EditorDiario(notifier, clave),
             alIrAPerfil: widget.alIrAPerfil,
             textoVacio: 'Anotá lo que comiste este día. Con varios días anotados, el informe '
                 'semanal te muestra el promedio de cada nutriente.'.tr,

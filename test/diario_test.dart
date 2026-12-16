@@ -61,11 +61,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Hoy'), findsOneWidget);
-    // Hoy está vacío: se puede anotar el plan de Mi día de un toque.
-    await tester.tap(find.text('Anotar lo de Mi día'));
-    await tester.pumpAndSettle();
-    expect(find.text('Avena con banana y mantequilla de maní'), findsOneWidget);
-    expect(datos.diario['2026-12-16'], hasLength(1));
+    // Lo guardado no está comido: hoy sigue vacío hasta marcarlo en Mi día.
+    expect(find.text('Avena con banana y mantequilla de maní'), findsNothing);
+    expect(datos.diario['2026-12-16'], isNull);
 
     await tester.tap(find.byTooltip('Día anterior'));
     await tester.pumpAndSettle();
@@ -75,7 +73,7 @@ void main() {
     await tester.tap(find.text('Informe semanal'));
     await tester.pumpAndSettle();
     expect(find.text('14 al 20 dic'), findsOneWidget);
-    expect(find.text('2 de 7'), findsOneWidget);
+    expect(find.text('1 de 7'), findsOneWidget);
     expect(find.text('Te faltó'), findsOneWidget);
   });
 }

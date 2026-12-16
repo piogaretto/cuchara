@@ -7,9 +7,11 @@ import '../../logic/nutrientes.dart';
 import '../../logic/texto.dart';
 import '../../models/alimento.dart';
 import '../../models/dia.dart';
+import '../../models/diario.dart';
 import '../../models/perfil.dart';
 import '../../models/receta.dart';
 import '../../state/comunidad.dart';
+import '../../state/juego.dart';
 import '../../state/providers.dart';
 import '../tema/colores_nutrientes.dart';
 import '../tema/tema.dart';
@@ -20,15 +22,15 @@ import 'diario_page.dart';
 import '../widgets/hoja.dart';
 import '../../l10n/traducir.dart';
 
-/// Cómo se cambia la lista de un día: el plan de Mi día o un día del diario.
+/// Cómo se cambia la lista de un día: las guardadas o un día del diario.
 abstract interface class EditorDia {
   Future<void> agregar(EntradaDia e);
   Future<void> reemplazar(int i, EntradaDia e);
   Future<void> quitar(int i);
 }
 
-class _EditorPlan implements EditorDia {
-  const _EditorPlan(this.n);
+class _EditorGuardadas implements EditorDia {
+  const _EditorGuardadas(this.n);
 
   final DiaNotifier n;
 
@@ -42,7 +44,26 @@ class _EditorPlan implements EditorDia {
   Future<void> quitar(int i) => n.quitar(i);
 }
 
-/// Lo que la persona come en el día y cuánto cubre de cada nutriente.
+/// Edita un día del diario (`aaaa-mm-dd`).
+class EditorDiario implements EditorDia {
+  const EditorDiario(this.n, this.fecha);
+
+  final DiarioNotifier n;
+  final String fecha;
+
+  @override
+  Future<void> agregar(EntradaDia e) => n.agregar(fecha, e);
+
+  @override
+  Future<void> reemplazar(int i, EntradaDia e) => n.reemplazar(fecha, i, e);
+
+  @override
+  Future<void> quitar(int i) => n.quitar(fecha, i);
+}
+
+/// Lo que la persona comió hoy y cuánto cubre de cada nutriente. Arriba,
+/// las recetas guardadas desde Para vos, para marcarlas cuando se comen.
+/// Es el diario de hoy: todo lo que se anota acá suma a la racha y los puntos.
 class MiDiaPage extends ConsumerWidget {
   const MiDiaPage({super.key, required this.alIrAPerfil});
 
@@ -50,17 +71,13 @@ class MiDiaPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final dia = ref.watch(diaProvider).value ?? const <EntradaDia>[];
+    final hoy = claveFecha(ref.watch(hoyProvider));
+    final comido = ref.watch(diarioProvider).value?[hoy] ?? const <EntradaDia>[];
     return CustomScrollView(
       slivers: [
         SliverAppBar.large(
           title: Text('Mi día'.tr),
           actions: [
-            if (dia.isNotEmpty)
-              TextButton(
-                onPressed: () => ref.read(diaProvider.notifier).vaciar(),
-                child: Text('Empezar de cero'.tr),
-              ),
             IconButton(
               tooltip: 'Diario'.tr,
               icon: const Icon(Icons.event_note_outlined),
@@ -70,20 +87,104 @@ class MiDiaPage extends ConsumerWidget {
             ),
           ],
         ),
+        const _Guardadas(),
+        if (comido.isNotEmpty || (ref.watch(diaProvider).value?.isNotEmpty ?? false))
+          SliverToBoxAdapter(child: EncabezadoSeccion('Comido hoy'.tr)),
         ...contenidoDelDia(
           context,
           ref,
-          entradas: dia,
-          consumos: ref.watch(consumosDelDiaProvider).value,
-          analisis: ref.watch(analisisDiaProvider),
-          editor: _EditorPlan(ref.read(diaProvider.notifier)),
+          entradas: comido,
+          consumos: ref.watch(consumosDelDiarioProvider(hoy)).value,
+          analisis: ref.watch(analisisDiarioProvider(hoy)),
+          editor: EditorDiario(ref.read(diarioProvider.notifier), hoy),
           alIrAPerfil: alIrAPerfil,
-          textoVacio: 'Armá un día con recetas o alimentos sueltos y mirá qué parte de lo que '
-              'necesita tu cuerpo cubrís. Para anotar lo que comiste de verdad, día por día, '
-              'abrí el diario.'.tr,
+          textoVacio: 'Todavía no anotaste nada hoy. Guardá recetas desde Para vos y marcalas '
+              'acá cuando las comas, o sumá lo que comiste con los botones de abajo. '
+              'Cada comida anotada suma a tu racha.'.tr,
         ),
         const SliverPadding(padding: EdgeInsets.only(bottom: 32)),
         const FinSeguro(),
+      ],
+    );
+  }
+}
+
+/// Las recetas guardadas, cada una con su "La comí" que la pasa al diario
+/// de hoy. Tocar la fila cambia porciones o la saca de las guardadas.
+class _Guardadas extends ConsumerWidget {
+  const _Guardadas();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final guardadas = ref.watch(diaProvider).value ?? const <EntradaDia>[];
+    if (guardadas.isEmpty) return const SliverToBoxAdapter(child: SizedBox.shrink());
+    final recetas = {for (final r in ref.watch(recetasDisponiblesProvider).value ?? const <Receta>[]) r.id: r};
+    final catalogo = ref.watch(catalogoProvider).value;
+    final consumos = ref.watch(consumosGuardadasProvider).value;
+    final editor = _EditorGuardadas(ref.read(diaProvider.notifier));
+    final tema = Theme.of(context);
+
+    Future<void> comer(BuildContext boton, int i) async {
+      HapticFeedback.lightImpact();
+      mostrarPuntos(boton, 10);
+      final messenger = ScaffoldMessenger.of(context);
+      final antes = await ref.read(comidasHechasHoyProvider.future);
+      await comerGuardada(ref, i);
+      final todas = await ref.read(comidasDelDiaProvider.future);
+      final despues = await ref.read(comidasHechasHoyProvider.future);
+      if (todas.isNotEmpty && todas.difference(antes).isNotEmpty && todas.difference(despues).isEmpty && context.mounted) {
+        lanzarConfeti(context);
+        messenger.showSnackBar(SnackBar(content: Text('¡Día redondo! Anotaste todas las comidas de hoy.'.tr)));
+      }
+    }
+
+    return SliverList.list(
+      children: [
+        EncabezadoSeccion('Guardadas'.tr),
+        for (var i = 0; i < guardadas.length; i++)
+          InkWell(
+            onTap: () => _editar(context, editor, i, guardadas[i], catalogo, quitarTexto: 'Sacar de guardadas'.tr),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 16, 12),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(_nombre(guardadas[i], recetas, catalogo), style: tema.textTheme.titleMedium),
+                        const SizedBox(height: 2),
+                        Text(
+                          [
+                            switch (guardadas[i]) {
+                              EntradaReceta(:final porciones) =>
+                                '${cantidadLegible(porciones)} ${porciones == 1 ? 'porción' : 'porciones'}',
+                              EntradaAlimento(:final alimentoId, :final cantidad) =>
+                                '${cantidadLegible(cantidad)} ${catalogo?.buscar(alimentoId)?.unidad ?? 'g'}',
+                            },
+                            if (consumos != null && i < consumos.length)
+                              '${consumos[i].fold<double>(0, (s, c) => s + c.alimento.kcalPor100 * c.cantidad / 100).round()} kcal',
+                          ].join(' · '),
+                          style: tema.textTheme.bodyMedium?.copyWith(
+                            color: tema.colorScheme.onSurfaceVariant,
+                            fontFeatures: cifras,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Builder(
+                    builder: (boton) => FilledButton.tonalIcon(
+                      onPressed: () => comer(boton, i),
+                      icon: const Icon(Icons.check_circle_outline, size: 18),
+                      label: Text('La comí'.tr),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
       ],
     );
   }
@@ -260,12 +361,14 @@ Future<void> _agregarAlimento(BuildContext context, EditorDia editor) async {
   if (cantidad != null) await editor.agregar(EntradaAlimento(alimentoId: alimento.id, cantidad: cantidad));
 }
 
-Future<void> _editar(BuildContext context, EditorDia editor, int i, EntradaDia e, Catalogo? catalogo) async {
+Future<void> _editar(BuildContext context, EditorDia editor, int i, EntradaDia e, Catalogo? catalogo,
+    {String? quitarTexto}) async {
+  final quitar = quitarTexto ?? 'Quitar del día'.tr;
   switch (e) {
     case EntradaAlimento(:final alimentoId, :final cantidad):
       final alimento = catalogo?.buscar(alimentoId);
       if (alimento == null) return editor.quitar(i);
-      final nueva = await _pedirCantidad(context, alimento, cantidad, permitirQuitar: true);
+      final nueva = await _pedirCantidad(context, alimento, cantidad, quitarTexto: quitar);
       if (nueva == null) return;
       return nueva == 0
           ? editor.quitar(i)
@@ -274,7 +377,7 @@ Future<void> _editar(BuildContext context, EditorDia editor, int i, EntradaDia e
       final nueva = await mostrarHoja<EntradaReceta?>(
         context: context,
         showDragHandle: true,
-        builder: (_) => _EditarReceta(entrada: e),
+        builder: (_) => _EditarReceta(entrada: e, quitarTexto: quitar),
       );
       if (nueva == null) return;
       return nueva.porciones == 0 ? editor.quitar(i) : editor.reemplazar(i, nueva);
@@ -282,7 +385,7 @@ Future<void> _editar(BuildContext context, EditorDia editor, int i, EntradaDia e
 }
 
 /// Pide una cantidad en la unidad del alimento. Devuelve 0 si se pidió quitar.
-Future<double?> _pedirCantidad(BuildContext context, Alimento a, double inicial, {bool permitirQuitar = false}) {
+Future<double?> _pedirCantidad(BuildContext context, Alimento a, double inicial, {String? quitarTexto}) {
   final control = TextEditingController(text: cantidadLegible(inicial));
   return mostrarHoja<double>(
     context: context,
@@ -313,8 +416,8 @@ Future<double?> _pedirCantidad(BuildContext context, Alimento a, double inicial,
             const SizedBox(height: 16),
             Row(
               children: [
-                if (permitirQuitar)
-                  TextButton(onPressed: () => Navigator.of(context).pop(0.0), child: Text('Quitar del día'.tr)),
+                if (quitarTexto != null)
+                  TextButton(onPressed: () => Navigator.of(context).pop(0.0), child: Text(quitarTexto)),
                 const Spacer(),
                 FilledButton(onPressed: listo, child: Text('Listo'.tr)),
               ],
@@ -354,9 +457,10 @@ class _FilaEntrada extends StatelessWidget {
 }
 
 class _EditarReceta extends StatefulWidget {
-  const _EditarReceta({required this.entrada});
+  const _EditarReceta({required this.entrada, required this.quitarTexto});
 
   final EntradaReceta entrada;
+  final String quitarTexto;
 
   @override
   State<_EditarReceta> createState() => _EditarRecetaState();
@@ -411,7 +515,7 @@ class _EditarRecetaState extends State<_EditarReceta> {
             children: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(_e.copyWith(porciones: 0)),
-                child: Text('Quitar del día'.tr),
+                child: Text(widget.quitarTexto),
               ),
               const Spacer(),
               FilledButton(onPressed: () => Navigator.of(context).pop(_e), child: Text('Listo'.tr)),

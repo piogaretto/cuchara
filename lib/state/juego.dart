@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../logic/logros.dart';
-import '../models/dia.dart';
 import '../models/diario.dart';
 import '../models/receta.dart';
 import 'comunidad.dart';
@@ -45,20 +44,22 @@ final juegoProvider = FutureProvider<Juego>((ref) async {
   return Juego(estadisticas: e, puntos: calcularPuntos(diario, tipos, logrados.length), logrados: logrados);
 });
 
-/// Marca una comida de hoy como hecha (anota la receta en el diario) o la
-/// desmarca (saca la última receta de esa comida).
-Future<void> marcarComida(WidgetRef ref, TipoComida comida, String recetaId, {required bool hecha}) async {
-  final clave = claveFecha(ref.read(hoyProvider));
-  final notifier = ref.read(diarioProvider.notifier);
-  if (hecha) {
-    await notifier.agregar(clave, EntradaReceta(recetaId: recetaId));
-    return;
-  }
-  final tipos = await ref.read(tiposDeRecetaProvider.future);
-  final entradas = (await ref.read(diarioProvider.future))[clave] ?? const [];
-  final i = entradas.lastIndexWhere((e) => e is EntradaReceta && tipos[e.recetaId] == comida);
-  if (i >= 0) await notifier.quitar(clave, i);
+/// Pasa una receta guardada al diario de hoy: "La comí", en Mi día.
+Future<void> comerGuardada(WidgetRef ref, int i) async {
+  final guardadas = await ref.read(diaProvider.future);
+  if (i < 0 || i >= guardadas.length) return;
+  final entrada = guardadas[i];
+  await ref.read(diarioProvider.notifier).agregar(claveFecha(ref.read(hoyProvider)), entrada);
+  await ref.read(diaProvider.notifier).quitar(i);
 }
+
+/// Las comidas que arma Para vos hoy: cuando todas tienen una receta en el
+/// diario, el día está redondo.
+final comidasDelDiaProvider = FutureProvider<Set<TipoComida>>((ref) async {
+  final r = await ref.watch(paraVosProvider.future);
+  if (r == null) return {};
+  return {for (final a in r.recetas) a.receta.tipoComida};
+});
 
 class LogrosVistosNotifier extends AsyncNotifier<Set<String>?> {
   @override

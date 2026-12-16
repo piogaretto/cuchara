@@ -139,6 +139,10 @@ const _dia = [
   EntradaAlimento(alimentoId: 'pechuga-pollo', cantidad: 200),
   EntradaReceta(recetaId: 'avena-banana'),
 ];
+const _guardadas = [
+  EntradaReceta(recetaId: 'bowl-pollo-arroz'),
+  EntradaReceta(recetaId: 'yogur-granola'),
+];
 const _prefs = {
   'leche-descremada': PreferenciaAlimento(motivo: Motivo.meCaeMal, reemplazoId: 'bebida-almendras'),
   'miel': PreferenciaAlimento(motivo: Motivo.noMeGusta),
@@ -280,7 +284,7 @@ void main() {
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/16_perfil_cuenta_$n.png'));
     });
     testWidgets('mi dia $n', (t) async {
-      await _app(t, _perfil, b, null, _dia);
+      await _app(t, _perfil, b, null, _guardadas, null, {'2026-12-17': _dia});
       await t.tap(find.text('Mi día'));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/9_mi_dia_$n.png'));

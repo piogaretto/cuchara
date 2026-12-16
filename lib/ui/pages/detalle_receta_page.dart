@@ -102,8 +102,8 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
             title: Text(receta.titulo),
             actions: [
               IconButton(
-                tooltip: 'Sumar a Mi día'.tr,
-                icon: const Icon(Icons.playlist_add),
+                tooltip: 'Guardar en Mi día'.tr,
+                icon: const Icon(Icons.bookmark_add_outlined),
                 onPressed: () async {
                   await ref.read(diaProvider.notifier).agregar(EntradaReceta(
                         recetaId: receta.id,
@@ -113,7 +113,8 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                     content: Text(
-                      '${_porciones == 1 ? 'Una porción sumada'.tr : '$_porciones porciones sumadas'.tr} a Mi día'.tr,
+                      '${_porciones == 1 ? 'Una porción guardada'.tr : '$_porciones porciones guardadas'.tr} en Mi día. '
+                      'Marcala ahí cuando la comas.'.tr,
                     ),
                   ));
                 },
