@@ -463,7 +463,7 @@ class BarraNutriente extends StatelessWidget {
     final fraccion = r.fraccion;
     final incompleto = r.sinDato.isNotEmpty && r.total > 0;
     final alerta = r.pasaMaximo || r.pasaLimite;
-    final color = alerta ? esquema.error : esquema.primary;
+    final color = alerta ? esquema.error : colorDeNutriente(n, tema.brightness);
     final numeros = tema.textTheme.bodyMedium?.copyWith(fontFeatures: cifras);
 
     final cantidad = r.meta.valor == null
@@ -499,14 +499,14 @@ class BarraNutriente extends StatelessWidget {
                     child: Text(
                       '${(fraccion * 100).round()} %',
                       textAlign: TextAlign.end,
-                      style: tema.textTheme.titleSmall?.copyWith(fontFeatures: cifras, color: alerta ? esquema.error : null),
+                      style: tema.textTheme.titleSmall?.copyWith(fontFeatures: cifras, color: color),
                     ),
                   ),
               ],
             ),
             if (fraccion != null) ...[
               const SizedBox(height: 6),
-              _Barra(fraccion: fraccion, color: color, fondo: esquema.surfaceContainerHighest),
+              _Barra(fraccion: fraccion, color: color, fondo: color.withValues(alpha: 0.16)),
             ],
             if (nota != null)
               Padding(
@@ -518,6 +518,27 @@ class BarraNutriente extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Un color por familia de nutrientes, y uno propio para cada macro, así
+/// se reconocen de un vistazo. Tonos más claros en modo oscuro.
+Color colorDeNutriente(Nutriente n, Brightness brillo) {
+  final oscuro = brillo == Brightness.dark;
+  Color par(int claro, int enOscuro) => Color(oscuro ? enOscuro : claro);
+  return switch (n.clave) {
+    'energia' => par(0xFFD9822B, 0xFFF4A261),
+    'proteina' => par(0xFF1F8A70, 0xFF5CC8A8),
+    'carbohidratos' => par(0xFF2F6FD0, 0xFF7FAEF0),
+    'fibra' => par(0xFF5B8C3A, 0xFF98C27E),
+    'grasa' => par(0xFFD9573B, 0xFFF2967E),
+    _ => switch (n.seccion) {
+        Seccion.general => par(0xFF7A7A85, 0xFFB0B0BA),
+        Seccion.grasas => par(0xFFD9573B, 0xFFF2967E),
+        Seccion.vitaminas => par(0xFF8350C2, 0xFFB993E6),
+        Seccion.minerales => par(0xFF0F8B8D, 0xFF4FC7C9),
+        Seccion.aminoacidos => par(0xFFC2457A, 0xFFEC8AB2),
+      },
+  };
 }
 
 class _Barra extends StatelessWidget {
