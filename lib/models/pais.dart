@@ -40,10 +40,10 @@ enum Pais {
     nombreMoneda: 'reales',
     archivoPrecios: 'assets/precios_br.json',
     dondePrecios: 'supermercado de São Paulo',
-    factor: 0.125,
-    montosSugeridos: [500, 750, 1100, 1600, 2500],
-    presupuestoMinimo: 200,
-    presupuestoMaximo: 25000,
+    factor: 0.094,
+    montosSugeridos: [400, 600, 850, 1200, 1900],
+    presupuestoMinimo: 150,
+    presupuestoMaximo: 20000,
   );
 
   const Pais({
@@ -84,7 +84,8 @@ enum Pais {
   final String dondePrecios;
 
   /// Cuánto de esta moneda equivale, en el súper, a un peso uruguayo: la
-  /// mediana entre los alimentos con precio publicado en los dos países.
+  /// mediana entre los alimentos con precio publicado en los dos países
+  /// (`relacionConUruguay` en el JSON de precios, redondeada).
   /// Sirve para pasar un presupuesto o un umbral de un país a otro.
   final double factor;
 
