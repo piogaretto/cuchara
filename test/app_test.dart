@@ -151,13 +151,21 @@ void main() {
     expect(find.text('En vez de frutillas'), findsOneWidget);
   });
 
-  testWidgets('Mi día: suma recetas y alimentos y muestra el % de cada nutriente', (tester) async {
+  testWidgets('Mi día: lo guardado pasa a comido y se ve el % de cada nutriente', (tester) async {
     await _iniciar(tester, perfilEjemplo, null, const [
       EntradaAlimento(alimentoId: 'pechuga-pollo', cantidad: 200),
       EntradaReceta(recetaId: 'avena-banana', porciones: 1),
     ]);
     await tester.tap(find.text('Mi día'));
     await tester.pumpAndSettle();
+    expect(find.text('Guardadas'), findsOneWidget);
+    expect(find.text('Pechuga de pollo'), findsOneWidget);
+    expect(find.textContaining('200 g'), findsOneWidget);
+    expect(find.text('Comido hoy'), findsOneWidget);
+    await tester.tap(find.text('La comí').first);
+    await tester.pumpAndSettle();
+    // El pollo pasó a lo comido; la avena sigue guardada.
+    expect(find.text('La comí'), findsOneWidget);
     expect(find.text('Pechuga de pollo'), findsOneWidget);
     expect(find.text('200 g'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Magnesio'), 300);
@@ -173,7 +181,7 @@ void main() {
     expect(find.text('Completar perfil'), findsOneWidget);
   });
 
-  testWidgets('desde una receta se suma a Mi día', (tester) async {
+  testWidgets('desde una receta se guarda en Mi día', (tester) async {
     eleccionesDePrueba = {'merienda': 'yogur-granola'};
     await _iniciar(tester, perfilEjemplo);
     await tester.scrollUntilVisible(find.text('Yogur con granola y frutillas'), 200);
@@ -181,9 +189,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Yogur con granola y frutillas'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Sumar a Mi día'));
+    await tester.tap(find.byTooltip('Guardar en Mi día'));
     await tester.pumpAndSettle();
-    expect(find.text('Una porción sumada a Mi día'), findsOneWidget);
+    expect(find.textContaining('Una porción guardada en Mi día'), findsOneWidget);
   });
 
   testWidgets('las recetas con rinde muestran la receta entera al abrirlas', (tester) async {
