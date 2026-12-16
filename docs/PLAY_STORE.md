@@ -28,11 +28,9 @@ las actualizaciones. Todos los derechos reservados (ver LICENSE).
 - **targetSdk**: el que pone Flutter (36 hoy), cumple lo que pide Play.
 
 ### Decisiones de j antes de la primera subida
-- **Nombre del paquete** (`uy.recetas.recetas`). Una vez subido a Play no se
-  puede cambiar nunca. Mantenerlo permite que quien tiene el APK de GitHub pase
-  a la versión de Play sin desinstalar (si Play firma con la misma clave, ver
-  abajo). Cambiarlo (p. ej. `uy.cuchara.app`) queda más prolijo pero es otra app:
-  hay que reinstalar y crear otro cliente Android en Google Cloud.
+- **Nombre del paquete**: se mantiene `uy.recetas.recetas` (decidido por j,
+  16/12/2026). Así quien tiene el APK de GitHub pasa a la versión de Play sin
+  desinstalar, si Play firma con la misma clave (ver abajo).
 - **Clave de firma en Play**: en *Play App Signing* elegir "usar mi propia
   clave" y subir `recetas.jks` (con la herramienta PEPK que da la consola).
   Así la huella SHA-1 no cambia y el login con Google sigue andando.
