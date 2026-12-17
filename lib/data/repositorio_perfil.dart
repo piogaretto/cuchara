@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../logic/recordatorios.dart';
 import '../models/dia.dart';
 import '../models/diario.dart';
 import '../models/pais.dart';
@@ -20,6 +21,7 @@ class RepositorioPerfil {
   static const _claveLogrosVistos = 'logros_vistos';
   static const _claveHealthConnect = 'health_connect';
   static const _clavePais = 'pais';
+  static const _claveRecordatorios = 'recordatorios';
 
   /// El país que eligió la persona; null si nunca eligió (automático).
   Future<Pais?> cargarPais() async => Pais.porCodigo((await SharedPreferences.getInstance()).getString(_clavePais));
@@ -44,6 +46,16 @@ class RepositorioPerfil {
 
   Future<void> guardarHealthConnect(bool activo) async =>
       (await SharedPreferences.getInstance()).setBool(_claveHealthConnect, activo);
+
+  /// Qué recordatorios quiere la persona y a qué hora.
+  Future<AjustesRecordatorios> cargarRecordatorios() async {
+    final texto = (await SharedPreferences.getInstance()).getString(_claveRecordatorios);
+    if (texto == null) return const AjustesRecordatorios();
+    return AjustesRecordatorios.fromJson(jsonDecode(texto) as Map<String, dynamic>);
+  }
+
+  Future<void> guardarRecordatorios(AjustesRecordatorios a) async =>
+      (await SharedPreferences.getInstance()).setString(_claveRecordatorios, jsonEncode(a.toJson()));
 
   /// Los logros que ya se festejaron. null si nunca se guardó (la primera
   /// vez se marcan todos los que ya estaban, sin festejo).
