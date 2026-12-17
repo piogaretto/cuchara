@@ -18,10 +18,20 @@ class Ingrediente {
     this.opcional = false,
     double? minimo,
     double? maximo,
+    this._origen,
   })  : minimo = minimo ?? cantidad,
         maximo = maximo ?? cantidad;
 
   final Alimento alimento;
+
+  /// El alimento que la receta trae en este lugar, antes de cualquier
+  /// reemplazo. Los pasos lo nombran por su id ("{el pechuga-pollo}") y al
+  /// mostrarlos se escribe el que quedó ([alimento]).
+  Alimento get origen => _origen ?? alimento;
+  final Alimento? _origen;
+
+  /// Si la persona o el presupuesto lo cambiaron por otro del grupo.
+  bool get reemplazado => origen.id != alimento.id;
 
   /// Cantidad base por porción, en [unidad] (g o ml).
   final double cantidad;
@@ -55,7 +65,11 @@ class Ingrediente {
         opcional: opcional,
         minimo: minimo,
         maximo: maximo,
+        origen: _origenPara(otro),
       );
+
+  /// Cambiar el alimento por el mismo (con otro precio) no es un reemplazo.
+  Alimento? _origenPara(Alimento otro) => otro.id == alimento.id ? _origen : origen;
 
   /// El mismo papel en la receta con otro alimento del grupo. Las proteínas
   /// se cambian por la cantidad que da la misma proteína: 150 g de pollo
@@ -76,6 +90,7 @@ class Ingrediente {
       opcional: opcional,
       minimo: r(minimo),
       maximo: r(maximo),
+      origen: _origenPara(otro),
     );
   }
 

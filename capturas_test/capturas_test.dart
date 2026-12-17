@@ -215,6 +215,9 @@ void main() {
       await t.drag(find.byType(CustomScrollView).last, const Offset(0, -700));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/6_detalle_reemplazo_$n.png'));
+      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -2000));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/6b_pasos_reemplazo_$n.png'));
     });
     testWidgets('hoja alimento $n', (t) async {
       await _app(t, _perfil, b, _prefs);

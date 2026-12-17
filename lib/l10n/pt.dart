@@ -201,11 +201,13 @@ const traduccionesPt = <String, String>{
   'Precios de {}. Tocá un ingrediente para ver de dónde sale el suyo.': 'Preços de {}. Toque num ingrediente para ver de onde vem o preço dele.',
   'Preparación': 'Modo de preparo',
   'queda tal cual': 'fica como está',
-  'Salteá {}.': 'Pule {}.',
-  'Donde dice {}, usá {}{}.': 'Onde diz {}, use {}{}.',
-  ' (hidratala 10 minutos en caldo o agua caliente y escurrila bien)': ' (hidrate 10 minutos em caldo ou água quente e escorra bem)',
-  ' (mezclalo con el mismo peso de caldo, amasá y hervilo 30 minutos: es seitán)': ' (misture com o mesmo peso de caldo, sove e cozinhe 30 minutos: é seitan)',
-  ' (cocinala en 4 veces su volumen de agua)': ' (cozinhe em 4 vezes o volume de água)',
+  'Los pasos ya dicen tus reemplazos, resaltados.': 'Os passos já trazem as suas trocas, em destaque.',
+  'Lo tachado no va.': 'O que está riscado fica de fora.',
+  'Hidratá la soja texturizada 10 minutos en caldo o agua caliente y escurrila bien antes de usarla.':
+      'Hidrate a proteína texturizada de soja por 10 minutos em caldo ou água quente e escorra bem antes de usar.',
+  'Para el seitán, mezclá el gluten con el mismo peso de caldo, amasá y hervilo 30 minutos antes de usarlo.':
+      'Para o seitan, misture o glúten com o mesmo peso de caldo, sove e cozinhe por 30 minutos antes de usar.',
+  'La polenta se cocina en 4 veces su volumen de agua.': 'O fubá cozinha em 4 vezes o seu volume de água.',
   'La sacamos: {}': 'Tiramos: {}',
   'En vez de {}': 'No lugar de {}',
   'En vez de {}, para tu presupuesto': 'No lugar de {}, pelo seu orçamento',
