@@ -1051,6 +1051,242 @@
     "Refogue {o cebolla} e {o morron-rojo} {no aceite-oliva}, junte {o tomate} e {o garbanzos} com cominho e páprica.",
     "Acrescente {o espinaca}, faça um buraco, coloque {o huevos=ovo/m} e cozinhe tampado por 4 minutos."
    ]
+  },
+  "avena-proteica-chocolate": {
+   "titulo": "Aveia proteica de chocolate",
+   "descripcion": "Aveia cozida com proteína de soja, leite em pó e cacau 100 %. Tem gosto de sobremesa e mais de 30 g de proteína.",
+   "pasos": [
+    "Misture em uma panela {o avena}, {o proteina-soja-50}, {o leche-polvo-descremada} e {o cacao-amargo}.",
+    "Junte {o agua} aos poucos, mexendo para não empelotar.",
+    "Cozinhe em fogo baixo por 5 minutos, sem parar de mexer, até engrossar.",
+    "Sirva com {o banana} em rodelas por cima."
+   ]
+  },
+  "panqueques-proteicos-avena": {
+   "titulo": "Panquecas proteicas de aveia",
+   "descripcion": "Panquecas de aveia, claras e proteína de soja, com banana e canela. Fofas e sem farinha.",
+   "pasos": [
+    "Bata no liquidificador {o avena}, {o claras}, {o huevos=ovo/m}, {o proteina-soja-50} e metade {do banana} com canela e uma pitada de fermento.",
+    "Deixe a massa descansar por 5 minutos.",
+    "Aqueça uma frigideira pincelada com {o aceite-girasol} e cozinhe as panquecas uma a uma, 2 minutos de cada lado.",
+    "Sirva com o resto {do banana} em rodelas."
+   ]
+  },
+  "tostadas-requeson-huevo-tomate": {
+   "titulo": "Torradas com requeijão, ovo e tomate",
+   "descripcion": "Pão integral torrado com ricota fresca, tomate e ovo na chapa. Um café da manhã salgado que sustenta.",
+   "pasos": [
+    "Toste {o pan-integral}.",
+    "Prepare {o huevos=ovo/m} na chapa ou cozido.",
+    "Passe {o requeson} nas torradas, junte {o tomate} em rodelas com sal, orégano e pimenta, e {o huevos=ovo/m} por cima."
+   ]
+  },
+  "avena-remojada-yogur-frutillas": {
+   "titulo": "Aveia dormida com iogurte e morangos",
+   "descripcion": "Aveia, iogurte, proteína e chia que passam a noite na geladeira. De manhã está pronta.",
+   "pasos": [
+    "Misture em um pote {o avena}, {o proteina-soja-50}, {o semillas-chia}, {o yogur-descremado} e {o leche-descremada}.",
+    "Tampe e deixe na geladeira a noite toda (ou pelo menos 2 horas).",
+    "De manhã, junte {o frutillas picado}."
+   ]
+  },
+  "revuelto-tofu-tostadas": {
+   "titulo": "Mexido de tofu com torradas",
+   "descripcion": "Tofu esfarelado com cebola, tomate, espinafre e cúrcuma. Como um ovo mexido, mas vegano.",
+   "pasos": [
+    "Refogue {o cebolla picado} {no aceite-oliva} por 3 minutos.",
+    "Junte {o tofu-firme} {tofu-firme:esfarelado} com as mãos, uma pitada de cúrcuma, sal e pimenta, e cozinhe por 4 minutos.",
+    "Acrescente {o tomate} e {o espinaca} e cozinhe mais 2 minutos.",
+    "Sirva com {o pan-integral} {pan-integral:torrado}."
+   ]
+  },
+  "budin-proteico-cacao": {
+   "titulo": "Bolo proteico de cacau",
+   "descripcion": "Bolo de aveia, banana e cacau com proteína de soja e ovo, sem açúcar adicionado. Oito porções.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C.",
+    "Amasse {o banana} e bata com {o huevos}, {o aceite-girasol} e {o agua}.",
+    "Junte {o avena}, {o proteina-soja-50}, {o leche-polvo-descremada}, {o cacao-amargo} e 1 colher de chá de fermento, e misture.",
+    "Despeje em uma forma de bolo inglês untada e asse por 35 minutos, até o palito sair seco.",
+    "Deixe esfriar e corte em 8 porções."
+   ]
+  },
+  "flan-proteico-vainilla": {
+   "titulo": "Pudim proteico de baunilha",
+   "descripcion": "Pudim caseiro de leite em pó, ovo e proteína de soja, com baunilha. Quatro porções bem proteicas.",
+   "pasos": [
+    "Bata no liquidificador {o leche-polvo-descremada}, {o proteina-soja-50}, {o huevos}, {o esencia-vainilla} e {o agua}. Adoce a gosto com adoçante.",
+    "Despeje em 4 forminhas ou uma forma e asse em banho-maria a 170 °C por cerca de 40 minutos, até firmar.",
+    "Deixe esfriar e leve à geladeira por 2 horas antes de desenformar."
+   ]
+  },
+  "galletas-proteicas-mani": {
+   "titulo": "Biscoitos proteicos de aveia e amendoim",
+   "descripcion": "Biscoitos macios de aveia, banana, pasta de amendoim e proteína de soja. Três por porção.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C.",
+    "Amasse {o banana} e misture com {o huevos=ovo/m} e {o mantequilla-mani}.",
+    "Junte {o avena}, {o proteina-soja-50} e {o cacao-amargo} (se usar) com uma pitada de sal e canela.",
+    "Forme 18 biscoitos em uma assadeira com papel-manteiga e asse por 12 minutos.",
+    "Deixe esfriar: eles firmam ao esfriar."
+   ]
+  },
+  "licuado-proteico-frutillas": {
+   "titulo": "Vitamina proteica de morango",
+   "descripcion": "Leite, morangos, aveia e proteína de soja batidos com gelo. Rápida para depois do treino.",
+   "pasos": [
+    "Bata {o leche-descremada}, {o proteina-soja-50}, {o frutillas} e {o avena} com gelo por 30 segundos e beba na hora."
+   ]
+  },
+  "requeson-banana-avena": {
+   "titulo": "Ricota fresca com banana e aveia tostada",
+   "descripcion": "Ricota fresca cremosa com banana, aveia tostada e canela. Proteína do leite sem cozinhar nada.",
+   "pasos": [
+    "Toste {o avena} em uma frigideira seca por 2 minutos, mexendo.",
+    "Sirva {o requeson} com {o banana} em rodelas, {o avena}, canela e {o miel} se quiser."
+   ]
+  },
+  "huevos-duros-tomate": {
+   "titulo": "Ovos cozidos com tomate e orégano",
+   "descripcion": "Dois ovos cozidos com tomate, azeite e orégano. Dá para deixar prontos para a semana toda.",
+   "pasos": [
+    "Cozinhe {o huevos} por 10 minutos e passe para água fria.",
+    "Descasque {o huevos}, corte em quartos e sirva com {o tomate}, {o aceite-oliva}, sal e orégano."
+   ]
+  },
+  "barritas-avena-mani-soja": {
+   "titulo": "Barrinhas de aveia, amendoim e soja",
+   "descripcion": "Barrinhas sem forno de aveia, pasta de amendoim, proteína de soja e mel. Dez unidades para levar.",
+   "pasos": [
+    "Misture {o avena}, {o proteina-soja-50} e {o leche-polvo-descremada}.",
+    "Aqueça de leve {o mantequilla-mani} com {o miel} e {o agua} para amolecer.",
+    "Junte tudo até ter uma massa que gruda ao apertar (se estiver seca, junte água às colheradas).",
+    "Aperte bem em uma forma com papel-manteiga e leve à geladeira por 1 hora.",
+    "Corte em 10 barrinhas. Duram uma semana na geladeira."
+   ]
+  },
+  "galletas-arroz-queso-tomate": {
+   "titulo": "Biscoitos de arroz com queijo e tomate",
+   "descripcion": "Biscoitos de arroz com queijo magro e tomate. Um lanche crocante e leve.",
+   "pasos": [
+    "Cubra {o galletas-arroz} com fatias {do queso-magro} e rodelas {do tomate}, com orégano e pimenta."
+   ]
+  },
+  "guiso-lentejas-soja-zapallo": {
+   "titulo": "Ensopado de lentilha, soja e abóbora",
+   "descripcion": "Ensopado bem caseiro de lentilha e proteína de soja com abóbora e cenoura, com um pouco de arroz. Rende quatro pratos.",
+   "pasos": [
+    "Deixe {o lentejas} de molho por 1 hora (ou use sem molho e cozinhe 10 minutos a mais).",
+    "Refogue {o cebolla} e {o morron-rojo} {no aceite-girasol} com páprica, cominho e louro.",
+    "Junte {o zapallo} e {o zanahoria} em cubos, {o tomate}, {o lentejas}, {o soja-texturizada=soja} e {o arroz-blanco}, e cubra com água ou caldo.",
+    "Cozinhe tampado em fogo baixo por 35 minutos, mexendo de vez em quando e juntando água se precisar."
+   ]
+  },
+  "ensalada-alubias-arroz-huevo": {
+   "titulo": "Salada de feijão-branco, arroz e ovo",
+   "descripcion": "Salada morna de feijão-branco, arroz, ovo cozido, tomate e cebola. Barata e boa para levar ao trabalho.",
+   "pasos": [
+    "Use {o porotos-alubia cozido} (de molho na noite anterior e 50 minutos de fervura).",
+    "Cozinhe {o arroz-parboiled}. Cozinhe {o huevos} por 10 minutos e esfrie na água.",
+    "Pique {o tomate} e {o cebolla}.",
+    "Misture tudo com {o aceite-oliva}, vinagre, sal e salsinha, e junte {o huevos} em quartos."
+   ]
+  },
+  "wok-fideos-soja-verduras": {
+   "titulo": "Yakissoba de soja e legumes",
+   "descripcion": "Macarrão salteado com proteína de soja, repolho, cenoura e pimentão, com shoyu e gengibre.",
+   "pasos": [
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
+    "Cozinhe {o fideos-secos} al dente.",
+    "Salteie {o cebolla}, {o zanahoria} em tiras e {o morron-rojo} {no aceite-girasol} em fogo alto por 4 minutos.",
+    "Junte {o repollo} em tiras finas e {o soja-texturizada=soja}, com molho de soja, alho e gengibre, e salteie mais 3 minutos.",
+    "Acrescente {o fideos-secos}, misture bem e sirva."
+   ]
+  },
+  "porotos-negros-boniato-soja": {
+   "titulo": "Panela de feijão-preto, batata-doce e soja",
+   "descripcion": "Feijão-preto com proteína de soja, batata-doce e tomate, com cominho e páprica. Sobre um pouco de arroz.",
+   "pasos": [
+    "Use {o porotos-negros cozido} (de molho na noite anterior e 60 minutos de fervura).",
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra.",
+    "Refogue {o cebolla} e {o morron-rojo} {no aceite-girasol} com cominho e páprica.",
+    "Junte {o boniato} em cubos, {o tomate}, {o soja-texturizada=soja} e {o porotos-negros} com um copo de água e cozinhe tampado por 25 minutos.",
+    "Sirva com {o arroz-blanco cozido}."
+   ]
+  },
+  "arroz-pollo-verduras": {
+   "titulo": "Arroz com frango e legumes",
+   "descripcion": "O clássico de panela com sobrecoxa de frango sem pele, arroz, pimentão, cenoura e tomate.",
+   "pasos": [
+    "Doure {o muslo-pollo} {no aceite-girasol} e retire.",
+    "Pique {o cebolla}, {o morron-rojo} e {o zanahoria} e refogue na mesma panela. Junte {o tomate} e tempere com páprica, louro e sal.",
+    "Volte {o muslo-pollo} à panela com {o arroz-parboiled} e o dobro de água quente.",
+    "Cozinhe tampado em fogo baixo por 20 minutos, até {o arroz-parboiled} absorver o líquido."
+   ]
+  },
+  "pastel-papa-soja": {
+   "titulo": "Escondidinho de batata com soja",
+   "descripcion": "Recheio de proteína de soja com cebola e pimentão, coberto com purê de batata e gratinado. Quatro porções.",
+   "pasos": [
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
+    "Refogue {o cebolla} e {o morron-rojo} {no aceite-girasol}, junte {o tomate} e {o soja-texturizada=soja} com páprica, cominho e orégano, e cozinhe por 10 minutos.",
+    "Cozinhe {o papa} e faça um purê com {o leche-descremada} e noz-moscada.",
+    "Coloque o recheio em um refratário, misture {o huevos=ovo/m} ao purê e cubra.",
+    "Rale {o queso-magro} por cima e gratine por 15 minutos a 200 °C."
+   ]
+  },
+  "milanesas-soja-ensalada": {
+   "titulo": "Milanesas de soja assadas com salada",
+   "descripcion": "Bifes empanados de proteína de soja e aveia, assados, com salada de alface e tomate.",
+   "pasos": [
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
+    "Misture {o soja-texturizada=soja} com {o avena}, metade {do huevos}, {o cebolla ralado}, alho, salsinha e sal.",
+    "Forme 8 bifes e passe no resto {do huevos batido} e {no pan-rallado}.",
+    "Coloque em uma assadeira pincelada com {o aceite-girasol} e asse por 25 minutos a 200 °C, virando na metade.",
+    "Sirva com {o lechuga} e {o tomate}, com sal e vinagre."
+   ]
+  },
+  "tortilla-papa-soja-horno": {
+   "titulo": "Tortilha de batata assada com soja",
+   "descripcion": "Tortilha de batata e cebola assada, com claras e um pouco de soja para somar proteína sem mudar o sabor.",
+   "pasos": [
+    "Corte {o papa} em lâminas finas e {o cebolla} em meia-lua. Cozinhe {o papa} por 6 minutos.",
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja} triturada fina por 10 minutos em água quente e escorra.",
+    "Refogue {o cebolla} {no aceite-oliva} até ficar transparente.",
+    "Bata {o huevos} e {o claras} com sal e pimenta e misture com {o papa}, {o cebolla} e {o soja-texturizada=soja}.",
+    "Despeje em um refratário untado e asse por 25 minutos a 190 °C, até firmar."
+   ]
+  },
+  "pollo-horno-zapallo-lentejas": {
+   "titulo": "Frango assado com abóbora e lentilha",
+   "descripcion": "Sobrecoxas assadas com abóbora e lentilha com cebola. Ferro, proteína e pouco trabalho.",
+   "pasos": [
+    "Tempere {o muslo-pollo} com alho, páprica, alecrim e sal.",
+    "Coloque {o muslo-pollo} em uma assadeira com {o zapallo} em cubos e {o cebolla} em gomos, regue com {o aceite-oliva} e asse por 45 minutos a 200 °C.",
+    "Enquanto isso, cozinhe {o lentejas} por 25 minutos e escorra.",
+    "Sirva {o muslo-pollo} com {o zapallo} e {o lentejas} {lentejas:misturado} com {o cebolla assado}."
+   ]
+  },
+  "hamburguesas-seitan-porotos": {
+   "titulo": "Hambúrgueres de seitan e feijão",
+   "descripcion": "Hambúrgueres de glúten e feijão-preto na chapa, no pão com alface e tomate.",
+   "pasos": [
+    "Use {o porotos-negros cozido} e amasse com {o cebolla refogado}, alho, cominho, páprica e sal.",
+    "Junte {o avena} e {o gluten-trigo} e sove por 2 minutos com um fio de água, até a massa ficar elástica.",
+    "Forme 4 hambúrgueres finos e cozinhe na chapa com {o aceite-girasol}, 5 minutos de cada lado.",
+    "Sirva {no pan-blanco} com {o lechuga} e {o tomate}."
+   ]
+  },
+  "crema-zapallo-lentejas": {
+   "titulo": "Creme de abóbora com lentilha",
+   "descripcion": "Sopa creme de abóbora, cenoura e lentilha, espessa e suave, com pão integral torrado.",
+   "pasos": [
+    "Refogue {o cebolla} {no aceite-oliva} por 3 minutos.",
+    "Junte {o zapallo} e {o zanahoria} em cubos e {o lentejas}, e cubra com 1,2 litro de água ou caldo.",
+    "Cozinhe por 30 minutos, até tudo ficar bem macio.",
+    "Bata no liquidificador com {o leche-polvo-descremada}, noz-moscada, sal e pimenta.",
+    "Sirva com {o pan-integral torrado}."
+   ]
   }
  }
 }
