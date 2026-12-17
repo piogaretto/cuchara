@@ -253,6 +253,7 @@
    "titulo": "Aveia com banana e pasta de amendoim",
    "descripcion": "Mingau cremoso para começar o dia.",
    "pasos": [
+    "Dissolva {o proteina-soja-50} {no leche-descremada} antes de aquecer.",
     "Cozinhe {o avena} com {o leche-descremada} em fogo baixo, mexendo, por 5 minutos.",
     "Sirva com {o banana} em rodelas e {o mantequilla-mani} por cima."
    ]
@@ -352,6 +353,7 @@
    "titulo": "Mingau de aveia com maçã",
    "descripcion": "Aveia com leite, maçã ralada e amendoim picado por cima.",
    "pasos": [
+    "Dissolva {o proteina-soja-50} {no leche-descremada} antes de aquecer.",
     "Aqueça {o leche-descremada} com {o avena} em fogo baixo, por 5 minutos, mexendo.",
     "Junte {o manzana ralado} e canela a gosto e cozinhe mais 1 minuto.",
     "Sirva com {o mani picado=amendoim} por cima."
@@ -459,6 +461,7 @@
    "titulo": "Torta de acelga",
    "descripcion": "Massa caseira de farinha e óleo, recheio de acelga, cebola e ovo. Uma torta, quatro porções.",
    "pasos": [
+    "{si soja-texturizada}Hidrate {o soja-texturizada} por 10 minutos em água quente e escorra; entra no recheio com {o acelga}.",
     "Para a massa, misture {o harina-trigo} com 40 ml de {aceite-girasol}, sal e uns 150 ml de água morna. Sove e deixe descansar 15 minutos.",
     "Lave {o acelga}, cozinhe por 3 minutos, escorra bem e pique.",
     "Refogue {o cebolla} no resto {do aceite-girasol}, junte {o acelga} e tempere com sal, pimenta e noz-moscada. Deixe amornar e misture com {o huevos batido}.",
@@ -470,6 +473,7 @@
    "titulo": "Arroz salteado com ovo e legumes",
    "descripcion": "Arroz com ovo mexido, repolho e cenoura. Fica melhor com arroz do dia anterior.",
    "pasos": [
+    "{si soja-texturizada}Hidrate {o soja-texturizada} por 10 minutos em água quente e escorra; entra nos legumes ao refogar.",
     "Cozinhe {o arroz-blanco} por 15 minutos e deixe esfriar (ou use {arroz-blanco} de ontem).",
     "Salteie {no aceite-girasol} {o cebolla}, {o zanahoria} em palitos e {o repollo} em tiras, 4 minutos.",
     "Afaste os legumes para um lado, jogue {o huevos batido} e mexa até firmar.",
@@ -480,6 +484,7 @@
    "titulo": "Panquecas de aveia e banana",
    "descripcion": "Panquecas grossas de aveia, ovo e banana, sem farinha nem açúcar. Seis panquecas, três por pessoa.",
    "pasos": [
+    "Bata {o proteina-soja-50} junto com o resto da mistura.",
     "Bata ou amasse {o avena} com {o huevos=ovo/m}, {o banana} e {o leche-descremada} até formar uma pasta grossa.",
     "Aqueça uma frigideira com umas gotas de {aceite-girasol} e coloque um sexto da mistura.",
     "Cozinhe 2 minutos de cada lado. Repita com o resto.",
@@ -490,6 +495,7 @@
    "titulo": "Cookies de aveia e banana",
    "descripcion": "Cookies macios de dois ingredientes e um pouco de amendoim. Doze cookies, três por lanche.",
    "pasos": [
+    "Misture {o proteina-soja-50} com {o avena}.",
     "Amasse {o banana} bem {banana:maduro} com um garfo.",
     "Misture com {o avena}, {o mani picado=amendoim} e canela.",
     "Modele 12 cookies numa assadeira com papel-manteiga.",
@@ -510,6 +516,7 @@
    "titulo": "Arroz com lentilha, acelga e cebola dourada",
    "descripcion": "Lentilha, arroz e acelga numa panela só, com bastante cebola dourada por cima. Juntos dão proteína completa.",
    "pasos": [
+    "{si soja-texturizada}Hidrate {o soja-texturizada} por 10 minutos em água quente e escorra; entra com {o arroz-blanco}.",
     "Cozinhe {o lentejas} por 15 minutos em água com sal.",
     "Junte {o arroz-blanco} e {o zanahoria} em cubinhos, cubra com água e cozinhe mais 18 minutos, tampado. Nos últimos 3 minutos, junte {o acelga picado}.",
     "Enquanto isso, doure {o cebolla} em meia-lua {no aceite-girasol} em fogo médio-baixo, por 20 minutos, até ficar bem escura.",
@@ -540,6 +547,7 @@
    "titulo": "Arroz-doce com banana",
    "descripcion": "Arroz-doce sem açúcar: quem adoça é a banana. Faz-se na noite anterior e come-se frio ou morno.",
    "pasos": [
+    "Dissolva {o proteina-soja-50} em um pouco {do leche-descremada} e junte {ao arroz-blanco} nos últimos 5 minutos.",
     "Cozinhe {o arroz-blanco} {no leche-descremada} em fogo baixo, com canela e casca de limão, por 30 minutos, mexendo sempre.",
     "Amasse metade {do banana} e misture ao conteúdo da panela.",
     "Sirva com o resto {do banana} em rodelas e {o mani picado=amendoim} por cima."
@@ -549,6 +557,7 @@
    "titulo": "Aveia com cacau e banana",
    "descripcion": "Aveia cozida com leite e cacau 100 %, adoçada com banana amassada.",
    "pasos": [
+    "Dissolva {o proteina-soja-50} {no leche-descremada} junto com {o cacao-amargo}.",
     "Aqueça {o leche-descremada} com {o avena} e {o cacao-amargo} em fogo baixo, por 5 minutos, mexendo.",
     "Amasse {o banana} e misture {ao avena} fora do fogo."
    ]
@@ -557,6 +566,7 @@
    "titulo": "Pão caseiro integral com tangerina",
    "descripcion": "Um pão de forma caseiro, metade integral, que sai por centavos. Uma fatia grossa com uma tangerina.",
    "pasos": [
+    "Misture {o gluten-trigo} com {o harina-trigo} e junte um pouco mais de água.",
     "Misture {o harina-trigo} e {o harina-integral} com 10 g de fermento biológico seco, sal e 320 ml de água morna. Junte {o aceite-girasol} e sove por 10 minutos.",
     "Deixe crescer coberto por 1 hora, até dobrar de volume.",
     "Tire o ar, coloque numa forma untada e deixe crescer mais 20 minutos.",
@@ -765,6 +775,7 @@
    "titulo": "Nhoque caseiro com molho de lentilha",
    "descripcion": "Nhoque de batata feito em casa com um molho encorpado de lentilha. Para o dia 29 ou qualquer dia.",
    "pasos": [
+    "{si soja-texturizada}Hidrate {o soja-texturizada} por 10 minutos em água quente e escorra; entra no molho com {o lentejas}.",
     "Cozinhe {o papa} com casca, descasque e amasse ainda quente.",
     "Misture com {o huevos=ovo/m}, sal e {o harina-trigo} aos poucos até ter uma massa que não grude. Faça rolinhos e corte os nhoques.",
     "Para o molho, cozinhe {o lentejas} por 20 minutos. Refogue {o cebolla} e {o zanahoria} {no aceite-girasol}, junte {o tomate} e {o lentejas} e cozinhe 15 minutos.",
@@ -775,6 +786,7 @@
    "titulo": "Feijão-preto com arroz",
    "descripcion": "Feijão-preto ensopado com pimentão e cebola, com arroz branco. Proteína completa e muita fibra.",
    "pasos": [
+    "{si soja-texturizada}Hidrate {o soja-texturizada} por 10 minutos em água quente e escorra; entra com {o porotos-negros}.",
     "Deixe {o porotos-negros} de molho na noite anterior e cozinhe por 50 minutos.",
     "Refogue {o cebolla}, {o morron-rojo} e {o zanahoria}, tudo picado, {no aceite-girasol} com cominho e alho.",
     "Junte {o porotos-negros} com um pouco do caldo e cozinhe 10 minutos, amassando uma parte para engrossar.",
@@ -785,6 +797,7 @@
    "titulo": "Macarrão à bolonhesa de lentilha",
    "descripcion": "A lentilha faz o papel da carne moída num molho encorpado, com macarrão.",
    "pasos": [
+    "{si soja-texturizada}Hidrate {o soja-texturizada} por 10 minutos em água quente e escorra; entra no molho com {o lentejas}.",
     "Cozinhe {o lentejas} por 20 minutos.",
     "Refogue {o cebolla} e {o zanahoria}, tudo picado, {no aceite-girasol}, junte {o tomate} e {o lentejas} e cozinhe 10 minutos com orégano e louro.",
     "Cozinhe {o fideos-secos} e sirva com o molho."
@@ -794,6 +807,7 @@
    "titulo": "Aveia com maçã, canela e linhaça",
    "descripcion": "Aveia cozida com leite, maçã em cubos e linhaça moída, que traz ômega-3 por pouco dinheiro.",
    "pasos": [
+    "Dissolva {o proteina-soja-50} {no leche-descremada} antes de aquecer.",
     "Cozinhe {o avena} com {o leche-descremada} e {o manzana} em cubos por 5 minutos, com canela.",
     "Sirva com {o semillas-lino moído} por cima."
    ]
@@ -802,6 +816,7 @@
    "titulo": "Bolo de banana e aveia",
    "descripcion": "Bolo úmido sem açúcar: quem adoça são as bananas maduras. Dez porções.",
    "pasos": [
+    "Misture {o proteina-soja-50} com {o harina-trigo}.",
     "Amasse {o banana} e bata com {o huevos} e {o aceite-girasol}.",
     "Junte {o avena}, {o harina-trigo}, 1 colher de chá de fermento químico e canela.",
     "Despeje numa forma de bolo inglês untada e asse por 40 minutos a 180 °C.",
@@ -821,6 +836,7 @@
    "titulo": "Torta de abobrinha",
    "descripcion": "Abobrinha, cebola e ovo com um pouco de farinha, no forno. Come-se morna ou fria.",
    "pasos": [
+    "{si soja-texturizada}Hidrate {o soja-texturizada} por 10 minutos em água quente e escorra; entra na mistura com {o zapallito}.",
     "Rale {o zapallito} e {o cebolla}.",
     "Misture com {o huevos}, {o harina-trigo}, 1 colher de chá de fermento químico, sal e noz-moscada.",
     "Despeje num refratário untado com {o aceite-girasol} e asse por 40 minutos a 200 °C, até dourar."
@@ -958,6 +974,7 @@
    "titulo": "Aveia salgada com ovo e tomate",
    "descripcion": "Aveia cozida no caldo com ovo pochê, tomate e cebolinha. Um café da manhã salgado diferente.",
    "pasos": [
+    "Dissolva {o proteina-soja-50} no caldo antes de juntar {o avena}.",
     "Cozinhe {o avena} em 250 ml de caldo por 5 minutos.",
     "Faça um buraco, coloque {o huevos=ovo/m} dentro, tampe e cozinhe mais 3 minutos.",
     "Sirva com {o tomate picado}, {o aceite-girasol}, pimenta e cebolinha."
@@ -967,6 +984,7 @@
    "titulo": "Panquequinhas de aveia e cenoura",
    "descripcion": "Panquequinhas salgadas de aveia, cenoura e ovo na chapa: um lanche com algo salgado.",
    "pasos": [
+    "Misture {o proteina-soja-50} com {o avena}.",
     "Misture {o avena} com {o zanahoria ralado}, {o huevos=ovo/m}, sal, cominho e um fio de água.",
     "Modele 12 panquequinhas e cozinhe numa frigideira com umas gotas de {aceite-girasol}, 3 minutos de cada lado."
    ]
@@ -975,6 +993,7 @@
    "titulo": "Vitamina de banana e aveia",
    "descripcion": "Leite, banana e aveia batidos com canela: um lanche que sustenta por pouco dinheiro.",
    "pasos": [
+    "Bata {o proteina-soja-50} junto com o resto.",
     "Bata {o leche-descremada}, {o banana} e {o avena} com gelo e canela por 30 segundos."
    ]
   },
@@ -982,6 +1001,7 @@
    "titulo": "Lentilha ensopada com abóbora e arroz",
    "descripcion": "Um ensopado de lentilha clássico, mais grosso, com abóbora, cenoura e arroz.",
    "pasos": [
+    "{si soja-texturizada}Hidrate {o soja-texturizada} por 10 minutos em água quente e escorra; entra com {o arroz-blanco}.",
     "Refogue {o cebolla} e {o zanahoria}, tudo picado, {no aceite-girasol}.",
     "Junte {o lentejas}, {o zapallo} em cubos e 1,5 litro de água. Cozinhe por 25 minutos.",
     "Acrescente {o arroz-blanco} e cozinhe mais 15 minutos com páprica, cominho e louro."

@@ -76,9 +76,18 @@
         "ajustable": true,
         "minimo": 0,
         "maximo": 25
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 20
       }
     ],
     "pasos": [
+      "Disolver {el proteina-soja-50} en {el leche-descremada} antes de calentar.",
       "Cocinar {el avena} con {el leche-descremada} a fuego bajo, revolviendo, 5 minutos.",
       "Servir con {el banana} en rodajas y {el mantequilla-mani} por arriba."
     ]
@@ -545,9 +554,18 @@
         "opcional": true,
         "minimo": 0,
         "maximo": 25
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 20
       }
     ],
     "pasos": [
+      "Disolver {el proteina-soja-50} en {el leche-descremada} antes de calentar.",
       "Calentar {el leche-descremada} con {el avena} a fuego bajo, 5 minutos, revolviendo.",
       "Agregar {el manzana rallado} y canela a gusto y cocinar 1 minuto más.",
       "Servir con {el mani picado=maní} arriba."
@@ -1078,9 +1096,18 @@
       {
         "alimento": "huevos",
         "cantidad": 165
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 120
       }
     ],
     "pasos": [
+      "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma al relleno con {el acelga}.",
       "Para la masa, mezclar {el harina-trigo=harina de trigo} con 40 ml de {aceite-girasol}, sal y unos 150 ml de agua tibia. Amasar y dejar descansar 15 minutos.",
       "Lavar {el acelga}, {acelga:hervirlo} 3 minutos, {acelga:escurrirlo} bien y {acelga:picarlo}.",
       "Rehogar {el cebolla} en el resto {del aceite-girasol}, sumar {el acelga} y condimentar con sal, pimienta y nuez moscada. Dejar entibiar y mezclar con {el huevos batido}.",
@@ -1130,9 +1157,18 @@
         "ajustable": true,
         "minimo": 6,
         "maximo": 22
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 60
       }
     ],
     "pasos": [
+      "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma a las verduras al saltearlas.",
       "Hervir {el arroz-blanco} 15 minutos y {arroz-blanco:dejarlo} enfriar (o usar {arroz-blanco} de ayer).",
       "Saltear en {el aceite-girasol} {el cebolla}, {el zanahoria} en bastones y {el repollo} en tiras, 4 minutos.",
       "Correr las verduras a un costado, echar {el huevos batido} y revolver hasta que cuajen.",
@@ -1173,9 +1209,18 @@
       {
         "alimento": "aceite-girasol",
         "cantidad": 6
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 40
       }
     ],
     "pasos": [
+      "Licuar {el proteina-soja-50} con el resto de la mezcla.",
       "Licuar o pisar {el avena} con {el huevos=huevo/m}, {el banana} y {el leche-descremada} hasta tener una pasta espesa.",
       "Calentar una sartén con unas gotas de {aceite-girasol} y echar un sexto de la mezcla.",
       "Cocinar 2 minutos de cada lado. Repetir con el resto.",
@@ -1209,9 +1254,18 @@
         "alimento": "mani",
         "cantidad": 12,
         "opcional": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 60
       }
     ],
     "pasos": [
+      "Mezclar {el proteina-soja-50} con {el avena}.",
       "Pisar {el banana} bien {banana:maduro} con un tenedor.",
       "Mezclar con {el avena}, {el mani picado=maní} y canela.",
       "Formar 12 galletas en una placa con papel manteca.",
@@ -1311,9 +1365,18 @@
         "ajustable": true,
         "minimo": 20,
         "maximo": 60
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 120
       }
     ],
     "pasos": [
+      "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma con {el arroz-blanco}.",
       "Hervir {el lentejas} 15 minutos en agua con sal.",
       "Sumar {el arroz-blanco} y {el zanahoria} en cubitos, cubrir con agua y cocinar 18 minutos más, tapado. Los últimos 3 minutos, agregar {el acelga picado}.",
       "Mientras, dorar {el cebolla} en pluma con {el aceite-girasol} a fuego medio-bajo, 20 minutos, hasta que quede bien marrón.",
@@ -1463,9 +1526,18 @@
         "alimento": "mani",
         "cantidad": 16,
         "opcional": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 40
       }
     ],
     "pasos": [
+      "Disolver {el proteina-soja-50} en un poco de {el leche-descremada} y sumarla {al arroz-blanco} los últimos 5 minutos.",
       "Cocinar {el arroz-blanco} en {el leche-descremada} a fuego bajo, con canela y cáscara de limón, 30 minutos, revolviendo seguido.",
       "Pisar la mitad {del banana} y mezclarla con lo de la olla.",
       "Servir con el resto {del banana} en rodajas y {el mani picado=maní} arriba."
@@ -1500,9 +1572,18 @@
       {
         "alimento": "cacao-amargo",
         "cantidad": 4
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 20
       }
     ],
     "pasos": [
+      "Disolver {el proteina-soja-50} en {el leche-descremada} junto con {el cacao-amargo}.",
       "Calentar {el leche-descremada} con {el avena} y {el cacao-amargo} a fuego bajo, 5 minutos, revolviendo.",
       "Pisar {el banana} y {banana:mezclarlo} con {el avena} fuera del fuego."
     ]
@@ -1537,9 +1618,18 @@
       {
         "alimento": "mandarina",
         "cantidad": 800
+      },
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 120
       }
     ],
     "pasos": [
+      "Mezclar {el gluten-trigo} con {el harina-trigo} y sumar un chorrito más de agua.",
       "Mezclar {el harina-trigo=harina de trigo} y {el harina-integral} con 10 g de levadura seca, sal y 320 ml de agua tibia. Sumar {el aceite-girasol} y amasar 10 minutos.",
       "Dejar levar tapado 1 hora, hasta que duplique.",
       "Desgasificar, poner en un molde aceitado y dejar levar 20 minutos más.",
@@ -2633,9 +2723,18 @@
         "ajustable": true,
         "minimo": 10,
         "maximo": 40
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 120
       }
     ],
     "pasos": [
+      "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma al tuco con {el lentejas}.",
       "Hervir {el papa} con cáscara, {papa:pelarlo} y {papa:pisarlo} en caliente.",
       "Mezclar con {el huevos=huevo/m}, sal y {el harina-trigo=harina de trigo} de a poco hasta tener una masa que no se pegue. Hacer cilindros y cortar los ñoquis.",
       "Para el tuco, hervir {el lentejas} 20 minutos. Rehogar {el cebolla} y {el zanahoria} en {el aceite-girasol}, sumar {el tomate} y {el lentejas} y cocinar 15 minutos.",
@@ -2684,9 +2783,18 @@
         "ajustable": true,
         "minimo": 12,
         "maximo": 45
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 120
       }
     ],
     "pasos": [
+      "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma con {el porotos-negros}.",
       "Dejar {el porotos-negros} en remojo la noche anterior y {porotos-negros:hervirlo} 50 minutos.",
       "Rehogar {el cebolla}, {el morron-rojo} y {el zanahoria}, todo picado, en {el aceite-girasol} con comino y ajo.",
       "Sumar {el porotos-negros} con un poco de su caldo y cocinar 10 minutos, pisando una parte para espesar.",
@@ -2734,9 +2842,18 @@
         "ajustable": true,
         "minimo": 6,
         "maximo": 24
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 60
       }
     ],
     "pasos": [
+      "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma a la salsa con {el lentejas}.",
       "Hervir {el lentejas} 20 minutos.",
       "Rehogar {el cebolla} y {el zanahoria}, todo picado, en {el aceite-girasol}, sumar {el tomate} y {el lentejas} y cocinar 10 minutos con orégano y laurel.",
       "Hervir {el fideos-secos} y servir con la salsa."
@@ -2771,9 +2888,18 @@
       {
         "alimento": "semillas-lino",
         "cantidad": 8
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 20
       }
     ],
     "pasos": [
+      "Disolver {el proteina-soja-50} en {el leche-descremada} antes de calentar.",
       "Cocinar {el avena} con {el leche-descremada} y {el manzana} en cubos 5 minutos, con canela.",
       "Servir con {el semillas-lino} {semillas-lino:molido} arriba."
     ]
@@ -2812,9 +2938,18 @@
       {
         "alimento": "aceite-girasol",
         "cantidad": 30
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 120
       }
     ],
     "pasos": [
+      "Mezclar {el proteina-soja-50} con {el harina-trigo}.",
       "Pisar {el banana} y {banana:batirlo} con {el huevos} y {el aceite-girasol}.",
       "Sumar {el avena}, {el harina-trigo=harina de trigo}, 1 cucharadita de polvo de hornear y canela.",
       "Volcar en un molde de budín aceitado y hornear 40 minutos a 180 °C.",
@@ -2889,9 +3024,18 @@
         "ajustable": true,
         "minimo": 15,
         "maximo": 70
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 120
       }
     ],
     "pasos": [
+      "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma a la mezcla con {el zapallito}.",
       "Rallar {el zapallito} y {el cebolla}.",
       "Mezclar con {el huevos}, {el harina-trigo=harina de trigo}, 1 cucharadita de polvo de hornear, sal y nuez moscada.",
       "Volcar en una fuente untada con {el aceite-girasol} y hornear 40 minutos a 200 °C, hasta que dore."
@@ -3628,9 +3772,18 @@
       {
         "alimento": "aceite-girasol",
         "cantidad": 4
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 20
       }
     ],
     "pasos": [
+      "Disolver {el proteina-soja-50} en el caldo antes de sumar {el avena}.",
       "Cocinar {el avena} en 250 ml de caldo 5 minutos.",
       "Hacer un hueco, poner {el huevos=huevo/m} adentro, tapar y cocinar 3 minutos más.",
       "Servir con {el tomate picado}, {el aceite-girasol}, pimienta y verdeo."
@@ -3666,9 +3819,18 @@
       {
         "alimento": "aceite-girasol",
         "cantidad": 8
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 60
       }
     ],
     "pasos": [
+      "Mezclar {el proteina-soja-50} con {el avena}.",
       "Mezclar {el avena} con {el zanahoria rallado}, {el huevos=huevo/m}, sal, comino y un chorrito de agua.",
       "Formar 12 tortitas y cocinarlas en una sartén con unas gotas de {aceite-girasol}, 3 minutos por lado."
     ]
@@ -3699,9 +3861,18 @@
         "ajustable": true,
         "minimo": 10,
         "maximo": 60
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 20
       }
     ],
     "pasos": [
+      "Licuar {el proteina-soja-50} con el resto.",
       "Licuar {el leche-descremada}, {el banana} y {el avena} con hielo y canela 30 segundos."
     ]
   },
@@ -3747,9 +3918,18 @@
         "ajustable": true,
         "minimo": 12,
         "maximo": 45
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 0,
+        "opcional": true,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 120
       }
     ],
     "pasos": [
+      "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma con {el arroz-blanco}.",
       "Rehogar {el cebolla} y {el zanahoria}, todo picado, en {el aceite-girasol}.",
       "Sumar {el lentejas}, {el zapallo} en cubos y 1,5 litros de agua. Cocinar 25 minutos.",
       "Agregar {el arroz-blanco} y cocinar 15 minutos más con pimentón, comino y laurel."

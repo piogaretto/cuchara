@@ -164,6 +164,7 @@ void main() {
   setUpAll(_fuentes);
   // Las recetas que se abren en las capturas quedan a la vista en Para vos.
   setUp(() => eleccionesDePrueba = {
+        '_fecha': claveFecha(DateTime(2026, 12, 17)), // el hoy de las capturas
         'desayuno': 'avena-banana',
         'almuerzo': 'bowl-pollo-arroz',
         'merienda': 'yogur-granola',

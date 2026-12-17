@@ -357,8 +357,10 @@ class _BloqueComida extends ConsumerWidget {
         ));
     }
 
+    // Los dados sortean entre las que mejor llegan a las kcal, a la
+    // proteína y al presupuesto, no entre todas.
     void sortear() {
-      final otras = [for (final a in recetas) if (a != elegida) a];
+      final otras = [for (final a in paraSortear(recetas)) if (a != elegida) a];
       notifier.elegir(comida, otras[_azar.nextInt(otras.length)].receta.id);
     }
 
