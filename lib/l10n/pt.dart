@@ -207,7 +207,6 @@ const traduccionesPt = <String, String>{
       'Hidrate a proteína texturizada de soja por 10 minutos em caldo ou água quente e escorra bem antes de usar.',
   'Para el seitán, mezclá el gluten con el mismo peso de caldo, amasá y hervilo 30 minutos antes de usarlo.':
       'Para o seitan, misture o glúten com o mesmo peso de caldo, sove e cozinhe por 30 minutos antes de usar.',
-  'La polenta se cocina en 4 veces su volumen de agua.': 'O fubá cozinha em 4 vezes o seu volume de água.',
   'La sacamos: {}': 'Tiramos: {}',
   'En vez de {}': 'No lugar de {}',
   'En vez de {}, para tu presupuesto': 'No lugar de {}, pelo seu orçamento',

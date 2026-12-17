@@ -46,6 +46,27 @@ Set<String> _palabrasDeAlimentos(Catalogo catalogo, String idioma) {
   };
 }
 
+/// Palabras que solo valen para el alimento original: un paso que las usa
+/// tiene que ser `{si id}` o el ingrediente, no reemplazable.
+const _palabrasDelOriginal = {
+  'pollo-entero': ['hueso', 'piel', 'presa', 'espuma', 'osso', 'pele'],
+  'huevos': ['pelar', 'plancha', 'yema', 'pochad', 'hueco', 'cuartos', 'descasque', 'chapa', 'gema', 'buraco'],
+  'polenta': ['lluvia', 'chuva'],
+  'soja-texturizada': ['hidrat'],
+  'gluten-trigo': ['amas', 'sove', 'levadura', 'fermento'],
+};
+
+/// Si [paso] se ve con los ingredientes originales de [r].
+bool _vaConElOriginal(String paso, Receta r) {
+  final m = RegExp(r'^\{(si|sino) ([a-z0-9-]+)(?::([a-z,-]+))?\}').firstMatch(paso);
+  if (m == null) return true;
+  if (m.group(1) == 'sino') return false;
+  final formas = m.group(3)?.split(',');
+  if (formas == null) return true;
+  final ing = r.ingredientes.firstWhere((i) => i.alimento.id == m.group(2));
+  return formas.contains(ing.alimento.forma);
+}
+
 /// Lo que se puede nombrar suelto: no es un ingrediente de la receta.
 const _permitidos = {
   'es': ['salsa de soja', 'cebolla en polvo', 'nuez moscada', 'pan proteico'],
@@ -146,12 +167,17 @@ void main() {
       test('se leen bien con los alimentos de la receta y con cualquier reemplazo', () {
         for (final r in recetas) {
           for (final paso in r.pasos) {
-            final texto = textoDePaso(resolverPaso(paso, r.ingredientes, idioma: idioma)!);
-            expect(texto, isNot(contains('{')), reason: '${r.id}: $paso');
+            final tramos = resolverPaso(paso, r.ingredientes, idioma: idioma);
+            expect(tramos == null, !_vaConElOriginal(paso, r), reason: '${r.id}: $paso');
+            if (tramos != null) expect(textoDePaso(tramos), isNot(contains('{')), reason: '${r.id}: $paso');
           }
-          // Cada ingrediente cambiado por cada alternativa de su grupo.
+          // Cada ingrediente cambiado por cada reemplazo que admite ahí.
+          final lugar = LugarEnReceta(r);
           for (final (k, i) in r.ingredientes.indexed) {
-            for (final alt in catalogo.alternativas(i.alimento.id)) {
+            if (i.fijo) continue;
+            final aca = lugar.de(i);
+            for (final alt in catalogo.alternativas(i.alimento.id, cualquierForma: aca.cualquierForma, formas: aca.formas)) {
+              if (aca.ocupados.contains(alt.id)) continue;
               final ings = [...r.ingredientes]..[k] = i.equivalenteCon(alt);
               for (final paso in r.pasos) {
                 final tramos = resolverPaso(paso, ings, idioma: idioma);
@@ -167,8 +193,133 @@ void main() {
           }
         }
       });
+
+      test('los pasos que siguen con un reemplazo no hablan de la técnica del original', () {
+        for (final r in recetas) {
+          final lugar = LugarEnReceta(r);
+          for (final i in r.ingredientes) {
+            final id = i.alimento.id;
+            final palabras = _palabrasDelOriginal[id];
+            if (palabras == null || i.fijo) continue;
+            final aca = lugar.de(i);
+            if (catalogo.alternativas(id, cualquierForma: aca.cualquierForma, formas: aca.formas).every((a) => aca.ocupados.contains(a.id))) {
+              continue;
+            }
+            for (final paso in r.pasos) {
+              // Los pasos propios del original no se ven con un reemplazo.
+              if (paso.startsWith('{si $id}') || paso.startsWith('{si $id:${i.alimento.forma}}')) continue;
+              if (!paso.contains(RegExp('[{ :]$id[}: =]'))) continue;
+              for (final p in palabras) {
+                expect(paso.toLowerCase(), isNot(contains(p)), reason: '${r.id}: "$paso" con otro alimento');
+              }
+            }
+          }
+        }
+      });
     });
   }
+
+  test('los condicionales de los pasos coinciden entre español y portugués', () {
+    final es = _recetas(_catalogo('es'), 'es');
+    final pt = {for (final r in _recetas(_catalogo('pt'), 'pt')) r.id: r};
+    final cond = referenciaCondicional;
+    for (final r in es) {
+      expect([for (final p in pt[r.id]!.pasos) cond.stringMatch(p)], [for (final p in r.pasos) cond.stringMatch(p)],
+          reason: r.id);
+    }
+  });
+
+  group('reemplazos que la receta admite', () {
+    final recetas = {for (final r in _recetas(es, 'es')) r.id: r};
+    Preferencias noMeGusta(String id) => {id: const PreferenciaAlimento(motivo: Motivo.noMeGusta)};
+
+    test('nunca repiten un alimento que la receta ya trae', () {
+      for (final r in recetas.values) {
+        for (final i in r.ingredientes) {
+          for (final presupuesto in [null, 1.0]) {
+            final p = personalizar(r, noMeGusta(i.alimento.id), es, presupuesto: presupuesto);
+            final ids = [for (final x in p.receta.ingredientes) x.alimento.id];
+            expect(ids.toSet().length, ids.length, reason: '${r.id} sin ${i.alimento.id}: $ids');
+          }
+        }
+      }
+    });
+
+    test('en la sopa, el zapallo no se cambia por la papa que ya está', () {
+      final p = personalizar(recetas['sopa-pollo-fideos']!, noMeGusta('zapallo'), es);
+      expect(p.cambios.single.nuevo!.alimento.id, 'boniato');
+    });
+
+    test('con otra forma de alimento, la receta trae sus propios pasos', () {
+      List<String> pasosDe(String receta, String id, String otro) {
+        final p = personalizar(
+          recetas[receta]!,
+          {id: PreferenciaAlimento(motivo: Motivo.noMeGusta, reemplazoId: otro)},
+          es,
+        );
+        expect(p.cambios.single.nuevo!.alimento.id, otro, reason: '$receta con $otro');
+        return resolverPasos(p.receta.pasos, p.receta.ingredientes, idioma: 'es').map(textoDePaso).toList();
+      }
+
+      // La pechuga a la plancha, cambiada por soja: se hidrata y se dora suelta.
+      final soja = pasosDe('bowl-pollo-arroz', 'pechuga-pollo', 'soja-texturizada');
+      expect(soja, contains('Hidratar la soja texturizada 10 minutos en caldo caliente y escurrirla apretando bien.'));
+      expect(soja.join(' '), allOf(contains('desgranándola'), isNot(contains('plancha'))));
+      // Al revés, una pieza donde iba carne picada se pica antes.
+      final pollo = pasosDe('picadillo-soja-arroz', 'soja-texturizada', 'pechuga-pollo');
+      expect(pollo, contains('Picar la pechuga de pollo bien chico con cuchillo o procesadora antes de empezar.'));
+      expect(pollo.join(' '), isNot(contains('Hidratar')));
+      // El seitán que entra en lugar de una pieza se prepara y se llama seitán.
+      final seitan = pasosDe('bowl-pollo-arroz', 'pechuga-pollo', 'gluten-trigo');
+      expect(seitan, contains(startsWith('Para el seitán:')));
+      expect(seitan, contains('Dorar el seitán en la plancha con el aceite de oliva, 3 minutos por lado.'));
+      // Sin pasos para carne picada (brochetas), queda una pieza.
+      final brochetas = personalizar(recetas['brochetas-seitan']!, noMeGusta('gluten-trigo'), es);
+      expect(brochetas.cambios.single.nuevo!.alimento.forma, 'pieza');
+      // Los huevos de un plato con huevo duro o a la plancha no pasan a claras.
+      expect(personalizar(recetas['huevos-duros-tomate']!, noMeGusta('huevos'), es).disponible, isFalse);
+      expect(es.alternativas('arroz-blanco').map((a) => a.id), isNot(contains('polenta')));
+      // El pollo entero también se cambia, sin presas, huesos ni piel.
+      for (final id in ['pollo-ajillo-papas', 'pollo-guisado-papas-zanahoria', 'polenta-estofado-pollo', 'pollo-horno-papas-boniato']) {
+        for (final otro in ['pechuga-pollo', 'soja-texturizada']) {
+          final pasos = pasosDe(id, 'pollo-entero', otro).join(' ');
+          for (final palabra in ['presa', 'hueso', 'piel']) {
+            expect(pasos, isNot(contains(palabra)), reason: '$id con $otro');
+          }
+        }
+      }
+    });
+
+    test('el tiempo de cocción sigue al reemplazo', () {
+      final p = personalizar(
+        recetas['bowl-pollo-arroz']!,
+        {'arroz-integral': const PreferenciaAlimento(motivo: Motivo.noMeGusta, reemplazoId: 'arroz-blanco')},
+        es,
+      );
+      final pasos = resolverPasos(p.receta.pasos, p.receta.ingredientes, idioma: 'es').map(textoDePaso);
+      expect(pasos.first, 'Hervir el arroz blanco unos 15 minutos.');
+    });
+
+    test('con pasos propios ({sino}), la sopa admite soja y deja de hablar de huesos', () {
+      final p = personalizar(
+        recetas['sopa-pollo-fideos']!,
+        {'pollo-entero': const PreferenciaAlimento(motivo: Motivo.noMeGusta, reemplazoId: 'soja-texturizada')},
+        es,
+      );
+      expect(p.cambios.single.nuevo!.alimento.id, 'soja-texturizada');
+      final pasos = resolverPasos(p.receta.pasos, p.receta.ingredientes, idioma: 'es').map(textoDePaso).join(' ');
+      expect(pasos, isNot(contains('huesos')));
+      expect(pasos, contains('Hidratar la soja texturizada'));
+      expect(pasos, contains('Agregar los fideos secos comunes y la soja texturizada y cocinar'));
+    });
+
+    test('lo fijo no se reemplaza: sin gluten no hay pan proteico', () {
+      final p = personalizar(recetas['pan-proteico-gluten']!, noMeGusta('gluten-trigo'), es, presupuesto: 1);
+      expect(p.disponible, isFalse);
+      final nuggets = personalizar(recetas['nuggets-caseros']!, const {}, es, presupuesto: 1);
+      expect(nuggets.cambios.map((c) => c.original.alimento.id), isNot(contains('soja-texturizada')));
+    });
+  });
 
   test('todos los alimentos tienen género en español y en portugués', () {
     final alimentos = jsonDecode(File('assets/alimentos.json').readAsStringSync()) as List;

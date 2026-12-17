@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:recetas/data/repositorio_recetas.dart';
 import 'package:recetas/logic/ajustador_receta.dart';
 import 'package:recetas/logic/calculo_calorico.dart';
+import 'package:recetas/logic/pasos.dart';
 import 'package:recetas/logic/personalizador.dart';
 import 'package:recetas/logic/presupuesto.dart';
 import 'package:recetas/models/perfil.dart';
@@ -51,7 +52,7 @@ void main() {
     expect(para('bowl-pollo-arroz', 20000).fuePersonalizada, isFalse);
   });
 
-  test('con presupuesto bajo, el pollo pasa a soja texturizada con la misma proteína', () {
+  test('con presupuesto bajo, el pollo pasa a soja texturizada con la misma proteína y sus pasos', () {
     final p = para('bowl-pollo-arroz', 4000);
     final cambio = p.cambios.firstWhere((c) => c.original.alimento.id == 'pechuga-pollo');
     expect(cambio.porPrecio, isTrue);
@@ -60,6 +61,11 @@ void main() {
     final protNueva = cambio.nuevo!.cantidad * cambio.nuevo!.proteinaPor100;
     expect(protNueva, closeTo(protOriginal, protOriginal * 0.05));
     expect(p.receta.costo, lessThanOrEqualTo(p.presupuesto!));
+    // Los pasos ya no la hacen a la plancha: se hidrata y se dora suelta.
+    final pasos = resolverPasos(p.receta.pasos, p.receta.ingredientes, idioma: 'es').map(textoDePaso).join(' ');
+    expect(pasos, contains('Hidratar la soja texturizada'));
+    expect(pasos, contains('desgranándola'));
+    expect(pasos, isNot(contains('plancha')));
   });
 
   test('con presupuesto medio elige el cambio que menos se aleja de la receta', () {

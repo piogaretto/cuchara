@@ -243,9 +243,10 @@
    "titulo": "Bowl de frango com arroz integral",
    "descripcion": "Peito grelhado com arroz integral e brócolis no vapor.",
    "pasos": [
-    "Cozinhe {o arroz-integral} por uns 30 minutos.",
+    "Cozinhe {o arroz-integral} por uns {tiempo arroz-integral=30 minutos}.",
     "Cozinhe {o brocoli} no vapor por 6 minutos.",
-    "Doure {o pechuga-pollo} na chapa com {o aceite-oliva}, 5 minutos de cada lado.",
+    "{si pechuga-pollo:pieza} Doure {o pechuga-pollo} na chapa com {o aceite-oliva}, {tiempo pechuga-pollo=5 minutos} de cada lado.",
+    "{si pechuga-pollo:picada} Doure {o pechuga-pollo} numa frigideira com {o aceite-oliva}, soltando com uma colher de pau, 6 minutos.",
     "Monte o bowl e tempere a gosto."
    ]
   },
@@ -321,7 +322,7 @@
    "descripcion": "A proteína de soja faz o papel da carne moída: rende, sustenta e custa pouco.",
    "pasos": [
     "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em água quente ou caldo e escorra apertando bem.",
-    "Cozinhe {o arroz-blanco} por uns 15 minutos.",
+    "Cozinhe {o arroz-blanco} por uns {tiempo arroz-blanco=15 minutos}.",
     "Refogue {no aceite-girasol} {o cebolla picado} e {o zanahoria ralado}, 5 minutos.",
     "Junte {o soja-texturizada=soja} e {o tomate picado}, tempere com páprica e orégano e cozinhe 8 minutos.",
     "Sirva o picadinho sobre {o arroz-blanco}."
@@ -345,7 +346,8 @@
     "{si gluten-trigo} Misture {o gluten-trigo=glúten} com 100 ml de caldo, {o cebolla ralado} e um pouco de molho de soja (shoyu). Sove por 2 minutos.",
     "{si gluten-trigo} Forme um rolo e cozinhe por 30 minutos no caldo. Deixe esfriar e corte em bifes.",
     "Enquanto isso, cozinhe {o papa} e {o zapallo} em cubos por 20 minutos e amasse com um pouco da água do cozimento.",
-    "Doure {o gluten-trigo=seitan} na chapa com {o aceite-girasol}, 3 minutos de cada lado.",
+    "{si gluten-trigo:pieza} Doure {o gluten-trigo=seitan} na chapa com {o aceite-girasol}, {tiempo gluten-trigo=3 minutos} de cada lado.",
+    "{si gluten-trigo:picada} Doure {o gluten-trigo} numa frigideira com {o aceite-girasol}, soltando com uma colher de pau, 6 minutos.",
     "Sirva com o purê."
    ]
   },
@@ -363,7 +365,7 @@
    "titulo": "Nuggets caseiros",
    "descripcion": "Frango processado com uma crosta crocante de proteína de soja, na air fryer.",
    "pasos": [
-    "Processe {o pechuga-pollo} até virar uma pasta. Misture com {o claras}, metade do alho e da cebola em pó, um pouco de páprica, orégano, cominho, sal e pimenta. Modele os nuggets.",
+    "{si pechuga-pollo:pieza,picada} Processe {o pechuga-pollo} até virar uma pasta. Misture com {o claras}, metade do alho e da cebola em pó, um pouco de páprica, orégano, cominho, sal e pimenta. Modele os nuggets.",
     "Triture bem {soja-texturizada:fino} {o soja-texturizada} e misture com {o pan-rallado}, o resto do alho e da cebola em pó, páprica doce e defumada, sal e pimenta (e pimenta calabresa se quiser picante).",
     "Passe cada nugget na crosta, apertando para grudar, e borrife um pouco de {aceite-girasol} em spray.",
     "Air fryer a 190 °C de 10 a 14 minutos, virando na metade (ou forno a 200 °C de 15 a 20 minutos), até o centro chegar a 74 °C."
@@ -411,7 +413,7 @@
     "Misture {o soja-texturizada=soja} com {o huevos=ovo/m}, {o avena}, metade {do cebolla ralado}, alho, salsinha e sal. Modele 10 almôndegas.",
     "Refogue o resto {do cebolla} {no aceite-girasol}, junte {o tomate picado} e meio copo de água e cozinhe 5 minutos.",
     "Coloque as almôndegas no molho e cozinhe tampado por 15 minutos, virando na metade.",
-    "Enquanto isso, cozinhe {o arroz-blanco} por 15 minutos e sirva tudo junto."
+    "Enquanto isso, cozinhe {o arroz-blanco} por {tiempo arroz-blanco=15 minutos} e sirva tudo junto."
    ]
   },
   "polenta-tuco-soja": {
@@ -429,8 +431,9 @@
    "descripcion": "Seitan caseiro à milanesa assado, com salada de repolho e cenoura.",
    "pasos": [
     "{si gluten-trigo} Misture {o gluten-trigo=glúten} e {o harina-trigo} com 180 ml de caldo, alho e um fio de molho de soja (shoyu). Sove por 2 minutos.",
-    "{si gluten-trigo} Forme um rolo, enrole em filme plástico e cozinhe por 40 minutos. Deixe esfriar e corte em 8 fatias finas.",
-    "Passe cada fatia {do gluten-trigo=seitan} {no huevos batido} e {no pan-rallado misturado} com {o polenta}, que deixa mais crocante. Asse numa assadeira untada, 10 minutos de cada lado a 200 °C.",
+    "{si gluten-trigo} Forme um rolo, enrole em filme plástico e cozinhe por 40 minutos. Deixe esfriar.",
+    "{si gluten-trigo:pieza} Corte {o gluten-trigo=seitan} em 8 fatias finas e passe-as {no huevos batido} e {no pan-rallado misturado} com {o polenta}, que deixa mais crocante. Asse numa assadeira untada, 10 minutos de cada lado a 200 °C.",
+    "{si gluten-trigo:picada} Misture {o gluten-trigo} com um pouco {do huevos batido}, sal e alho, e modele 8 milanesas finas com as mãos molhadas. Passe-as no resto {do huevos} e {no pan-rallado misturado} com {o polenta}. Asse numa assadeira untada, 10 minutos de cada lado a 200 °C.",
     "Para a salada, rale {o repollo} e {o zanahoria} e tempere com limão, sal e um pouco de {aceite-girasol}.",
     "Sirva 2 milanesas por pessoa com a salada."
    ]
@@ -439,10 +442,11 @@
    "titulo": "Ensopado de seitan e feijão",
    "descripcion": "Seitan em cubos com feijão, batata e arroz. O feijão traz a lisina que falta ao glúten, e assim a proteína fica completa.",
    "pasos": [
-    "Deixe {o porotos-alubia} de molho na noite anterior e cozinhe por 40 minutos.",
-    "{si gluten-trigo} Misture {o gluten-trigo=glúten} com 180 ml de caldo e sove. Corte em cubinhos e cozinhe por 15 minutos no caldo.",
+    "Deixe {o porotos-alubia} de molho na noite anterior e cozinhe por {tiempo porotos-alubia=40 minutos}.",
+    "{si gluten-trigo} Misture {o gluten-trigo=glúten} com 180 ml de caldo e sove. Modele um rolo e cozinhe por 15 minutos no caldo.",
     "Refogue {no aceite-girasol} {o cebolla}, {o zanahoria} e {o tomate}, tudo picado, 8 minutos.",
-    "Junte {o papa} em cubos, {o arroz-blanco}, {o gluten-trigo=seitan}, {o porotos-alubia} e 1,2 litro de caldo. Cozinhe por 25 minutos com páprica e louro.",
+    "{si gluten-trigo:pieza} Junte {o papa} em cubos, {o arroz-blanco}, {o gluten-trigo=seitan} em cubinhos, {o porotos-alubia} e 1,2 litro de caldo. Cozinhe por 25 minutos com páprica e louro.",
+    "{si gluten-trigo:picada} Junte {o papa} em cubos, {o arroz-blanco}, {o gluten-trigo=seitan}, {o porotos-alubia} e 1,2 litro de caldo. Cozinhe por 25 minutos com páprica e louro.",
     "Rende 4 porções e no dia seguinte fica ainda melhor."
    ]
   },
@@ -450,10 +454,11 @@
    "titulo": "Salteado de seitan, repolho e arroz",
    "descripcion": "Tiras de seitan salteadas com repolho e cenoura, no estilo wok, com arroz.",
    "pasos": [
-    "{si gluten-trigo} Misture {o gluten-trigo=glúten} com 90 ml de caldo, sove e cozinhe no caldo por 30 minutos. Corte em tiras.",
-    "Cozinhe {o arroz-blanco} por 15 minutos.",
+    "{si gluten-trigo} Misture {o gluten-trigo=glúten} com 90 ml de caldo, sove e cozinhe no caldo por 30 minutos.",
+    "Cozinhe {o arroz-blanco} por {tiempo arroz-blanco=15 minutos}.",
     "Salteie {no aceite-girasol} bem quente {o cebolla} em meia-lua e {o zanahoria} em palitos, 3 minutos.",
-    "Junte {o repollo} em tiras e {o gluten-trigo=seitan}, com molho de soja (shoyu) e gengibre, e salteie mais 5 minutos.",
+    "{si gluten-trigo:pieza} Junte {o repollo} em tiras e {o gluten-trigo=seitan} em tiras, com molho de soja (shoyu) e gengibre, e salteie mais 5 minutos.",
+    "{si gluten-trigo:picada} Junte {o gluten-trigo} e salteie por 5 minutos, soltando com uma colher de pau. Acrescente {o repollo} em tiras, com molho de soja (shoyu) e gengibre, e salteie mais 5 minutos.",
     "Sirva com {o arroz-blanco}."
    ]
   },
@@ -462,6 +467,7 @@
    "descripcion": "Massa caseira de farinha e óleo, recheio de acelga, cebola e ovo. Uma torta, quatro porções.",
    "pasos": [
     "{si soja-texturizada}Hidrate {o soja-texturizada} por 10 minutos em água quente e escorra; entra no recheio com {o acelga}.",
+    "{sino soja-texturizada:picada,pieza} Doure {o soja-texturizada} numa frigideira quente, soltando com uma colher de pau, 6 minutos; entra no recheio com {o acelga}.",
     "Para a massa, misture {o harina-trigo} com 40 ml de {aceite-girasol}, sal e uns 150 ml de água morna. Sove e deixe descansar 15 minutos.",
     "Lave {o acelga}, cozinhe por 3 minutos, escorra bem e pique.",
     "Refogue {o cebolla} no resto {do aceite-girasol}, junte {o acelga} e tempere com sal, pimenta e noz-moscada. Deixe amornar e misture com {o huevos batido}.",
@@ -474,7 +480,8 @@
    "descripcion": "Arroz com ovo mexido, repolho e cenoura. Fica melhor com arroz do dia anterior.",
    "pasos": [
     "{si soja-texturizada}Hidrate {o soja-texturizada} por 10 minutos em água quente e escorra; entra nos legumes ao refogar.",
-    "Cozinhe {o arroz-blanco} por 15 minutos e deixe esfriar (ou use {arroz-blanco} de ontem).",
+    "{sino soja-texturizada:picada,pieza} Doure {o soja-texturizada} numa frigideira quente, soltando com uma colher de pau, 6 minutos; entra nos legumes ao refogar.",
+    "Cozinhe {o arroz-blanco} por {tiempo arroz-blanco=15 minutos} e deixe esfriar (ou use {arroz-blanco} de ontem).",
     "Salteie {no aceite-girasol} {o cebolla}, {o zanahoria} em palitos e {o repollo} em tiras, 4 minutos.",
     "Afaste os legumes para um lado, jogue {o huevos batido} e mexa até firmar.",
     "Junte {o arroz-blanco} e salteie tudo por 3 minutos com molho de soja (shoyu)."
@@ -506,7 +513,7 @@
    "titulo": "Hambúrgueres de lentilha e aveia",
    "descripcion": "Hambúrgueres assados de lentilha, aveia e cenoura, com salada de repolho. Oito hambúrgueres, dois por pessoa (ou três, se tiver mais fome).",
    "pasos": [
-    "Cozinhe {o lentejas} por 25 minutos e escorra bem.",
+    "Cozinhe {o lentejas} por {tiempo lentejas=25 minutos} e escorra bem.",
     "Amasse com {o avena}, {o zanahoria ralado}, {o cebolla picado} e {cebolla:refogado}, cominho, alho e sal.",
     "Modele 8 hambúrgueres e asse numa assadeira untada, 12 minutos de cada lado a 200 °C.",
     "Sirva com {o repollo} em tiras finas com limão e um pouco de {aceite-girasol}."
@@ -517,7 +524,8 @@
    "descripcion": "Lentilha, arroz e acelga numa panela só, com bastante cebola dourada por cima. Juntos dão proteína completa.",
    "pasos": [
     "{si soja-texturizada}Hidrate {o soja-texturizada} por 10 minutos em água quente e escorra; entra com {o arroz-blanco}.",
-    "Cozinhe {o lentejas} por 15 minutos em água com sal.",
+    "{sino soja-texturizada:picada,pieza} Doure {o soja-texturizada} numa frigideira quente, soltando com uma colher de pau, 6 minutos; entra com {o arroz-blanco}.",
+    "Cozinhe {o lentejas} por {tiempo lentejas=15 minutos} em água com sal.",
     "Junte {o arroz-blanco} e {o zanahoria} em cubinhos, cubra com água e cozinhe mais 18 minutos, tampado. Nos últimos 3 minutos, junte {o acelga picado}.",
     "Enquanto isso, doure {o cebolla} em meia-lua {no aceite-girasol} em fogo médio-baixo, por 20 minutos, até ficar bem escura.",
     "Tempere com cominho e sirva com {o cebolla} por cima. Rende 4 porções."
@@ -566,8 +574,7 @@
    "titulo": "Pão caseiro integral com tangerina",
    "descripcion": "Um pão de forma caseiro, metade integral, que sai por centavos. Uma fatia grossa com uma tangerina.",
    "pasos": [
-    "Misture {o gluten-trigo} com {o harina-trigo} e junte um pouco mais de água.",
-    "Misture {o harina-trigo} e {o harina-integral} com 10 g de fermento biológico seco, sal e 320 ml de água morna. Junte {o aceite-girasol} e sove por 10 minutos.",
+    "Misture {o harina-trigo}, {o harina-integral} e {o gluten-trigo} com 10 g de fermento biológico seco, sal e 340 ml de água morna (um pouco mais de água por causa {do gluten-trigo}). Junte {o aceite-girasol} e sove por 10 minutos.",
     "Deixe crescer coberto por 1 hora, até dobrar de volume.",
     "Tire o ar, coloque numa forma untada e deixe crescer mais 20 minutos.",
     "Asse por 35 minutos a 200 °C. Deixe esfriar antes de cortar em 10 fatias.",
@@ -579,7 +586,8 @@
    "descripcion": "Salmão com ômega-3 e vitamina D, batata-doce com vitamina A e brócolis com vitaminas C e K. Dos pratos mais completos que existem.",
    "pasos": [
     "Corte {o boniato} em palitos, regue com metade {do aceite-oliva} e asse por 15 minutos a 210 °C.",
-    "Junte à assadeira {o salmon} com sal, limão e endro, e {o brocoli} em floretes. Asse mais 12 minutos.",
+    "{si salmon:pieza} Junte à assadeira {o salmon} com sal, limão e endro, e {o brocoli} em floretes. Asse mais 12 minutos.",
+    "{si salmon:picada} Junte à assadeira {o brocoli} em floretes e asse mais 12 minutos. Enquanto isso, doure {o salmon} numa frigideira com sal, limão e endro, soltando com uma colher de pau, 6 minutos.",
     "Sirva sobre {o espinaca} sem cozinhar com {o semillas-lino moído} por cima e o resto {do aceite-oliva}."
    ]
   },
@@ -587,7 +595,7 @@
    "titulo": "Bowl de quinoa, lentilha, ovo e abacate",
    "descripcion": "Quinoa e lentilha com ovo, abacate, espinafre e sementes: proteína completa, ferro, folato e magnésio num prato só.",
    "pasos": [
-    "Cozinhe {o lentejas} por 20 minutos. Em outra panela, {o quinoa lavado} por 12 minutos.",
+    "Cozinhe {o lentejas} por {tiempo lentejas=20 minutos}. Em outra panela, {o quinoa lavado} por 12 minutos.",
     "Cozinhe {o huevos=ovo/m} por 8 minutos e descasque.",
     "Monte o bowl com {o espinaca}, {o quinoa}, {o lentejas}, {o tomate}, {o palta} e {o huevos=ovo/m} em metades.",
     "Termine com {o semillas-chia}, {o aceite-oliva}, limão e sal."
@@ -605,9 +613,10 @@
    "titulo": "Merluza com lentilha e acelga",
    "descripcion": "Peixe branco sobre lentilha ensopada com acelga e pimentão: proteína magra, ferro, folato e potássio.",
    "pasos": [
-    "Cozinhe {o lentejas} por 20 minutos e escorra.",
+    "Cozinhe {o lentejas} por {tiempo lentejas=20 minutos} e escorra.",
     "Refogue em metade {do aceite-oliva} {o cebolla} e {o morron-rojo}, junte {o tomate} e {o acelga picado} e cozinhe 5 minutos. Acrescente {o lentejas}.",
-    "Cozinhe {o merluza} numa frigideira com o resto {do aceite-oliva}, 3 minutos de cada lado.",
+    "{si merluza:pieza} Cozinhe {o merluza} numa frigideira com o resto {do aceite-oliva}, {tiempo merluza=3 minutos} de cada lado.",
+    "{si merluza:picada} Doure {o merluza} numa frigideira com o resto {do aceite-oliva}, soltando com uma colher de pau, 6 minutos.",
     "Sirva {o merluza} sobre {o lentejas}, com limão."
    ]
   },
@@ -624,6 +633,7 @@
    "pasos": [
     "Use {o garbanzos} {garbanzos:cozido} (da noite anterior ou 40 minutos na panela) e amorne.",
     "Cozinhe {o huevos=ovo/m} por 8 minutos.",
+    "{si atun-al-agua:pieza} Grelhe {o atun-al-agua} na chapa, deixe esfriar e desfie.",
     "Misture {o rucula}, {o morron-rojo} e {o tomate} em tiras, {o garbanzos}, {o atun-al-agua desfiado} e {o palta} em cubos.",
     "Junte {o huevos=ovo/m} em quartos e tempere com {o aceite-oliva}, limão, sal e pimenta."
    ]
@@ -632,8 +642,9 @@
    "titulo": "Tempeh salteado com brócolis e arroz integral",
    "descripcion": "Tempeh dourado com brócolis, pimentão, cogumelos e espinafre, sobre arroz integral e com linhaça.",
    "pasos": [
-    "Cozinhe {o arroz-integral} por 30 minutos.",
-    "Corte {o tempeh} em cubos e doure {no aceite-oliva}, 5 minutos.",
+    "Cozinhe {o arroz-integral} por {tiempo arroz-integral=30 minutos}.",
+    "{si tempeh:pieza} Corte {o tempeh} em cubos e doure {no aceite-oliva}, {tiempo tempeh=5 minutos}.",
+    "{si tempeh:picada} Doure {o tempeh} {no aceite-oliva}, soltando com uma colher de pau, 6 minutos.",
     "Junte {o brocoli}, {o morron-rojo}, {o champinones} e {o espinaca} e salteie 5 minutos com molho de soja (shoyu) e gengibre.",
     "Sirva sobre {o arroz-integral} com {o semillas-lino moído}."
    ]
@@ -672,8 +683,10 @@
    "descripcion": "Bifes de seitan com alho e salsinha, abobrinha e tomate na chapa. Muita proteína e poucas calorias: ideal para perder peso.",
    "pasos": [
     "{si gluten-trigo} Misture {o gluten-trigo=glúten} com o mesmo peso de caldo e sove por 2 minutos. Forme um rolo e cozinhe por 30 minutos no caldo; deixe esfriar.",
-    "Corte {o gluten-trigo=seitan} em bifes e {o papa} em rodelas finas. Cozinhe {o papa} por 8 minutos.",
-    "Doure {o gluten-trigo=seitan} e {o papa} na chapa com metade {do aceite-girasol}.",
+    "{si gluten-trigo:pieza} Corte {o gluten-trigo=seitan} em bifes e {o papa} em rodelas finas. Cozinhe {o papa} por {tiempo papa=8 minutos}.",
+    "{si gluten-trigo:picada} Corte {o papa} em rodelas finas e cozinhe por {tiempo papa=8 minutos}.",
+    "{si gluten-trigo:pieza} Doure {o gluten-trigo=seitan} e {o papa} na chapa com metade {do aceite-girasol}.",
+    "{si gluten-trigo:picada} Doure {o papa} na chapa com metade {do aceite-girasol}. À parte, doure {o gluten-trigo} numa frigideira, soltando com uma colher de pau, 6 minutos.",
     "Salteie {o zapallito}, {o tomate} e {o cebolla} no resto {do aceite-girasol}, 5 minutos.",
     "Sirva com bastante alho e salsinha picados por cima."
    ]
@@ -683,9 +696,10 @@
    "descripcion": "Cubos de seitan num molho de curry com abóbora e cebola, sobre arroz.",
    "pasos": [
     "{si gluten-trigo} Misture {o gluten-trigo=glúten} com o mesmo peso de caldo e sove por 2 minutos. Forme um rolo e cozinhe por 30 minutos no caldo; deixe esfriar.",
-    "Cozinhe {o arroz-blanco} por 15 minutos.",
+    "Cozinhe {o arroz-blanco} por {tiempo arroz-blanco=15 minutos}.",
     "Refogue {o cebolla} {no aceite-girasol}, junte 2 colheres de curry, {o zapallo} e {o zanahoria} em cubos e 300 ml de água. Cozinhe 15 minutos.",
-    "Junte {o gluten-trigo=seitan} em cubos e cozinhe mais 5 minutos. Sirva com {o arroz-blanco}."
+    "{si gluten-trigo:pieza} Junte {o gluten-trigo=seitan} em cubos e cozinhe mais {tiempo gluten-trigo=5 minutos}. Sirva com {o arroz-blanco}.",
+    "{si gluten-trigo:picada} Junte {o gluten-trigo} e cozinhe mais 8 minutos, mexendo para não empelotar. Sirva com {o arroz-blanco}."
    ]
   },
   "brochetas-seitan": {
@@ -705,7 +719,8 @@
    "pasos": [
     "{si gluten-trigo} Misture {o gluten-trigo=glúten} com o mesmo peso de caldo e sove por 2 minutos. Forme um rolo e cozinhe por 30 minutos no caldo; deixe esfriar.",
     "Refogue {o cebolla} e {o morron-rojo} em tiras {no aceite-girasol}. Junte {o tomate picado} e cozinhe 10 minutos.",
-    "Acrescente {o gluten-trigo=seitan} em bifes ao molho e cozinhe tampado por 8 minutos.",
+    "{si gluten-trigo:pieza} Acrescente {o gluten-trigo=seitan} em bifes ao molho e cozinhe tampado por {tiempo gluten-trigo=8 minutos}.",
+    "{si gluten-trigo:picada} Acrescente {o gluten-trigo} ao molho e cozinhe por 10 minutos, mexendo para não empelotar.",
     "Faça um purê com {o papa cozido} e sirva."
    ]
   },
@@ -716,7 +731,8 @@
     "{si gluten-trigo} Misture {o gluten-trigo=glúten} com o mesmo peso de caldo e sove por 2 minutos. Forme um rolo e cozinhe por 30 minutos no caldo; deixe esfriar.",
     "Misture {o harina-trigo} com 20 ml de {aceite-girasol}, sal e uns 130 ml de água morna. Sove, divida em 8 bolinhas e abra bem fino.",
     "Cozinhe as tortilhas numa frigideira seca, 1 minuto de cada lado.",
-    "Salteie {o gluten-trigo=seitan} em tiras, {o morron-rojo} e {o cebolla} no resto {do aceite-girasol} com cominho e páprica.",
+    "{si gluten-trigo:pieza} Salteie {o gluten-trigo=seitan} em tiras, {o morron-rojo} e {o cebolla} no resto {do aceite-girasol} com cominho e páprica.",
+    "{si gluten-trigo:picada} Salteie {o gluten-trigo}, {o morron-rojo} e {o cebolla} no resto {do aceite-girasol} com cominho e páprica, soltando com uma colher de pau, 6 minutos.",
     "Recheie as tortilhas com o salteado, {o repollo} em tiras e {o tomate}."
    ]
   },
@@ -726,7 +742,8 @@
    "pasos": [
     "{si gluten-trigo} Misture {o gluten-trigo=glúten} com o mesmo peso de caldo e sove por 2 minutos. Forme um rolo e cozinhe por 30 minutos no caldo; deixe esfriar.",
     "Refogue {o cebolla} {no aceite-girasol} e junte {o zapallo}, {o zapallito}, {o zanahoria}, {o repollo} e {o papa} em cubos, {o arroz-blanco} e 1,2 litro de caldo.",
-    "Cozinhe por 20 minutos e junte {o gluten-trigo=seitan} em cubos nos últimos 5.",
+    "{si gluten-trigo:pieza} Cozinhe por 20 minutos e junte {o gluten-trigo=seitan} em cubos nos últimos {tiempo gluten-trigo=5}.",
+    "{si gluten-trigo:picada} Cozinhe por 20 minutos e junte {o gluten-trigo} nos últimos 8, mexendo para não empelotar.",
     "Tempere com páprica, louro e salsinha. Rende 4 pratos grandes."
    ]
   },
@@ -757,7 +774,8 @@
    "pasos": [
     "{si gluten-trigo} Misture {o gluten-trigo=glúten} com o mesmo peso de caldo e sove por 2 minutos. Forme um rolo e cozinhe por 30 minutos no caldo; deixe esfriar.",
     "Cozinhe {o fideos-secos} e, nos últimos 4 minutos, junte {o brocoli} em floretes.",
-    "Doure {o gluten-trigo=seitan} em tiras com {o aceite-oliva} e 3 dentes de alho picados.",
+    "{si gluten-trigo:pieza} Doure {o gluten-trigo=seitan} em tiras com {o aceite-oliva} e 3 dentes de alho picados.",
+    "{si gluten-trigo:picada} Doure {o gluten-trigo} com {o aceite-oliva} e 3 dentes de alho picados, soltando com uma colher de pau, 6 minutos.",
     "Misture tudo com um pouco da água do cozimento, sal e pimenta."
    ]
   },
@@ -766,8 +784,9 @@
    "descripcion": "Seitan dourado com batata, vagem, tomate e cebola roxa. Vai bem na marmita.",
    "pasos": [
     "{si gluten-trigo} Misture {o gluten-trigo=glúten} com o mesmo peso de caldo e sove por 2 minutos. Forme um rolo e cozinhe por 30 minutos no caldo; deixe esfriar.",
-    "Cozinhe {o papa} em cubos por 12 minutos e {o chauchas} por 6.",
-    "Doure {o gluten-trigo=seitan} em cubos numa frigideira com um pouco de {aceite-oliva}.",
+    "Cozinhe {o papa} em cubos por {tiempo papa=12 minutos} e {o chauchas} por 6.",
+    "{si gluten-trigo:pieza} Doure {o gluten-trigo=seitan} em cubos numa frigideira com um pouco de {aceite-oliva}.",
+    "{si gluten-trigo:picada} Doure {o gluten-trigo} numa frigideira com um pouco de {aceite-oliva}, soltando com uma colher de pau, 6 minutos.",
     "Misture tudo com {o tomate} e {o cebolla} em meia-lua, o resto {do aceite-oliva}, vinagre, sal e salsinha."
    ]
   },
@@ -776,9 +795,10 @@
    "descripcion": "Nhoque de batata feito em casa com um molho encorpado de lentilha. Para o dia 29 ou qualquer dia.",
    "pasos": [
     "{si soja-texturizada}Hidrate {o soja-texturizada} por 10 minutos em água quente e escorra; entra no molho com {o lentejas}.",
+    "{sino soja-texturizada:picada,pieza} Doure {o soja-texturizada} numa frigideira quente, soltando com uma colher de pau, 6 minutos; entra no molho com {o lentejas}.",
     "Cozinhe {o papa} com casca, descasque e amasse ainda quente.",
     "Misture com {o huevos=ovo/m}, sal e {o harina-trigo} aos poucos até ter uma massa que não grude. Faça rolinhos e corte os nhoques.",
-    "Para o molho, cozinhe {o lentejas} por 20 minutos. Refogue {o cebolla} e {o zanahoria} {no aceite-girasol}, junte {o tomate} e {o lentejas} e cozinhe 15 minutos.",
+    "Para o molho, cozinhe {o lentejas} por {tiempo lentejas=20 minutos}. Refogue {o cebolla} e {o zanahoria} {no aceite-girasol}, junte {o tomate} e {o lentejas} e cozinhe 15 minutos.",
     "Cozinhe os nhoques até subirem e sirva com o molho."
    ]
   },
@@ -787,7 +807,8 @@
    "descripcion": "Feijão-preto ensopado com pimentão e cebola, com arroz branco. Proteína completa e muita fibra.",
    "pasos": [
     "{si soja-texturizada}Hidrate {o soja-texturizada} por 10 minutos em água quente e escorra; entra com {o porotos-negros}.",
-    "Deixe {o porotos-negros} de molho na noite anterior e cozinhe por 50 minutos.",
+    "{sino soja-texturizada:picada,pieza} Doure {o soja-texturizada} numa frigideira quente, soltando com uma colher de pau, 6 minutos; entra com {o porotos-negros}.",
+    "Deixe {o porotos-negros} de molho na noite anterior e cozinhe por {tiempo porotos-negros=50 minutos}.",
     "Refogue {o cebolla}, {o morron-rojo} e {o zanahoria}, tudo picado, {no aceite-girasol} com cominho e alho.",
     "Junte {o porotos-negros} com um pouco do caldo e cozinhe 10 minutos, amassando uma parte para engrossar.",
     "Sirva com {o arroz-blanco cozido}."
@@ -798,7 +819,8 @@
    "descripcion": "A lentilha faz o papel da carne moída num molho encorpado, com macarrão.",
    "pasos": [
     "{si soja-texturizada}Hidrate {o soja-texturizada} por 10 minutos em água quente e escorra; entra no molho com {o lentejas}.",
-    "Cozinhe {o lentejas} por 20 minutos.",
+    "{sino soja-texturizada:picada,pieza} Doure {o soja-texturizada} numa frigideira quente, soltando com uma colher de pau, 6 minutos; entra no molho com {o lentejas}.",
+    "Cozinhe {o lentejas} por {tiempo lentejas=20 minutos}.",
     "Refogue {o cebolla} e {o zanahoria}, tudo picado, {no aceite-girasol}, junte {o tomate} e {o lentejas} e cozinhe 10 minutos com orégano e louro.",
     "Cozinhe {o fideos-secos} e sirva com o molho."
    ]
@@ -837,6 +859,7 @@
    "descripcion": "Abobrinha, cebola e ovo com um pouco de farinha, no forno. Come-se morna ou fria.",
    "pasos": [
     "{si soja-texturizada}Hidrate {o soja-texturizada} por 10 minutos em água quente e escorra; entra na mistura com {o zapallito}.",
+    "{sino soja-texturizada:picada,pieza} Doure {o soja-texturizada} numa frigideira quente, soltando com uma colher de pau, 6 minutos; entra na mistura com {o zapallito}.",
     "Rale {o zapallito} e {o cebolla}.",
     "Misture com {o huevos}, {o harina-trigo}, 1 colher de chá de fermento químico, sal e noz-moscada.",
     "Despeje num refratário untado com {o aceite-girasol} e asse por 40 minutos a 200 °C, até dourar."
@@ -846,9 +869,10 @@
    "titulo": "Frango assado com legumes e lentilha",
    "descripcion": "Peito assado com batata-doce, pimentão e brócolis sobre lentilha. Proteína magra, ferro e vitaminas A e C.",
    "pasos": [
-    "Cozinhe {o lentejas} por 20 minutos.",
+    "Cozinhe {o lentejas} por {tiempo lentejas=20 minutos}.",
     "Corte {o boniato}, {o morron-rojo} e {o brocoli} e asse com metade {do aceite-oliva} por 25 minutos a 210 °C.",
-    "Junte {o pechuga-pollo temperado} à assadeira nos últimos 18 minutos.",
+    "{si pechuga-pollo:pieza} Junte {o pechuga-pollo temperado} à assadeira nos últimos 18 minutos.",
+    "{si pechuga-pollo:picada} Doure {o pechuga-pollo temperado} numa frigideira, soltando com uma colher de pau, 6 minutos, e junte à assadeira no final.",
     "Sirva sobre {o lentejas} com o resto {do aceite-oliva} e limão."
    ]
   },
@@ -856,8 +880,9 @@
    "titulo": "Tofu salteado com quinoa, brócolis e cogumelos",
    "descripcion": "Tofu dourado com brócolis, cogumelos e espinafre sobre quinoa, com sementes de chia.",
    "pasos": [
-    "Cozinhe {o quinoa lavado} por 12 minutos.",
-    "Corte {o tofu-firme} em cubos, seque e doure {no aceite-oliva}.",
+    "Cozinhe {o quinoa lavado} por {tiempo quinoa=12 minutos}.",
+    "{si tofu-firme:pieza} Corte {o tofu-firme} em cubos, seque e doure {no aceite-oliva}.",
+    "{si tofu-firme:picada} Doure {o tofu-firme} {no aceite-oliva}, soltando com uma colher de pau, 6 minutos.",
     "Junte {o brocoli}, {o champinones} e {o espinaca} e salteie 5 minutos com molho de soja (shoyu).",
     "Sirva sobre {o quinoa} com {o semillas-chia}."
    ]
@@ -875,7 +900,7 @@
    "titulo": "Salada de lentilha, ovo, nozes e queijo de cabra",
    "descripcion": "Lentilha com rúcula, espinafre, ovo, tomate, nozes, queijo de cabra e abacate. Ferro, folato, magnésio e gorduras boas.",
    "pasos": [
-    "Cozinhe {o lentejas} por 20 minutos e deixe esfriar. Cozinhe {o huevos=ovo/m} por 8 minutos.",
+    "Cozinhe {o lentejas} por {tiempo lentejas=20 minutos} e deixe esfriar. Cozinhe {o huevos=ovo/m} por 8 minutos.",
     "Misture com {o rucula}, {o espinaca}, {o tomate}, {o morron-rojo}, {o palta} e {o nueces partido}.",
     "Junte {o huevos=ovo/m} em quartos e {o queso-cabra esfarelado}, e tempere com {o aceite-oliva}, limão e sal."
    ]
@@ -894,7 +919,7 @@
    "pasos": [
     "Para a massa, misture {o harina-trigo} com 35 ml de {aceite-girasol}, sal e uns 140 ml de água morna. Sove e deixe descansar 15 minutos.",
     "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
-    "Cozinhe {o zapallo} em cubos por 10 minutos e amasse.",
+    "Cozinhe {o zapallo} em cubos por {tiempo zapallo=10 minutos} e amasse.",
     "Refogue {o cebolla} no resto {do aceite-girasol} e misture com {o soja-texturizada=soja}, {o zapallo}, {o huevos=ovo/m}, noz-moscada e sal.",
     "Forre uma forma de torta com a massa, recheie, cubra com o resto da massa e asse por 35 minutos a 200 °C."
    ]
@@ -915,7 +940,7 @@
    "descripcion": "Hambúrgueres assados de proteína de soja, arroz e cenoura, com purê de abóbora.",
    "pasos": [
     "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
-    "Cozinhe {o arroz-blanco} por 15 minutos.",
+    "Cozinhe {o arroz-blanco} por {tiempo arroz-blanco=15 minutos}.",
     "Misture {o soja-texturizada=soja} com {o arroz-blanco}, {o avena}, {o huevos=ovo/m}, {o zanahoria ralado}, {o cebolla picado}, alho e sal. Modele 8 hambúrgueres.",
     "Asse numa assadeira untada com {o aceite-girasol}, 12 minutos de cada lado a 200 °C.",
     "Sirva com {o zapallo cozido} e {zapallo:amassado}."
@@ -925,7 +950,7 @@
    "titulo": "Picadinho de soja com batatas",
    "descripcion": "O ensopado da vó com soja no lugar da carne: batata, cenoura, ervilha e louro.",
    "pasos": [
-    "Cozinhe {o arvejas-partidas} por 25 minutos.",
+    "Cozinhe {o arvejas-partidas} por {tiempo arvejas-partidas=25 minutos}.",
     "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
     "Refogue {o cebolla} e {o zanahoria} {no aceite-girasol}, junte {o tomate}, {o papa} em cubos, {o arroz-blanco} e 800 ml de caldo.",
     "Acrescente {o soja-texturizada=soja}, {o arvejas-partidas} e louro e cozinhe 20 minutos, até {o papa} ficar {papa:macio}."
@@ -937,7 +962,8 @@
    "pasos": [
     "{si gluten-trigo} Misture {o gluten-trigo=glúten} com o mesmo peso de caldo e sove por 2 minutos. Forme um rolo e cozinhe por 30 minutos no caldo; deixe esfriar.",
     "Refogue {o cebolla} e {o zanahoria} {no aceite-girasol}, junte {o tomate} e cozinhe 8 minutos com orégano.",
-    "Acrescente {o gluten-trigo=seitan} em bifes ao molho e cozinhe tampado por 5 minutos.",
+    "{si gluten-trigo:pieza} Acrescente {o gluten-trigo=seitan} em bifes ao molho e cozinhe tampado por {tiempo gluten-trigo=5 minutos}.",
+    "{si gluten-trigo:picada} Acrescente {o gluten-trigo} ao molho e cozinhe por 10 minutos, mexendo para não empelotar.",
     "Ferva 600 ml de água com sal, jogue {o polenta} em chuva e cozinhe 5 minutos. Sirva com {o gluten-trigo=seitan} e o molho."
    ]
   },
@@ -946,8 +972,9 @@
    "descripcion": "Arroz salteado com seitan em cubos, cenoura, repolho e ovo.",
    "pasos": [
     "{si gluten-trigo} Misture {o gluten-trigo=glúten} com o mesmo peso de caldo e sove por 2 minutos. Forme um rolo e cozinhe por 30 minutos no caldo; deixe esfriar.",
-    "Cozinhe {o arroz-blanco} por 15 minutos.",
-    "Salteie {no aceite-girasol} {o gluten-trigo=seitan} em cubos, {o zanahoria} em palitos e {o repollo} em tiras, 5 minutos.",
+    "Cozinhe {o arroz-blanco} por {tiempo arroz-blanco=15 minutos}.",
+    "{si gluten-trigo:pieza} Salteie {no aceite-girasol} {o gluten-trigo=seitan} em cubos, {o zanahoria} em palitos e {o repollo} em tiras, 5 minutos.",
+    "{si gluten-trigo:picada} Doure {o gluten-trigo} {no aceite-girasol}, soltando com uma colher de pau, 5 minutos. Junte {o zanahoria} em palitos e {o repollo} em tiras e salteie mais 5 minutos.",
     "Junte {o huevos batido=ovo/m} e mexa até firmar. Acrescente {o arroz-blanco} e molho de soja (shoyu) e salteie 2 minutos."
    ]
   },
@@ -965,7 +992,7 @@
    "titulo": "Mexido de batata, ovo e cebola",
    "descripcion": "Um revuelto Gramajo caseiro e leve: batatas assadas no lugar das fritas, ovo e cebola.",
    "pasos": [
-    "Cozinhe {o arvejas-partidas} por 25 minutos.",
+    "Cozinhe {o arvejas-partidas} por {tiempo arvejas-partidas=25 minutos}.",
     "Corte {o papa} em palitos finos e asse com metade {do aceite-girasol} por 25 minutos a 220 °C.",
     "Refogue {o cebolla} no resto {do aceite-girasol}, junte {o arvejas-partidas}, {o papa} e {o huevos batido} e mexa até firmar."
    ]
@@ -1002,6 +1029,7 @@
    "descripcion": "Um ensopado de lentilha clássico, mais grosso, com abóbora, cenoura e arroz.",
    "pasos": [
     "{si soja-texturizada}Hidrate {o soja-texturizada} por 10 minutos em água quente e escorra; entra com {o arroz-blanco}.",
+    "{sino soja-texturizada:picada,pieza} Doure {o soja-texturizada} numa frigideira quente, soltando com uma colher de pau, 6 minutos; entra com {o arroz-blanco}.",
     "Refogue {o cebolla} e {o zanahoria}, tudo picado, {no aceite-girasol}.",
     "Junte {o lentejas}, {o zapallo} em cubos e 1,5 litro de água. Cozinhe por 25 minutos.",
     "Acrescente {o arroz-blanco} e cozinhe mais 15 minutos com páprica, cominho e louro."
@@ -1011,8 +1039,9 @@
    "titulo": "Bowl de salmão, quinoa e abacate",
    "descripcion": "Salmão grelhado com quinoa, abacate, espinafre, cenoura e sementes. Ômega-3, vitamina D, potássio e magnésio.",
    "pasos": [
-    "Cozinhe {o quinoa lavado} por 12 minutos.",
-    "Grelhe {o salmon} na chapa, 3 minutos de cada lado.",
+    "Cozinhe {o quinoa lavado} por {tiempo quinoa=12 minutos}.",
+    "{si salmon:pieza} Grelhe {o salmon} na chapa, {tiempo salmon=3 minutos} de cada lado.",
+    "{si salmon:picada} Doure {o salmon} numa frigideira, soltando com uma colher de pau, 6 minutos.",
     "Monte o bowl com {o espinaca}, {o quinoa}, {o zanahoria ralado}, {o palta} e {o salmon}.",
     "Termine com {o semillas-chia}, {o aceite-oliva}, limão e sal."
    ]
@@ -1039,9 +1068,10 @@
    "titulo": "Merluza ao limão com purê de batata-doce e brócolis",
    "descripcion": "Merluza com purê de batata-doce, brócolis e linhaça: leve e muito completo.",
    "pasos": [
-    "Cozinhe {o boniato} por 15 minutos e amasse com {o leche-descremada}.",
+    "Cozinhe {o boniato} por {tiempo boniato=15 minutos} e amasse com {o leche-descremada}.",
     "Cozinhe {o brocoli} no vapor por 6 minutos.",
-    "Faça {o merluza} numa frigideira com {o aceite-oliva}, 3 minutos de cada lado, com limão.",
+    "{si merluza:pieza} Faça {o merluza} numa frigideira com {o aceite-oliva}, {tiempo merluza=3 minutos} de cada lado, com limão.",
+    "{si merluza:picada} Doure {o merluza} numa frigideira com {o aceite-oliva} e limão, soltando com uma colher de pau, 6 minutos.",
     "Sirva com o purê, {o brocoli}, {o espinaca} sem cozinhar e {o semillas-lino moído}."
    ]
   },
@@ -1057,8 +1087,9 @@
    "titulo": "Salada de frango, quinoa e frutas",
    "descripcion": "Peito grelhado com quinoa, rúcula, espinafre, morangos, nozes e abacate.",
    "pasos": [
-    "Cozinhe {o quinoa} por 12 minutos e deixe esfriar.",
-    "Grelhe {o pechuga-pollo} na chapa e corte em tiras.",
+    "Cozinhe {o quinoa} por {tiempo quinoa=12 minutos} e deixe esfriar.",
+    "{si pechuga-pollo:pieza} Grelhe {o pechuga-pollo} na chapa e corte em tiras.",
+    "{si pechuga-pollo:picada} Doure {o pechuga-pollo} numa frigideira, soltando com uma colher de pau, 6 minutos e deixe esfriar.",
     "Misture {o rucula} e {o espinaca} com {o quinoa}, {o frutillas}, {o palta} e {o nueces}.",
     "Junte {o pechuga-pollo} e tempere com {o aceite-oliva}, limão e sal."
    ]
@@ -1115,7 +1146,8 @@
    "descripcion": "Tofu esfarelado com cebola, tomate, espinafre e cúrcuma. Como um ovo mexido, mas vegano.",
    "pasos": [
     "Refogue {o cebolla picado} {no aceite-oliva} por 3 minutos.",
-    "Junte {o tofu-firme} {tofu-firme:esfarelado} com as mãos, uma pitada de cúrcuma, sal e pimenta, e cozinhe por 4 minutos.",
+    "{si tofu-firme:pieza} Junte {o tofu-firme picado} bem miudinho, uma pitada de cúrcuma, sal e pimenta, e cozinhe por 6 minutos, mexendo.",
+    "{si tofu-firme:picada} Junte {o tofu-firme}, uma pitada de cúrcuma, sal e pimenta, e cozinhe por 6 minutos, soltando com uma colher de pau.",
     "Acrescente {o tomate} e {o espinaca} e cozinhe mais 2 minutos.",
     "Sirva com {o pan-integral} {pan-integral:torrado}."
    ]
@@ -1240,7 +1272,7 @@
    "pasos": [
     "Doure {o muslo-pollo} {no aceite-girasol} e retire.",
     "Pique {o cebolla}, {o morron-rojo} e {o zanahoria} e refogue na mesma panela. Junte {o tomate} e tempere com páprica, louro e sal.",
-    "Volte {o muslo-pollo} à panela com {o arroz-parboiled} e o dobro de água quente.",
+    "{si muslo-pollo:pieza,picada} Volte {o muslo-pollo} à panela com {o arroz-parboiled} e o dobro de água quente.",
     "Cozinhe tampado em fogo baixo por 20 minutos, até {o arroz-parboiled} absorver o líquido."
    ]
   },
@@ -1270,7 +1302,7 @@
    "titulo": "Tortilha de batata assada com soja",
    "descripcion": "Tortilha de batata e cebola assada, com claras e um pouco de soja para somar proteína sem mudar o sabor.",
    "pasos": [
-    "Corte {o papa} em lâminas finas e {o cebolla} em meia-lua. Cozinhe {o papa} por 6 minutos.",
+    "Corte {o papa} em lâminas finas e {o cebolla} em meia-lua. Cozinhe {o papa} por {tiempo papa=6 minutos}.",
     "{si soja-texturizada} Hidrate {o soja-texturizada=soja} triturada fina por 10 minutos em água quente e escorra.",
     "Refogue {o cebolla} {no aceite-oliva} até ficar transparente.",
     "Bata {o huevos} e {o claras} com sal e pimenta e misture com {o papa}, {o cebolla} e {o soja-texturizada=soja}.",
@@ -1282,8 +1314,9 @@
    "descripcion": "Sobrecoxas assadas com abóbora e lentilha com cebola. Ferro, proteína e pouco trabalho.",
    "pasos": [
     "Tempere {o muslo-pollo} com alho, páprica, alecrim e sal.",
-    "Coloque {o muslo-pollo} em uma assadeira com {o zapallo} em cubos e {o cebolla} em gomos, regue com {o aceite-oliva} e asse por 45 minutos a 200 °C.",
-    "Enquanto isso, cozinhe {o lentejas} por 25 minutos e escorra.",
+    "{si muslo-pollo:pieza} Coloque {o muslo-pollo} em uma assadeira com {o zapallo} em cubos e {o cebolla} em gomos, regue com {o aceite-oliva} e asse por 45 minutos a 200 °C.",
+    "{si muslo-pollo:picada} Coloque {o zapallo} em cubos e {o cebolla} em gomos numa assadeira, regue com {o aceite-oliva} e asse por 45 minutos a 200 °C. Nos últimos minutos, doure {o muslo-pollo} numa frigideira, soltando com uma colher de pau, 6 minutos.",
+    "Enquanto isso, cozinhe {o lentejas} por {tiempo lentejas=25 minutos} e escorra.",
     "Sirva {o muslo-pollo} com {o zapallo} e {o lentejas} {lentejas:misturado} com {o cebolla assado}."
    ]
   },
@@ -1348,19 +1381,26 @@
    "titulo": "Frango assado com batata e batata-doce",
    "descripcion": "Frango inteiro em pedaços assado com batata, batata-doce e cebola. O corte mais barato do mercado para quatro.",
    "pasos": [
-    "Corte {o pollo-entero} em pedaços e tempere com alho, páprica, orégano e sal. Tire a pele se quiser menos gordura.",
+    "{si pollo-entero:con-hueso} Corte {o pollo-entero} em pedaços e tempere com alho, páprica, orégano e sal. Tire a pele se quiser menos gordura.",
+    "{si pollo-entero:pieza} Corte {o pollo-entero} em pedaços grandes e tempere com alho, páprica, orégano e sal.",
+    "{si pollo-entero:picada} Tempere {o pollo-entero} com alho, páprica, orégano e sal.",
     "Corte {o papa}, {o boniato} e {o cebolla} em gomos e misture com {o aceite-girasol}.",
-    "Coloque tudo em uma assadeira e asse por 1 hora a 200 °C, virando na metade."
+    "{si pollo-entero:con-hueso} Coloque tudo em uma assadeira e asse por 1 hora a 200 °C, virando na metade.",
+    "{si pollo-entero:pieza} Coloque {o papa}, {o boniato} e {o cebolla} em uma assadeira e asse por 1 hora a 200 °C, virando na metade. Junte {o pollo-entero} nos últimos 20 minutos.",
+    "{si pollo-entero:picada} Coloque {o papa}, {o boniato} e {o cebolla} em uma assadeira e asse por 1 hora a 200 °C, virando na metade. Nos últimos minutos, doure {o pollo-entero} numa frigideira, soltando com uma colher de pau, 6 minutos, e sirva tudo junto."
    ]
   },
   "sopa-pollo-fideos": {
    "titulo": "Sopa de frango com macarrão e legumes",
    "descripcion": "Sopa caseira de frango com cenoura, batata, abóbora e macarrão. Rende quatro pratos e conforta.",
    "pasos": [
-    "Cozinhe {o pollo-entero} em pedaços em 2 litros de água com {o cebolla}, sal e louro por 30 minutos, tirando a espuma.",
-    "Retire {o pollo-entero}, desfie e descarte ossos e pele.",
+    "{si pollo-entero} Cozinhe {o pollo-entero=frango} em pedaços em 2 litros de água com {o cebolla}, sal e louro por 30 minutos, tirando a espuma.",
+    "{si pollo-entero} Retire {o pollo-entero=frango}, desfie e descarte ossos e pele.",
+    "{sino pollo-entero:pieza,picada} Ferva 2 litros de água com {o cebolla}, sal e louro por 10 minutos para fazer o caldo.",
     "Junte ao caldo {o zanahoria}, {o papa} e {o zapallo} em cubos e cozinhe por 15 minutos.",
-    "Acrescente {o fideos-secos} e cozinhe por 8 minutos. Volte {o pollo-entero} à panela e sirva."
+    "{si pollo-entero} Acrescente {o fideos-secos} e cozinhe por 8 minutos. Volte {o pollo-entero=frango} à panela e sirva.",
+    "{sino pollo-entero:pieza} Acrescente {o fideos-secos} e {o pollo-entero} em cubos pequenos e cozinhe por 8 minutos, até tudo ficar cozido. Sirva.",
+    "{sino pollo-entero:picada} Acrescente {o fideos-secos} e {o pollo-entero} e cozinhe por 8 minutos, mexendo para não empelotar, até tudo ficar cozido. Sirva."
    ]
   },
   "repollo-relleno-soja-arroz": {
@@ -1399,7 +1439,7 @@
    "titulo": "Croquetes de lentilha e arroz com salada de repolho",
    "descripcion": "Croquetes assados de lentilha, arroz e cenoura, com salada de repolho. Oito croquetes, dois por prato.",
    "pasos": [
-    "Cozinhe {o lentejas} por 25 minutos e {o arroz-blanco} por 15 minutos; escorra bem.",
+    "Cozinhe {o lentejas} por {tiempo lentejas=25 minutos} e {o arroz-blanco} por 15 minutos; escorra bem.",
     "Refogue {o cebolla} em metade {do aceite-girasol} e misture com {o lentejas}, {o arroz-blanco}, {o zanahoria ralado}, {o huevos}, cominho e sal. Amasse um pouco.",
     "Forme 8 croquetes, passe {no pan-rallado} e asse por 25 minutos a 200 °C em uma assadeira untada, virando na metade.",
     "Corte {o repollo} bem fino e tempere com o resto {do aceite-girasol}, vinagre e sal."
@@ -1470,19 +1510,23 @@
    "titulo": "Frango ensopado com batata e cenoura",
    "descripcion": "Frango em pedaços cozido devagar num molho de tomate com batata, cenoura e louro. Uma panela para quatro, barata e bem caseira.",
    "pasos": [
-    "Corte {o pollo-entero} em 8 pedaços e tire a pele e a gordura visível: assim o ensopado fica mais leve. Salgue.",
-    "Aqueça {o aceite-girasol} em uma panela grande em fogo alto e doure os pedaços por 3 minutos de cada lado. Retire.",
+    "{si pollo-entero:con-hueso} Corte {o pollo-entero} em 8 pedaços e tire a pele e a gordura visível: assim o ensopado fica mais leve. Salgue.",
+    "{si pollo-entero:con-hueso} Aqueça {o aceite-girasol} em uma panela grande em fogo alto e doure os pedaços por 3 minutos de cada lado. Retire.",
+    "{si pollo-entero:pieza} Corte {o pollo-entero} em pedaços grandes e salgue. Aqueça {o aceite-girasol} em uma panela grande em fogo alto, doure os pedaços por 3 minutos de cada lado e retire.",
+    "{si pollo-entero:picada} Aqueça {o aceite-girasol} em uma panela grande em fogo alto, doure {o pollo-entero} com sal, soltando com uma colher de pau, 5 minutos, e retire.",
     "Na mesma panela, abaixe o fogo e refogue {o cebolla} e {o morron-rojo} picados por 6 minutos, raspando o fundo com uma colher de pau.",
     "Junte {o tomate} picado, uma folha de louro, páprica e orégano, e cozinhe por 5 minutos até formar um molho.",
-    "Volte os pedaços à panela com {o papa} e {o zanahoria} em pedaços grandes, e acrescente água até cobrir de leve.",
-    "Tampe e cozinhe em fogo baixo por 40 minutos, mexendo de vez em quando. Está pronto quando {o papa} se deixa furar fácil e os pedaços soltam do osso."
+    "{si pollo-entero:con-hueso} Volte os pedaços à panela com {o papa} e {o zanahoria} em pedaços grandes, e acrescente água até cobrir de leve.",
+    "{si pollo-entero:pieza,picada} Junte {o papa} e {o zanahoria} em pedaços grandes e acrescente água até cobrir de leve.",
+    "{si pollo-entero:con-hueso} Tampe e cozinhe em fogo baixo por 40 minutos, mexendo de vez em quando. Está pronto quando {o papa} se deixa furar fácil e os pedaços soltam do osso.",
+    "{si pollo-entero:pieza,picada} Tampe e cozinhe em fogo baixo por 30 minutos, mexendo de vez em quando, até {o papa} se deixar furar fácil. Volte {o pollo-entero} à panela nos últimos 10 minutos."
    ]
   },
   "zapallitos-rellenos-soja": {
    "titulo": "Abobrinhas recheadas com soja e arroz",
    "descripcion": "Abobrinhas escavadas e recheadas com soja, arroz, a própria polpa e ovo, gratinadas no forno. Quatro porções.",
    "pasos": [
-    "Cozinhe {o arroz-blanco} por 12 minutos em água com sal e escorra: fica só al dente e termina de cozinhar no forno.",
+    "Cozinhe {o arroz-blanco} por {tiempo arroz-blanco=12 minutos} em água com sal e escorra: fica só al dente e termina de cozinhar no forno.",
     "Corte {o zapallito} ao meio e escave com uma colherzinha, deixando 1 cm de parede. Pique a polpa que tirou.",
     "Cozinhe as metades escavadas por 4 minutos em água com sal e deixe de boca para baixo sobre um pano de prato para escorrer.",
     "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
@@ -1520,10 +1564,13 @@
    "titulo": "Polenta cremosa com ensopado de frango",
    "descripcion": "Polenta mole com um ensopado de frango, cebola, pimentão e tomate cozido devagar. Prato de inverno para quatro.",
    "pasos": [
-    "Corte {o pollo-entero} em pedaços pequenos, tire a pele e salgue.",
-    "Doure os pedaços {no aceite-girasol} em fogo alto, 3 minutos de cada lado, e retire.",
+    "{si pollo-entero:con-hueso} Corte {o pollo-entero} em pedaços pequenos, tire a pele e salgue.",
+    "{si pollo-entero:con-hueso} Doure os pedaços {no aceite-girasol} em fogo alto, 3 minutos de cada lado, e retire.",
+    "{si pollo-entero:pieza} Corte {o pollo-entero} em pedaços, salgue e doure {no aceite-girasol} em fogo alto, 3 minutos de cada lado. Retire.",
+    "{si pollo-entero:picada} Doure {o pollo-entero} com sal {no aceite-girasol} em fogo alto, soltando com uma colher de pau, 5 minutos, e retire.",
     "Refogue na mesma panela {o cebolla}, {o morron-rojo} e {o zanahoria} picados, por 8 minutos em fogo médio.",
-    "Junte {o tomate} picado, louro, orégano e meio copo de água. Volte os pedaços, tampe e cozinhe por 35 minutos em fogo baixo, até os pedaços soltarem do osso.",
+    "{si pollo-entero:con-hueso} Junte {o tomate} picado, louro, orégano e meio copo de água. Volte os pedaços, tampe e cozinhe por 35 minutos em fogo baixo, até os pedaços soltarem do osso.",
+    "{si pollo-entero:pieza,picada} Junte {o tomate} picado, louro, orégano e meio copo de água, tampe e cozinhe por 25 minutos em fogo baixo. Volte {o pollo-entero} à panela nos últimos 10 minutos.",
     "Dez minutos antes do fim, ferva 1 litro de água com sal, despeje {o polenta} aos poucos batendo com um fouet para não empelotar e cozinhe por 5 minutos mexendo. Se engrossar demais, junte um pouco de água quente: deve ficar cremosa.",
     "Sirva {o polenta} no prato e o ensopado por cima, com o molho."
    ]
@@ -1591,7 +1638,7 @@
    "descripcion": "Salada completa e colorida: batata, beterraba, lentilha e ovo cozido, com um molho de azeite, vinagre e cominho.",
    "pasos": [
     "Lave {o remolacha} sem descascar nem cortar a raiz (assim não perde a cor) e cozinhe por 40 minutos, até a faca entrar fácil.",
-    "Ao mesmo tempo, em outra panela, cozinhe {o papa} com casca por 20 minutos e {o lentejas} numa terceira, por 25 minutos, até ficarem macias mas inteiras. Escorra.",
+    "Ao mesmo tempo, em outra panela, cozinhe {o papa} com casca por {tiempo papa=20 minutos} e {o lentejas} numa terceira, por 25 minutos, até ficarem macias mas inteiras. Escorra.",
     "Cozinhe {o huevos} por 10 minutos e passe para água fria.",
     "Descasque {o remolacha} sob água fria (a pele sai com os dedos) e corte em cubos. Descasque e corte {o papa} do mesmo tamanho.",
     "Pique {o cebolla} bem fino e deixe 5 minutos em água fria para perder o ardido.",
@@ -1602,7 +1649,7 @@
    "titulo": "Croquetes de batata e soja assados",
    "descripcion": "Croquetes de purê de batata com proteína de soja e cebola, empanados e assados. Com salada de alface e tomate.",
    "pasos": [
-    "Cozinhe {o papa} com casca por 25 minutos, descasque ainda quente e amasse. Deixe esfriar: o purê frio se modela muito mais fácil.",
+    "Cozinhe {o papa} com casca por {tiempo papa=25 minutos}, descasque ainda quente e amasse. Deixe esfriar: o purê frio se modela muito mais fácil.",
     "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
     "Refogue {o cebolla picado} em metade {do aceite-girasol} por 5 minutos, junte {o soja-texturizada=soja} com páprica, cominho e sal, e cozinhe mais 5 minutos até secar.",
     "Misture o purê com {o soja-texturizada=soja} e metade {do huevos}. Prove e acerte o sal. Forme 12 croquetes com as mãos úmidas.",
@@ -1628,7 +1675,7 @@
    "titulo": "Mexido de abobrinha com arroz",
    "descripcion": "Abobrinha salteada com cebola e ovo mexido, servida com arroz. Um clássico caseiro, rápido e muito barato.",
    "pasos": [
-    "Cozinhe {o arroz-blanco} em água com sal por 15 minutos e escorra.",
+    "Cozinhe {o arroz-blanco} em água com sal por {tiempo arroz-blanco=15 minutos} e escorra.",
     "Corte {o zapallito} em cubos de 1 cm e {o cebolla} em meia-lua fina.",
     "Aqueça {o aceite-girasol} em uma frigideira grande em fogo médio-alto e salteie {o cebolla} por 3 minutos. Junte {o zapallito} com sal e cozinhe por 8 minutos, mexendo de vez em quando, até ficar macio e quase sem líquido.",
     "Bata {o huevos} com pimenta e noz-moscada.",
@@ -1857,12 +1904,13 @@
    "titulo": "Salada russa com frango",
    "descripcion": "A clássica de batata, cenoura e ovo, com frango cozido desfiado e um molho de iogurte no lugar da maionese. Quatro pratos.",
    "pasos": [
-    "Cozinhe {o pollo-entero} em pedaços em água com sal, louro e pimenta em grão, por 35 minutos. Deixe amornar, tire pele e ossos e desfie. Guarde o caldo para outra refeição.",
+    "{si pollo-entero} Cozinhe {o pollo-entero=frango} em pedaços em água com sal, louro e pimenta em grão, por 35 minutos. Deixe amornar, tire pele e ossos e desfie. Guarde o caldo para outra refeição.",
+    "{sino pollo-entero:pieza,picada} Cozinhe {o pollo-entero} em água com sal, louro e pimenta em grão até ficar no ponto. Deixe amornar e desfie ou corte em cubinhos.",
     "Descasque {o papa} e {o zanahoria} e corte em cubos de 1 cm, tudo do mesmo tamanho para cozinhar por igual.",
     "Cozinhe os cubos em água com sal: {o zanahoria} 5 minutos sozinha, depois junte {o papa} e siga mais 8 a 10 minutos, até ficarem macios mas sem desmanchar. Escorra e esfrie.",
     "Cozinhe {o huevos} por 10 minutos, passe para água fria, descasque e pique.",
     "Para o molho, bata {o yogur-descremado} com {o aceite-oliva}, uma colher de chá de mostarda, alho ralado, sal e pimenta.",
-    "Misture os legumes, o desfiado e {o huevos} com o molho, com cuidado para não quebrar os cubos. Esfrie 30 minutos antes de servir."
+    "Misture os legumes, {o pollo-entero=frango} e {o huevos} com o molho, com cuidado para não quebrar os cubos. Esfrie 30 minutos antes de servir."
    ]
   },
   "torta-fideos-acelga": {
@@ -2024,10 +2072,13 @@
    "descripcion": "Pedaços de frango dourados com muito alho, salsinha e um pouco de vinagre, com batatas assadas. Quatro porções.",
    "pasos": [
     "Preaqueça o forno a 210 °C. Corte {o papa} em gomos com casca, misture com metade {do aceite-oliva}, sal e páprica, e asse por 40 minutos numa assadeira, virando na metade.",
-    "Corte {o pollo-entero} em pedaços pequenos, tire a pele e salgue.",
-    "Numa frigideira grande, aqueça o resto {do aceite-oliva} em fogo médio-alto e doure os pedaços por 4 minutos de cada lado, até pegarem cor.",
+    "{si pollo-entero:con-hueso} Corte {o pollo-entero} em pedaços pequenos, tire a pele e salgue.",
+    "{si pollo-entero:con-hueso} Numa frigideira grande, aqueça o resto {do aceite-oliva} em fogo médio-alto e doure os pedaços por 4 minutos de cada lado, até pegarem cor.",
+    "{si pollo-entero:pieza} Corte {o pollo-entero} em pedaços e salgue. Numa frigideira grande, aqueça o resto {do aceite-oliva} em fogo médio-alto e doure os pedaços por 3 minutos de cada lado.",
+    "{si pollo-entero:picada} Numa frigideira grande, aqueça o resto {do aceite-oliva} em fogo médio-alto e doure {o pollo-entero} com sal, soltando com uma colher de pau, 5 minutos.",
     "Abaixe o fogo, junte 8 dentes de alho em lâminas e uma folha de louro, e mexa 1 minuto sem queimar (alho queimado amarga).",
-    "Acrescente 3 colheres de vinagre e meio copo de água, tampe e cozinhe 20 minutos, virando os pedaços uma vez, até não sair suco rosado ao furar.",
+    "{si pollo-entero:con-hueso} Acrescente 3 colheres de vinagre e meio copo de água, tampe e cozinhe 20 minutos, virando os pedaços uma vez, até não sair suco rosado ao furar.",
+    "{si pollo-entero:pieza,picada} Acrescente 3 colheres de vinagre e meio copo de água, tampe e cozinhe por 10 minutos, mexendo uma vez.",
     "Destampe, deixe o molho reduzir 3 minutos, junte salsinha picada e sirva com {o papa}."
    ]
   },
@@ -2035,10 +2086,10 @@
    "titulo": "Escondidinho de lentilha e batata",
    "descripcion": "Lentilha ensopada com cenoura e tomate, coberta com purê de batata e gratinada. A versão vegetariana do escondidinho de carne.",
    "pasos": [
-    "Cozinhe {o lentejas} por 20 minutos em água sem sal (o sal no começo endurece) e escorra.",
+    "Cozinhe {o lentejas} por {tiempo lentejas=20 minutos} em água sem sal (o sal no começo endurece) e escorra.",
     "Refogue {o cebolla} e {o zanahoria} picadas {no aceite-girasol} por 8 minutos. Junte {o tomate} picado, páprica, cominho e orégano, e cozinhe 5 minutos.",
     "Acrescente {o lentejas} com meio copo de água e cozinhe mais 10 minutos, até ficar um recheio grosso. Salgue e despeje num refratário.",
-    "Enquanto isso, cozinhe {o papa} descascada em pedaços por 20 minutos, escorra e amasse com {o leche-descremada} quente, sal e noz-moscada.",
+    "Enquanto isso, cozinhe {o papa} descascada em pedaços por {tiempo papa=20 minutos}, escorra e amasse com {o leche-descremada} quente, sal e noz-moscada.",
     "Cubra o recheio com o purê, faça riscos com um garfo (assim doura mais) e coloque {o queso-magro ralado} por cima.",
     "Gratine por 20 minutos a 220 °C, até a superfície dourar."
    ]
@@ -2047,7 +2098,7 @@
    "titulo": "Bolo salgado de acelga e arroz",
    "descripcion": "Bolo salgado assado de arroz, acelga, ovo e um pouco de queijo. Corta-se em porções e come-se frio ou quente.",
    "pasos": [
-    "Cozinhe {o arroz-blanco} por 15 minutos em água com sal, escorra e deixe amornar.",
+    "Cozinhe {o arroz-blanco} por {tiempo arroz-blanco=15 minutos} em água com sal, escorra e deixe amornar.",
     "Cozinhe {o acelga} por 3 minutos, escorra apertando bem e pique. Refogue {o cebolla picado} {no aceite-girasol} por 5 minutos e junte a verdura.",
     "Preaqueça o forno a 180 °C e unte uma forma de bolo inglês ou um refratário pequeno.",
     "Bata {o huevos} com {o leche-descremada}, {o queso-magro ralado}, sal, pimenta e noz-moscada.",
@@ -2060,7 +2111,7 @@
    "descripcion": "Salada fria e completa de arroz, feijão-vermelho, milho, tomate e pimentão, com um molho de cominho. Ótima para levar.",
    "pasos": [
     "Use {o porotos-colorados cozido} (de molho na noite anterior e 60 minutos de fervura) e enxágue.",
-    "Cozinhe {o arroz-parboiled} por 18 minutos, escorra e passe na água fria para ficar soltinho.",
+    "Cozinhe {o arroz-parboiled} por {tiempo arroz-parboiled=18 minutos}, escorra e passe na água fria para ficar soltinho.",
     "Pique {o tomate}, {o morron-rojo} e {o cebolla} em cubos pequenos, todos do mesmo tamanho.",
     "Bata {o aceite-oliva} com 2 colheres de vinagre, uma de cominho, alho ralado, sal e pimenta.",
     "Misture {o arroz-parboiled}, {o porotos-colorados}, {o choclo} e os legumes com o molho. Prove e acerte.",
@@ -2096,12 +2147,12 @@
    "titulo": "Almôndegas de lentilha ao molho com purê",
    "descripcion": "Almôndegas de lentilha, aveia e ovo cozidas em molho de tomate, com purê de batata. Quatro pratos bem caseiros.",
    "pasos": [
-    "Cozinhe {o lentejas} por 25 minutos até ficar bem macia e escorra muito bem.",
+    "Cozinhe {o lentejas} por {tiempo lentejas=25 minutos} até ficar bem macia e escorra muito bem.",
     "Pique {o cebolla} e refogue em metade {do aceite-girasol} por 5 minutos. Separe metade para o molho.",
     "Amasse {o lentejas} com o resto do refogado, {o avena}, {o huevos=ovo/m}, alho, cominho, salsinha e sal. Deixe descansar 10 minutos e forme 16 almôndegas com as mãos úmidas.",
     "Doure numa frigideira com o resto {do aceite-girasol}, girando, por 5 minutos.",
     "Bata {o tomate} com o que separou, despeje sobre as almôndegas, junte orégano e sal, tampe e cozinhe 15 minutos em fogo baixo.",
-    "Enquanto isso, cozinhe {o papa} descascada em pedaços por 20 minutos e amasse com {o leche-descremada} quente, sal e noz-moscada.",
+    "Enquanto isso, cozinhe {o papa} descascada em pedaços por {tiempo papa=20 minutos} e amasse com {o leche-descremada} quente, sal e noz-moscada.",
     "Sirva 4 almôndegas por prato com molho e o purê ao lado."
    ]
   },
@@ -2125,7 +2176,7 @@
     "Preaqueça o forno a 220 °C e pincele duas assadeiras com {o aceite-girasol}.",
     "Bata {o huevos} com alho picado, salsinha, sal e pimenta. Passe cada fatia no batido e depois {no pan-rallado}, apertando com a mão.",
     "Arrume nas assadeiras sem encostar e asse por 12 minutos, vire e asse mais 8 minutos, até dourarem.",
-    "Enquanto isso, cozinhe {o papa} descascada em pedaços por 20 minutos, escorra e amasse com {o leche-descremada} quente, sal e noz-moscada.",
+    "Enquanto isso, cozinhe {o papa} descascada em pedaços por {tiempo papa=20 minutos}, escorra e amasse com {o leche-descremada} quente, sal e noz-moscada.",
     "Sirva as milanesas recém-saídas do forno, com o purê."
    ]
   }

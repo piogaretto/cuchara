@@ -34,9 +34,10 @@
       }
     ],
     "pasos": [
-      "Hervir {el arroz-integral} unos 30 minutos.",
+      "Hervir {el arroz-integral} unos {tiempo arroz-integral=30 minutos}.",
       "Cocinar {el brocoli} al vapor 6 minutos.",
-      "Dorar {el pechuga-pollo} en la plancha con {el aceite-oliva}, 5 minutos por lado.",
+      "{si pechuga-pollo:pieza} Dorar {el pechuga-pollo} en la plancha con {el aceite-oliva}, {tiempo pechuga-pollo=5 minutos} por lado.",
+      "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una sartén con {el aceite-oliva}, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos.",
       "Armar el bowl y condimentar a gusto."
     ]
   },
@@ -413,7 +414,7 @@
     ],
     "pasos": [
       "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente o caldo y escurrirla apretando bien.",
-      "Hervir {el arroz-blanco} unos 15 minutos.",
+      "Hervir {el arroz-blanco} unos {tiempo arroz-blanco=15 minutos}.",
       "Rehogar en {el aceite-girasol} {el cebolla picado} y {el zanahoria rallado}, 5 minutos.",
       "Sumar {el soja-texturizada=soja} y {el tomate picado}, condimentar con pimentón y orégano y cocinar 8 minutos.",
       "Servir el picadillo sobre {el arroz-blanco}."
@@ -518,7 +519,8 @@
       "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con 100 ml de caldo, {el cebolla rallado} y un poco de salsa de soja. Amasar 2 minutos.",
       "{si gluten-trigo} Formar un cilindro y hervirlo 30 minutos en caldo. Dejarlo enfriar y cortarlo en bifes.",
       "Mientras, hervir {el papa} y {el zapallo} en cubos 20 minutos y pisar todo con un poco del agua de cocción.",
-      "Dorar {el gluten-trigo=seitán} en la plancha con {el aceite-girasol}, 3 minutos por lado.",
+      "{si gluten-trigo:pieza} Dorar {el gluten-trigo=seitán} en la plancha con {el aceite-girasol}, {tiempo gluten-trigo=3 minutos} por lado.",
+      "{si gluten-trigo:picada} Dorar {el gluten-trigo} en una sartén con {el aceite-girasol}, {gluten-trigo:desgranándolo} con una cuchara de madera, 6 minutos.",
       "Servir con el puré."
     ]
   },
@@ -596,7 +598,8 @@
       },
       {
         "alimento": "soja-texturizada",
-        "cantidad": 20
+        "cantidad": 20,
+        "fijo": true
       },
       {
         "alimento": "pan-rallado",
@@ -612,7 +615,7 @@
       }
     ],
     "pasos": [
-      "Procesar {el pechuga-pollo} hasta hacer una pasta. Mezclar con {el claras}, la mitad del ajo y la cebolla en polvo, un poco de pimentón, orégano, comino, sal y pimienta. Formar los nuggets.",
+      "{si pechuga-pollo:pieza,picada} Procesar {el pechuga-pollo} hasta hacer una pasta. Mezclar con {el claras}, la mitad del ajo y la cebolla en polvo, un poco de pimentón, orégano, comino, sal y pimienta. Formar los nuggets.",
       "Triturar bien {soja-texturizada:fino} {el soja-texturizada} y {soja-texturizada:mezclarlo} con {el pan-rallado}, el resto del ajo y la cebolla en polvo, pimentón dulce y ahumado, sal y pimienta (y ají molido si querés picante).",
       "Pasar cada nugget por el rebozado, apretando para que se pegue, y rociar apenas con {el aceite-girasol} en spray.",
       "Air fryer a 190 °C de 10 a 14 minutos, dándolos vuelta a la mitad (u horno a 200 °C de 15 a 20 minutos), hasta que el centro llegue a 74 °C."
@@ -770,7 +773,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 100
+        "cantidad": 100,
+        "fijo": true
       }
     ],
     "pasos": [
@@ -834,7 +838,7 @@
       "Mezclar {el soja-texturizada=soja} con {el huevos=huevo/m}, {el avena}, la mitad {del cebolla rallado}, ajo, perejil y sal. Formar 10 albóndigas.",
       "Rehogar el resto {del cebolla} en {el aceite-girasol}, sumar {el tomate picado} y medio vaso de agua y cocinar 5 minutos.",
       "Agregar las albóndigas a la salsa y cocinar tapado 15 minutos, dándolas vuelta a la mitad.",
-      "Mientras, hervir {el arroz-blanco} 15 minutos y servir todo junto."
+      "Mientras, hervir {el arroz-blanco} {tiempo arroz-blanco=15 minutos} y servir todo junto."
     ]
   },
   {
@@ -941,8 +945,9 @@
     ],
     "pasos": [
       "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} y {el harina-trigo=harina de trigo} con 180 ml de caldo, ajo y un chorrito de salsa de soja. Amasar 2 minutos.",
-      "{si gluten-trigo} Formar un cilindro, envolverlo en papel film y hervirlo 40 minutos. Dejarlo enfriar y cortarlo en 8 fetas finas.",
-      "Pasar cada feta {del gluten-trigo=seitán} por {el huevos batido} y por {el pan-rallado mezclado} con {el polenta}, que la deja más crocante. Hornear en una placa aceitada 10 minutos por lado a 200 °C.",
+      "{si gluten-trigo} Formar un cilindro, envolverlo en papel film y hervirlo 40 minutos. Dejarlo enfriar.",
+      "{si gluten-trigo:pieza} Cortar {el gluten-trigo=seitán} en 8 fetas finas y pasarlas por {el huevos batido} y por {el pan-rallado mezclado} con {el polenta}, que las deja más crocantes. Hornear en una placa aceitada 10 minutos por lado a 200 °C.",
+      "{si gluten-trigo:picada} Mezclar {el gluten-trigo} con un poco {del huevos batido}, sal y ajo, y formar 8 milanesas finas con las manos mojadas. Pasarlas por el resto {del huevos} y por {el pan-rallado mezclado} con {el polenta}. Hornear en una placa aceitada 10 minutos por lado a 200 °C.",
       "Para la ensalada, rallar {el repollo} y {el zanahoria} y condimentar con limón, sal y un poco de {aceite-girasol}.",
       "Servir 2 milanesas por persona con la ensalada."
     ]
@@ -1000,10 +1005,11 @@
       }
     ],
     "pasos": [
-      "Dejar {el porotos-alubia} en remojo la noche anterior y {porotos-alubia:hervirlo} 40 minutos.",
-      "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con 180 ml de caldo y amasar. Cortar en cubitos y hervirlos 15 minutos en caldo.",
+      "Dejar {el porotos-alubia} en remojo la noche anterior y {porotos-alubia:hervirlo} {tiempo porotos-alubia=40 minutos}.",
+      "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con 180 ml de caldo y amasar. Formar un cilindro y hervirlo 15 minutos en caldo.",
       "Rehogar en {el aceite-girasol} {el cebolla}, {el zanahoria} y {el tomate}, todo picado, 8 minutos.",
-      "Sumar {el papa} en cubos, {el arroz-blanco}, {el gluten-trigo=seitán}, {el porotos-alubia} y 1,2 litros de caldo. Cocinar 25 minutos con pimentón y laurel.",
+      "{si gluten-trigo:pieza} Sumar {el papa} en cubos, {el arroz-blanco}, {el gluten-trigo=seitán} en cubitos, {el porotos-alubia} y 1,2 litros de caldo. Cocinar 25 minutos con pimentón y laurel.",
+      "{si gluten-trigo:picada} Sumar {el papa} en cubos, {el arroz-blanco}, {el gluten-trigo=seitán}, {el porotos-alubia} y 1,2 litros de caldo. Cocinar 25 minutos con pimentón y laurel.",
       "Rinde 4 porciones y al día siguiente está mejor."
     ]
   },
@@ -1052,10 +1058,11 @@
       }
     ],
     "pasos": [
-      "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con 90 ml de caldo, amasar y hervir en caldo 30 minutos. Cortar en tiras.",
-      "Hervir {el arroz-blanco} 15 minutos.",
+      "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con 90 ml de caldo, amasar y hervir en caldo 30 minutos.",
+      "Hervir {el arroz-blanco} {tiempo arroz-blanco=15 minutos}.",
       "Saltear en {el aceite-girasol} bien caliente {el cebolla} en pluma y {el zanahoria} en bastones, 3 minutos.",
-      "Sumar {el repollo} en tiras y {el gluten-trigo=seitán}, con salsa de soja y jengibre, y saltear 5 minutos más.",
+      "{si gluten-trigo:pieza} Sumar {el repollo} en tiras y {el gluten-trigo=seitán} en tiras, con salsa de soja y jengibre, y saltear 5 minutos más.",
+      "{si gluten-trigo:picada} Sumar {el gluten-trigo} y saltear 5 minutos, {gluten-trigo:desgranándolo} con una cuchara de madera. Agregar {el repollo} en tiras, con salsa de soja y jengibre, y saltear 5 minutos más.",
       "Servir con {el arroz-blanco}."
     ]
   },
@@ -1108,6 +1115,7 @@
     ],
     "pasos": [
       "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma al relleno con {el acelga}.",
+      "{sino soja-texturizada:picada,pieza} Dorar {el soja-texturizada} en una sartén caliente, {soja-texturizada:desgranándolo} con una cuchara de madera, 6 minutos; se suma al relleno con {el acelga}.",
       "Para la masa, mezclar {el harina-trigo=harina de trigo} con 40 ml de {aceite-girasol}, sal y unos 150 ml de agua tibia. Amasar y dejar descansar 15 minutos.",
       "Lavar {el acelga}, {acelga:hervirlo} 3 minutos, {acelga:escurrirlo} bien y {acelga:picarlo}.",
       "Rehogar {el cebolla} en el resto {del aceite-girasol}, sumar {el acelga} y condimentar con sal, pimienta y nuez moscada. Dejar entibiar y mezclar con {el huevos batido}.",
@@ -1169,7 +1177,8 @@
     ],
     "pasos": [
       "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma a las verduras al saltearlas.",
-      "Hervir {el arroz-blanco} 15 minutos y {arroz-blanco:dejarlo} enfriar (o usar {arroz-blanco} de ayer).",
+      "{sino soja-texturizada:picada,pieza} Dorar {el soja-texturizada} en una sartén caliente, {soja-texturizada:desgranándolo} con una cuchara de madera, 6 minutos; se suma a las verduras al saltearlas.",
+      "Hervir {el arroz-blanco} {tiempo arroz-blanco=15 minutos} y {arroz-blanco:dejarlo} enfriar (o usar {arroz-blanco} de ayer).",
       "Saltear en {el aceite-girasol} {el cebolla}, {el zanahoria} en bastones y {el repollo} en tiras, 4 minutos.",
       "Correr las verduras a un costado, echar {el huevos batido} y revolver hasta que cuajen.",
       "Sumar {el arroz-blanco} y saltear todo 3 minutos con salsa de soja."
@@ -1317,7 +1326,7 @@
       }
     ],
     "pasos": [
-      "Hervir {el lentejas} 25 minutos y {lentejas:escurrirlo} bien.",
+      "Hervir {el lentejas} {tiempo lentejas=25 minutos} y {lentejas:escurrirlo} bien.",
       "{lentejas:Pisarlo} con {el avena}, {el zanahoria rallado}, {el cebolla picado} y {cebolla:rehogado}, comino, ajo y sal.",
       "Formar 8 hamburguesas y hornearlas en una placa aceitada 12 minutos por lado a 200 °C.",
       "Servir con {el repollo} en tiras finas con limón y un poco de {aceite-girasol}."
@@ -1377,7 +1386,8 @@
     ],
     "pasos": [
       "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma con {el arroz-blanco}.",
-      "Hervir {el lentejas} 15 minutos en agua con sal.",
+      "{sino soja-texturizada:picada,pieza} Dorar {el soja-texturizada} en una sartén caliente, {soja-texturizada:desgranándolo} con una cuchara de madera, 6 minutos; se suma con {el arroz-blanco}.",
+      "Hervir {el lentejas} {tiempo lentejas=15 minutos} en agua con sal.",
       "Sumar {el arroz-blanco} y {el zanahoria} en cubitos, cubrir con agua y cocinar 18 minutos más, tapado. Los últimos 3 minutos, agregar {el acelga picado}.",
       "Mientras, dorar {el cebolla} en pluma con {el aceite-girasol} a fuego medio-bajo, 20 minutos, hasta que quede bien marrón.",
       "Condimentar con comino y servir con {el cebolla} arriba. Rinde 4 porciones."
@@ -1625,12 +1635,12 @@
         "opcional": true,
         "ajustable": true,
         "minimo": 0,
-        "maximo": 120
+        "maximo": 120,
+        "fijo": true
       }
     ],
     "pasos": [
-      "Mezclar {el gluten-trigo} con {el harina-trigo} y sumar un chorrito más de agua.",
-      "Mezclar {el harina-trigo=harina de trigo} y {el harina-integral} con 10 g de levadura seca, sal y 320 ml de agua tibia. Sumar {el aceite-girasol} y amasar 10 minutos.",
+      "Mezclar {el harina-trigo=harina de trigo}, {el harina-integral} y {el gluten-trigo} con 10 g de levadura seca, sal y 340 ml de agua tibia (un chorrito más que sin {gluten-trigo}). Sumar {el aceite-girasol} y amasar 10 minutos.",
       "Dejar levar tapado 1 hora, hasta que duplique.",
       "Desgasificar, poner en un molde aceitado y dejar levar 20 minutos más.",
       "Hornear 35 minutos a 200 °C. Dejar enfriar antes de cortar en 10 fetas.",
@@ -1683,7 +1693,8 @@
     ],
     "pasos": [
       "Cortar {el boniato} en bastones, rociar con la mitad {del aceite-oliva} y hornear 15 minutos a 210 °C.",
-      "Sumar a la placa {el salmon} con sal, limón y eneldo, y {el brocoli} en ramitos. Hornear 12 minutos más.",
+      "{si salmon:pieza} Sumar a la placa {el salmon} con sal, limón y eneldo, y {el brocoli} en ramitos. Hornear 12 minutos más.",
+      "{si salmon:picada} Sumar a la placa {el brocoli} en ramitos y hornear 12 minutos más. Mientras, dorar {el salmon} en una sartén con sal, limón y eneldo, {salmon:desgranándolo} con una cuchara de madera, 6 minutos.",
       "Servir sobre {el espinaca crudo} con {el semillas-lino} {semillas-lino:molido} arriba y el resto {del aceite-oliva}."
     ]
   },
@@ -1713,7 +1724,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 55
+        "cantidad": 55,
+        "fijo": true
       },
       {
         "alimento": "palta",
@@ -1740,7 +1752,7 @@
       }
     ],
     "pasos": [
-      "Hervir {el lentejas} 20 minutos. En otra olla, {el quinoa lavado} 12 minutos.",
+      "Hervir {el lentejas} {tiempo lentejas=20 minutos}. En otra olla, {el quinoa lavado} 12 minutos.",
       "Hervir {el huevos=huevo/m} 8 minutos y {huevos:pelarlo/m}.",
       "Armar el bowl con {el espinaca}, {el quinoa}, {el lentejas}, {el tomate}, {el palta} y {el huevos=huevo/m} en mitades.",
       "Terminar con {el semillas-chia}, {el aceite-oliva}, limón y sal."
@@ -1844,9 +1856,10 @@
       }
     ],
     "pasos": [
-      "Hervir {el lentejas} 20 minutos y {lentejas:escurrirlo}.",
+      "Hervir {el lentejas} {tiempo lentejas=20 minutos} y {lentejas:escurrirlo}.",
       "Rehogar en la mitad {del aceite-oliva} {el cebolla} y {el morron-rojo}, sumar {el tomate} y {el acelga picado} y cocinar 5 minutos. Agregar {el lentejas}.",
-      "Cocinar {el merluza} en una sartén con el resto {del aceite-oliva}, 3 minutos por lado.",
+      "{si merluza:pieza} Cocinar {el merluza} en una sartén con el resto {del aceite-oliva}, {tiempo merluza=3 minutos} por lado.",
+      "{si merluza:picada} Dorar {el merluza} en una sartén con el resto {del aceite-oliva}, {merluza:desgranándolo} con una cuchara de madera, 6 minutos.",
       "Servir {el merluza} sobre {el lentejas}, con limón."
     ]
   },
@@ -1920,7 +1933,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 55
+        "cantidad": 55,
+        "fijo": true
       },
       {
         "alimento": "rucula",
@@ -1949,6 +1963,7 @@
     "pasos": [
       "Usar {el garbanzos} {garbanzos:hervido} (de la noche anterior o 40 minutos en olla) y {garbanzos:entibiarlo}.",
       "Hervir {el huevos=huevo/m} 8 minutos.",
+      "{si atun-al-agua:pieza} Cocinar {el atun-al-agua} a la plancha, {atun-al-agua:dejarlo} enfriar y {atun-al-agua:desmenuzarlo}.",
       "Mezclar {el rucula}, {el morron-rojo} y {el tomate} en tiras, {el garbanzos}, {el atun-al-agua} {atun-al-agua:desmenuzado} y {el palta} en cubos.",
       "Sumar {el huevos=huevo/m} en cuartos y condimentar con {el aceite-oliva}, limón, sal y pimienta."
     ]
@@ -2005,8 +2020,9 @@
       }
     ],
     "pasos": [
-      "Hervir {el arroz-integral} 30 minutos.",
-      "Cortar {el tempeh} en cubos y {tempeh:dorarlo} en {el aceite-oliva}, 5 minutos.",
+      "Hervir {el arroz-integral} {tiempo arroz-integral=30 minutos}.",
+      "{si tempeh:pieza} Cortar {el tempeh} en cubos y {tempeh:dorarlo} en {el aceite-oliva}, {tiempo tempeh=5 minutos}.",
+      "{si tempeh:picada} Dorar {el tempeh} en {el aceite-oliva}, {tempeh:desgranándolo} con una cuchara de madera, 6 minutos.",
       "Sumar {el brocoli}, {el morron-rojo}, {el champinones} y {el espinaca} y saltear 5 minutos con salsa de soja y jengibre.",
       "Servir sobre {el arroz-integral} con {el semillas-lino} {semillas-lino:molido}."
     ]
@@ -2068,7 +2084,8 @@
     "ingredientes": [
       {
         "alimento": "gluten-trigo",
-        "cantidad": 150
+        "cantidad": 150,
+        "fijo": true
       },
       {
         "alimento": "harina-integral",
@@ -2119,7 +2136,8 @@
     "ingredientes": [
       {
         "alimento": "gluten-trigo",
-        "cantidad": 25
+        "cantidad": 25,
+        "fijo": true
       },
       {
         "alimento": "harina-integral",
@@ -2200,8 +2218,10 @@
     ],
     "pasos": [
       "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
-      "Cortar {el gluten-trigo=seitán} en bifes y {el papa} en rodajas finas. Hervir {el papa} 8 minutos.",
-      "Dorar {el gluten-trigo=seitán} y {el papa} en la plancha con la mitad {del aceite-girasol}.",
+      "{si gluten-trigo:pieza} Cortar {el gluten-trigo=seitán} en bifes y {el papa} en rodajas finas. Hervir {el papa} {tiempo papa=8 minutos}.",
+      "{si gluten-trigo:picada} Cortar {el papa} en rodajas finas y hervirlas {tiempo papa=8 minutos}.",
+      "{si gluten-trigo:pieza} Dorar {el gluten-trigo=seitán} y {el papa} en la plancha con la mitad {del aceite-girasol}.",
+      "{si gluten-trigo:picada} Dorar {el papa} en la plancha con la mitad {del aceite-girasol}. Aparte, dorar {el gluten-trigo} en una sartén, {gluten-trigo:desgranándolo} con una cuchara de madera, 6 minutos.",
       "Saltear {el zapallito}, {el tomate} y {el cebolla} en el resto {del aceite-girasol}, 5 minutos.",
       "Servir con mucho ajo y perejil picados por arriba."
     ]
@@ -2252,9 +2272,10 @@
     ],
     "pasos": [
       "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
-      "Hervir {el arroz-blanco} 15 minutos.",
+      "Hervir {el arroz-blanco} {tiempo arroz-blanco=15 minutos}.",
       "Rehogar {el cebolla} en {el aceite-girasol}, sumar 2 cucharadas de curry, {el zapallo} y {el zanahoria} en cubos y 300 ml de agua. Cocinar 15 minutos.",
-      "Sumar {el gluten-trigo=seitán} en cubos y cocinar 5 minutos más. Servir con {el arroz-blanco}."
+      "{si gluten-trigo:pieza} Sumar {el gluten-trigo=seitán} en cubos y cocinar {tiempo gluten-trigo=5 minutos} más. Servir con {el arroz-blanco}.",
+      "{si gluten-trigo:picada} Sumar {el gluten-trigo} y cocinar 8 minutos más, revolviendo para que no se apelmace. Servir con {el arroz-blanco}."
     ]
   },
   {
@@ -2354,7 +2375,8 @@
     "pasos": [
       "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
       "Rehogar {el cebolla} y {el morron-rojo} en tiras en {el aceite-girasol}. Sumar {el tomate picado} y cocinar 10 minutos.",
-      "Agregar {el gluten-trigo=seitán} en bifes a la salsa y cocinar tapado 8 minutos.",
+      "{si gluten-trigo:pieza} Agregar {el gluten-trigo=seitán} en bifes a la salsa y cocinar tapado {tiempo gluten-trigo=8 minutos}.",
+      "{si gluten-trigo:picada} Agregar {el gluten-trigo} a la salsa y cocinar 10 minutos, revolviendo para que no se apelmace.",
       "Hacer un puré con {el papa} {papa:hervido} y servir."
     ]
   },
@@ -2410,7 +2432,8 @@
       "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
       "Mezclar {el harina-trigo=harina de trigo} con 20 ml de {aceite-girasol}, sal y unos 130 ml de agua tibia. Amasar, dividir en 8 bollos y estirarlos finos.",
       "Cocinar las tortillas en una sartén seca, 1 minuto por lado.",
-      "Saltear {el gluten-trigo=seitán} en tiras, {el morron-rojo} y {el cebolla} en el resto {del aceite-girasol} con comino y pimentón.",
+      "{si gluten-trigo:pieza} Saltear {el gluten-trigo=seitán} en tiras, {el morron-rojo} y {el cebolla} en el resto {del aceite-girasol} con comino y pimentón.",
+      "{si gluten-trigo:picada} Saltear {el gluten-trigo}, {el morron-rojo} y {el cebolla} en el resto {del aceite-girasol} con comino y pimentón, {gluten-trigo:desgranándolo} con una cuchara de madera, 6 minutos.",
       "Rellenar las tortillas con el salteado, {el repollo} en tiras y {el tomate}."
     ]
   },
@@ -2472,7 +2495,8 @@
     "pasos": [
       "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
       "Rehogar {el cebolla} en {el aceite-girasol} y sumar {el zapallo}, {el zapallito}, {el zanahoria}, {el repollo} y {el papa} en cubos, {el arroz-blanco} y 1,2 litros de caldo.",
-      "Cocinar 20 minutos y agregar {el gluten-trigo=seitán} en cubos los últimos 5.",
+      "{si gluten-trigo:pieza} Cocinar 20 minutos y agregar {el gluten-trigo=seitán} en cubos los últimos {tiempo gluten-trigo=5}.",
+      "{si gluten-trigo:picada} Cocinar 20 minutos y agregar {el gluten-trigo} los últimos 8, revolviendo para que no se apelmace.",
       "Condimentar con pimentón, laurel y perejil. Rinde 4 platos grandes."
     ]
   },
@@ -2494,7 +2518,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 110
+        "cantidad": 110,
+        "fijo": true
       },
       {
         "alimento": "lechuga",
@@ -2552,7 +2577,8 @@
       },
       {
         "alimento": "gluten-trigo",
-        "cantidad": 100
+        "cantidad": 100,
+        "fijo": true
       },
       {
         "alimento": "aceite-girasol",
@@ -2619,7 +2645,8 @@
     "pasos": [
       "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
       "Hervir {el fideos-secos} y, los últimos 4 minutos, sumar {el brocoli} en ramitos.",
-      "Dorar {el gluten-trigo=seitán} en tiras con {el aceite-oliva} y 3 dientes de ajo picados.",
+      "{si gluten-trigo:pieza} Dorar {el gluten-trigo=seitán} en tiras con {el aceite-oliva} y 3 dientes de ajo picados.",
+      "{si gluten-trigo:picada} Dorar {el gluten-trigo} con {el aceite-oliva} y 3 dientes de ajo picados, {gluten-trigo:desgranándolo} con una cuchara de madera, 6 minutos.",
       "Mezclar todo con un poco del agua de cocción, sal y pimienta."
     ]
   },
@@ -2669,8 +2696,9 @@
     ],
     "pasos": [
       "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
-      "Hervir {el papa} en cubos 12 minutos y {el chauchas} 6.",
-      "Dorar {el gluten-trigo=seitán} en cubos en una sartén con un poco de {aceite-oliva}.",
+      "Hervir {el papa} en cubos {tiempo papa=12 minutos} y {el chauchas} 6.",
+      "{si gluten-trigo:pieza} Dorar {el gluten-trigo=seitán} en cubos en una sartén con un poco de {aceite-oliva}.",
+      "{si gluten-trigo:picada} Dorar {el gluten-trigo} en una sartén con un poco de {aceite-oliva}, {gluten-trigo:desgranándolo} con una cuchara de madera, 6 minutos.",
       "Mezclar todo con {el tomate} y {el cebolla} en pluma, el resto {del aceite-oliva}, vinagre, sal y perejil."
     ]
   },
@@ -2735,9 +2763,10 @@
     ],
     "pasos": [
       "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma al tuco con {el lentejas}.",
+      "{sino soja-texturizada:picada,pieza} Dorar {el soja-texturizada} en una sartén caliente, {soja-texturizada:desgranándolo} con una cuchara de madera, 6 minutos; se suma al tuco con {el lentejas}.",
       "Hervir {el papa} con cáscara, {papa:pelarlo} y {papa:pisarlo} en caliente.",
       "Mezclar con {el huevos=huevo/m}, sal y {el harina-trigo=harina de trigo} de a poco hasta tener una masa que no se pegue. Hacer cilindros y cortar los ñoquis.",
-      "Para el tuco, hervir {el lentejas} 20 minutos. Rehogar {el cebolla} y {el zanahoria} en {el aceite-girasol}, sumar {el tomate} y {el lentejas} y cocinar 15 minutos.",
+      "Para el tuco, hervir {el lentejas} {tiempo lentejas=20 minutos}. Rehogar {el cebolla} y {el zanahoria} en {el aceite-girasol}, sumar {el tomate} y {el lentejas} y cocinar 15 minutos.",
       "Hervir los ñoquis hasta que suban y servir con el tuco."
     ]
   },
@@ -2795,7 +2824,8 @@
     ],
     "pasos": [
       "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma con {el porotos-negros}.",
-      "Dejar {el porotos-negros} en remojo la noche anterior y {porotos-negros:hervirlo} 50 minutos.",
+      "{sino soja-texturizada:picada,pieza} Dorar {el soja-texturizada} en una sartén caliente, {soja-texturizada:desgranándolo} con una cuchara de madera, 6 minutos; se suma con {el porotos-negros}.",
+      "Dejar {el porotos-negros} en remojo la noche anterior y {porotos-negros:hervirlo} {tiempo porotos-negros=50 minutos}.",
       "Rehogar {el cebolla}, {el morron-rojo} y {el zanahoria}, todo picado, en {el aceite-girasol} con comino y ajo.",
       "Sumar {el porotos-negros} con un poco de su caldo y cocinar 10 minutos, pisando una parte para espesar.",
       "Servir con {el arroz-blanco} {arroz-blanco:hervido}."
@@ -2854,7 +2884,8 @@
     ],
     "pasos": [
       "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma a la salsa con {el lentejas}.",
-      "Hervir {el lentejas} 20 minutos.",
+      "{sino soja-texturizada:picada,pieza} Dorar {el soja-texturizada} en una sartén caliente, {soja-texturizada:desgranándolo} con una cuchara de madera, 6 minutos; se suma a la salsa con {el lentejas}.",
+      "Hervir {el lentejas} {tiempo lentejas=20 minutos}.",
       "Rehogar {el cebolla} y {el zanahoria}, todo picado, en {el aceite-girasol}, sumar {el tomate} y {el lentejas} y cocinar 10 minutos con orégano y laurel.",
       "Hervir {el fideos-secos} y servir con la salsa."
     ]
@@ -3036,6 +3067,7 @@
     ],
     "pasos": [
       "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma a la mezcla con {el zapallito}.",
+      "{sino soja-texturizada:picada,pieza} Dorar {el soja-texturizada} en una sartén caliente, {soja-texturizada:desgranándolo} con una cuchara de madera, 6 minutos; se suma a la mezcla con {el zapallito}.",
       "Rallar {el zapallito} y {el cebolla}.",
       "Mezclar con {el huevos}, {el harina-trigo=harina de trigo}, 1 cucharadita de polvo de hornear, sal y nuez moscada.",
       "Volcar en una fuente untada con {el aceite-girasol} y hornear 40 minutos a 200 °C, hasta que dore."
@@ -3086,9 +3118,10 @@
       }
     ],
     "pasos": [
-      "Hervir {el lentejas} 20 minutos.",
+      "Hervir {el lentejas} {tiempo lentejas=20 minutos}.",
       "Cortar {el boniato}, {el morron-rojo} y {el brocoli} y hornearlos con la mitad {del aceite-oliva} 25 minutos a 210 °C.",
-      "Sumar a la placa {el pechuga-pollo condimentado} los últimos 18 minutos.",
+      "{si pechuga-pollo:pieza} Sumar a la placa {el pechuga-pollo condimentado} los últimos 18 minutos.",
+      "{si pechuga-pollo:picada} Dorar {el pechuga-pollo condimentado} en una sartén, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos, y {pechuga-pollo:sumarlo} a la placa al final.",
       "Servir sobre {el lentejas} con el resto {del aceite-oliva} y limón."
     ]
   },
@@ -3141,8 +3174,9 @@
       }
     ],
     "pasos": [
-      "Hervir {el quinoa lavado} 12 minutos.",
-      "Cortar {el tofu-firme} en cubos, {tofu-firme:secarlo} y {tofu-firme:dorarlo} en {el aceite-oliva}.",
+      "Hervir {el quinoa lavado} {tiempo quinoa=12 minutos}.",
+      "{si tofu-firme:pieza} Cortar {el tofu-firme} en cubos, {tofu-firme:secarlo} y {tofu-firme:dorarlo} en {el aceite-oliva}.",
+      "{si tofu-firme:picada} Dorar {el tofu-firme} en {el aceite-oliva}, {tofu-firme:desgranándolo} con una cuchara de madera, 6 minutos.",
       "Sumar {el brocoli}, {el champinones} y {el espinaca} y saltear 5 minutos con salsa de soja.",
       "Servir sobre {el quinoa} con {el semillas-chia}."
     ]
@@ -3222,7 +3256,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 55
+        "cantidad": 55,
+        "fijo": true
       },
       {
         "alimento": "tomate",
@@ -3253,7 +3288,7 @@
       }
     ],
     "pasos": [
-      "Hervir {el lentejas} 20 minutos y {lentejas:enfriarlo}. Hervir {el huevos=huevo/m} 8 minutos.",
+      "Hervir {el lentejas} {tiempo lentejas=20 minutos} y {lentejas:enfriarlo}. Hervir {el huevos=huevo/m} 8 minutos.",
       "Mezclar con {el rucula}, {el espinaca}, {el tomate}, {el morron-rojo}, {el palta} y {el nueces partido}.",
       "Sumar {el huevos=huevo/m} en cuartos y {el queso-cabra} {queso-cabra:desmenuzado}, y condimentar con {el aceite-oliva}, limón y sal."
     ]
@@ -3355,7 +3390,7 @@
     "pasos": [
       "Para la masa, mezclar {el harina-trigo=harina de trigo} con 35 ml de {aceite-girasol}, sal y unos 140 ml de agua tibia. Amasar y dejar descansar 15 minutos.",
       "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y escurrirla apretando bien.",
-      "Hervir {el zapallo} en cubos 10 minutos y {zapallo:pisarlo}.",
+      "Hervir {el zapallo} en cubos {tiempo zapallo=10 minutos} y {zapallo:pisarlo}.",
       "Rehogar {el cebolla} en el resto {del aceite-girasol} y mezclar con {el soja-texturizada=soja}, {el zapallo}, {el huevos=huevo/m}, nuez moscada y sal.",
       "Forrar una tartera con la masa, rellenar, tapar con el resto de la masa y hornear 35 minutos a 200 °C."
     ]
@@ -3474,7 +3509,7 @@
     ],
     "pasos": [
       "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y escurrirla apretando bien.",
-      "Hervir {el arroz-blanco} 15 minutos.",
+      "Hervir {el arroz-blanco} {tiempo arroz-blanco=15 minutos}.",
       "Mezclar {el soja-texturizada=soja} con {el arroz-blanco}, {el avena}, {el huevos=huevo/m}, {el zanahoria rallado}, {el cebolla picado}, ajo y sal. Formar 8 hamburguesas.",
       "Hornearlas en una placa untada con {el aceite-girasol} 12 minutos por lado a 200 °C.",
       "Servir con {el zapallo} {zapallo:hervido} y {zapallo:pisado}."
@@ -3534,7 +3569,7 @@
       }
     ],
     "pasos": [
-      "Hervir {el arvejas-partidas} 25 minutos.",
+      "Hervir {el arvejas-partidas} {tiempo arvejas-partidas=25 minutos}.",
       "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y escurrirla apretando bien.",
       "Rehogar {el cebolla} y {el zanahoria} en {el aceite-girasol}, sumar {el tomate}, {el papa} en cubos, {el arroz-blanco} y 800 ml de caldo.",
       "Agregar {el soja-texturizada=soja}, {el arvejas-partidas} y laurel y cocinar 20 minutos, hasta que {el papa} esté {papa:tierno}."
@@ -3586,7 +3621,8 @@
     "pasos": [
       "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
       "Rehogar {el cebolla} y {el zanahoria} en {el aceite-girasol}, sumar {el tomate} y cocinar 8 minutos con orégano.",
-      "Agregar {el gluten-trigo=seitán} en bifes a la salsa y cocinar tapado 5 minutos.",
+      "{si gluten-trigo:pieza} Agregar {el gluten-trigo=seitán} en bifes a la salsa y cocinar tapado {tiempo gluten-trigo=5 minutos}.",
+      "{si gluten-trigo:picada} Agregar {el gluten-trigo} a la salsa y cocinar 10 minutos, revolviendo para que no se apelmace.",
       "Hervir 600 ml de agua con sal, echar {el polenta} en lluvia y cocinar 5 minutos. Servir con {el gluten-trigo=seitán} y la salsa."
     ]
   },
@@ -3636,9 +3672,10 @@
     ],
     "pasos": [
       "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
-      "Hervir {el arroz-blanco} 15 minutos.",
-      "Saltear en {el aceite-girasol} {el gluten-trigo=seitán} en cubos, {el zanahoria} en bastones y {el repollo} en tiras, 5 minutos.",
-      "Sumar {el huevos=huevo/m} {huevos:batido} y revolver hasta que cuaje. Agregar {el arroz-blanco} y salsa de soja y saltear 2 minutos."
+      "Hervir {el arroz-blanco} {tiempo arroz-blanco=15 minutos}.",
+      "{si gluten-trigo:pieza} Saltear en {el aceite-girasol} {el gluten-trigo=seitán} en cubos, {el zanahoria} en bastones y {el repollo} en tiras, 5 minutos.",
+      "{si gluten-trigo:picada} Dorar {el gluten-trigo} en {el aceite-girasol}, {gluten-trigo:desgranándolo} con una cuchara de madera, 5 minutos. Sumar {el zanahoria} en bastones y {el repollo} en tiras y saltear 5 minutos más.",
+      "Sumar {el huevos=huevo/m} {huevos:batido/m} y revolver hasta que cuaje. Agregar {el arroz-blanco} y salsa de soja y saltear 2 minutos."
     ]
   },
   {
@@ -3654,7 +3691,8 @@
     "ingredientes": [
       {
         "alimento": "gluten-trigo",
-        "cantidad": 60
+        "cantidad": 60,
+        "fijo": true
       },
       {
         "alimento": "harina-integral",
@@ -3738,7 +3776,7 @@
       }
     ],
     "pasos": [
-      "Hervir {el arvejas-partidas} 25 minutos.",
+      "Hervir {el arvejas-partidas} {tiempo arvejas-partidas=25 minutos}.",
       "Cortar {el papa} en bastones finos y {papa:hornearlo} con la mitad {del aceite-girasol} 25 minutos a 220 °C.",
       "Rehogar {el cebolla} en el resto {del aceite-girasol}, sumar {el arvejas-partidas}, {el papa} y {el huevos batido} y revolver hasta que cuajen."
     ]
@@ -3763,7 +3801,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 55
+        "cantidad": 55,
+        "fijo": true
       },
       {
         "alimento": "tomate",
@@ -3930,6 +3969,7 @@
     ],
     "pasos": [
       "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma con {el arroz-blanco}.",
+      "{sino soja-texturizada:picada,pieza} Dorar {el soja-texturizada} en una sartén caliente, {soja-texturizada:desgranándolo} con una cuchara de madera, 6 minutos; se suma con {el arroz-blanco}.",
       "Rehogar {el cebolla} y {el zanahoria}, todo picado, en {el aceite-girasol}.",
       "Sumar {el lentejas}, {el zapallo} en cubos y 1,5 litros de agua. Cocinar 25 minutos.",
       "Agregar {el arroz-blanco} y cocinar 15 minutos más con pimentón, comino y laurel."
@@ -3984,8 +4024,9 @@
       }
     ],
     "pasos": [
-      "Hervir {el quinoa lavado} 12 minutos.",
-      "Cocinar {el salmon} en la plancha 3 minutos por lado.",
+      "Hervir {el quinoa lavado} {tiempo quinoa=12 minutos}.",
+      "{si salmon:pieza} Cocinar {el salmon} en la plancha {tiempo salmon=3 minutos} por lado.",
+      "{si salmon:picada} Dorar {el salmon} en una sartén, {salmon:desgranándolo} con una cuchara de madera, 6 minutos.",
       "Armar el bowl con {el espinaca}, {el quinoa}, {el zanahoria rallado}, {el palta} y {el salmon}.",
       "Terminar con {el semillas-chia}, {el aceite-oliva}, limón y sal."
     ]
@@ -4069,7 +4110,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 55
+        "cantidad": 55,
+        "fijo": true
       },
       {
         "alimento": "espinaca",
@@ -4142,9 +4184,10 @@
       }
     ],
     "pasos": [
-      "Hervir {el boniato} 15 minutos y {boniato:pisarlo} con {el leche-descremada}.",
+      "Hervir {el boniato} {tiempo boniato=15 minutos} y {boniato:pisarlo} con {el leche-descremada}.",
       "Cocinar {el brocoli} al vapor 6 minutos.",
-      "Hacer {el merluza} en una sartén con {el aceite-oliva}, 3 minutos por lado, con limón.",
+      "{si merluza:pieza} Hacer {el merluza} en una sartén con {el aceite-oliva}, {tiempo merluza=3 minutos} por lado, con limón.",
+      "{si merluza:picada} Dorar {el merluza} en una sartén con {el aceite-oliva} y limón, {merluza:desgranándolo} con una cuchara de madera, 6 minutos.",
       "Servir con el puré, {el brocoli}, {el espinaca crudo} y {el semillas-lino} {semillas-lino:molido}."
     ]
   },
@@ -4243,8 +4286,9 @@
       }
     ],
     "pasos": [
-      "Hervir {el quinoa} 12 minutos y {quinoa:enfriarlo}.",
-      "Cocinar {el pechuga-pollo} a la plancha y {pechuga-pollo:cortarlo} en tiras.",
+      "Hervir {el quinoa} {tiempo quinoa=12 minutos} y {quinoa:enfriarlo}.",
+      "{si pechuga-pollo:pieza} Cocinar {el pechuga-pollo} a la plancha y {pechuga-pollo:cortarlo} en tiras.",
+      "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una sartén, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos y dejar enfriar.",
       "Mezclar {el rucula} y {el espinaca} con {el quinoa}, {el frutillas}, {el palta} y {el nueces}.",
       "Sumar {el pechuga-pollo} y condimentar con {el aceite-oliva}, limón y sal."
     ]
@@ -4282,7 +4326,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 55
+        "cantidad": 55,
+        "fijo": true
       },
       {
         "alimento": "morron-rojo",
@@ -4421,7 +4466,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 55
+        "cantidad": 55,
+        "fijo": true
       },
       {
         "alimento": "tomate",
@@ -4525,7 +4571,8 @@
     ],
     "pasos": [
       "Rehogar {el cebolla picado} en {el aceite-oliva} 3 minutos.",
-      "Sumar {el tofu-firme} {tofu-firme:desmenuzado} con las manos, una pizca de cúrcuma, sal y pimienta, y cocinar 4 minutos.",
+      "{si tofu-firme:pieza} Sumar {el tofu-firme picado} bien chico, una pizca de cúrcuma, sal y pimienta, y cocinar 6 minutos, revolviendo.",
+      "{si tofu-firme:picada} Sumar {el tofu-firme}, una pizca de cúrcuma, sal y pimienta, y cocinar 6 minutos, {tofu-firme:desgranándolo} con una cuchara de madera.",
       "Agregar {el tomate} y {el espinaca} y cocinar 2 minutos más.",
       "Servir con {el pan-integral} {pan-integral:tostado}."
     ]
@@ -4776,7 +4823,8 @@
     "ingredientes": [
       {
         "alimento": "huevos",
-        "cantidad": 110
+        "cantidad": 110,
+        "fijo": true
       },
       {
         "alimento": "tomate",
@@ -4971,7 +5019,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 220
+        "cantidad": 220,
+        "fijo": true
       },
       {
         "alimento": "tomate",
@@ -5166,7 +5215,7 @@
     "pasos": [
       "Dorar {el muslo-pollo} en {el aceite-girasol} y {muslo-pollo:retirarlo}.",
       "Picar {el cebolla}, {el morron-rojo} y {el zanahoria} y rehogarlos en la misma olla. Sumar {el tomate} y condimentar con pimentón, laurel y sal.",
-      "Volver {el muslo-pollo} a la olla con {el arroz-parboiled} y el doble de agua caliente.",
+      "{si muslo-pollo:pieza,picada} Volver {el muslo-pollo} a la olla con {el arroz-parboiled} y el doble de agua caliente.",
       "Cocinar tapado a fuego bajo 20 minutos, hasta que {el arroz-parboiled} absorba el líquido."
     ]
   },
@@ -5341,7 +5390,7 @@
       }
     ],
     "pasos": [
-      "Cortar {el papa} en láminas finas y {el cebolla} en pluma. Hervir {el papa} 6 minutos.",
+      "Cortar {el papa} en láminas finas y {el cebolla} en pluma. Hervir {el papa} {tiempo papa=6 minutos}.",
       "{si soja-texturizada} Hidratar {el soja-texturizada=soja} triturada fina 10 minutos en agua caliente y {soja-texturizada:escurrirlo}.",
       "Rehogar {el cebolla} en {el aceite-oliva} hasta que esté transparente.",
       "Batir {el huevos} y {el claras} con sal y pimienta y mezclar con {el papa}, {el cebolla} y {el soja-texturizada=soja}.",
@@ -5388,8 +5437,9 @@
     ],
     "pasos": [
       "Condimentar {el muslo-pollo} con ajo, pimentón, romero y sal.",
-      "Acomodar {el muslo-pollo} en una fuente con {el zapallo} en cubos y {el cebolla} en gajos, rociar con {el aceite-oliva} y hornear 45 minutos a 200 °C.",
-      "Mientras, hervir {el lentejas} 25 minutos y {lentejas:escurrirlo}.",
+      "{si muslo-pollo:pieza} Acomodar {el muslo-pollo} en una fuente con {el zapallo} en cubos y {el cebolla} en gajos, rociar con {el aceite-oliva} y hornear 45 minutos a 200 °C.",
+      "{si muslo-pollo:picada} Acomodar {el zapallo} en cubos y {el cebolla} en gajos en una fuente, rociar con {el aceite-oliva} y hornear 45 minutos a 200 °C. Los últimos minutos, dorar {el muslo-pollo} en una sartén, {muslo-pollo:desgranándolo} con una cuchara de madera, 6 minutos.",
+      "Mientras, hervir {el lentejas} {tiempo lentejas=25 minutos} y {lentejas:escurrirlo}.",
       "Servir {el muslo-pollo} con {el zapallo} y {el lentejas} {lentejas:mezclado} con {el cebolla} {cebolla:asado}."
     ]
   },
@@ -5409,7 +5459,8 @@
     "ingredientes": [
       {
         "alimento": "gluten-trigo",
-        "cantidad": 120
+        "cantidad": 120,
+        "fijo": true
       },
       {
         "alimento": "porotos-negros",
@@ -5734,9 +5785,13 @@
       }
     ],
     "pasos": [
-      "Trozar {el pollo-entero} y condimentarlo con ajo, pimentón, orégano y sal. Sacarle la piel si querés menos grasa.",
+      "{si pollo-entero:con-hueso} Trozar {el pollo-entero} y condimentarlo con ajo, pimentón, orégano y sal. Sacarle la piel si querés menos grasa.",
+      "{si pollo-entero:pieza} Cortar {el pollo-entero} en trozos grandes y {pollo-entero:condimentarlo} con ajo, pimentón, orégano y sal.",
+      "{si pollo-entero:picada} Condimentar {el pollo-entero} con ajo, pimentón, orégano y sal.",
       "Cortar {el papa}, {el boniato} y {el cebolla} en gajos y mezclarlos con {el aceite-girasol}.",
-      "Poner todo en una asadera y hornear 1 hora a 200 °C, dando vuelta a la mitad."
+      "{si pollo-entero:con-hueso} Poner todo en una asadera y hornear 1 hora a 200 °C, dando vuelta a la mitad.",
+      "{si pollo-entero:pieza} Poner {el papa}, {el boniato} y {el cebolla} en una asadera y hornear 1 hora a 200 °C, dando vuelta a la mitad. Sumar {el pollo-entero} los últimos 20 minutos.",
+      "{si pollo-entero:picada} Poner {el papa}, {el boniato} y {el cebolla} en una asadera y hornear 1 hora a 200 °C, dando vuelta a la mitad. Los últimos minutos, dorar {el pollo-entero} en una sartén, {pollo-entero:desgranándolo} con una cuchara de madera, 6 minutos, y servir todo junto."
     ]
   },
   {
@@ -5781,10 +5836,13 @@
       }
     ],
     "pasos": [
-      "Hervir {el pollo-entero} {pollo-entero:trozado} en 2 litros de agua con {el cebolla}, sal y laurel, 30 minutos, sacando la espuma.",
-      "Retirar {el pollo-entero}, {pollo-entero:desmenuzarlo} y descartar huesos y piel.",
+      "{si pollo-entero} Hervir {el pollo-entero=pollo} {pollo-entero:trozado} en 2 litros de agua con {el cebolla}, sal y laurel, 30 minutos, sacando la espuma.",
+      "{si pollo-entero} Retirar {el pollo-entero=pollo}, {pollo-entero:desmenuzarlo} y descartar huesos y piel.",
+      "{sino pollo-entero:pieza,picada} Hervir 2 litros de agua con {el cebolla}, sal y laurel, 10 minutos, para hacer el caldo.",
       "Sumar al caldo {el zanahoria}, {el papa} y {el zapallo} en cubos y cocinar 15 minutos.",
-      "Agregar {el fideos-secos} y cocinar 8 minutos. Volver {el pollo-entero} a la olla y servir."
+      "{si pollo-entero} Agregar {el fideos-secos} y cocinar 8 minutos. Volver {el pollo-entero=pollo} a la olla y servir.",
+      "{sino pollo-entero:pieza} Agregar {el fideos-secos} y {el pollo-entero} en cubos chicos y cocinar 8 minutos, hasta que todo esté cocido. Servir.",
+      "{sino pollo-entero:picada} Agregar {el fideos-secos} y {el pollo-entero} y cocinar 8 minutos, revolviendo para que no se apelmace, hasta que todo esté cocido. Servir."
     ]
   },
   {
@@ -6014,7 +6072,7 @@
       }
     ],
     "pasos": [
-      "Hervir {el lentejas} 25 minutos y {el arroz-blanco} 15 minutos; escurrir bien.",
+      "Hervir {el lentejas} {tiempo lentejas=25 minutos} y {el arroz-blanco} 15 minutos; escurrir bien.",
       "Rehogar {el cebolla} en la mitad {del aceite-girasol} y mezclar con {el lentejas}, {el arroz-blanco}, {el zanahoria} {zanahoria:rallado}, {el huevos}, comino y sal. Pisar un poco.",
       "Formar 8 croquetas, pasarlas por {el pan-rallado} y hornear 25 minutos a 200 °C en una placa aceitada, dándolas vuelta a la mitad.",
       "Cortar {el repollo} bien fino y condimentarlo con el resto {del aceite-girasol}, vinagre y sal."
@@ -6341,12 +6399,16 @@
       }
     ],
     "pasos": [
-      "Trozar {el pollo-entero} en 8 presas y sacarle la piel y la grasa visible: así el guiso queda más liviano. Salar.",
-      "Calentar {el aceite-girasol} en una olla grande a fuego fuerte y dorar las presas 3 minutos por lado. Retirarlas.",
+      "{si pollo-entero:con-hueso} Trozar {el pollo-entero} en 8 presas y sacarle la piel y la grasa visible: así el guiso queda más liviano. Salar.",
+      "{si pollo-entero:con-hueso} Calentar {el aceite-girasol} en una olla grande a fuego fuerte y dorar las presas 3 minutos por lado. Retirarlas.",
+      "{si pollo-entero:pieza} Cortar {el pollo-entero} en trozos grandes y salar. Calentar {el aceite-girasol} en una olla grande a fuego fuerte, dorar los trozos 3 minutos por lado y retirarlos.",
+      "{si pollo-entero:picada} Calentar {el aceite-girasol} en una olla grande a fuego fuerte, dorar {el pollo-entero} con sal, {pollo-entero:desgranándolo} con una cuchara de madera, 5 minutos, y {pollo-entero:retirarlo}.",
       "En la misma olla, bajar el fuego y rehogar {el cebolla} y {el morron-rojo} picados 6 minutos, raspando el fondo con una cuchara de madera.",
       "Sumar {el tomate} picado, una hoja de laurel, pimentón y orégano, y cocinar 5 minutos hasta que se forme una salsa.",
-      "Volver las presas a la olla con {el papa} y {el zanahoria} en trozos grandes, y agregar agua hasta cubrir apenas.",
-      "Tapar y cocinar a fuego bajo 40 minutos, revolviendo cada tanto. Está listo cuando {el papa} se deja pinchar fácil y las presas se desprenden del hueso."
+      "{si pollo-entero:con-hueso} Volver las presas a la olla con {el papa} y {el zanahoria} en trozos grandes, y agregar agua hasta cubrir apenas.",
+      "{si pollo-entero:pieza,picada} Sumar {el papa} y {el zanahoria} en trozos grandes y agregar agua hasta cubrir apenas.",
+      "{si pollo-entero:con-hueso} Tapar y cocinar a fuego bajo 40 minutos, revolviendo cada tanto. Está listo cuando {el papa} se deja pinchar fácil y las presas se desprenden del hueso.",
+      "{si pollo-entero:pieza,picada} Tapar y cocinar a fuego bajo 30 minutos, revolviendo cada tanto, hasta que {el papa} se deje pinchar fácil. Volver {el pollo-entero} a la olla los últimos 10 minutos."
     ]
   },
   {
@@ -6406,7 +6468,7 @@
       }
     ],
     "pasos": [
-      "Hervir {el arroz-blanco} 12 minutos en agua con sal y escurrir: queda apenas al dente y termina de cocinarse en el horno.",
+      "Hervir {el arroz-blanco} {tiempo arroz-blanco=12 minutos} en agua con sal y escurrir: queda apenas al dente y termina de cocinarse en el horno.",
       "Cortar {el zapallito} por la mitad y vaciar con una cucharita, dejando 1 cm de pared. Picar la pulpa que sacaste.",
       "Hervir las mitades ahuecadas 4 minutos en agua con sal y ponerlas boca abajo sobre un repasador para que escurran.",
       "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
@@ -6512,7 +6574,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 220
+        "cantidad": 220,
+        "fijo": true
       },
       {
         "alimento": "aceite-oliva",
@@ -6581,10 +6644,13 @@
       }
     ],
     "pasos": [
-      "Trozar {el pollo-entero} en presas chicas, sacarle la piel y salar.",
-      "Dorar las presas en {el aceite-girasol} a fuego fuerte, 3 minutos por lado, y retirarlas.",
+      "{si pollo-entero:con-hueso} Trozar {el pollo-entero} en presas chicas, sacarle la piel y salar.",
+      "{si pollo-entero:con-hueso} Dorar las presas en {el aceite-girasol} a fuego fuerte, 3 minutos por lado, y retirarlas.",
+      "{si pollo-entero:pieza} Cortar {el pollo-entero} en trozos, salar y dorarlos en {el aceite-girasol} a fuego fuerte, 3 minutos por lado. Retirarlos.",
+      "{si pollo-entero:picada} Dorar {el pollo-entero} con sal en {el aceite-girasol} a fuego fuerte, {pollo-entero:desgranándolo} con una cuchara de madera, 5 minutos, y {pollo-entero:retirarlo}.",
       "Rehogar en la misma olla {el cebolla}, {el morron-rojo} y {el zanahoria} picados, 8 minutos a fuego medio.",
-      "Sumar {el tomate} picado, laurel, orégano y medio vaso de agua. Volver las presas, tapar y cocinar 35 minutos a fuego bajo, hasta que las presas se desprendan del hueso.",
+      "{si pollo-entero:con-hueso} Sumar {el tomate} picado, laurel, orégano y medio vaso de agua. Volver las presas, tapar y cocinar 35 minutos a fuego bajo, hasta que las presas se desprendan del hueso.",
+      "{si pollo-entero:pieza,picada} Sumar {el tomate} picado, laurel, orégano y medio vaso de agua, tapar y cocinar 25 minutos a fuego bajo. Volver {el pollo-entero} a la olla los últimos 10 minutos.",
       "Diez minutos antes de terminar, hervir 1 litro de agua con sal, echar {el polenta} en lluvia batiendo con un batidor para que no haga grumos y cocinar 5 minutos revolviendo. Si se espesa mucho, sumar un chorro de agua caliente: tiene que quedar cremosa.",
       "Servir {el polenta} en el plato y el estofado por arriba, con su salsa."
     ]
@@ -6610,7 +6676,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 110
+        "cantidad": 110,
+        "fijo": true
       },
       {
         "alimento": "tomate",
@@ -6873,7 +6940,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 220
+        "cantidad": 220,
+        "fijo": true
       },
       {
         "alimento": "cebolla",
@@ -6889,7 +6957,7 @@
     ],
     "pasos": [
       "Lavar {el remolacha} sin pelarla ni cortarle la raíz (así no pierde color) y hervirla 40 minutos, hasta que un cuchillo entre fácil.",
-      "Al mismo tiempo, en otra olla, hervir {el papa} con cáscara 20 minutos y {el lentejas} en una tercera, 25 minutos, hasta que estén tiernas pero enteras. Escurrir.",
+      "Al mismo tiempo, en otra olla, hervir {el papa} con cáscara {tiempo papa=20 minutos} y {el lentejas} en una tercera, 25 minutos, hasta que estén tiernas pero enteras. Escurrir.",
       "Hervir {el huevos} 10 minutos y {huevos:pasarlo} a agua fría.",
       "Pelar {el remolacha} bajo el chorro de agua fría (la piel sale con los dedos) y {remolacha:cortarlo} en cubos. Pelar y cortar {el papa} del mismo tamaño.",
       "Picar {el cebolla} bien fina y dejarla 5 minutos en agua fría para que pierda el picor.",
@@ -6952,7 +7020,7 @@
       }
     ],
     "pasos": [
-      "Hervir {el papa} con cáscara 25 minutos, pelarla en caliente y pisarla. Dejarla enfriar: el puré frío se forma mucho más fácil.",
+      "Hervir {el papa} con cáscara {tiempo papa=25 minutos}, pelarla en caliente y pisarla. Dejarla enfriar: el puré frío se forma mucho más fácil.",
       "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
       "Rehogar {el cebolla picado} en la mitad {del aceite-girasol} 5 minutos, sumar {el soja-texturizada=soja} con pimentón, comino y sal, y cocinar 5 minutos más hasta que esté seca.",
       "Mezclar el puré con {el soja-texturizada=soja} y la mitad {del huevos}. Probar y ajustar de sal. Formar 12 croquetas con las manos húmedas.",
@@ -7068,7 +7136,7 @@
       }
     ],
     "pasos": [
-      "Hervir {el arroz-blanco} en agua con sal 15 minutos y escurrir.",
+      "Hervir {el arroz-blanco} en agua con sal {tiempo arroz-blanco=15 minutos} y escurrir.",
       "Cortar {el zapallito} en cubos de 1 cm y {el cebolla} en pluma fina.",
       "Calentar {el aceite-girasol} en una sartén grande a fuego medio-alto y saltear {el cebolla} 3 minutos. Sumar {el zapallito} con sal y cocinar 8 minutos, revolviendo de vez en cuando, hasta que esté tierno y casi sin líquido.",
       "Batir {el huevos} con pimienta y nuez moscada.",
@@ -7793,7 +7861,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 165
+        "cantidad": 165,
+        "fijo": true
       },
       {
         "alimento": "queso-magro",
@@ -7898,7 +7967,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 110
+        "cantidad": 110,
+        "fijo": true
       },
       {
         "alimento": "tomate",
@@ -8085,7 +8155,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 110
+        "cantidad": 110,
+        "fijo": true
       },
       {
         "alimento": "yogur-descremado",
@@ -8100,12 +8171,13 @@
       }
     ],
     "pasos": [
-      "Hervir {el pollo-entero} {pollo-entero:trozado} en agua con sal, laurel y pimienta en grano, 35 minutos. Dejar entibiar, sacar piel y huesos y desmenuzar. El caldo se guarda para otra comida.",
-      "Pelar {el papa} y {el zanahoria} y {papa:cortarlo} en cubos de 1 cm, todo del mismo tamaño para que se cocine parejo.",
+      "{si pollo-entero} Hervir {el pollo-entero=pollo} {pollo-entero:trozado} en agua con sal, laurel y pimienta en grano, 35 minutos. Dejar entibiar, sacar piel y huesos y desmenuzar. El caldo se guarda para otra comida.",
+      "{sino pollo-entero:pieza,picada} Cocinar {el pollo-entero} en agua con sal, laurel y pimienta en grano hasta que esté a punto. Dejar entibiar y {pollo-entero:desmenuzarlo} o {pollo-entero:cortarlo} en cubitos.",
+      "Pelar {el papa} y {el zanahoria} y cortar todo en cubos de 1 cm, todo del mismo tamaño para que se cocine parejo.",
       "Hervir los cubos en agua con sal: {el zanahoria} 5 minutos sola, después sumar {el papa} y seguir 8 a 10 minutos más, hasta que estén tiernos pero no se deshagan. Escurrir y enfriar.",
       "Hervir {el huevos} 10 minutos, {huevos:pasarlo} a agua fría, {huevos:pelarlo} y {huevos:picarlo}.",
       "Para el aderezo, batir {el yogur-descremado} con {el aceite-oliva}, una cucharadita de mostaza, ajo rallado, sal y pimienta.",
-      "Mezclar las verduras, lo desmenuzado y {el huevos} con el aderezo, con cuidado para no romper los cubos. Enfriar 30 minutos antes de servir."
+      "Mezclar las verduras, {el pollo-entero=pollo} y {el huevos} con el aderezo, con cuidado para no romper los cubos. Enfriar 30 minutos antes de servir."
     ]
   },
   {
@@ -8818,10 +8890,13 @@
     ],
     "pasos": [
       "Precalentar el horno a 210 °C. Cortar {el papa} en gajos con cáscara, mezclarla con la mitad {del aceite-oliva}, sal y pimentón, y hornear 40 minutos en una placa, dando vuelta a la mitad.",
-      "Trozar {el pollo-entero} en presas chicas, sacarle la piel y salar.",
-      "En una sartén grande, calentar el resto {del aceite-oliva} a fuego medio-alto y dorar las presas 4 minutos por lado, hasta que tengan buen color.",
+      "{si pollo-entero:con-hueso} Trozar {el pollo-entero} en presas chicas, sacarle la piel y salar.",
+      "{si pollo-entero:con-hueso} En una sartén grande, calentar el resto {del aceite-oliva} a fuego medio-alto y dorar las presas 4 minutos por lado, hasta que tengan buen color.",
+      "{si pollo-entero:pieza} Cortar {el pollo-entero} en trozos y salar. En una sartén grande, calentar el resto {del aceite-oliva} a fuego medio-alto y dorar los trozos 3 minutos por lado.",
+      "{si pollo-entero:picada} En una sartén grande, calentar el resto {del aceite-oliva} a fuego medio-alto y dorar {el pollo-entero} con sal, {pollo-entero:desgranándolo} con una cuchara de madera, 5 minutos.",
       "Bajar el fuego, sumar 8 dientes de ajo en láminas y una hoja de laurel, y revolver 1 minuto sin que se quemen (el ajo quemado amarga).",
-      "Agregar 3 cucharadas de vinagre y medio vaso de agua, tapar y cocinar 20 minutos, dando vuelta las presas una vez, hasta que no salga jugo rosado al pincharlas.",
+      "{si pollo-entero:con-hueso} Agregar 3 cucharadas de vinagre y medio vaso de agua, tapar y cocinar 20 minutos, dando vuelta las presas una vez, hasta que no salga jugo rosado al pincharlas.",
+      "{si pollo-entero:pieza,picada} Agregar 3 cucharadas de vinagre y medio vaso de agua, tapar y cocinar 10 minutos, revolviendo una vez.",
       "Destapar, dejar reducir la salsa 3 minutos, sumar perejil picado y servir con {el papa}."
     ]
   },
@@ -8882,10 +8957,10 @@
       }
     ],
     "pasos": [
-      "Hervir {el lentejas} 20 minutos en agua sin sal (la sal al principio las endurece) y escurrir.",
+      "Hervir {el lentejas} {tiempo lentejas=20 minutos} en agua sin sal (la sal al principio las endurece) y escurrir.",
       "Rehogar {el cebolla} y {el zanahoria} picadas en {el aceite-girasol} 8 minutos. Sumar {el tomate} picado, pimentón, comino y orégano, y cocinar 5 minutos.",
       "Agregar {el lentejas} con medio vaso de agua y cocinar 10 minutos más, hasta que quede un relleno espeso. Salar y volcar en una fuente.",
-      "Mientras, hervir {el papa} pelada en trozos 20 minutos, escurrir y pisar con {el leche-descremada} caliente, sal y nuez moscada.",
+      "Mientras, hervir {el papa} pelada en trozos {tiempo papa=20 minutos}, escurrir y pisar con {el leche-descremada} caliente, sal y nuez moscada.",
       "Cubrir el relleno con el puré, marcar rayas con un tenedor (así se dora más) y poner {el queso-magro} {queso-magro:rallado} arriba.",
       "Gratinar 20 minutos a 220 °C, hasta que la superficie esté dorada."
     ]
@@ -8943,7 +9018,7 @@
       }
     ],
     "pasos": [
-      "Hervir {el arroz-blanco} 15 minutos en agua con sal, escurrir y dejar entibiar.",
+      "Hervir {el arroz-blanco} {tiempo arroz-blanco=15 minutos} en agua con sal, escurrir y dejar entibiar.",
       "Hervir {el acelga} 3 minutos, escurrir apretando bien y picar. Rehogar {el cebolla picado} en {el aceite-girasol} 5 minutos y sumar la verdura.",
       "Precalentar el horno a 180 °C y aceitar un molde de budín o una fuente chica.",
       "Batir {el huevos} con {el leche-descremada}, {el queso-magro} {queso-magro:rallado}, sal, pimienta y nuez moscada.",
@@ -9003,7 +9078,7 @@
     ],
     "pasos": [
       "Usar {el porotos-colorados} {porotos-colorados:hervido} (remojo la noche anterior y 60 minutos de hervor) y enjuagarlos.",
-      "Hervir {el arroz-parboiled} 18 minutos, escurrir y pasarlo por agua fría para que quede suelto.",
+      "Hervir {el arroz-parboiled} {tiempo arroz-parboiled=18 minutos}, escurrir y pasarlo por agua fría para que quede suelto.",
       "Picar {el tomate}, {el morron-rojo} y {el cebolla} en cubos chicos, todos del mismo tamaño.",
       "Batir {el aceite-oliva} con 2 cucharadas de vinagre, una de comino, ajo rallado, sal y pimienta.",
       "Mezclar {el arroz-parboiled}, {el porotos-colorados}, {el choclo} y las verduras con el aliño. Probar y ajustar.",
@@ -9040,7 +9115,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 165
+        "cantidad": 165,
+        "fijo": true
       },
       {
         "alimento": "queso-magro",
@@ -9092,7 +9168,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 220
+        "cantidad": 220,
+        "fijo": true
       },
       {
         "alimento": "queso-magro",
@@ -9175,12 +9252,12 @@
       }
     ],
     "pasos": [
-      "Hervir {el lentejas} 25 minutos hasta que estén muy tiernas y escurrirlas muy bien.",
+      "Hervir {el lentejas} {tiempo lentejas=25 minutos} hasta que estén muy tiernas y escurrirlas muy bien.",
       "Picar {el cebolla} y {cebolla:rehogarlo} en la mitad {del aceite-girasol} 5 minutos. Separar la mitad para la salsa.",
       "Pisar {el lentejas} con el resto de lo rehogado, {el avena}, {el huevos=huevo/m}, ajo, comino, perejil y sal. Dejar reposar 10 minutos y formar 16 albóndigas con las manos húmedas.",
       "Dorarlas en una sartén con el resto {del aceite-girasol}, girándolas, 5 minutos.",
       "Licuar {el tomate} con lo que separaste, volcar sobre las albóndigas, sumar orégano y sal, tapar y cocinar 15 minutos a fuego bajo.",
-      "Mientras, hervir {el papa} pelada en trozos 20 minutos y pisar con {el leche-descremada} caliente, sal y nuez moscada.",
+      "Mientras, hervir {el papa} pelada en trozos {tiempo papa=20 minutos} y pisar con {el leche-descremada} caliente, sal y nuez moscada.",
       "Servir 4 albóndigas por plato con salsa y el puré al lado."
     ]
   },
@@ -9280,7 +9357,7 @@
       "Precalentar el horno a 220 °C y pincelar dos placas con {el aceite-girasol}.",
       "Batir {el huevos} con ajo picado, perejil, sal y pimienta. Pasar cada rodaja por el batido y después por {el pan-rallado}, apretando con la mano.",
       "Acomodarlas en las placas sin que se toquen y hornear 12 minutos, dar vuelta y hornear 8 minutos más, hasta que estén doradas.",
-      "Mientras, hervir {el papa} pelada en trozos 20 minutos, escurrir y pisar con {el leche-descremada} caliente, sal y nuez moscada.",
+      "Mientras, hervir {el papa} pelada en trozos {tiempo papa=20 minutos}, escurrir y pisar con {el leche-descremada} caliente, sal y nuez moscada.",
       "Servir las milanesas recién salidas del horno, con el puré."
     ]
   }

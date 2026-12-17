@@ -356,7 +356,6 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
 Map<String, String> get _comoUsar => {
   'soja-texturizada': 'Hidratá la soja texturizada 10 minutos en caldo o agua caliente y escurrila bien antes de usarla.'.tr,
   'gluten-trigo': 'Para el seitán, mezclá el gluten con el mismo peso de caldo, amasá y hervilo 30 minutos antes de usarlo.'.tr,
-  'polenta': 'La polenta se cocina en 4 veces su volumen de agua.'.tr,
 };
 
 class _Aviso extends StatelessWidget {
