@@ -26,7 +26,11 @@ void main() {
       for (final a in catalogo.todos)
         if (catalogo.alternativas(a.id).isEmpty) a.id,
     };
-    expect(sinReemplazo, {'palta', 'cacao-amargo', 'maicena', 'gelatina-sin-sabor', 'esencia-vainilla', 'agua'});
+    expect(sinReemplazo, {
+      'palta', 'cacao-amargo', 'maicena', 'gelatina-sin-sabor', 'esencia-vainilla', 'agua',
+      // Se cocinan distinto que el resto de su grupo.
+      'pollo-entero', 'atun-al-agua', 'polenta', 'pan-rallado',
+    });
   });
 
   test('reemplazo: conserva cantidad y márgenes, cambia los valores', () {

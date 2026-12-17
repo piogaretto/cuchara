@@ -27,6 +27,10 @@ import 'texto.dart';
 /// - Un paso que empieza con `{si soja-texturizada}` se muestra solo si ese
 ///   ingrediente sigue siendo el original: es la preparación propia de ese
 ///   alimento (hidratar la soja), que no sirve para su reemplazo.
+/// - Uno que empieza con `{sino pollo-entero}` se muestra solo si se
+///   reemplazó: es cómo se prepara cualquier otro alimento del grupo en ese
+///   lugar. Con pasos así, el ingrediente acepta reemplazos de todo su grupo
+///   y no solo de su misma forma ([idsConPasosDeReemplazo]).
 ///
 /// Las llaves que no nombran un ingrediente de la receta quedan como están:
 /// los pasos de la comunidad son texto libre.
@@ -81,6 +85,7 @@ class ReferenciaPaso {
     this.condicion, {
     this.generoNombre,
     this.soloPalabras = false,
+    this.siReemplazado = false,
   });
 
   static final _id = RegExp(r'^[a-z0-9]+(-[a-z0-9]+)*$');
@@ -118,9 +123,9 @@ class ReferenciaPaso {
       if (nombre.isEmpty) return null;
     }
     final partes = resto.split(RegExp(r'\s+'));
-    if (partes.length >= 2 && partes.first == 'si' && nombre == null) {
+    if (partes.length >= 2 && (partes.first == 'si' || partes.first == 'sino') && nombre == null) {
       return partes.length == 2 && _id.hasMatch(partes[1])
-          ? ReferenciaPaso._(null, false, partes[1], const [], null, true)
+          ? ReferenciaPaso._(null, false, partes[1], const [], null, true, siReemplazado: partes.first == 'sino')
           : null;
     }
     String? articulo;
@@ -146,8 +151,11 @@ class ReferenciaPaso {
   final List<String> palabras;
   final String? nombre;
 
-  /// `{si id}`: no se escribe, decide si el paso se muestra.
+  /// `{si id}` o `{sino id}`: no se escribe, decide si el paso se muestra.
   final bool condicion;
+
+  /// `{sino id}`: el paso va solo si el ingrediente se reemplazó.
+  final bool siReemplazado;
 
   /// El género de [nombre], si no es el del alimento.
   final Genero? generoNombre;
@@ -223,7 +231,9 @@ List<TramoPaso>? resolverPaso(
     texto(paso.substring(desde, m.start));
     desde = m.end;
     if (ref.condicion) {
-      if (ing == null || ing.reemplazado) return null;
+      final reemplazado = ing != null && ing.reemplazado;
+      final original = ing != null && !ing.reemplazado;
+      if (ref.siReemplazado ? !reemplazado : !original) return null;
       continue;
     }
     if (ing != null) {
@@ -260,6 +270,13 @@ List<List<TramoPaso>> resolverPasos(
       for (final p in pasos)
         ?resolverPaso(p, ingredientes, quitados: quitados, idioma: idioma),
     ];
+
+/// Los ingredientes que tienen pasos propios para cuando se reemplazan
+/// (`{sino id}`).
+Set<String> idsConPasosDeReemplazo(List<String> pasos) => {
+      for (final p in pasos)
+        for (final m in RegExp(r'\{sino ([a-z0-9-]+)\}').allMatches(p)) m.group(1)!,
+    };
 
 /// El paso como texto plano.
 String textoDePaso(List<TramoPaso> tramos) => tramos.map((t) => t.texto).join();

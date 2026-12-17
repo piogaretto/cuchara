@@ -16,6 +16,7 @@ class Ingrediente {
     required this.cantidad,
     this.ajustable = false,
     this.opcional = false,
+    this.fijo = false,
     double? minimo,
     double? maximo,
     this._origen,
@@ -37,6 +38,10 @@ class Ingrediente {
   final double cantidad;
   final bool ajustable;
   final bool opcional;
+
+  /// La receta no funciona con otro alimento en este lugar (el gluten que
+  /// hace la masa del pan): no se reemplaza ni por gusto ni por precio.
+  final bool fijo;
   final double minimo;
   final double maximo;
 
@@ -63,6 +68,7 @@ class Ingrediente {
         cantidad: cantidad,
         ajustable: ajustable,
         opcional: opcional,
+        fijo: fijo,
         minimo: minimo,
         maximo: maximo,
         origen: _origenPara(otro),
@@ -88,6 +94,7 @@ class Ingrediente {
       cantidad: r(cantidad),
       ajustable: ajustable,
       opcional: opcional,
+      fijo: fijo,
       minimo: r(minimo),
       maximo: r(maximo),
       origen: _origenPara(otro),
@@ -103,6 +110,7 @@ class Ingrediente {
       cantidad: leer('cantidad')!,
       ajustable: json['ajustable'] as bool? ?? false,
       opcional: json['opcional'] as bool? ?? false,
+      fijo: json['fijo'] as bool? ?? false,
       minimo: leer('minimo'),
       maximo: leer('maximo'),
     );
@@ -113,6 +121,7 @@ class Ingrediente {
         'cantidad': cantidad * rinde,
         if (ajustable) 'ajustable': true,
         if (opcional) 'opcional': true,
+        if (fijo) 'fijo': true,
         if (ajustable) 'minimo': minimo * rinde,
         if (ajustable) 'maximo': maximo * rinde,
       };

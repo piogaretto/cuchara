@@ -566,8 +566,7 @@
    "titulo": "Pão caseiro integral com tangerina",
    "descripcion": "Um pão de forma caseiro, metade integral, que sai por centavos. Uma fatia grossa com uma tangerina.",
    "pasos": [
-    "Misture {o gluten-trigo} com {o harina-trigo} e junte um pouco mais de água.",
-    "Misture {o harina-trigo} e {o harina-integral} com 10 g de fermento biológico seco, sal e 320 ml de água morna. Junte {o aceite-girasol} e sove por 10 minutos.",
+    "Misture {o harina-trigo}, {o harina-integral} e {o gluten-trigo} com 10 g de fermento biológico seco, sal e 340 ml de água morna (um pouco mais de água por causa {do gluten-trigo}). Junte {o aceite-girasol} e sove por 10 minutos.",
     "Deixe crescer coberto por 1 hora, até dobrar de volume.",
     "Tire o ar, coloque numa forma untada e deixe crescer mais 20 minutos.",
     "Asse por 35 minutos a 200 °C. Deixe esfriar antes de cortar em 10 fatias.",
@@ -1357,10 +1356,12 @@
    "titulo": "Sopa de frango com macarrão e legumes",
    "descripcion": "Sopa caseira de frango com cenoura, batata, abóbora e macarrão. Rende quatro pratos e conforta.",
    "pasos": [
-    "Cozinhe {o pollo-entero} em pedaços em 2 litros de água com {o cebolla}, sal e louro por 30 minutos, tirando a espuma.",
-    "Retire {o pollo-entero}, desfie e descarte ossos e pele.",
+    "{si pollo-entero} Cozinhe {o pollo-entero=frango} em pedaços em 2 litros de água com {o cebolla}, sal e louro por 30 minutos, tirando a espuma.",
+    "{si pollo-entero} Retire {o pollo-entero=frango}, desfie e descarte ossos e pele.",
+    "{sino pollo-entero} Ferva 2 litros de água com {o cebolla}, sal e louro por 10 minutos para fazer o caldo.",
     "Junte ao caldo {o zanahoria}, {o papa} e {o zapallo} em cubos e cozinhe por 15 minutos.",
-    "Acrescente {o fideos-secos} e cozinhe por 8 minutos. Volte {o pollo-entero} à panela e sirva."
+    "{si pollo-entero} Acrescente {o fideos-secos} e cozinhe por 8 minutos. Volte {o pollo-entero=frango} à panela e sirva.",
+    "{sino pollo-entero} Acrescente {o fideos-secos} e {o pollo-entero} em cubos pequenos e cozinhe por 8 minutos, até tudo ficar cozido. Sirva."
    ]
   },
   "repollo-relleno-soja-arroz": {
@@ -1857,12 +1858,13 @@
    "titulo": "Salada russa com frango",
    "descripcion": "A clássica de batata, cenoura e ovo, com frango cozido desfiado e um molho de iogurte no lugar da maionese. Quatro pratos.",
    "pasos": [
-    "Cozinhe {o pollo-entero} em pedaços em água com sal, louro e pimenta em grão, por 35 minutos. Deixe amornar, tire pele e ossos e desfie. Guarde o caldo para outra refeição.",
+    "{si pollo-entero} Cozinhe {o pollo-entero=frango} em pedaços em água com sal, louro e pimenta em grão, por 35 minutos. Deixe amornar, tire pele e ossos e desfie. Guarde o caldo para outra refeição.",
+    "{sino pollo-entero} Cozinhe {o pollo-entero} em água com sal, louro e pimenta em grão até ficar no ponto. Deixe amornar e desfie ou corte em cubinhos.",
     "Descasque {o papa} e {o zanahoria} e corte em cubos de 1 cm, tudo do mesmo tamanho para cozinhar por igual.",
     "Cozinhe os cubos em água com sal: {o zanahoria} 5 minutos sozinha, depois junte {o papa} e siga mais 8 a 10 minutos, até ficarem macios mas sem desmanchar. Escorra e esfrie.",
     "Cozinhe {o huevos} por 10 minutos, passe para água fria, descasque e pique.",
     "Para o molho, bata {o yogur-descremado} com {o aceite-oliva}, uma colher de chá de mostarda, alho ralado, sal e pimenta.",
-    "Misture os legumes, o desfiado e {o huevos} com o molho, com cuidado para não quebrar os cubos. Esfrie 30 minutos antes de servir."
+    "Misture os legumes, {o pollo-entero=frango} e {o huevos} com o molho, com cuidado para não quebrar os cubos. Esfrie 30 minutos antes de servir."
    ]
   },
   "torta-fideos-acelga": {

@@ -596,7 +596,8 @@
       },
       {
         "alimento": "soja-texturizada",
-        "cantidad": 20
+        "cantidad": 20,
+        "fijo": true
       },
       {
         "alimento": "pan-rallado",
@@ -770,7 +771,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 100
+        "cantidad": 100,
+        "fijo": true
       }
     ],
     "pasos": [
@@ -1625,12 +1627,12 @@
         "opcional": true,
         "ajustable": true,
         "minimo": 0,
-        "maximo": 120
+        "maximo": 120,
+        "fijo": true
       }
     ],
     "pasos": [
-      "Mezclar {el gluten-trigo} con {el harina-trigo} y sumar un chorrito más de agua.",
-      "Mezclar {el harina-trigo=harina de trigo} y {el harina-integral} con 10 g de levadura seca, sal y 320 ml de agua tibia. Sumar {el aceite-girasol} y amasar 10 minutos.",
+      "Mezclar {el harina-trigo=harina de trigo}, {el harina-integral} y {el gluten-trigo} con 10 g de levadura seca, sal y 340 ml de agua tibia (un chorrito más que sin {gluten-trigo}). Sumar {el aceite-girasol} y amasar 10 minutos.",
       "Dejar levar tapado 1 hora, hasta que duplique.",
       "Desgasificar, poner en un molde aceitado y dejar levar 20 minutos más.",
       "Hornear 35 minutos a 200 °C. Dejar enfriar antes de cortar en 10 fetas.",
@@ -1713,7 +1715,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 55
+        "cantidad": 55,
+        "fijo": true
       },
       {
         "alimento": "palta",
@@ -1920,7 +1923,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 55
+        "cantidad": 55,
+        "fijo": true
       },
       {
         "alimento": "rucula",
@@ -2068,7 +2072,8 @@
     "ingredientes": [
       {
         "alimento": "gluten-trigo",
-        "cantidad": 150
+        "cantidad": 150,
+        "fijo": true
       },
       {
         "alimento": "harina-integral",
@@ -2119,7 +2124,8 @@
     "ingredientes": [
       {
         "alimento": "gluten-trigo",
-        "cantidad": 25
+        "cantidad": 25,
+        "fijo": true
       },
       {
         "alimento": "harina-integral",
@@ -2494,7 +2500,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 110
+        "cantidad": 110,
+        "fijo": true
       },
       {
         "alimento": "lechuga",
@@ -2552,7 +2559,8 @@
       },
       {
         "alimento": "gluten-trigo",
-        "cantidad": 100
+        "cantidad": 100,
+        "fijo": true
       },
       {
         "alimento": "aceite-girasol",
@@ -3222,7 +3230,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 55
+        "cantidad": 55,
+        "fijo": true
       },
       {
         "alimento": "tomate",
@@ -3654,7 +3663,8 @@
     "ingredientes": [
       {
         "alimento": "gluten-trigo",
-        "cantidad": 60
+        "cantidad": 60,
+        "fijo": true
       },
       {
         "alimento": "harina-integral",
@@ -3763,7 +3773,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 55
+        "cantidad": 55,
+        "fijo": true
       },
       {
         "alimento": "tomate",
@@ -4069,7 +4080,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 55
+        "cantidad": 55,
+        "fijo": true
       },
       {
         "alimento": "espinaca",
@@ -4282,7 +4294,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 55
+        "cantidad": 55,
+        "fijo": true
       },
       {
         "alimento": "morron-rojo",
@@ -4421,7 +4434,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 55
+        "cantidad": 55,
+        "fijo": true
       },
       {
         "alimento": "tomate",
@@ -4776,7 +4790,8 @@
     "ingredientes": [
       {
         "alimento": "huevos",
-        "cantidad": 110
+        "cantidad": 110,
+        "fijo": true
       },
       {
         "alimento": "tomate",
@@ -4971,7 +4986,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 220
+        "cantidad": 220,
+        "fijo": true
       },
       {
         "alimento": "tomate",
@@ -5409,7 +5425,8 @@
     "ingredientes": [
       {
         "alimento": "gluten-trigo",
-        "cantidad": 120
+        "cantidad": 120,
+        "fijo": true
       },
       {
         "alimento": "porotos-negros",
@@ -5781,10 +5798,12 @@
       }
     ],
     "pasos": [
-      "Hervir {el pollo-entero} {pollo-entero:trozado} en 2 litros de agua con {el cebolla}, sal y laurel, 30 minutos, sacando la espuma.",
-      "Retirar {el pollo-entero}, {pollo-entero:desmenuzarlo} y descartar huesos y piel.",
+      "{si pollo-entero} Hervir {el pollo-entero=pollo} {pollo-entero:trozado} en 2 litros de agua con {el cebolla}, sal y laurel, 30 minutos, sacando la espuma.",
+      "{si pollo-entero} Retirar {el pollo-entero=pollo}, {pollo-entero:desmenuzarlo} y descartar huesos y piel.",
+      "{sino pollo-entero} Hervir 2 litros de agua con {el cebolla}, sal y laurel, 10 minutos, para hacer el caldo.",
       "Sumar al caldo {el zanahoria}, {el papa} y {el zapallo} en cubos y cocinar 15 minutos.",
-      "Agregar {el fideos-secos} y cocinar 8 minutos. Volver {el pollo-entero} a la olla y servir."
+      "{si pollo-entero} Agregar {el fideos-secos} y cocinar 8 minutos. Volver {el pollo-entero=pollo} a la olla y servir.",
+      "{sino pollo-entero} Agregar {el fideos-secos} y {el pollo-entero} en cubos chicos y cocinar 8 minutos, hasta que todo esté cocido. Servir."
     ]
   },
   {
@@ -6512,7 +6531,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 220
+        "cantidad": 220,
+        "fijo": true
       },
       {
         "alimento": "aceite-oliva",
@@ -6610,7 +6630,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 110
+        "cantidad": 110,
+        "fijo": true
       },
       {
         "alimento": "tomate",
@@ -6873,7 +6894,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 220
+        "cantidad": 220,
+        "fijo": true
       },
       {
         "alimento": "cebolla",
@@ -7793,7 +7815,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 165
+        "cantidad": 165,
+        "fijo": true
       },
       {
         "alimento": "queso-magro",
@@ -7898,7 +7921,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 110
+        "cantidad": 110,
+        "fijo": true
       },
       {
         "alimento": "tomate",
@@ -8085,7 +8109,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 110
+        "cantidad": 110,
+        "fijo": true
       },
       {
         "alimento": "yogur-descremado",
@@ -8100,12 +8125,13 @@
       }
     ],
     "pasos": [
-      "Hervir {el pollo-entero} {pollo-entero:trozado} en agua con sal, laurel y pimienta en grano, 35 minutos. Dejar entibiar, sacar piel y huesos y desmenuzar. El caldo se guarda para otra comida.",
+      "{si pollo-entero} Hervir {el pollo-entero=pollo} {pollo-entero:trozado} en agua con sal, laurel y pimienta en grano, 35 minutos. Dejar entibiar, sacar piel y huesos y desmenuzar. El caldo se guarda para otra comida.",
+      "{sino pollo-entero} Cocinar {el pollo-entero} en agua con sal, laurel y pimienta en grano hasta que esté a punto. Dejar entibiar y {pollo-entero:desmenuzarlo} o {pollo-entero:cortarlo} en cubitos.",
       "Pelar {el papa} y {el zanahoria} y {papa:cortarlo} en cubos de 1 cm, todo del mismo tamaño para que se cocine parejo.",
       "Hervir los cubos en agua con sal: {el zanahoria} 5 minutos sola, después sumar {el papa} y seguir 8 a 10 minutos más, hasta que estén tiernos pero no se deshagan. Escurrir y enfriar.",
       "Hervir {el huevos} 10 minutos, {huevos:pasarlo} a agua fría, {huevos:pelarlo} y {huevos:picarlo}.",
       "Para el aderezo, batir {el yogur-descremado} con {el aceite-oliva}, una cucharadita de mostaza, ajo rallado, sal y pimienta.",
-      "Mezclar las verduras, lo desmenuzado y {el huevos} con el aderezo, con cuidado para no romper los cubos. Enfriar 30 minutos antes de servir."
+      "Mezclar las verduras, {el pollo-entero=pollo} y {el huevos} con el aderezo, con cuidado para no romper los cubos. Enfriar 30 minutos antes de servir."
     ]
   },
   {
@@ -9040,7 +9066,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 165
+        "cantidad": 165,
+        "fijo": true
       },
       {
         "alimento": "queso-magro",
@@ -9092,7 +9119,8 @@
       },
       {
         "alimento": "huevos",
-        "cantidad": 220
+        "cantidad": 220,
+        "fijo": true
       },
       {
         "alimento": "queso-magro",

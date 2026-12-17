@@ -51,14 +51,16 @@ void main() {
     expect(para('bowl-pollo-arroz', 20000).fuePersonalizada, isFalse);
   });
 
-  test('con presupuesto bajo, el pollo pasa a soja texturizada con la misma proteína', () {
+  test('con presupuesto bajo, la pechuga pasa a seitán (otra pieza, no soja picada) con la misma proteína', () {
     final p = para('bowl-pollo-arroz', 4000);
     final cambio = p.cambios.firstWhere((c) => c.original.alimento.id == 'pechuga-pollo');
     expect(cambio.porPrecio, isTrue);
-    expect(cambio.nuevo!.alimento.id, 'soja-texturizada');
+    expect(cambio.nuevo!.alimento.id, 'gluten-trigo');
     final protOriginal = cambio.original.cantidad * cambio.original.proteinaPor100;
     final protNueva = cambio.nuevo!.cantidad * cambio.nuevo!.proteinaPor100;
-    expect(protNueva, closeTo(protOriginal, protOriginal * 0.05));
+    // El gluten es tan concentrado que la cantidad toca el mínimo de un
+    // tercio: queda un poco más de proteína, nunca menos.
+    expect(protNueva, inInclusiveRange(protOriginal * 0.95, protOriginal * 1.15));
     expect(p.receta.costo, lessThanOrEqualTo(p.presupuesto!));
   });
 

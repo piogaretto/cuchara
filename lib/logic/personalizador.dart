@@ -2,6 +2,7 @@ import '../models/alimento.dart';
 import '../models/ingrediente.dart';
 import '../models/preferencias.dart';
 import '../models/receta.dart';
+import 'pasos.dart';
 import 'texto.dart';
 import '../l10n/traducir.dart';
 import '../models/pais.dart';
@@ -104,6 +105,7 @@ RecetaPersonalizada personalizar(
   final ingredientes = <Ingrediente>[];
   final cambios = <CambioPorPreferencia>[];
   final bloqueantes = <Ingrediente>[];
+  final lugar = LugarEnReceta(receta);
 
   for (final ing in receta.ingredientes) {
     final pref = preferencias[ing.alimento.id];
@@ -111,12 +113,15 @@ RecetaPersonalizada personalizar(
       ingredientes.add(ing);
       continue;
     }
-    final manual = reemplazoValido(ing.alimento, pref, preferencias, catalogo);
-    final nuevo = manual != null
-        ? ing.conAlimento(manual)
-        : pref.sinReemplazo
-            ? null
-            : reemplazoAutomatico(ing, preferencias, catalogo, conPresupuesto: presupuesto != null);
+    final manual = reemplazoValido(ing.alimento, pref, preferencias, catalogo, lugar: lugar.de(ing));
+    final nuevo = ing.fijo
+        ? null
+        : manual != null
+            ? ing.conAlimento(manual)
+            : pref.sinReemplazo
+                ? null
+                : reemplazoAutomatico(ing, preferencias, catalogo,
+                    conPresupuesto: presupuesto != null, lugar: lugar.de(ing));
     if (nuevo != null) {
       ingredientes.add(nuevo);
       cambios.add(CambioPorPreferencia(original: ing, nuevo: nuevo, motivo: pref.motivo));
@@ -129,7 +134,7 @@ RecetaPersonalizada personalizar(
   }
 
   if (presupuesto != null && bloqueantes.isEmpty) {
-    _abaratar(ingredientes, cambios, apuntarA ?? presupuesto, preferencias, catalogo, receta.titulo);
+    _abaratar(ingredientes, cambios, apuntarA ?? presupuesto, preferencias, catalogo, receta.titulo, lugar);
   }
 
   return RecetaPersonalizada(
@@ -163,6 +168,7 @@ void _abaratar(
   Preferencias preferencias,
   Catalogo catalogo,
   String titulo,
+  LugarEnReceta lugar,
 ) {
   final tocados = {for (final c in cambios) c.nuevo?.alimento.id};
   // Palabras del título, también en singular ("zapallitos" → "zapallito").
@@ -185,9 +191,17 @@ void _abaratar(
     (int, Ingrediente, double)? mayor;
     for (var k = 0; k < ingredientes.length; k++) {
       final ing = ingredientes[k];
-      if (tocados.contains(ing.alimento.id) || ing.alimento.precioPorKg == null || daNombre(ing) || esMasa(ing)) continue;
-      for (final alt in catalogo.alternativas(ing.alimento.id)) {
+      if (ing.fijo ||
+          tocados.contains(ing.alimento.id) ||
+          ing.alimento.precioPorKg == null ||
+          daNombre(ing) ||
+          esMasa(ing)) {
+        continue;
+      }
+      final aca = lugar.de(ing);
+      for (final alt in catalogo.alternativas(ing.alimento.id, cualquierForma: aca.cualquierForma)) {
         if (alt.precioPorKg == null || preferencias.containsKey(alt.id)) continue;
+        if (aca.ocupados.contains(alt.id) || ingredientes.any((i) => i.alimento.id == alt.id)) continue;
         final nuevo = ing.equivalenteCon(alt);
         // Más barato, pero no a costa de volver la receta más pesada
         // (leche entera en vez de descremada).
@@ -217,11 +231,12 @@ Ingrediente? reemplazoAutomatico(
   Preferencias preferencias,
   Catalogo catalogo, {
   bool conPresupuesto = false,
+  Lugar lugar = const Lugar(),
 }) {
   double prote(Ingrediente i) => i.cantidad * i.proteinaPor100 / 100;
   (Ingrediente, double)? mejor;
-  for (final alt in catalogo.alternativas(ing.alimento.id)) {
-    if (preferencias.containsKey(alt.id)) continue;
+  for (final alt in catalogo.alternativas(ing.alimento.id, cualquierForma: lugar.cualquierForma)) {
+    if (preferencias.containsKey(alt.id) || lugar.ocupados.contains(alt.id)) continue;
     final nuevo = ing.equivalenteCon(alt);
     final dKcal = (nuevo.kcal - ing.kcal).abs() / (ing.kcal < 20 ? 20 : ing.kcal);
     final dProte = (prote(nuevo) - prote(ing)).abs() / (prote(ing) < 5 ? 5 : prote(ing));
@@ -238,16 +253,43 @@ Alimento? reemplazoValido(
   Alimento alimento,
   PreferenciaAlimento pref,
   Preferencias preferencias,
-  Catalogo catalogo,
-) {
+  Catalogo catalogo, {
+  Lugar lugar = const Lugar(),
+}) {
   final id = pref.reemplazoId;
   if (id == null) return null;
   final otro = catalogo.buscar(id);
   if (otro == null ||
       otro.grupo != alimento.grupo ||
       otro.unidad != alimento.unidad ||
+      (!lugar.cualquierForma && otro.forma != alimento.forma) ||
+      lugar.ocupados.contains(otro.id) ||
       preferencias.containsKey(otro.id)) {
     return null;
   }
   return otro;
+}
+
+/// Qué reemplazos admite un ingrediente en su receta.
+class Lugar {
+  const Lugar({this.ocupados = const {}, this.cualquierForma = false});
+
+  /// Alimentos que la receta ya trae: usarlos de reemplazo repetiría un
+  /// ingrediente ("la papa y la papa").
+  final Set<String> ocupados;
+
+  /// Si la receta tiene pasos propios para cuando se reemplaza (`{sino id}`):
+  /// entonces vale cualquier alimento del grupo, no solo de su forma.
+  final bool cualquierForma;
+}
+
+class LugarEnReceta {
+  LugarEnReceta(Receta receta)
+      : _ocupados = {for (final i in receta.ingredientes) i.alimento.id},
+        _conPasos = idsConPasosDeReemplazo(receta.pasos);
+
+  final Set<String> _ocupados;
+  final Set<String> _conPasos;
+
+  Lugar de(Ingrediente ing) => Lugar(ocupados: _ocupados, cualquierForma: _conPasos.contains(ing.origen.id));
 }
