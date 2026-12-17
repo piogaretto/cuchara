@@ -1404,6 +1404,129 @@
     "Forme 8 croquetes, passe {no pan-rallado} e asse por 25 minutos a 200 °C em uma assadeira untada, virando na metade.",
     "Corte {o repollo} bem fino e tempere com o resto {do aceite-girasol}, vinagre e sal."
    ]
+  },
+  "torrejas-proteicas-banana": {
+   "titulo": "Rabanadas proteicas com banana",
+   "descripcion": "Pão do dia anterior embebido numa mistura de ovo, leite e proteína de soja, dourado na frigideira. Aproveita o pão amanhecido e sustenta até o almoço.",
+   "pasos": [
+    "Corte {o pan-blanco} em fatias de 2 cm. Se for do dia anterior, melhor: absorve sem desmanchar.",
+    "Em um prato fundo, bata com um garfo {o huevos=ovo/m}, {o leche-descremada}, {o proteina-soja-50}, canela e umas gotas de baunilha até não ter grumos.",
+    "Passe cada fatia pela mistura, 20 segundos de cada lado, até ficar embebida mas sem quebrar.",
+    "Aqueça uma frigideira antiaderente em fogo médio com {o aceite-girasol} espalhado com um guardanapo.",
+    "Doure as rabanadas por 2 a 3 minutos de cada lado, até ficarem douradas e o centro firme ao apertar.",
+    "Sirva na hora com {o banana} em rodelas e mais uma pitada de canela."
+   ]
+  },
+  "avena-horneada-manzana": {
+   "titulo": "Aveia assada com maçã",
+   "descripcion": "Um refratário de aveia, leite, ovo e maçã no forno, como um bolo úmido. Faz no domingo e dá para quatro cafés da manhã.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C e pincele um refratário de uns 20 x 25 cm com {o aceite-girasol}.",
+    "Descasque {o manzana}, tire o miolo e corte em cubos pequenos. Separe um punhado para a superfície.",
+    "Em uma tigela, bata {o huevos} com {o leche-descremada}, canela, uma pitada de sal e, se quiser, adoçante a gosto.",
+    "Junte {o avena} e {o proteina-soja-50} e misture bem para não empelotar. Acrescente os cubos e despeje no refratário.",
+    "Espalhe por cima os cubos que separou e asse por 30 a 35 minutos, até o centro firmar e as bordas dourarem.",
+    "Deixe amornar por 10 minutos e corte em 4 porções. Na geladeira dura 4 dias: coma frio ou 40 segundos no micro-ondas."
+   ]
+  },
+  "bizcochuelo-naranja-avena": {
+   "titulo": "Bolo de laranja e aveia",
+   "descripcion": "Bolo fofinho com suco e raspas de laranja, aveia e proteína de soja. Oito porções com pouco açúcar.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C. Unte e enfarinhe uma forma redonda de 22 cm.",
+    "Lave {o naranja}, rale só a casca colorida (sem a parte branca, que amarga) e esprema o suco: devem sair uns 150 ml.",
+    "Bata {o huevos} com {o miel} por 3 minutos, até ficarem espumosos e claros.",
+    "Junte {o aceite-girasol}, o suco e as raspas, e misture.",
+    "À parte, misture {o harina-trigo}, {o avena}, {o proteina-soja-50} e 2 colheres de chá de fermento. Incorpore em três vezes, com movimentos suaves, sem bater demais.",
+    "Despeje na forma e asse por 35 a 40 minutos sem abrir o forno nos primeiros 25. Está pronto quando o palito sai seco.",
+    "Deixe esfriar 15 minutos na forma, desenforme e corte em 8 porções."
+   ]
+  },
+  "yogur-casero-banana": {
+   "titulo": "Iogurte caseiro com banana e aveia",
+   "descripcion": "Um litro de iogurte feito em casa com leite e um pouco de leite em pó para ficar firme. Custa metade do comprado.",
+   "pasos": [
+    "Aqueça {o leche-descremada} com {o leche-polvo-descremada} até ferver e desligue o fogo. Ferver deixa o resultado mais firme.",
+    "Deixe esfriar até 43–45 °C: deve estar morno, mas dá para manter um dedo dentro por 10 segundos.",
+    "Em uma tigela, dissolva {o yogur-descremado} com um pouco da mistura morna e depois junte o resto mexendo.",
+    "Passe para um pote, tampe, enrole num pano de prato e deixe num lugar morno (o forno desligado com a luz acesa) por 6 a 8 horas, sem mexer.",
+    "Quando estiver firme, leve à geladeira por pelo menos 2 horas. Guarde 4 colheres para a próxima leva.",
+    "Sirva cada porção com {o banana} em rodelas e {o avena} {avena:tostado} por 2 minutos em uma frigideira seca."
+   ]
+  },
+  "pastel-choclo-soja": {
+   "titulo": "Torta de milho com soja",
+   "descripcion": "Recheio de proteína de soja com cebola e pimentão, coberto com um creme de milho e fubá gratinado. Quatro porções.",
+   "pasos": [
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem com as mãos: se ficar água, o recheio fica aguado.",
+    "Pique {o cebolla} e {o morron-rojo} e refogue {no aceite-girasol} em fogo médio por 8 minutos, até ficarem macios.",
+    "Junte {o soja-texturizada=soja} com páprica, cominho, orégano e sal, e cozinhe mais 5 minutos. Despeje em um refratário.",
+    "Bata {o choclo} com {o leche-descremada} até virar um creme. Passe para uma panela com {o polenta} e cozinhe por 5 minutos mexendo, até engrossar.",
+    "Fora do fogo, junte {o huevos batido} rapidamente para não cozinharem, com sal e noz-moscada.",
+    "Cubra o recheio com o creme, alise e asse por 25 minutos a 200 °C, até a superfície dourar. Deixe descansar 5 minutos antes de cortar."
+   ]
+  },
+  "pollo-guisado-papas-zanahoria": {
+   "titulo": "Frango ensopado com batata e cenoura",
+   "descripcion": "Frango em pedaços cozido devagar num molho de tomate com batata, cenoura e louro. Uma panela para quatro, barata e bem caseira.",
+   "pasos": [
+    "Corte {o pollo-entero} em 8 pedaços e tire a pele e a gordura visível: assim o ensopado fica mais leve. Salgue.",
+    "Aqueça {o aceite-girasol} em uma panela grande em fogo alto e doure os pedaços por 3 minutos de cada lado. Retire.",
+    "Na mesma panela, abaixe o fogo e refogue {o cebolla} e {o morron-rojo} picados por 6 minutos, raspando o fundo com uma colher de pau.",
+    "Junte {o tomate} picado, uma folha de louro, páprica e orégano, e cozinhe por 5 minutos até formar um molho.",
+    "Volte os pedaços à panela com {o papa} e {o zanahoria} em pedaços grandes, e acrescente água até cobrir de leve.",
+    "Tampe e cozinhe em fogo baixo por 40 minutos, mexendo de vez em quando. Está pronto quando {o papa} se deixa furar fácil e os pedaços soltam do osso."
+   ]
+  },
+  "zapallitos-rellenos-soja": {
+   "titulo": "Abobrinhas recheadas com soja e arroz",
+   "descripcion": "Abobrinhas escavadas e recheadas com soja, arroz, a própria polpa e ovo, gratinadas no forno. Quatro porções.",
+   "pasos": [
+    "Cozinhe {o arroz-blanco} por 12 minutos em água com sal e escorra: fica só al dente e termina de cozinhar no forno.",
+    "Corte {o zapallito} ao meio e escave com uma colherzinha, deixando 1 cm de parede. Pique a polpa que tirou.",
+    "Cozinhe as metades escavadas por 4 minutos em água com sal e deixe de boca para baixo sobre um pano de prato para escorrer.",
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
+    "Refogue {o cebolla picado} {no aceite-girasol} por 5 minutos, junte a polpa picada e {o tomate} em cubos, e cozinhe mais 5 minutos até secar o líquido.",
+    "Fora do fogo, misture com {o soja-texturizada=soja}, {o arroz-blanco}, {o huevos=ovo/m}, orégano, sal e pimenta.",
+    "Recheie as metades formando um montinho, coloque {o queso-magro ralado} por cima e asse por 20 minutos a 200 °C, até gratinar."
+   ]
+  },
+  "bunuelos-acelga-pure-zapallo": {
+   "titulo": "Bolinhos de acelga assados com purê de abóbora",
+   "descripcion": "Bolinhos de acelga, ovo e aveia assados em vez de fritos, com um purê de abóbora bem macio.",
+   "pasos": [
+    "Preaqueça o forno a 200 °C e pincele uma assadeira com metade {do aceite-girasol}.",
+    "Lave {o acelga}, separe os talos e cozinhe as folhas por 3 minutos. Escorra, deixe amornar e aperte com as mãos até tirar toda a água: é o mais importante para os bolinhos não desmancharem.",
+    "Pique {o acelga} bem fino e refogue {o cebolla picado} no resto {do aceite-girasol} por 5 minutos.",
+    "Misture {o acelga} e {o cebolla} com {o huevos}, {o avena}, {o harina-trigo}, alho, sal, pimenta e noz-moscada. Deve ficar uma massa grossa que pare na colher.",
+    "Coloque colheradas da mistura na assadeira, achate um pouco e asse por 12 minutos. Vire e asse mais 8 minutos, até dourar.",
+    "Enquanto isso, descasque {o zapallo}, corte em cubos e cozinhe por 15 minutos. Escorra bem e amasse com {o leche-descremada} quente, sal e noz-moscada.",
+    "Sirva 4 ou 5 bolinhos por prato com o purê."
+   ]
+  },
+  "sopa-arvejas-huevo": {
+   "titulo": "Sopa grossa de ervilha seca com ovo",
+   "descripcion": "Sopa creme de ervilha seca com cenoura e batata, com ovo cozido picado por cima. Proteína e fibra por muito pouco dinheiro.",
+   "pasos": [
+    "Lave {o arvejas-partidas} em uma peneira até a água sair limpa. Não precisa deixar de molho.",
+    "Em uma panela, refogue {o cebolla} e {o zanahoria} picadas {no aceite-oliva} por 6 minutos em fogo médio.",
+    "Junte {o arvejas-partidas}, {o papa} em cubos, uma folha de louro e 1,5 litro de água ou caldo. Leve à fervura, abaixe o fogo e cozinhe tampado por 45 minutos, mexendo de vez em quando para não grudar no fundo.",
+    "Enquanto isso, cozinhe {o huevos} por 10 minutos, passe para água fria e descasque.",
+    "Tire o louro e bata ou amasse a sopa até ficar cremosa. Se estiver muito grossa, junte água quente; acerte com sal, pimenta e cominho.",
+    "Sirva com {o huevos picado} e salsinha por cima."
+   ]
+  },
+  "polenta-estofado-pollo": {
+   "titulo": "Polenta cremosa com ensopado de frango",
+   "descripcion": "Polenta mole com um ensopado de frango, cebola, pimentão e tomate cozido devagar. Prato de inverno para quatro.",
+   "pasos": [
+    "Corte {o pollo-entero} em pedaços pequenos, tire a pele e salgue.",
+    "Doure os pedaços {no aceite-girasol} em fogo alto, 3 minutos de cada lado, e retire.",
+    "Refogue na mesma panela {o cebolla}, {o morron-rojo} e {o zanahoria} picados, por 8 minutos em fogo médio.",
+    "Junte {o tomate} picado, louro, orégano e meio copo de água. Volte os pedaços, tampe e cozinhe por 35 minutos em fogo baixo, até os pedaços soltarem do osso.",
+    "Dez minutos antes do fim, ferva 1 litro de água com sal, despeje {o polenta} aos poucos batendo com um fouet para não empelotar e cozinhe por 5 minutos mexendo. Se engrossar demais, junte um pouco de água quente: deve ficar cremosa.",
+    "Sirva {o polenta} no prato e o ensopado por cima, com o molho."
+   ]
   }
  }
 }
