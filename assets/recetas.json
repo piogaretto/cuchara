@@ -8225,5 +8225,1063 @@
       "Rehogar {el cebolla} y {el morron-rojo} en tiras con el resto {del aceite-girasol} 6 minutos. Sumar {el soja-texturizada=soja}, {el porotos-negros}, {el tomate} picado, comino, pimentón, ají molido y sal, y cocinar 10 minutos hasta que esté jugoso pero no caldoso.",
       "Armar cada taco con 2 cucharadas de relleno y {el lechuga} en tiras finas."
     ]
+  },
+  {
+    "id": "budin-mandarina-avena",
+    "titulo": "Budín de mandarina y avena",
+    "descripcion": "Budín húmedo con jugo y ralladura de mandarina, avena y proteína de soja. Aprovecha la fruta más barata del invierno. Ocho porciones.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 60,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 150,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 200
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 80
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 90
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165
+      },
+      {
+        "alimento": "mandarina",
+        "cantidad": 400
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 40,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 50
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 50
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 180 °C. Aceitar un molde de budín y espolvorearlo con un poco {del avena} para que no se pegue.",
+      "Lavar {el mandarina}, rallar la cáscara de dos (solo la parte de color) y exprimir el jugo de todas: tienen que salir unos 200 ml.",
+      "Batir {el huevos} con {el miel} 3 minutos, hasta que estén espumosos. Sumar {el aceite-girasol}, el jugo y la ralladura.",
+      "Mezclar aparte {el harina-trigo}, {el avena}, {el proteina-soja-50}, 2 cucharaditas de polvo de hornear y una pizca de sal.",
+      "Incorporar los secos a los húmedos con una espátula, en dos veces, solo hasta que no se vea seco.",
+      "Volcar en el molde y hornear 40 a 45 minutos, hasta que esté dorado y un palillo salga seco.",
+      "Opcional: pinchar el budín caliente con un tenedor y rociarlo con 2 cucharadas de jugo: queda más húmedo. Enfriar y cortar en 8."
+    ]
+  },
+  {
+    "id": "mazamorra-choclo",
+    "titulo": "Crema dulce de choclo",
+    "descripcion": "Crema de choclo licuado con leche, canela y un toque de vainilla, espesada con maicena. Postre de campo, barato y reconfortante. Cuatro potes.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 30,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariano",
+      "postre",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "choclo",
+        "cantidad": 400
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 600
+      },
+      {
+        "alimento": "maicena",
+        "cantidad": 30
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 60
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 40
+      },
+      {
+        "alimento": "esencia-vainilla",
+        "cantidad": 5
+      }
+    ],
+    "pasos": [
+      "Licuar {el choclo} con la mitad {del leche-descremada} hasta que quede bien liso, 1 minuto. Colarlo apretando con una cuchara si querés una textura más fina.",
+      "Disolver {el maicena} y {el leche-polvo-descremada} en el resto {del leche-descremada} fría, batiendo con un tenedor.",
+      "Poner todo en una olla con una rama de canela y llevar a fuego medio, revolviendo sin parar con cuchara de madera.",
+      "Cuando hierva, bajar el fuego y cocinar 5 minutos más revolviendo, hasta que espese y nape la cuchara.",
+      "Apagar, sacar la canela y sumar {el miel} y {el esencia-vainilla}.",
+      "Repartir en 4 potes, espolvorear con canela y servir tibia o fría (en la heladera espesa más)."
+    ]
+  },
+  {
+    "id": "bananas-asadas-cacao",
+    "titulo": "Bananas asadas con cacao y maní",
+    "descripcion": "Bananas al horno en su cáscara, abiertas y cubiertas con cacao, maní picado y un poco de yogur. Postre en 15 minutos.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 15,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "postre"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "banana",
+        "cantidad": 240
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 8
+      },
+      {
+        "alimento": "mani",
+        "cantidad": 20
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 200
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 200 °C (o usar la air fryer a 180 °C).",
+      "Lavar {el banana} y, sin pelarla, hacerle un corte a lo largo por la parte curva de adentro, sin llegar al otro lado.",
+      "Abrir apenas el corte y espolvorear adentro {el cacao-amargo} y una pizca de canela.",
+      "Hornear sobre una placa 10 a 12 minutos, hasta que la cáscara esté negra y la pulpa blanda y caramelizada.",
+      "Picar {el mani} y tostarlo 2 minutos en una sartén seca.",
+      "Servir en la misma cáscara, abierta, con {el yogur-descremado} y {el mani} por arriba."
+    ]
+  },
+  {
+    "id": "torta-zanahoria",
+    "titulo": "Torta de zanahoria",
+    "descripcion": "Torta húmeda de zanahoria rallada, avena y harina integral con canela, con una cobertura de yogur espeso. Ocho porciones.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 70,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "zanahoria",
+        "cantidad": 300
+      },
+      {
+        "alimento": "harina-integral",
+        "cantidad": 150,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 200
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 80
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 80
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 60
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 70
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 250
+      }
+    ],
+    "pasos": [
+      "La noche anterior (o 4 horas antes), poner {el yogur-descremado} en un colador con una servilleta de papel sobre un bol, en la heladera: se escurre el suero y queda espeso y untable.",
+      "Precalentar el horno a 180 °C y aceitar un molde de 22 cm.",
+      "Pelar {el zanahoria} y {zanahoria:rallarlo} fino.",
+      "Batir {el huevos} con {el miel} y {el aceite-girasol} 2 minutos.",
+      "Sumar {el harina-integral}, {el avena}, {el proteina-soja-50}, 2 cucharaditas de polvo de hornear, 2 de canela, nuez moscada y una pizca de sal. Mezclar e incorporar lo rallado.",
+      "Volcar en el molde y hornear 40 minutos, hasta que un palillo salga seco. Dejar enfriar del todo.",
+      "Batir lo escurrido con unas gotas de vainilla y edulcorante a gusto, cubrir la torta y cortar en 8."
+    ]
+  },
+  {
+    "id": "leche-asada-proteica",
+    "titulo": "Leche asada",
+    "descripcion": "El postre casero de leche y huevo horneado hasta que se dora arriba, con un poco de proteína de soja. Seis porciones.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 60,
+    "rinde": 6,
+    "etiquetas": [
+      "económica",
+      "vegetariano",
+      "postre",
+      "alto en proteína",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 800
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 220
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 60
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 60
+      },
+      {
+        "alimento": "esencia-vainilla",
+        "cantidad": 5
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 170 °C y poner a calentar una asadera con 2 cm de agua para el baño María.",
+      "Entibiar {el leche-descremada} con la cáscara de medio limón (si tenés) y una rama de canela, sin que hierva. Dejar reposar 10 minutos y sacar la canela.",
+      "Batir {el huevos} con {el miel}, {el proteina-soja-50} y {el esencia-vainilla} hasta integrar, sin hacer mucha espuma.",
+      "Sumar la mezcla tibia de a poco, revolviendo, y colar todo a una fuente de vidrio o 6 potes aptos para horno.",
+      "Hornear a baño María 40 a 45 minutos, hasta que la superficie esté dorada y el centro tiemble apenas al mover la fuente.",
+      "Dejar enfriar y llevar a la heladera 2 horas: así termina de tomar cuerpo."
+    ]
+  },
+  {
+    "id": "pan-leche-avena",
+    "titulo": "Pancitos de leche y avena",
+    "descripcion": "Pancitos tiernos de leche, avena y un poco de proteína de soja, para la merienda con mermelada o queso. Doce unidades, dos por porción.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 120,
+    "rinde": 6,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 350,
+        "ajustable": true,
+        "minimo": 250,
+        "maximo": 450
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 60
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 60
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 220
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 30,
+        "ajustable": true,
+        "minimo": 20,
+        "maximo": 40
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 25
+      }
+    ],
+    "pasos": [
+      "Entibiar {el leche-descremada} (tiene que estar como para un bebé, no caliente) y disolver 10 g de levadura seca con {el miel}. Esperar 10 minutos a que espume.",
+      "En un bol, mezclar {el harina-trigo}, {el avena}, {el proteina-soja-50} y una cucharadita de sal. Sumar lo espumado, {el huevos=huevo/m} y {el aceite-girasol}.",
+      "Amasar 10 minutos sobre la mesada, hasta que la masa esté lisa y elástica: si se pega, untarse las manos con unas gotas {del aceite-girasol} en vez de sumar más secos.",
+      "Tapar y dejar levar en un lugar tibio 1 hora, hasta que duplique.",
+      "Desgasificar, dividir en 12 bollos iguales y ponerlos en una placa aceitada, separados 2 cm. Dejar levar 30 minutos más.",
+      "Pincelar con un poco de agua y hornear 18 minutos a 190 °C, hasta que estén dorados y suenen huecos al golpear la base."
+    ]
+  },
+  {
+    "id": "licuado-mandarina-banana",
+    "titulo": "Licuado de mandarina, banana y yogur",
+    "descripcion": "Licuado cremoso de mandarina, banana, yogur y proteína de soja. Vitamina C y proteína por pocos pesos.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína",
+      "sin cocción",
+      "rápido"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "mandarina",
+        "cantidad": 200
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 90
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 150
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 25
+      }
+    ],
+    "pasos": [
+      "Pelar {el mandarina} y sacarle las semillas que se vean (los hilos blancos pueden quedar: tienen fibra).",
+      "Poner en la licuadora {el yogur-descremado}, {el proteina-soja-50}, los gajos y {el banana} en trozos, con 3 cubos de hielo.",
+      "Licuar 40 segundos a máxima potencia y tomar enseguida. Si queda muy espeso, sumar un chorrito de agua fría."
+    ]
+  },
+  {
+    "id": "compota-pera-manzana",
+    "titulo": "Compota de pera y manzana con yogur",
+    "descripcion": "Fruta cocida despacio con canela y clavo hasta que se ablanda, servida tibia con yogur y avena tostada.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 25,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegetariana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pera",
+        "cantidad": 200
+      },
+      {
+        "alimento": "manzana",
+        "cantidad": 200
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 300
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 30,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 60
+      }
+    ],
+    "pasos": [
+      "Pelar {el pera} y {el manzana}, sacarles el centro y cortarlas en cubos de 2 cm.",
+      "Ponerlas en una olla chica con medio vaso de agua, una rama de canela y 2 clavos de olor.",
+      "Cocinar tapado a fuego bajo 12 a 15 minutos, revolviendo una vez, hasta que estén tiernas pero conserven la forma. Si se seca, sumar un poco de agua.",
+      "Mientras, tostar {el avena} en una sartén seca 3 minutos.",
+      "Sacar la canela y los clavos y servir la compota tibia sobre {el yogur-descremado}, con el almíbar y {el avena} por arriba."
+    ]
+  },
+  {
+    "id": "bolitas-avena-cacao",
+    "titulo": "Bolitas de avena y cacao",
+    "descripcion": "Bocaditos sin horno de avena, cacao, mantequilla de maní y leche en polvo. Doce bolitas que duran una semana en la heladera.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 15,
+    "rinde": 6,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin cocción"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 160
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 20
+      },
+      {
+        "alimento": "mantequilla-mani",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 80
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 50
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 50
+      }
+    ],
+    "pasos": [
+      "Procesar {el avena} 20 segundos, hasta que quede como un polvo grueso (si no tenés procesadora, usarla entera: quedan más rústicas).",
+      "Mezclar con {el cacao-amargo}, {el leche-polvo-descremada} y una pizca de sal.",
+      "Sumar {el mantequilla-mani} y {el miel} y mezclar con las manos hasta que se una. Si queda seca, agregar agua de a una cucharadita.",
+      "Formar 12 bolitas del tamaño de una nuez, apretando bien.",
+      "Pasarlas por un poco {del cacao-amargo} para que no se peguen y llevar a la heladera 30 minutos antes de comer. Dos por porción."
+    ]
+  },
+  {
+    "id": "panqueques-zapallo-canela",
+    "titulo": "Panqueques de zapallo y canela",
+    "descripcion": "Panqueques esponjosos de zapallo, avena y huevo con canela, para un desayuno de otoño. Seis por porción.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 30,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "zapallo",
+        "cantidad": 250
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 80,
+        "ajustable": true,
+        "minimo": 50,
+        "maximo": 120
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 100
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 30
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 20
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 6,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 10
+      }
+    ],
+    "pasos": [
+      "Pelar {el zapallo}, {zapallo:cortarlo} en cubos y cocinarlo al vapor o en el microondas, tapado con un chorrito de agua, 6 a 8 minutos, hasta que esté tierno. Escurrir y pisar.",
+      "Licuar el puré con {el avena}, {el huevos}, {el leche-descremada}, {el proteina-soja-50}, una cucharadita de canela, una pizca de nuez moscada y una de polvo de hornear.",
+      "Dejar reposar 5 minutos para que {el avena} se hidrate y la mezcla espese.",
+      "Calentar una sartén antiadherente a fuego medio-bajo, pincelarla con {el aceite-girasol} y poner cucharadas de mezcla, dejando espacio entre ellas.",
+      "Cocinar 2 minutos hasta que aparezcan burbujas arriba, dar vuelta y cocinar 1 minuto más. Fuego bajo: si está muy fuerte se queman afuera y quedan crudos adentro.",
+      "Servir con {el miel} y canela por arriba."
+    ]
+  },
+  {
+    "id": "noquis-zapallo-soja",
+    "titulo": "Ñoquis de zapallo con tuco de soja",
+    "descripcion": "Ñoquis caseros de zapallo y harina con una salsa de tomate y soja. Cuatro platos para el 29 o cualquier día.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 80,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "zapallo",
+        "cantidad": 600
+      },
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 250,
+        "ajustable": true,
+        "minimo": 180,
+        "maximo": 350
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 100
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 500
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "queso-magro",
+        "cantidad": 40,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 60
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "Pelar {el zapallo}, {zapallo:cortarlo} en trozos y hornearlo 30 minutos a 200 °C (o al vapor): así queda más seco que hervido y los ñoquis piden menos {harina-trigo}. Pisarlo y dejarlo enfriar.",
+      "Mezclar el puré con {el huevos=huevo/m}, sal y nuez moscada, y sumar {el harina-trigo=harina/f} de a poco hasta tener una masa blanda que apenas se pegue. No amasar de más: quedan duros.",
+      "Sobre la mesada enharinada, hacer cilindros de 2 cm de grosor y cortar trozos de 2 cm. Pasarlos por un tenedor si querés las rayitas.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+      "Para el tuco, rehogar {el cebolla picado} en {el aceite-girasol} 5 minutos, sumar {el soja-texturizada=soja} y dorar 3 minutos. Agregar {el tomate} picado, orégano, laurel y sal, y cocinar 15 minutos.",
+      "Hervir los ñoquis en mucha agua con sal, de a tandas. Cuando suben a la superficie, esperar 30 segundos y sacarlos con espumadera.",
+      "Servir con el tuco y {el queso-magro} {queso-magro:rallado} por arriba."
+    ]
+  },
+  {
+    "id": "pollo-ajillo-papas",
+    "titulo": "Pollo al ajillo con papas al horno",
+    "descripcion": "Presas de pollo doradas con mucho ajo, perejil y un chorrito de vinagre, con papas al horno. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 70,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pollo-entero",
+        "cantidad": 700
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 800,
+        "ajustable": true,
+        "minimo": 400,
+        "maximo": 1200
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 30
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 210 °C. Cortar {el papa} en gajos con cáscara, mezclarla con la mitad {del aceite-oliva}, sal y pimentón, y hornear 40 minutos en una placa, dando vuelta a la mitad.",
+      "Trozar {el pollo-entero} en presas chicas, sacarle la piel y salar.",
+      "En una sartén grande, calentar el resto {del aceite-oliva} a fuego medio-alto y dorar las presas 4 minutos por lado, hasta que tengan buen color.",
+      "Bajar el fuego, sumar 8 dientes de ajo en láminas y una hoja de laurel, y revolver 1 minuto sin que se quemen (el ajo quemado amarga).",
+      "Agregar 3 cucharadas de vinagre y medio vaso de agua, tapar y cocinar 20 minutos, dando vuelta las presas una vez, hasta que no salga jugo rosado al pincharlas.",
+      "Destapar, dejar reducir la salsa 3 minutos, sumar perejil picado y servir con {el papa}."
+    ]
+  },
+  {
+    "id": "pastel-lentejas-papa",
+    "titulo": "Pastel de lentejas y papa",
+    "descripcion": "Lentejas guisadas con zanahoria y tomate, cubiertas con puré de papa y gratinadas. La versión vegetariana del pastel de carne.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 70,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 240
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 800,
+        "ajustable": true,
+        "minimo": 500,
+        "maximo": 1200
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 300
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 150
+      },
+      {
+        "alimento": "queso-magro",
+        "cantidad": 40,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 60
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "Hervir {el lentejas} 20 minutos en agua sin sal (la sal al principio las endurece) y escurrir.",
+      "Rehogar {el cebolla} y {el zanahoria} picadas en {el aceite-girasol} 8 minutos. Sumar {el tomate} picado, pimentón, comino y orégano, y cocinar 5 minutos.",
+      "Agregar {el lentejas} con medio vaso de agua y cocinar 10 minutos más, hasta que quede un relleno espeso. Salar y volcar en una fuente.",
+      "Mientras, hervir {el papa} pelada en trozos 20 minutos, escurrir y pisar con {el leche-descremada} caliente, sal y nuez moscada.",
+      "Cubrir el relleno con el puré, marcar rayas con un tenedor (así se dora más) y poner {el queso-magro} {queso-magro:rallado} arriba.",
+      "Gratinar 20 minutos a 220 °C, hasta que la superficie esté dorada."
+    ]
+  },
+  {
+    "id": "budin-acelga-arroz",
+    "titulo": "Budín de acelga y arroz",
+    "descripcion": "Budín salado al horno de arroz, acelga, huevo y un poco de queso. Se corta en porciones y se come frío o caliente.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 240
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 600
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 220
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 200
+      },
+      {
+        "alimento": "queso-magro",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 90
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 10,
+        "ajustable": true,
+        "minimo": 5,
+        "maximo": 15
+      }
+    ],
+    "pasos": [
+      "Hervir {el arroz-blanco} 15 minutos en agua con sal, escurrir y dejar entibiar.",
+      "Hervir {el acelga} 3 minutos, escurrir apretando bien y picar. Rehogar {el cebolla picado} en {el aceite-girasol} 5 minutos y sumar la verdura.",
+      "Precalentar el horno a 180 °C y aceitar un molde de budín o una fuente chica.",
+      "Batir {el huevos} con {el leche-descremada}, {el queso-magro} {queso-magro:rallado}, sal, pimienta y nuez moscada.",
+      "Mezclar {el arroz-blanco}, lo salteado y el batido, y volcar en el molde.",
+      "Hornear 35 a 40 minutos, hasta que esté firme al tocarlo en el centro. Dejar reposar 10 minutos antes de desmoldar y cortar en 4."
+    ]
+  },
+  {
+    "id": "ensalada-arroz-porotos-choclo",
+    "titulo": "Ensalada de arroz, porotos y choclo",
+    "descripcion": "Ensalada fría y completa de arroz, porotos colorados, choclo, tomate y morrón, con un aliño de comino. Ideal para llevar.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 30,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin gluten",
+      "alto en proteína",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arroz-parboiled",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 320
+      },
+      {
+        "alimento": "porotos-colorados",
+        "cantidad": 180
+      },
+      {
+        "alimento": "choclo",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 300
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 100
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 80
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 25,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 40
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-colorados} {porotos-colorados:hervido} (remojo la noche anterior y 60 minutos de hervor) y enjuagarlos.",
+      "Hervir {el arroz-parboiled} 18 minutos, escurrir y pasarlo por agua fría para que quede suelto.",
+      "Picar {el tomate}, {el morron-rojo} y {el cebolla} en cubos chicos, todos del mismo tamaño.",
+      "Batir {el aceite-oliva} con 2 cucharadas de vinagre, una de comino, ajo rallado, sal y pimienta.",
+      "Mezclar {el arroz-parboiled}, {el porotos-colorados}, {el choclo} y las verduras con el aliño. Probar y ajustar.",
+      "Dejar en la heladera 20 minutos antes de servir para que se mezclen los sabores. Dura 3 días."
+    ]
+  },
+  {
+    "id": "pizza-polenta",
+    "titulo": "Pizza de polenta",
+    "descripcion": "Base de polenta firme y dorada al horno, con salsa de tomate, cebolla, huevo duro y un poco de queso. Sin amasar y sin gluten.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "polenta",
+        "cantidad": 250,
+        "ajustable": true,
+        "minimo": 150,
+        "maximo": 350
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 400
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165
+      },
+      {
+        "alimento": "queso-magro",
+        "cantidad": 100,
+        "ajustable": true,
+        "minimo": 50,
+        "maximo": 140
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "Hervir 1 litro de agua con sal y orégano, echar {el polenta} en lluvia batiendo y cocinar 5 minutos revolviendo, hasta que esté muy espesa.",
+      "Volcar en una pizzera aceitada, alisar con una espátula mojada en una capa de 1 cm y dejar enfriar 20 minutos para que se afirme.",
+      "Precalentar el horno a 220 °C y hornear la base sola 20 minutos, hasta que se dore y quede crocante en los bordes.",
+      "Mientras, rallar {el tomate} y cocinarlo 10 minutos con ajo, sal y orégano. Cortar {el cebolla} en pluma y saltearla en {el aceite-oliva} 5 minutos. Hervir {el huevos} 10 minutos y {huevos:cortarlo} en rodajas.",
+      "Cubrir la base con la salsa, lo salteado, {el queso-magro} en tiras y {el huevos}.",
+      "Hornear 10 minutos más, hasta que se derrita todo.",
+      "Dejar reposar 5 minutos antes de cortar en 8 porciones."
+    ]
+  },
+  {
+    "id": "sopa-cebolla-gratinada",
+    "titulo": "Sopa de cebolla gratinada con huevo",
+    "descripcion": "Cebollas caramelizadas despacio en un caldo, con pan tostado, un huevo pochado y queso gratinado. Mucho sabor con lo más barato.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 70,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "cebolla",
+        "cantidad": 1000
+      },
+      {
+        "alimento": "pan-blanco",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 240
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 220
+      },
+      {
+        "alimento": "queso-magro",
+        "cantidad": 80,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 120
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 30
+      },
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 15
+      }
+    ],
+    "pasos": [
+      "Cortar {el cebolla} en pluma fina. Es mucha, pero se reduce a menos de la mitad.",
+      "En una olla grande, cocinarla con {el aceite-girasol} y una pizca de sal a fuego bajo, tapada los primeros 15 minutos y destapada 30 más, revolviendo cada 5. Tiene que quedar marrón dorada y dulce: no apurar con fuego fuerte porque se quema.",
+      "Espolvorear {el harina-trigo=harina/f}, revolver 1 minuto y sumar 1,2 litros de agua caliente o caldo, laurel, tomillo y pimienta. Hervir suave 15 minutos.",
+      "Tostar {el pan-blanco} en rodajas.",
+      "Con la sopa hirviendo suave, abrir {el huevos} de a uno en una taza y deslizarlos en la olla. Cocinar 3 minutos tapado, hasta que la clara esté firme.",
+      "Repartir en 4 cuencos aptos para horno: sopa, {el huevos=huevo/m} pochado, las tostadas arriba y {el queso-magro} {queso-magro:rallado}. Gratinar 5 minutos con el grill al máximo."
+    ]
+  },
+  {
+    "id": "albondigas-lentejas-pure",
+    "titulo": "Albóndigas de lentejas en salsa con puré",
+    "descripcion": "Albóndigas de lentejas, avena y huevo cocidas en salsa de tomate, con puré de papa. Cuatro platos bien caseros.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 70,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 220
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 70
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 500
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 700,
+        "ajustable": true,
+        "minimo": 400,
+        "maximo": 1000
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 150
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "Hervir {el lentejas} 25 minutos hasta que estén muy tiernas y escurrirlas muy bien.",
+      "Picar {el cebolla} y {cebolla:rehogarlo} en la mitad {del aceite-girasol} 5 minutos. Separar la mitad para la salsa.",
+      "Pisar {el lentejas} con el resto de lo rehogado, {el avena}, {el huevos=huevo/m}, ajo, comino, perejil y sal. Dejar reposar 10 minutos y formar 16 albóndigas con las manos húmedas.",
+      "Dorarlas en una sartén con el resto {del aceite-girasol}, girándolas, 5 minutos.",
+      "Licuar {el tomate} con lo que separaste, volcar sobre las albóndigas, sumar orégano y sal, tapar y cocinar 15 minutos a fuego bajo.",
+      "Mientras, hervir {el papa} pelada en trozos 20 minutos y pisar con {el leche-descremada} caliente, sal y nuez moscada.",
+      "Servir 4 albóndigas por plato con salsa y el puré al lado."
+    ]
+  },
+  {
+    "id": "pasta-porotos-bastones",
+    "titulo": "Pasta de porotos con tostadas y bastones",
+    "descripcion": "Untable cremoso de porotos alubia con aceite de oliva, ajo y comino, con tostadas y bastones de zanahoria. Picada barata y con proteína.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 15,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "porotos-alubia",
+        "cantidad": 160
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 30
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 300
+      },
+      {
+        "alimento": "pan-blanco",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 240
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-alubia} {porotos-alubia:hervido} (remojo la noche anterior y 50 minutos de hervor), guardando medio vaso del agua de cocción.",
+      "Procesar o pisar {el porotos-alubia} con {el aceite-oliva}, un diente de ajo, el jugo de medio limón, comino y sal. Sumar agua de cocción de a cucharada hasta que quede cremoso y untable.",
+      "Probar y ajustar: si queda chato, más sal o limón; si queda espeso, más agua.",
+      "Pelar {el zanahoria} y {zanahoria:cortarlo} en bastones de 1 cm.",
+      "Tostar {el pan-blanco} en rodajas finas.",
+      "Servir el untable en un bol con pimentón y comino por arriba, con las tostadas y los bastones. En la heladera dura 4 días."
+    ]
+  },
+  {
+    "id": "milanesas-zapallito-pure",
+    "titulo": "Milanesas de zapallito al horno con puré",
+    "descripcion": "Rodajas de zapallito rebozadas con huevo y pan rallado, horneadas hasta quedar crocantes, con puré de papa.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "zapallito",
+        "cantidad": 800
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165
+      },
+      {
+        "alimento": "pan-rallado",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 70,
+        "maximo": 160
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 700,
+        "ajustable": true,
+        "minimo": 400,
+        "maximo": 1000
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 150
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 30
+      }
+    ],
+    "pasos": [
+      "Cortar {el zapallito} en rodajas de 1 cm a lo largo, salarlas y dejarlas 15 minutos sobre un repasador: largan agua y después no se ablandan en el horno. Secarlas bien.",
+      "Precalentar el horno a 220 °C y pincelar dos placas con {el aceite-girasol}.",
+      "Batir {el huevos} con ajo picado, perejil, sal y pimienta. Pasar cada rodaja por el batido y después por {el pan-rallado}, apretando con la mano.",
+      "Acomodarlas en las placas sin que se toquen y hornear 12 minutos, dar vuelta y hornear 8 minutos más, hasta que estén doradas.",
+      "Mientras, hervir {el papa} pelada en trozos 20 minutos, escurrir y pisar con {el leche-descremada} caliente, sal y nuez moscada.",
+      "Servir las milanesas recién salidas del horno, con el puré."
+    ]
   }
 ]

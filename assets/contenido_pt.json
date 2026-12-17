@@ -1888,6 +1888,246 @@
     "Refogue {o cebolla} e {o morron-rojo} em tiras com o resto {do aceite-girasol} por 6 minutos. Junte {o soja-texturizada=soja}, {o porotos-negros}, {o tomate} picado, cominho, páprica, pimenta calabresa e sal, e cozinhe 10 minutos até ficar suculento mas não aguado.",
     "Monte cada taco com 2 colheradas de recheio e {o lechuga} em tiras finas."
    ]
+  },
+  "budin-mandarina-avena": {
+   "titulo": "Bolo de tangerina e aveia",
+   "descripcion": "Bolo úmido com suco e raspas de tangerina, aveia e proteína de soja. Aproveita a fruta mais barata do inverno. Oito porções.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C. Unte uma forma de bolo inglês e polvilhe com um pouco {do avena} para não grudar.",
+    "Lave {o mandarina}, rale a casca de duas (só a parte colorida) e esprema o suco de todas: devem sair uns 200 ml.",
+    "Bata {o huevos} com {o miel} por 3 minutos, até ficarem espumosos. Junte {o aceite-girasol}, o suco e as raspas.",
+    "Misture à parte {o harina-trigo}, {o avena}, {o proteina-soja-50}, 2 colheres de chá de fermento e uma pitada de sal.",
+    "Incorpore os secos aos úmidos com uma espátula, em duas vezes, só até não ver partes secas.",
+    "Despeje na forma e asse por 40 a 45 minutos, até dourar e o palito sair seco.",
+    "Opcional: fure o bolo quente com um garfo e regue com 2 colheres de suco: fica mais úmido. Esfrie e corte em 8."
+   ]
+  },
+  "mazamorra-choclo": {
+   "titulo": "Creme doce de milho",
+   "descripcion": "Creme de milho batido com leite, canela e um toque de baunilha, engrossado com amido. Sobremesa do campo, barata e reconfortante. Quatro potes.",
+   "pasos": [
+    "Bata {o choclo} com metade {do leche-descremada} até ficar bem liso, 1 minuto. Coe apertando com uma colher se quiser uma textura mais fina.",
+    "Dissolva {o maicena} e {o leche-polvo-descremada} no resto {do leche-descremada} frio, batendo com um garfo.",
+    "Coloque tudo numa panela com um pau de canela e leve ao fogo médio, mexendo sem parar com colher de pau.",
+    "Quando ferver, abaixe o fogo e cozinhe mais 5 minutos mexendo, até engrossar e cobrir a colher.",
+    "Desligue, tire a canela e junte {o miel} e {o esencia-vainilla}.",
+    "Divida em 4 potes, polvilhe canela e sirva morno ou gelado (na geladeira engrossa mais)."
+   ]
+  },
+  "bananas-asadas-cacao": {
+   "titulo": "Bananas assadas com cacau e amendoim",
+   "descripcion": "Bananas assadas na casca, abertas e cobertas com cacau, amendoim picado e um pouco de iogurte. Sobremesa em 15 minutos.",
+   "pasos": [
+    "Preaqueça o forno a 200 °C (ou use a air fryer a 180 °C).",
+    "Lave {o banana} e, sem descascar, faça um corte no comprido pela parte curva de dentro, sem chegar ao outro lado.",
+    "Abra de leve o corte e polvilhe dentro {o cacao-amargo} e uma pitada de canela.",
+    "Asse numa assadeira por 10 a 12 minutos, até a casca ficar preta e a polpa macia e caramelizada.",
+    "Pique {o mani} e toste por 2 minutos numa frigideira seca.",
+    "Sirva na própria casca, aberta, com {o yogur-descremado} e {o mani} por cima."
+   ]
+  },
+  "torta-zanahoria": {
+   "titulo": "Bolo de cenoura",
+   "descripcion": "Bolo úmido de cenoura ralada, aveia e farinha integral com canela, com uma cobertura de iogurte grosso. Oito porções.",
+   "pasos": [
+    "Na noite anterior (ou 4 horas antes), coloque {o yogur-descremado} numa peneira com papel-toalha sobre uma tigela, na geladeira: o soro escorre e fica grosso como cream cheese.",
+    "Preaqueça o forno a 180 °C e unte uma forma de 22 cm.",
+    "Descasque {o zanahoria} e rale fino.",
+    "Bata {o huevos} com {o miel} e {o aceite-girasol} por 2 minutos.",
+    "Junte {o harina-integral}, {o avena}, {o proteina-soja-50}, 2 colheres de chá de fermento, 2 de canela, noz-moscada e uma pitada de sal. Misture e incorpore o ralado.",
+    "Despeje na forma e asse por 40 minutos, até o palito sair seco. Deixe esfriar totalmente.",
+    "Bata o escorrido com umas gotas de baunilha e adoçante a gosto, cubra o bolo e corte em 8."
+   ]
+  },
+  "leche-asada-proteica": {
+   "titulo": "Leite assado",
+   "descripcion": "A sobremesa caseira de leite e ovo assada até dourar por cima, com um pouco de proteína de soja. Seis porções.",
+   "pasos": [
+    "Preaqueça o forno a 170 °C e leve ao forno uma assadeira com 2 cm de água para o banho-maria.",
+    "Amorne {o leche-descremada} com a casca de meio limão (se tiver) e um pau de canela, sem ferver. Deixe descansar 10 minutos e tire a canela.",
+    "Bata {o huevos} com {o miel}, {o proteina-soja-50} e {o esencia-vainilla} até incorporar, sem fazer muita espuma.",
+    "Junte a mistura morna aos poucos, mexendo, e coe tudo para um refratário de vidro ou 6 potes que vão ao forno.",
+    "Asse em banho-maria por 40 a 45 minutos, até a superfície dourar e o centro tremer só um pouco ao mexer o refratário.",
+    "Deixe esfriar e leve à geladeira por 2 horas: assim termina de firmar."
+   ]
+  },
+  "pan-leche-avena": {
+   "titulo": "Pãezinhos de leite e aveia",
+   "descripcion": "Pãezinhos macios de leite, aveia e um pouco de proteína de soja, para o lanche com geleia ou queijo. Doze unidades, dois por porção.",
+   "pasos": [
+    "Amorne {o leche-descremada} (deve estar morno como para um bebê, não quente) e dissolva 10 g de fermento biológico seco com {o miel}. Espere 10 minutos até espumar.",
+    "Numa tigela, misture {o harina-trigo}, {o avena}, {o proteina-soja-50} e uma colher de chá de sal. Junte o que espumou, {o huevos=ovo/m} e {o aceite-girasol}.",
+    "Sove por 10 minutos na bancada, até a massa ficar lisa e elástica: se grudar, unte as mãos com umas gotas {do aceite-girasol} em vez de juntar mais secos.",
+    "Cubra e deixe crescer num lugar morno por 1 hora, até dobrar.",
+    "Tire o ar, divida em 12 bolinhas iguais e coloque numa assadeira untada, separadas 2 cm. Deixe crescer mais 30 minutos.",
+    "Pincele com um pouco de água e asse por 18 minutos a 190 °C, até dourarem e soarem ocos ao bater na base."
+   ]
+  },
+  "licuado-mandarina-banana": {
+   "titulo": "Vitamina de tangerina, banana e iogurte",
+   "descripcion": "Vitamina cremosa de tangerina, banana, iogurte e proteína de soja. Vitamina C e proteína por pouco dinheiro.",
+   "pasos": [
+    "Descasque {o mandarina} e tire as sementes que aparecerem (os fiapos brancos podem ficar: têm fibra).",
+    "Coloque no liquidificador {o yogur-descremado}, {o proteina-soja-50}, os gomos e {o banana} em pedaços, com 3 cubos de gelo.",
+    "Bata por 40 segundos na potência máxima e beba na hora. Se ficar grosso demais, junte um pouco de água gelada."
+   ]
+  },
+  "compota-pera-manzana": {
+   "titulo": "Compota de pera e maçã com iogurte",
+   "descripcion": "Fruta cozida devagar com canela e cravo até amaciar, servida morna com iogurte e aveia tostada.",
+   "pasos": [
+    "Descasque {o pera} e {o manzana}, tire o miolo e corte em cubos de 2 cm.",
+    "Coloque numa panela pequena com meio copo de água, um pau de canela e 2 cravos.",
+    "Cozinhe tampado em fogo baixo por 12 a 15 minutos, mexendo uma vez, até ficarem macias mas mantendo a forma. Se secar, junte um pouco de água.",
+    "Enquanto isso, toste {o avena} numa frigideira seca por 3 minutos.",
+    "Tire a canela e os cravos e sirva a compota morna sobre {o yogur-descremado}, com a calda e {o avena} por cima."
+   ]
+  },
+  "bolitas-avena-cacao": {
+   "titulo": "Bolinhas de aveia e cacau",
+   "descripcion": "Docinhos sem forno de aveia, cacau, pasta de amendoim e leite em pó. Doze bolinhas que duram uma semana na geladeira.",
+   "pasos": [
+    "Processe {o avena} por 20 segundos, até virar um pó grosso (se não tiver processador, use inteira: ficam mais rústicas).",
+    "Misture com {o cacao-amargo}, {o leche-polvo-descremada} e uma pitada de sal.",
+    "Junte {o mantequilla-mani} e {o miel} e misture com as mãos até unir. Se ficar seco, acrescente água de colher de chá em colher de chá.",
+    "Forme 12 bolinhas do tamanho de uma noz, apertando bem.",
+    "Passe num pouco {do cacao-amargo} para não grudarem e leve à geladeira 30 minutos antes de comer. Duas por porção."
+   ]
+  },
+  "panqueques-zapallo-canela": {
+   "titulo": "Panquecas de abóbora e canela",
+   "descripcion": "Panquecas fofas de abóbora, aveia e ovo com canela, para um café da manhã de outono. Seis por porção.",
+   "pasos": [
+    "Descasque {o zapallo}, corte em cubos e cozinhe no vapor ou no micro-ondas, tampado com um pouco de água, por 6 a 8 minutos, até ficar macio. Escorra e amasse.",
+    "Bata o purê com {o avena}, {o huevos}, {o leche-descremada}, {o proteina-soja-50}, uma colher de chá de canela, uma pitada de noz-moscada e uma de fermento.",
+    "Deixe descansar 5 minutos para {o avena} hidratar e a massa engrossar.",
+    "Aqueça uma frigideira antiaderente em fogo médio-baixo, pincele com {o aceite-girasol} e coloque colheradas de massa, deixando espaço entre elas.",
+    "Cozinhe 2 minutos até aparecerem bolhas em cima, vire e cozinhe mais 1 minuto. Fogo baixo: se estiver muito alto queimam por fora e ficam cruas por dentro.",
+    "Sirva com {o miel} e canela por cima."
+   ]
+  },
+  "noquis-zapallo-soja": {
+   "titulo": "Nhoque de abóbora com molho de soja",
+   "descripcion": "Nhoque caseiro de abóbora e farinha com um molho de tomate e soja. Quatro pratos para o dia 29 ou qualquer dia.",
+   "pasos": [
+    "Descasque {o zapallo}, corte em pedaços e asse por 30 minutos a 200 °C (ou no vapor): assim fica mais seco que cozido e o nhoque pede menos {harina-trigo}. Amasse e deixe esfriar.",
+    "Misture o purê com {o huevos=ovo/m}, sal e noz-moscada, e junte {o harina-trigo=farinha/f} aos poucos até ter uma massa macia que mal grude. Não sove demais: fica duro.",
+    "Na bancada enfarinhada, faça rolinhos de 2 cm de espessura e corte pedaços de 2 cm. Passe num garfo se quiser as listrinhas.",
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
+    "Para o molho, refogue {o cebolla picado} {no aceite-girasol} por 5 minutos, junte {o soja-texturizada=soja} e doure 3 minutos. Acrescente {o tomate} picado, orégano, louro e sal, e cozinhe 15 minutos.",
+    "Cozinhe os nhoques em bastante água com sal, em levas. Quando subirem à superfície, espere 30 segundos e retire com escumadeira.",
+    "Sirva com o molho e {o queso-magro ralado} por cima."
+   ]
+  },
+  "pollo-ajillo-papas": {
+   "titulo": "Frango ao alho com batatas assadas",
+   "descripcion": "Pedaços de frango dourados com muito alho, salsinha e um pouco de vinagre, com batatas assadas. Quatro porções.",
+   "pasos": [
+    "Preaqueça o forno a 210 °C. Corte {o papa} em gomos com casca, misture com metade {do aceite-oliva}, sal e páprica, e asse por 40 minutos numa assadeira, virando na metade.",
+    "Corte {o pollo-entero} em pedaços pequenos, tire a pele e salgue.",
+    "Numa frigideira grande, aqueça o resto {do aceite-oliva} em fogo médio-alto e doure os pedaços por 4 minutos de cada lado, até pegarem cor.",
+    "Abaixe o fogo, junte 8 dentes de alho em lâminas e uma folha de louro, e mexa 1 minuto sem queimar (alho queimado amarga).",
+    "Acrescente 3 colheres de vinagre e meio copo de água, tampe e cozinhe 20 minutos, virando os pedaços uma vez, até não sair suco rosado ao furar.",
+    "Destampe, deixe o molho reduzir 3 minutos, junte salsinha picada e sirva com {o papa}."
+   ]
+  },
+  "pastel-lentejas-papa": {
+   "titulo": "Escondidinho de lentilha e batata",
+   "descripcion": "Lentilha ensopada com cenoura e tomate, coberta com purê de batata e gratinada. A versão vegetariana do escondidinho de carne.",
+   "pasos": [
+    "Cozinhe {o lentejas} por 20 minutos em água sem sal (o sal no começo endurece) e escorra.",
+    "Refogue {o cebolla} e {o zanahoria} picadas {no aceite-girasol} por 8 minutos. Junte {o tomate} picado, páprica, cominho e orégano, e cozinhe 5 minutos.",
+    "Acrescente {o lentejas} com meio copo de água e cozinhe mais 10 minutos, até ficar um recheio grosso. Salgue e despeje num refratário.",
+    "Enquanto isso, cozinhe {o papa} descascada em pedaços por 20 minutos, escorra e amasse com {o leche-descremada} quente, sal e noz-moscada.",
+    "Cubra o recheio com o purê, faça riscos com um garfo (assim doura mais) e coloque {o queso-magro ralado} por cima.",
+    "Gratine por 20 minutos a 220 °C, até a superfície dourar."
+   ]
+  },
+  "budin-acelga-arroz": {
+   "titulo": "Bolo salgado de acelga e arroz",
+   "descripcion": "Bolo salgado assado de arroz, acelga, ovo e um pouco de queijo. Corta-se em porções e come-se frio ou quente.",
+   "pasos": [
+    "Cozinhe {o arroz-blanco} por 15 minutos em água com sal, escorra e deixe amornar.",
+    "Cozinhe {o acelga} por 3 minutos, escorra apertando bem e pique. Refogue {o cebolla picado} {no aceite-girasol} por 5 minutos e junte a verdura.",
+    "Preaqueça o forno a 180 °C e unte uma forma de bolo inglês ou um refratário pequeno.",
+    "Bata {o huevos} com {o leche-descremada}, {o queso-magro ralado}, sal, pimenta e noz-moscada.",
+    "Misture {o arroz-blanco}, o refogado e o batido, e despeje na forma.",
+    "Asse por 35 a 40 minutos, até ficar firme ao tocar no centro. Deixe descansar 10 minutos antes de desenformar e corte em 4."
+   ]
+  },
+  "ensalada-arroz-porotos-choclo": {
+   "titulo": "Salada de arroz, feijão e milho",
+   "descripcion": "Salada fria e completa de arroz, feijão-vermelho, milho, tomate e pimentão, com um molho de cominho. Ótima para levar.",
+   "pasos": [
+    "Use {o porotos-colorados cozido} (de molho na noite anterior e 60 minutos de fervura) e enxágue.",
+    "Cozinhe {o arroz-parboiled} por 18 minutos, escorra e passe na água fria para ficar soltinho.",
+    "Pique {o tomate}, {o morron-rojo} e {o cebolla} em cubos pequenos, todos do mesmo tamanho.",
+    "Bata {o aceite-oliva} com 2 colheres de vinagre, uma de cominho, alho ralado, sal e pimenta.",
+    "Misture {o arroz-parboiled}, {o porotos-colorados}, {o choclo} e os legumes com o molho. Prove e acerte.",
+    "Deixe na geladeira 20 minutos antes de servir para os sabores se misturarem. Dura 3 dias."
+   ]
+  },
+  "pizza-polenta": {
+   "titulo": "Pizza de polenta",
+   "descripcion": "Base de polenta firme e dourada no forno, com molho de tomate, cebola, ovo cozido e um pouco de queijo. Sem sovar e sem glúten.",
+   "pasos": [
+    "Ferva 1 litro de água com sal e orégano, despeje {o polenta} aos poucos batendo e cozinhe 5 minutos mexendo, até ficar bem grossa.",
+    "Despeje numa forma de pizza untada, alise com uma espátula molhada numa camada de 1 cm e deixe esfriar 20 minutos para firmar.",
+    "Preaqueça o forno a 220 °C e asse a base sozinha por 20 minutos, até dourar e ficar crocante nas bordas.",
+    "Enquanto isso, rale {o tomate} e cozinhe 10 minutos com alho, sal e orégano. Corte {o cebolla} em meia-lua e salteie {no aceite-oliva} por 5 minutos. Cozinhe {o huevos} por 10 minutos e corte em rodelas.",
+    "Cubra a base com o molho, o refogado, {o queso-magro} em tiras e {o huevos}.",
+    "Asse mais 10 minutos, até derreter tudo.",
+    "Deixe descansar 5 minutos antes de cortar em 8 pedaços."
+   ]
+  },
+  "sopa-cebolla-gratinada": {
+   "titulo": "Sopa de cebola gratinada com ovo",
+   "descripcion": "Cebolas caramelizadas devagar num caldo, com pão torrado, um ovo poché e queijo gratinado. Muito sabor com o mais barato.",
+   "pasos": [
+    "Corte {o cebolla} em meia-lua fina. É bastante, mas reduz a menos da metade.",
+    "Numa panela grande, cozinhe com {o aceite-girasol} e uma pitada de sal em fogo baixo, tampada nos primeiros 15 minutos e destampada mais 30, mexendo a cada 5. Deve ficar marrom-dourada e doce: não apresse com fogo alto porque queima.",
+    "Polvilhe {o harina-trigo=farinha/f}, mexa 1 minuto e junte 1,2 litro de água quente ou caldo, louro, tomilho e pimenta. Ferva devagar por 15 minutos.",
+    "Toste {o pan-blanco} em fatias.",
+    "Com a sopa fervendo devagar, quebre {o huevos} um a um numa xícara e deslize na panela. Cozinhe 3 minutos tampado, até a clara firmar.",
+    "Divida em 4 tigelas que vão ao forno: sopa, {o huevos=ovo/m} poché, as torradas por cima e {o queso-magro ralado}. Gratine 5 minutos no grill no máximo."
+   ]
+  },
+  "albondigas-lentejas-pure": {
+   "titulo": "Almôndegas de lentilha ao molho com purê",
+   "descripcion": "Almôndegas de lentilha, aveia e ovo cozidas em molho de tomate, com purê de batata. Quatro pratos bem caseiros.",
+   "pasos": [
+    "Cozinhe {o lentejas} por 25 minutos até ficar bem macia e escorra muito bem.",
+    "Pique {o cebolla} e refogue em metade {do aceite-girasol} por 5 minutos. Separe metade para o molho.",
+    "Amasse {o lentejas} com o resto do refogado, {o avena}, {o huevos=ovo/m}, alho, cominho, salsinha e sal. Deixe descansar 10 minutos e forme 16 almôndegas com as mãos úmidas.",
+    "Doure numa frigideira com o resto {do aceite-girasol}, girando, por 5 minutos.",
+    "Bata {o tomate} com o que separou, despeje sobre as almôndegas, junte orégano e sal, tampe e cozinhe 15 minutos em fogo baixo.",
+    "Enquanto isso, cozinhe {o papa} descascada em pedaços por 20 minutos e amasse com {o leche-descremada} quente, sal e noz-moscada.",
+    "Sirva 4 almôndegas por prato com molho e o purê ao lado."
+   ]
+  },
+  "pasta-porotos-bastones": {
+   "titulo": "Pasta de feijão com torradas e palitos",
+   "descripcion": "Pasta cremosa de feijão-branco com azeite, alho e cominho, com torradas e palitos de cenoura. Petisco barato e com proteína.",
+   "pasos": [
+    "Use {o porotos-alubia cozido} (de molho na noite anterior e 50 minutos de fervura), guardando meio copo da água do cozimento.",
+    "Processe ou amasse {o porotos-alubia} com {o aceite-oliva}, um dente de alho, o suco de meio limão, cominho e sal. Junte água do cozimento às colheradas até ficar cremoso e fácil de passar.",
+    "Prove e acerte: se ficar sem graça, mais sal ou limão; se ficar grosso, mais água.",
+    "Descasque {o zanahoria} e corte em palitos de 1 cm.",
+    "Toste {o pan-blanco} em fatias finas.",
+    "Sirva a pasta numa tigela com páprica e cominho por cima, com as torradas e os palitos. Na geladeira dura 4 dias."
+   ]
+  },
+  "milanesas-zapallito-pure": {
+   "titulo": "Milanesas de abobrinha assadas com purê",
+   "descripcion": "Fatias de abobrinha empanadas com ovo e farinha de rosca, assadas até ficarem crocantes, com purê de batata.",
+   "pasos": [
+    "Corte {o zapallito} em fatias de 1 cm no comprido, salgue e deixe 15 minutos sobre um pano de prato: soltam água e depois não amolecem no forno. Seque bem.",
+    "Preaqueça o forno a 220 °C e pincele duas assadeiras com {o aceite-girasol}.",
+    "Bata {o huevos} com alho picado, salsinha, sal e pimenta. Passe cada fatia no batido e depois {no pan-rallado}, apertando com a mão.",
+    "Arrume nas assadeiras sem encostar e asse por 12 minutos, vire e asse mais 8 minutos, até dourarem.",
+    "Enquanto isso, cozinhe {o papa} descascada em pedaços por 20 minutos, escorra e amasse com {o leche-descremada} quente, sal e noz-moscada.",
+    "Sirva as milanesas recém-saídas do forno, com o purê."
+   ]
   }
  }
 }
