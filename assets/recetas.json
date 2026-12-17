@@ -4163,10 +4163,10 @@
       }
     ],
     "pasos": [
-      "Mezclar en una olla la avena, la proteína, la leche en polvo y el cacao.",
-      "Sumar el agua de a poco, revolviendo para que no queden grumos.",
+      "Mezclar en una olla {el avena}, {el proteina-soja-50}, {el leche-polvo-descremada} y {el cacao-amargo}.",
+      "Sumar {el agua=agua/m} de a poco, revolviendo para que no queden grumos.",
       "Cocinar a fuego bajo 5 minutos, sin dejar de revolver, hasta que espese.",
-      "Servir con la banana en rodajas por arriba."
+      "Servir con {el banana} en rodajas por arriba."
     ]
   },
   {
@@ -4210,10 +4210,10 @@
       }
     ],
     "pasos": [
-      "Licuar la avena, las claras, el huevo, la proteína y la mitad de la banana con canela y una pizca de polvo de hornear.",
+      "Licuar {el avena}, {el claras}, {el huevos=huevo/m}, {el proteina-soja-50} y la mitad {del banana} con canela y una pizca de polvo de hornear.",
       "Dejar reposar la mezcla 5 minutos.",
-      "Calentar una sartén pincelada con el aceite y cocinar los panqueques de a uno, 2 minutos por lado.",
-      "Servir con el resto de la banana en rodajas."
+      "Calentar una sartén pincelada con {el aceite-girasol} y cocinar los panqueques de a uno, 2 minutos por lado.",
+      "Servir con el resto {del banana} en rodajas."
     ]
   },
   {
@@ -4249,9 +4249,9 @@
       }
     ],
     "pasos": [
-      "Tostar el pan.",
-      "Cocinar el huevo a la plancha o pasado por agua.",
-      "Untar las tostadas con el requesón, sumar el tomate en rodajas con sal, orégano y pimienta, y el huevo arriba."
+      "Tostar {el pan-integral}.",
+      "Cocinar {el huevos=huevo/m} a la plancha o pasado por agua.",
+      "Untar las tostadas con {el requeson}, sumar {el tomate} en rodajas con sal, orégano y pimienta, y {el huevos=huevo/m} arriba."
     ]
   },
   {
@@ -4295,9 +4295,9 @@
       }
     ],
     "pasos": [
-      "Mezclar en un frasco la avena, la proteína, la chía, el yogur y la leche.",
+      "Mezclar en un frasco {el avena}, {el proteina-soja-50}, {el semillas-chia}, {el yogur-descremado} y {el leche-descremada}.",
       "Tapar y dejar en la heladera toda la noche (o al menos 2 horas).",
-      "A la mañana, sumar las frutillas cortadas."
+      "A la mañana, sumar {el frutillas cortado}."
     ]
   },
   {
@@ -4344,10 +4344,10 @@
       }
     ],
     "pasos": [
-      "Rehogar la cebolla picada en el aceite 3 minutos.",
-      "Sumar el tofu desmenuzado con las manos, una pizca de cúrcuma, sal y pimienta, y cocinar 4 minutos.",
-      "Agregar el tomate y la espinaca y cocinar 2 minutos más, hasta que la espinaca se ablande.",
-      "Servir con el pan tostado."
+      "Rehogar {el cebolla picado} en {el aceite-oliva} 3 minutos.",
+      "Sumar {el tofu-firme} {tofu-firme:desmenuzado} con las manos, una pizca de cúrcuma, sal y pimienta, y cocinar 4 minutos.",
+      "Agregar {el tomate} y {el espinaca} y cocinar 2 minutos más.",
+      "Servir con {el pan-integral} {pan-integral:tostado}."
     ]
   },
   {
@@ -4404,8 +4404,8 @@
     ],
     "pasos": [
       "Precalentar el horno a 180 °C.",
-      "Pisar la banana y batirla con los huevos, el aceite y el agua.",
-      "Sumar la avena, la proteína, la leche en polvo, el cacao y 1 cucharadita de polvo de hornear, y mezclar.",
+      "Pisar {el banana} y {banana:batirlo} con {el huevos}, {el aceite-girasol} y {el agua=agua/m}.",
+      "Sumar {el avena}, {el proteina-soja-50}, {el leche-polvo-descremada}, {el cacao-amargo} y 1 cucharadita de polvo de hornear, y mezclar.",
       "Volcar en un molde de budín aceitado y hornear 35 minutos, hasta que un palillo salga seco.",
       "Dejar enfriar y cortar en 8 porciones."
     ]
@@ -4448,7 +4448,7 @@
       }
     ],
     "pasos": [
-      "Licuar la leche en polvo, la proteína, los huevos, la vainilla y el agua. Endulzar a gusto con edulcorante.",
+      "Licuar {el leche-polvo-descremada}, {el proteina-soja-50}, {el huevos}, {el esencia-vainilla} y {el agua=agua/m}. Endulzar a gusto con edulcorante.",
       "Volcar en 4 flaneras o un molde y cocinar a baño María en el horno a 170 °C, unos 40 minutos, hasta que esté firme.",
       "Dejar enfriar y llevar a la heladera 2 horas antes de desmoldar."
     ]
@@ -4500,8 +4500,8 @@
     ],
     "pasos": [
       "Precalentar el horno a 180 °C.",
-      "Pisar la banana y mezclarla con el huevo y la mantequilla de maní.",
-      "Sumar la avena, la proteína y el cacao (si usás) con una pizca de sal y canela.",
+      "Pisar {el banana} y {banana:mezclarlo} con {el huevos=huevo/m} y {el mantequilla-mani}.",
+      "Sumar {el avena}, {el proteina-soja-50} y {el cacao-amargo} (si usás) con una pizca de sal y canela.",
       "Formar 18 galletas en una placa con papel manteca y hornear 12 minutos.",
       "Dejar enfriar: se ponen firmes al enfriarse."
     ]
@@ -4540,7 +4540,7 @@
       }
     ],
     "pasos": [
-      "Licuar todo con hielo 30 segundos y tomar enseguida."
+      "Licuar {el leche-descremada}, {el proteina-soja-50}, {el frutillas} y {el avena} con hielo 30 segundos y tomar enseguida."
     ]
   },
   {
@@ -4577,8 +4577,8 @@
       }
     ],
     "pasos": [
-      "Tostar la avena en una sartén seca 2 minutos, revolviendo.",
-      "Servir el requesón con la banana en rodajas, la avena, canela y la miel si querés."
+      "Tostar {el avena} en una sartén seca 2 minutos, revolviendo.",
+      "Servir {el requeson} con {el banana} en rodajas, {el avena}, canela y {el miel} si querés."
     ]
   },
   {
@@ -4611,8 +4611,8 @@
       }
     ],
     "pasos": [
-      "Hervir los huevos 10 minutos y pasarlos a agua fría.",
-      "Pelarlos, cortarlos en cuartos y servir con el tomate, el aceite, sal y orégano."
+      "Hervir {el huevos} 10 minutos y {huevos:pasarlo} a agua fría.",
+      "Pelar {el huevos}, {huevos:cortarlo} en cuartos y servir con {el tomate}, {el aceite-oliva}, sal y orégano."
     ]
   },
   {
@@ -4661,8 +4661,8 @@
       }
     ],
     "pasos": [
-      "Mezclar la avena, la proteína y la leche en polvo.",
-      "Calentar apenas la mantequilla de maní con la miel y el agua para que se aflojen.",
+      "Mezclar {el avena}, {el proteina-soja-50} y {el leche-polvo-descremada}.",
+      "Calentar apenas {el mantequilla-mani} con {el miel} y {el agua=agua/m} para que se aflojen.",
       "Unir todo hasta tener una masa que se pegue al apretarla (si está seca, sumar agua de a cucharada).",
       "Apretar bien en un molde con papel manteca y llevar a la heladera 1 hora.",
       "Cortar en 10 barritas. Duran una semana en la heladera."
@@ -4697,7 +4697,7 @@
       }
     ],
     "pasos": [
-      "Poner sobre cada galleta una feta de queso y una rodaja de tomate, con orégano y pimienta."
+      "Cubrir {el galletas-arroz} con fetas {del queso-magro} y rodajas {del tomate}, con orégano y pimienta."
     ]
   },
   {
@@ -4758,9 +4758,9 @@
       }
     ],
     "pasos": [
-      "Remojar las lentejas 1 hora (o usar sin remojo y cocinar 10 minutos más).",
-      "Rehogar la cebolla y el morrón en el aceite con pimentón, comino y laurel.",
-      "Sumar el zapallo y la zanahoria en cubos, el tomate, las lentejas, la soja y el arroz, y cubrir con agua o caldo.",
+      "Remojar {el lentejas} 1 hora (o {lentejas:usarlo} sin remojo y cocinar 10 minutos más).",
+      "Rehogar {el cebolla} y {el morron-rojo} en {el aceite-girasol} con pimentón, comino y laurel.",
+      "Sumar {el zapallo} y {el zanahoria} en cubos, {el tomate}, {el lentejas}, {el soja-texturizada=soja} y {el arroz-blanco}, y cubrir con agua o caldo.",
       "Cocinar tapado a fuego bajo 35 minutos, revolviendo de vez en cuando y sumando agua si hace falta."
     ]
   },
@@ -4810,10 +4810,10 @@
       }
     ],
     "pasos": [
-      "Usar porotos hervidos (remojo la noche anterior y 50 minutos de hervor).",
-      "Hervir el arroz y los huevos (10 minutos); enfriar los huevos en agua.",
-      "Picar el tomate y la cebolla.",
-      "Mezclar todo con el aceite, vinagre, sal y perejil, y sumar los huevos en cuartos."
+      "Usar {el porotos-alubia} {porotos-alubia:hervido} (remojo la noche anterior y 50 minutos de hervor).",
+      "Hervir {el arroz-parboiled}. Hervir {el huevos} 10 minutos y {huevos:enfriarlo} en agua.",
+      "Picar {el tomate} y {el cebolla}.",
+      "Mezclar todo con {el aceite-oliva}, vinagre, sal y perejil, y sumar {el huevos} en cuartos."
     ]
   },
   {
@@ -4866,11 +4866,11 @@
       }
     ],
     "pasos": [
-      "Hidratar la soja 10 minutos en caldo caliente y escurrirla apretando bien.",
-      "Hervir los fideos al dente.",
-      "Saltear la cebolla, la zanahoria en tiras y el morrón en el aceite a fuego fuerte, 4 minutos.",
-      "Sumar el repollo en tiras finas y la soja, con salsa de soja, ajo y jengibre, y saltear 3 minutos más.",
-      "Agregar los fideos, mezclar bien y servir."
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+      "Hervir {el fideos-secos} al dente.",
+      "Saltear {el cebolla}, {el zanahoria} en tiras y {el morron-rojo} en {el aceite-girasol} a fuego fuerte, 4 minutos.",
+      "Sumar {el repollo} en tiras finas y {el soja-texturizada=soja}, con salsa de soja, ajo y jengibre, y saltear 3 minutos más.",
+      "Agregar {el fideos-secos}, mezclar bien y servir."
     ]
   },
   {
@@ -4927,11 +4927,11 @@
       }
     ],
     "pasos": [
-      "Usar porotos hervidos (remojo la noche anterior y 60 minutos de hervor).",
-      "Hidratar la soja 10 minutos en caldo caliente y escurrirla.",
-      "Rehogar la cebolla y el morrón en el aceite con comino y pimentón.",
-      "Sumar el boniato en cubos, el tomate, la soja y los porotos con un vaso de agua y cocinar tapado 25 minutos.",
-      "Servir con el arroz hervido."
+      "Usar {el porotos-negros} {porotos-negros:hervido} (remojo la noche anterior y 60 minutos de hervor).",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo}.",
+      "Rehogar {el cebolla} y {el morron-rojo} en {el aceite-girasol} con comino y pimentón.",
+      "Sumar {el boniato} en cubos, {el tomate}, {el soja-texturizada=soja} y {el porotos-negros} con un vaso de agua y cocinar tapado 25 minutos.",
+      "Servir con {el arroz-blanco} {arroz-blanco:hervido}."
     ]
   },
   {
@@ -4984,10 +4984,10 @@
       }
     ],
     "pasos": [
-      "Sacarle la piel al pollo y dorarlo en el aceite. Retirarlo.",
-      "Rehogar la cebolla, el morrón y la zanahoria picados, sumar el tomate y condimentar con pimentón, laurel y sal.",
-      "Volver el pollo a la olla con el arroz y el doble de agua caliente.",
-      "Cocinar tapado a fuego bajo 20 minutos, hasta que el arroz absorba el líquido."
+      "Dorar {el muslo-pollo} en {el aceite-girasol} y {muslo-pollo:retirarlo}.",
+      "Picar {el cebolla}, {el morron-rojo} y {el zanahoria} y rehogarlos en la misma olla. Sumar {el tomate} y condimentar con pimentón, laurel y sal.",
+      "Volver {el muslo-pollo} a la olla con {el arroz-parboiled} y el doble de agua caliente.",
+      "Cocinar tapado a fuego bajo 20 minutos, hasta que {el arroz-parboiled} absorba el líquido."
     ]
   },
   {
@@ -5048,11 +5048,11 @@
       }
     ],
     "pasos": [
-      "Hidratar la soja 10 minutos en caldo caliente y escurrirla apretando bien.",
-      "Rehogar la cebolla y el morrón en el aceite, sumar el tomate y la soja con pimentón, comino y orégano, y cocinar 10 minutos.",
-      "Hervir las papas y hacer un puré con la leche y nuez moscada.",
-      "Poner el relleno en una fuente, mezclar el huevo con el puré y cubrir.",
-      "Rallar el queso por arriba y gratinar 15 minutos a 200 °C."
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+      "Rehogar {el cebolla} y {el morron-rojo} en {el aceite-girasol}, sumar {el tomate} y {el soja-texturizada=soja} con pimentón, comino y orégano, y cocinar 10 minutos.",
+      "Hervir {el papa} y hacer un puré con {el leche-descremada} y nuez moscada.",
+      "Poner el relleno en una fuente, mezclar {el huevos=huevo/m} con el puré y cubrir.",
+      "Rallar {el queso-magro} por arriba y gratinar 15 minutos a 200 °C."
     ]
   },
   {
@@ -5108,11 +5108,11 @@
       }
     ],
     "pasos": [
-      "Hidratar la soja 10 minutos en caldo caliente y escurrirla apretando bien.",
-      "Mezclarla con la avena, un huevo, la cebolla rallada, ajo, perejil y sal.",
-      "Formar 8 milanesas, pasarlas por el otro huevo batido y el pan rallado.",
-      "Ponerlas en una placa aceitada y hornear 25 minutos a 200 °C, dándolas vuelta a la mitad.",
-      "Servir con la lechuga y el tomate, condimentados con sal y vinagre."
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+      "Mezclar {el soja-texturizada=soja} con {el avena}, la mitad {del huevos}, {el cebolla} {cebolla:rallado}, ajo, perejil y sal.",
+      "Formar 8 milanesas y pasarlas por el resto {del huevos} {huevos:batido} y por {el pan-rallado}.",
+      "Ponerlas en una placa pincelada con {el aceite-girasol} y hornear 25 minutos a 200 °C, dándolas vuelta a la mitad.",
+      "Servir con {el lechuga} y {el tomate}, con sal y vinagre."
     ]
   },
   {
@@ -5161,10 +5161,10 @@
       }
     ],
     "pasos": [
-      "Cortar la papa en láminas finas y la cebolla en pluma. Hervir la papa 6 minutos.",
-      "Hidratar la soja triturada fina 10 minutos en agua caliente y escurrirla.",
-      "Rehogar la cebolla en el aceite hasta que esté transparente.",
-      "Batir los huevos y las claras con sal y pimienta y mezclar con la papa, la cebolla y la soja.",
+      "Cortar {el papa} en láminas finas y {el cebolla} en pluma. Hervir {el papa} 6 minutos.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} triturada fina 10 minutos en agua caliente y {soja-texturizada:escurrirlo}.",
+      "Rehogar {el cebolla} en {el aceite-oliva} hasta que esté transparente.",
+      "Batir {el huevos} y {el claras} con sal y pimienta y mezclar con {el papa}, {el cebolla} y {el soja-texturizada=soja}.",
       "Volcar en una fuente aceitada y hornear 25 minutos a 190 °C, hasta que esté firme."
     ]
   },
@@ -5207,10 +5207,10 @@
       }
     ],
     "pasos": [
-      "Sacarle la piel al pollo y condimentarlo con ajo, pimentón, romero y sal.",
-      "Ponerlo en una fuente con el zapallo en cubos y la cebolla en gajos, rociar con el aceite y hornear 45 minutos a 200 °C.",
-      "Mientras, hervir las lentejas 25 minutos y escurrirlas.",
-      "Servir el pollo con el zapallo y las lentejas mezcladas con la cebolla asada."
+      "Condimentar {el muslo-pollo} con ajo, pimentón, romero y sal.",
+      "Acomodar {el muslo-pollo} en una fuente con {el zapallo} en cubos y {el cebolla} en gajos, rociar con {el aceite-oliva} y hornear 45 minutos a 200 °C.",
+      "Mientras, hervir {el lentejas} 25 minutos y {lentejas:escurrirlo}.",
+      "Servir {el muslo-pollo} con {el zapallo} y {el lentejas} {lentejas:mezclado} con {el cebolla} {cebolla:asado}."
     ]
   },
   {
@@ -5267,10 +5267,10 @@
       }
     ],
     "pasos": [
-      "Usar porotos hervidos y pisarlos con la cebolla rehogada, ajo, comino, pimentón y sal.",
-      "Sumar la avena y el gluten y amasar 2 minutos con un chorrito de agua, hasta que la masa esté elástica.",
-      "Formar 4 hamburguesas finas y cocinarlas en la plancha con el aceite, 5 minutos por lado.",
-      "Servir en el pan con la lechuga y el tomate."
+      "Usar {el porotos-negros} {porotos-negros:hervido} y {porotos-negros:pisarlo} con {el cebolla} {cebolla:rehogado}, ajo, comino, pimentón y sal.",
+      "Sumar {el avena} y {el gluten-trigo} y amasar 2 minutos con un chorrito de agua, hasta que la masa esté elástica.",
+      "Formar 4 hamburguesas finas y cocinarlas en la plancha con {el aceite-girasol}, 5 minutos por lado.",
+      "Servir en {el pan-blanco} con {el lechuga} y {el tomate}."
     ]
   },
   {
@@ -5323,11 +5323,11 @@
       }
     ],
     "pasos": [
-      "Rehogar la cebolla en el aceite 3 minutos.",
-      "Sumar el zapallo y la zanahoria en cubos y las lentejas, y cubrir con 1,2 litros de agua o caldo.",
-      "Cocinar 30 minutos, hasta que las lentejas estén bien tiernas.",
-      "Licuar con la leche en polvo, nuez moscada, sal y pimienta.",
-      "Servir con el pan tostado."
+      "Rehogar {el cebolla} en {el aceite-oliva} 3 minutos.",
+      "Sumar {el zapallo} y {el zanahoria} en cubos y {el lentejas}, y cubrir con 1,2 litros de agua o caldo.",
+      "Cocinar 30 minutos, hasta que todo esté bien tierno.",
+      "Licuar con {el leche-polvo-descremada}, nuez moscada, sal y pimienta.",
+      "Servir con {el pan-integral} {pan-integral:tostado}."
     ]
   }
 ]
