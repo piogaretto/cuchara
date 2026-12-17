@@ -20,6 +20,7 @@ import '../tema/tema.dart';
 import '../widgets/animaciones.dart';
 import '../widgets/comunes.dart';
 import '../widgets/hoja_presupuesto.dart';
+import '../widgets/recordatorios.dart';
 import 'detalle_receta_page.dart';
 import 'logros_page.dart';
 import '../widgets/hoja.dart';
@@ -91,6 +92,8 @@ class _Lista extends ConsumerWidget {
       Entrada(child: _ResumenDia(perfil: perfil, comidas: grupos.keys.toSet(), alIrAPerfil: alIrAPerfil)),
       if (!guiaVista && resultado.recetas.isNotEmpty)
         _Guia(onCerrar: () => ref.read(guiaParaVosVistaProvider.notifier).cerrar()),
+      // Después de la guía, una vez: ofrecer los recordatorios.
+      if (guiaVista && resultado.recetas.isNotEmpty) const OfrecerRecordatorios(),
       for (final (i, MapEntry(key: comida, value: recetas)) in grupos.entries.indexed)
         Entrada(
           orden: i + 1,

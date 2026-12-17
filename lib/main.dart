@@ -18,6 +18,7 @@ import 'ui/tema/tema.dart';
 import 'ui/widgets/animaciones.dart';
 import 'ui/widgets/festejo_logros.dart';
 import 'ui/widgets/health_connect.dart';
+import 'ui/widgets/recordatorios.dart';
 import 'l10n/traducir.dart';
 
 Future<void> main() async {
@@ -97,11 +98,18 @@ class _InicioState extends State<Inicio> {
       MiDiaPage(alIrAPerfil: () => _irA(3)),
       PerfilPage(alGuardar: () => _irA(0)),
     ];
-    final contenido = FestejoLogros(
-      alVerLogros: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LogrosPage())),
-      child: _CambioDePestana(
-        indice: _indice,
-        child: IndexedStack(index: _indice, children: paginas),
+    final contenido = ProgramarRecordatorios(
+      // Tocar un recordatorio abre Para vos, con las recetas para lo que falta.
+      alTocar: () {
+        Navigator.of(context).popUntil((r) => r.isFirst);
+        _irA(0);
+      },
+      child: FestejoLogros(
+        alVerLogros: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LogrosPage())),
+        child: _CambioDePestana(
+          indice: _indice,
+          child: IndexedStack(index: _indice, children: paginas),
+        ),
       ),
     );
 
@@ -118,11 +126,7 @@ class _InicioState extends State<Inicio> {
                 labelType: NavigationRailLabelType.all,
                 destinations: [
                   for (final d in _destinos)
-                    NavigationRailDestination(
-                      icon: Icon(d.$1),
-                      selectedIcon: Icon(d.$2),
-                      label: Text(d.$3),
-                    ),
+                    NavigationRailDestination(icon: Icon(d.$1), selectedIcon: Icon(d.$2), label: Text(d.$3)),
                 ],
               ),
             ),
@@ -138,12 +142,7 @@ class _InicioState extends State<Inicio> {
         selectedIndex: _indice,
         onDestinationSelected: _irA,
         destinations: [
-          for (final d in _destinos)
-            NavigationDestination(
-              icon: Icon(d.$1),
-              selectedIcon: Icon(d.$2),
-              label: d.$3,
-            ),
+          for (final d in _destinos) NavigationDestination(icon: Icon(d.$1), selectedIcon: Icon(d.$2), label: d.$3),
         ],
       ),
     );
@@ -179,10 +178,10 @@ class _CambioDePestanaState extends State<_CambioDePestana> with SingleTickerPro
 
   @override
   Widget build(BuildContext context) => FadeTransition(
-        opacity: Tween(begin: 0.3, end: 1.0).animate(_curva),
-        child: SlideTransition(
-          position: Tween(begin: const Offset(0, 0.015), end: Offset.zero).animate(_curva),
-          child: widget.child,
-        ),
-      );
+    opacity: Tween(begin: 0.3, end: 1.0).animate(_curva),
+    child: SlideTransition(
+      position: Tween(begin: const Offset(0, 0.015), end: Offset.zero).animate(_curva),
+      child: widget.child,
+    ),
+  );
 }
