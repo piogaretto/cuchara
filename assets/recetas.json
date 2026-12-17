@@ -7141,5 +7141,1089 @@
       "Pisar la mitad {del porotos-alubia} con el vaso de agua reservado, y sumarlos a la olla junto con el resto, enteros.",
       "Agregar {el fideos-secos} y cocinar 8 a 10 minutos, revolviendo para que no se peguen. Ajustar de sal y pimienta y servir con perejil."
     ]
+  },
+  {
+    "id": "crepes-proteicos-manzana",
+    "titulo": "Crepes proteicos con manzana a la canela",
+    "descripcion": "Crepes finitos de harina, leche, huevo y proteína de soja, rellenos con manzana salteada con canela. Dos crepes por porción.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 30,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 90
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 250
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 40
+      },
+      {
+        "alimento": "manzana",
+        "cantidad": 300
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 6,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 10
+      }
+    ],
+    "pasos": [
+      "Licuar {el harina-trigo}, {el leche-descremada}, {el huevos}, {el proteina-soja-50} y una pizca de sal 30 segundos. Dejar reposar la mezcla 10 minutos: los crepes salen más finos y no se rompen.",
+      "Pelar {el manzana}, {manzana:cortarlo} en láminas finas y saltearla en una sartén con unas gotas {del aceite-girasol}, canela y 2 cucharadas de agua, 5 minutos, hasta que esté tierna. Reservar.",
+      "Calentar una sartén de 20 cm a fuego medio y pincelarla con el resto {del aceite-girasol}.",
+      "Volcar medio cucharón de mezcla y girar la sartén enseguida para cubrir todo el fondo con una capa fina.",
+      "Cocinar 1 minuto, hasta que los bordes se despeguen solos, dar vuelta con una espátula y cocinar 30 segundos más. Repetir hasta terminar la mezcla (salen unos 4).",
+      "Rellenar cada crepe con la fruta salteada, doblar en cuatro y servir tibio."
+    ]
+  },
+  {
+    "id": "manzanas-asadas-avena",
+    "titulo": "Manzanas asadas rellenas de avena y maní",
+    "descripcion": "Manzanas al horno rellenas con avena, maní picado, miel y canela, servidas con yogur natural. Un postre de invierno que cuesta poco.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "postre"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "manzana",
+        "cantidad": 720
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 90
+      },
+      {
+        "alimento": "mani",
+        "cantidad": 40
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 30
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 400
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 180 °C.",
+      "Lavar {el manzana} y, con un cuchillo chico o una cucharita, sacarle el centro sin llegar al fondo, como un pozo de 3 cm de ancho.",
+      "Picar grueso {el mani} y mezclarlo con {el avena}, {el miel}, canela y una pizca de sal.",
+      "Rellenar cada hueco apretando bien con la cuchara y apilar el sobrante arriba.",
+      "Poner en una fuente con un dedo de agua en el fondo (así no se queman) y hornear 30 a 35 minutos, hasta que la piel se arrugue y un cuchillo entre sin resistencia.",
+      "Servir tibias con {el yogur-descremado} frío por arriba."
+    ]
+  },
+  {
+    "id": "natilla-proteica-canela",
+    "titulo": "Natilla proteica de canela",
+    "descripcion": "Crema casera de leche, huevo y maicena con proteína de soja y canela, como la de la abuela pero con 20 g de proteína por pote.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 20,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariano",
+      "postre",
+      "alto en proteína",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 700
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "maicena",
+        "cantidad": 35
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 60
+      },
+      {
+        "alimento": "esencia-vainilla",
+        "cantidad": 5
+      }
+    ],
+    "pasos": [
+      "Separar un vaso {del leche-descremada} fría y disolver ahí {el maicena} y {el proteina-soja-50}, batiendo con un tenedor hasta que no queden grumos.",
+      "Calentar el resto con una rama de canela (o media cucharadita en polvo) hasta que empiece a humear, sin que hierva.",
+      "Batir {el huevos} en un bol aparte y sumarles un cucharón de la mezcla caliente, de a poco y batiendo: así se templan y no se cortan.",
+      "Volcar todo en la olla junto con lo disuelto y cocinar a fuego bajo, revolviendo sin parar con cuchara de madera, 5 a 7 minutos, hasta que espese y cubra el dorso de la cuchara.",
+      "Apagar, sacar la canela, sumar {el esencia-vainilla} y endulzar con edulcorante a gusto.",
+      "Repartir en 4 potes, tapar con film tocando la superficie (para que no haga nata) y enfriar 2 horas. Servir con canela espolvoreada."
+    ]
+  },
+  {
+    "id": "brownie-porotos-cacao",
+    "titulo": "Brownie de porotos negros y cacao",
+    "descripcion": "Brownie húmedo hecho con porotos negros licuados, cacao y avena: nadie adivina el secreto. Nueve cuadrados.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 50,
+    "rinde": 9,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "porotos-negros",
+        "cantidad": 150
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 40
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 80,
+        "ajustable": true,
+        "minimo": 50,
+        "maximo": 120
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 60
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 80
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 30,
+        "ajustable": true,
+        "minimo": 15,
+        "maximo": 45
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-negros} {porotos-negros:hervido} y bien escurridos (remojo la noche anterior y 60 minutos de hervor, o 1 hora en olla a presión), enjuagados para que no queden con gusto a caldo.",
+      "Precalentar el horno a 180 °C y forrar un molde cuadrado de 20 cm con papel manteca.",
+      "Licuar {el porotos-negros} con {el huevos}, {el miel} y {el aceite-girasol} hasta que no se vea ni un pedacito de cáscara: tarda 1 a 2 minutos.",
+      "Sumar {el cacao-amargo}, {el avena}, {el proteina-soja-50}, 1 cucharadita de polvo de hornear, una pizca de sal y vainilla, y licuar 20 segundos más.",
+      "Volcar en el molde, alisar y hornear 25 minutos. Tiene que quedar firme en los bordes y apenas húmedo en el centro: si un palillo sale con migas húmedas, está perfecto.",
+      "Dejar enfriar del todo antes de cortar en 9 cuadrados. En la heladera queda todavía más rico."
+    ]
+  },
+  {
+    "id": "tarta-manzana-avena",
+    "titulo": "Tarta de manzana y avena",
+    "descripcion": "Tarta con base crocante de avena y harina integral, relleno cremoso de leche, huevo y proteína, y manzana en láminas arriba. Ocho porciones.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 70,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 160
+      },
+      {
+        "alimento": "harina-integral",
+        "cantidad": 100
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 60
+      },
+      {
+        "alimento": "manzana",
+        "cantidad": 450
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 300
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 80
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 40
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 190 °C.",
+      "Para la base, mezclar {el avena}, {el harina-integral}, {el aceite-girasol}, una pizca de sal y unos 60 ml de agua fría hasta tener una masa que se una al apretarla.",
+      "Forrar con la masa una tartera de 24 cm, presionando con los dedos para que quede pareja también en los bordes. Pinchar el fondo con un tenedor y hornear 12 minutos.",
+      "Mientras, batir {el huevos} con {el leche-descremada}, {el proteina-soja-50}, {el miel}, canela y vainilla.",
+      "Pelar {el manzana}, sacarle el centro y {manzana:cortarlo} en láminas de 3 mm.",
+      "Volcar el relleno líquido sobre la base y acomodar las láminas en círculos, superpuestas como tejas.",
+      "Hornear 35 minutos a 180 °C, hasta que el relleno esté firme y las puntas de la fruta empiecen a dorarse. Enfriar antes de cortar en 8."
+    ]
+  },
+  {
+    "id": "scones-naranja-avena",
+    "titulo": "Scones de naranja y avena",
+    "descripcion": "Scones tiernos con ralladura de naranja, avena y un poco de proteína de soja. Doce unidades: dos por porción con un té.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 35,
+    "rinde": 6,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 140,
+        "maximo": 260
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 60
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 60
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 120
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 40,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 50
+      },
+      {
+        "alimento": "naranja",
+        "cantidad": 200
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 30
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 200 °C y forrar una placa con papel manteca.",
+      "Rallar la cáscara {del naranja} (solo la parte de color) y exprimir el jugo.",
+      "Mezclar {el harina-trigo}, {el avena}, {el proteina-soja-50}, 2 cucharaditas de polvo de hornear, una pizca de sal y la ralladura.",
+      "Aparte, batir {el huevos=huevo/m} con {el leche-descremada}, {el aceite-girasol}, {el miel} y 3 cucharadas del jugo.",
+      "Unir lo húmedo con lo seco usando un tenedor, solo hasta que se forme una masa desprolija: si se amasa de más, los scones quedan duros.",
+      "Estirar con las manos en un disco de 2,5 cm de alto, cortar en 12 triángulos y ponerlos en la placa separados.",
+      "Pincelar con un poco de jugo y hornear 14 a 16 minutos, hasta que estén dorados abajo y suenen huecos al golpearlos."
+    ]
+  },
+  {
+    "id": "helado-banana-mani",
+    "titulo": "Helado de banana y maní",
+    "descripcion": "Helado cremoso de una sola fruta: banana congelada licuada con leche en polvo, cacao y mantequilla de maní. Sin máquina y sin azúcar agregada.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 10,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "postre"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "banana",
+        "cantidad": 240
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 30
+      },
+      {
+        "alimento": "mantequilla-mani",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 30
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 8
+      }
+    ],
+    "pasos": [
+      "Pelar {el banana} bien madura, {banana:cortarlo} en rodajas de 1 cm y congelarla en una bolsa, separadas, al menos 4 horas.",
+      "Poner las rodajas congeladas en la procesadora o una licuadora potente con {el leche-polvo-descremada} y {el cacao-amargo}.",
+      "Procesar en pulsos, bajando con una espátula lo que se pega a los costados. Primero se ve arenoso, después como bolitas y al final, en 2 o 3 minutos, cremoso como un helado.",
+      "Sumar {el mantequilla-mani} y procesar 5 segundos más, solo para que quede marmolado.",
+      "Servir enseguida como helado blando, o pasarlo a un recipiente y congelar 1 hora más para que se pueda hacer bochas."
+    ]
+  },
+  {
+    "id": "licuado-durazno-avena",
+    "titulo": "Licuado de durazno, avena y soja",
+    "descripcion": "Licuado espeso de durazno, leche, avena y proteína de soja. Barato en verano y con 25 g de proteína.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína",
+      "sin cocción",
+      "rápido"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 250
+      },
+      {
+        "alimento": "durazno",
+        "cantidad": 200
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 25,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 50
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 25
+      }
+    ],
+    "pasos": [
+      "Lavar {el durazno}, sacarle el carozo y {durazno:cortarlo} en trozos (con cáscara: tiene fibra y no se nota licuada).",
+      "Poner primero {el leche-descremada} en la licuadora, después {el avena} y {el proteina-soja-50}, y arriba la fruta y 3 o 4 cubos de hielo. En ese orden las cuchillas no se traban.",
+      "Licuar 40 segundos a máxima potencia, hasta que no se vean grumos {del avena}, y tomar enseguida: si espera, espesa."
+    ]
+  },
+  {
+    "id": "arroz-leche-cacao",
+    "titulo": "Arroz con leche y cacao",
+    "descripcion": "Arroz con leche cremoso con cacao amargo y proteína de soja, para comer tibio o frío. Cuatro potes.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariano",
+      "postre",
+      "alto en proteína",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 100,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 140
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 900
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 20
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 60
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 40
+      }
+    ],
+    "pasos": [
+      "Lavar {el arroz-blanco} y hervirlo 5 minutos en agua; escurrir. Ese primer hervor saca almidón y evita que se pegue.",
+      "Poner en una olla {el leche-descremada}, {el arroz-blanco}, una rama de canela y una tira de cáscara de limón si tenés, y llevar a hervor suave.",
+      "Cocinar a fuego bajo 30 a 35 minutos, revolviendo cada 5 minutos y raspando el fondo, hasta que {el arroz-blanco} esté muy tierno y el líquido se haya reducido a una crema.",
+      "Disolver {el cacao-amargo} y {el proteina-soja-50} en un poco de la crema caliente en una taza, sin grumos, y volver a la olla.",
+      "Cocinar 3 minutos más revolviendo, apagar, sacar la canela y endulzar con {el miel}.",
+      "Repartir en 4 potes. Frío queda más firme; si lo querés más suelto, sumá un chorrito de agua caliente."
+    ]
+  },
+  {
+    "id": "peras-horno-yogur",
+    "titulo": "Peras al horno con yogur y avena tostada",
+    "descripcion": "Peras asadas con canela hasta que se caramelizan solas, con yogur frío y avena crocante. Postre o merienda liviana.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 35,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "postre"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pera",
+        "cantidad": 360
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 300
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 30,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 60
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 15
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 200 °C.",
+      "Cortar {el pera} por la mitad a lo largo y sacarle el centro con una cucharita.",
+      "Ponerlas en una fuente con la parte cortada hacia arriba, espolvorear canela, rociar con {el miel} y sumar 3 cucharadas de agua al fondo.",
+      "Hornear 20 a 25 minutos, hasta que estén tiernas y los bordes dorados. Si se seca el fondo, sumar un poco más de agua.",
+      "Mientras, tostar {el avena} en una sartén seca 3 minutos, revolviendo, hasta que huela a galletita.",
+      "Servir las mitades tibias con {el yogur-descremado} frío, el almíbar de la fuente y {el avena} por arriba."
+    ]
+  },
+  {
+    "id": "pizza-casera-soja",
+    "titulo": "Pizza casera con salsa y soja",
+    "descripcion": "Masa casera de pizza con salsa de tomate, cebolla y soja condimentada, y poco queso. Una pizza grande, cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 90,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 400,
+        "ajustable": true,
+        "minimo": 250,
+        "maximo": 500
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 30
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 400
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 100
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "queso-magro",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 160
+      }
+    ],
+    "pasos": [
+      "Disolver 10 g de levadura seca en 250 ml de agua tibia. Sumar {el harina-trigo=harina/f}, una cucharadita de sal y la mitad {del aceite-girasol}, y amasar 10 minutos, hasta que la masa esté lisa y elástica.",
+      "Tapar y dejar levar en un lugar tibio 1 hora, hasta que duplique su tamaño.",
+      "Mientras, rallar {el tomate} (sin la piel) y cocinarlo 10 minutos con orégano, ajo y sal hasta que espese.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+      "Cortar {el cebolla} en pluma fina y saltearla con el resto {del aceite-girasol} y {el soja-texturizada=soja}, pimentón y comino, 6 minutos.",
+      "Precalentar el horno al máximo (250 °C). Estirar la masa en una pizzera aceitada, cubrir con la salsa y hornear 10 minutos sola.",
+      "Sacar, repartir el salteado y {el queso-magro} en tiras, y hornear 8 a 10 minutos más, hasta que la base esté dorada y crocante abajo."
+    ]
+  },
+  {
+    "id": "tarta-zapallitos-choclo",
+    "titulo": "Tarta de zapallitos y choclo",
+    "descripcion": "Tarta de masa casera rellena de zapallitos salteados, choclo, cebolla y huevo, con poco queso. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 70,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 250,
+        "ajustable": true,
+        "minimo": 150,
+        "maximo": 350
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 45,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 60
+      },
+      {
+        "alimento": "zapallito",
+        "cantidad": 600
+      },
+      {
+        "alimento": "choclo",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165
+      },
+      {
+        "alimento": "queso-magro",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 90
+      }
+    ],
+    "pasos": [
+      "Mezclar {el harina-trigo=harina/f} con una cucharadita de sal, dos tercios {del aceite-girasol} y unos 120 ml de agua tibia. Amasar 5 minutos hasta que esté lisa, tapar y dejar descansar 15 minutos: así se estira sin encogerse.",
+      "Cortar {el zapallito} en cubos chicos y {el cebolla} en pluma. Saltearlos en el resto {del aceite-girasol} a fuego fuerte 8 minutos, hasta que se evapore el líquido: si queda agua, la tarta sale húmeda.",
+      "Sumar {el choclo}, condimentar con sal, pimienta y nuez moscada, y dejar entibiar.",
+      "Batir {el huevos} con {el queso-magro} {queso-magro:rallado} y mezclar con las verduras.",
+      "Precalentar el horno a 200 °C. Estirar dos tercios de la masa, forrar una tartera de 24 cm y volcar el relleno.",
+      "Estirar el resto, tapar, pellizcar los bordes para cerrar y hacer un corte en el centro para que salga el vapor.",
+      "Hornear 35 minutos, hasta que la tapa esté dorada. Dejar reposar 10 minutos antes de cortar para que el relleno se asiente."
+    ]
+  },
+  {
+    "id": "empanadas-acelga-huevo",
+    "titulo": "Empanadas de acelga y huevo al horno",
+    "descripcion": "Doce empanadas de masa casera con acelga, cebolla, huevo y un poco de queso, horneadas. Tres por porción.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 80,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 360,
+        "ajustable": true,
+        "minimo": 240,
+        "maximo": 450
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 35,
+        "maximo": 65
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 700
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165
+      },
+      {
+        "alimento": "queso-magro",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 90
+      }
+    ],
+    "pasos": [
+      "Mezclar {el harina-trigo=harina/f} con una cucharadita de sal, 40 ml {del aceite-girasol} y unos 180 ml de agua tibia. Amasar 5 minutos hasta que esté lisa, tapar y dejar descansar 15 minutos: así se estira sin encogerse.",
+      "Hervir {el acelga} 3 minutos, escurrir, dejar entibiar y apretar con las manos hasta sacar toda el agua. Picarla fina.",
+      "Rehogar {el cebolla picado fino} en el resto {del aceite-girasol} 6 minutos, sumar {el acelga} con sal, pimienta y nuez moscada, y dejar enfriar del todo: si el relleno está tibio, la masa se rompe.",
+      "Hervir 2 {del huevos} 10 minutos, pelarlos y picarlos. Mezclarlos con el relleno y {el queso-magro} en cubitos. Batir el que queda para pintar.",
+      "Precalentar el horno a 200 °C. Dividir la masa en 12 bollitos y estirar cada uno en un disco de 14 cm.",
+      "Poner una cucharada colmada de relleno en cada disco, mojar el borde con agua, cerrar y hacer el repulgue (o apretar con un tenedor).",
+      "Pintar con el batido y hornear en placa aceitada 20 a 25 minutos, hasta que estén doradas."
+    ]
+  },
+  {
+    "id": "canelones-acelga-soja",
+    "titulo": "Canelones de acelga y soja",
+    "descripcion": "Panqueques caseros rellenos de acelga y soja, gratinados con salsa de tomate. Ocho canelones, dos por plato.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 75,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 160
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 300
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 600
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 100
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 500
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "Licuar {el harina-trigo}, {el leche-descremada}, {el huevos} y una pizca de sal. Dejar reposar 10 minutos.",
+      "En una sartén de 22 cm pincelada con unas gotas {del aceite-girasol}, hacer 8 panqueques finos, 1 minuto por lado. Apilarlos en un plato.",
+      "Hervir {el acelga} 3 minutos, escurrirla apretando bien y picarla.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+      "Rehogar {el cebolla picado} en el resto {del aceite-girasol} 5 minutos. Separar un tercio para la salsa y al resto sumarle {el acelga} y {el soja-texturizada=soja} con nuez moscada, sal y pimienta. Cocinar 5 minutos.",
+      "Para la salsa, licuar {el tomate} con lo que separaste, sal y orégano, y cocinar 10 minutos.",
+      "Rellenar cada panqueque con 2 cucharadas, enrollar y acomodar en una fuente sobre un poco de salsa. Cubrir con el resto y hornear 20 minutos a 200 °C."
+    ]
+  },
+  {
+    "id": "arroz-cubana",
+    "titulo": "Arroz a la cubana",
+    "descripcion": "Arroz blanco con salsa de tomate casera, huevo a la plancha y banana dorada. Un plato barato que mezcla dulce y salado.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 30,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 240
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 400
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 100
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 240
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 12,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 20
+      }
+    ],
+    "pasos": [
+      "Hervir {el arroz-blanco} en el doble de agua con sal, tapado y a fuego mínimo, 15 minutos. Dejar reposar tapado 5 minutos.",
+      "Para la salsa, rehogar {el cebolla picado} en un tercio {del aceite-girasol} 4 minutos, sumar {el tomate rallado}, sal y una pizca de azúcar, y cocinar 10 minutos hasta que espese.",
+      "Pelar {el banana} y {banana:cortarlo} a lo largo en dos. Dorarla en una sartén con otro tercio {del aceite-girasol}, 2 minutos por lado.",
+      "En la misma sartén, con el resto {del aceite-girasol}, cocinar {el huevos} a la plancha hasta que la clara esté firme y la yema todavía blanda.",
+      "Armar cada plato con un molde {del arroz-blanco}, la salsa al costado, {el huevos} arriba (uno por plato) y la fruta dorada."
+    ]
+  },
+  {
+    "id": "curry-lentejas-papa",
+    "titulo": "Curry suave de lentejas y papa con arroz",
+    "descripcion": "Lentejas y papa en una salsa de tomate con curry y un chorro de leche que la vuelve cremosa. Sobre arroz, cuatro platos.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 240
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 400
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 300
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 200
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 280
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "Lavar {el lentejas} en un colador y dejarlas en remojo mientras preparás el resto (10 a 15 minutos alcanzan).",
+      "En una olla, rehogar {el cebolla picado} en {el aceite-girasol} 5 minutos. Sumar 2 cucharaditas de curry, 1 de cúrcuma, ajo y un poco de jengibre, y revolver 1 minuto: las especias tostadas largan mucho más sabor.",
+      "Agregar {el tomate} picado, {el papa} y {el zanahoria} en cubos, {el lentejas} escurridas y 900 ml de agua o caldo. Cocinar tapado a fuego bajo 30 minutos, revolviendo cada tanto.",
+      "Mientras, hervir {el arroz-blanco} en el doble de agua con sal, 15 minutos tapado a fuego mínimo.",
+      "Cuando {el lentejas} estén tiernas, sumar {el leche-descremada}, ajustar la sal y cocinar 3 minutos más sin que hierva fuerte.",
+      "Servir el curry sobre {el arroz-blanco}, con cilantro o perejil si tenés."
+    ]
+  },
+  {
+    "id": "hamburguesas-garbanzos-zanahoria",
+    "titulo": "Hamburguesas de garbanzos y zanahoria",
+    "descripcion": "Hamburguesas de garbanzos, zanahoria rallada y avena, doradas a la plancha y servidas en pan con lechuga y tomate.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "garbanzos",
+        "cantidad": 200
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 60
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      },
+      {
+        "alimento": "pan-blanco",
+        "cantidad": 240,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 320
+      },
+      {
+        "alimento": "lechuga",
+        "cantidad": 100
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 12,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 20
+      }
+    ],
+    "pasos": [
+      "Usar {el garbanzos} {garbanzos:hervido} (remojo la noche anterior y 90 minutos de hervor, o 40 en olla a presión) y escurrirlos muy bien, secándolos con un repasador.",
+      "Rallar {el zanahoria} fina y apretarla con las manos para sacarle el jugo. Picar {el cebolla} y {cebolla:rehogarlo} en la mitad {del aceite-girasol} 4 minutos.",
+      "Pisar {el garbanzos} con un pisapapas dejando algunos trozos (no hace falta un puré liso). Sumar {el zanahoria}, {el cebolla}, {el avena}, {el huevos=huevo/m}, comino, pimentón, ajo y sal.",
+      "Mezclar con las manos y dejar reposar 10 minutos: {el avena} absorbe humedad y las hamburguesas se arman mejor.",
+      "Formar 4 hamburguesas de 2 cm con las manos húmedas y cocinarlas en una plancha con el resto {del aceite-girasol}, 5 minutos por lado a fuego medio, sin moverlas hasta que se dore la base.",
+      "Servir en {el pan-blanco} con {el lechuga} y {el tomate} en rodajas."
+    ]
+  },
+  {
+    "id": "ensalada-rusa-pollo",
+    "titulo": "Ensalada rusa con pollo",
+    "descripcion": "La clásica de papa, zanahoria y huevo, con pollo hervido desmenuzado y un aderezo de yogur en vez de mayonesa. Cuatro platos.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pollo-entero",
+        "cantidad": 600
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 600,
+        "ajustable": true,
+        "minimo": 300,
+        "maximo": 900
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 250
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "Hervir {el pollo-entero} {pollo-entero:trozado} en agua con sal, laurel y pimienta en grano, 35 minutos. Dejar entibiar, sacar piel y huesos y desmenuzar. El caldo se guarda para otra comida.",
+      "Pelar {el papa} y {el zanahoria} y {papa:cortarlo} en cubos de 1 cm, todo del mismo tamaño para que se cocine parejo.",
+      "Hervir los cubos en agua con sal: {el zanahoria} 5 minutos sola, después sumar {el papa} y seguir 8 a 10 minutos más, hasta que estén tiernos pero no se deshagan. Escurrir y enfriar.",
+      "Hervir {el huevos} 10 minutos, {huevos:pasarlo} a agua fría, {huevos:pelarlo} y {huevos:picarlo}.",
+      "Para el aderezo, batir {el yogur-descremado} con {el aceite-oliva}, una cucharadita de mostaza, ajo rallado, sal y pimienta.",
+      "Mezclar las verduras, lo desmenuzado y {el huevos} con el aderezo, con cuidado para no romper los cubos. Enfriar 30 minutos antes de servir."
+    ]
+  },
+  {
+    "id": "torta-fideos-acelga",
+    "titulo": "Torta de fideos con acelga",
+    "descripcion": "Fideos mezclados con huevo, acelga y queso, dorados en la sartén como una tortilla gruesa. Ideal para aprovechar fideos que sobraron.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 35,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "fideos-secos",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 300
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 275
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 400
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      },
+      {
+        "alimento": "queso-magro",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 90
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 10,
+        "ajustable": true,
+        "minimo": 5,
+        "maximo": 15
+      }
+    ],
+    "pasos": [
+      "Hervir {el fideos-secos} al dente (o usar unos 500 g de los que sobraron de otra comida) y escurrirlos bien.",
+      "Hervir {el acelga} 3 minutos, escurrir apretando y picar. Rehogar {el cebolla picado} en la mitad {del aceite-girasol} 4 minutos y sumar la verdura picada.",
+      "Batir {el huevos} con {el queso-magro} {queso-magro:rallado}, sal, pimienta y nuez moscada, y mezclar con {el fideos-secos} y lo salteado.",
+      "Calentar el resto {del aceite-girasol} en una sartén antiadherente de 24 cm, volcar todo y aplanar con una espátula.",
+      "Cocinar tapado a fuego bajo 10 a 12 minutos, hasta que los bordes estén firmes y el centro casi cuajado.",
+      "Dar vuelta con ayuda de un plato del mismo tamaño y cocinar 5 minutos más del otro lado. Cortar en 4 porciones; se come caliente o fría."
+    ]
+  },
+  {
+    "id": "tacos-soja-porotos",
+    "titulo": "Tacos caseros de soja y porotos",
+    "descripcion": "Tortillas de harina hechas en casa con un relleno picante de soja, porotos negros, morrón y tomate, y lechuga fresca. Ocho tacos, dos por plato.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 240,
+        "ajustable": true,
+        "minimo": 160,
+        "maximo": 320
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 30,
+        "ajustable": true,
+        "minimo": 20,
+        "maximo": 40
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 100
+      },
+      {
+        "alimento": "porotos-negros",
+        "cantidad": 120
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 300
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 100
+      },
+      {
+        "alimento": "lechuga",
+        "cantidad": 150
+      }
+    ],
+    "pasos": [
+      "Mezclar {el harina-trigo=harina/f} con una cucharadita de sal, 20 ml {del aceite-girasol} y unos 130 ml de agua tibia. Amasar 5 minutos hasta que esté lisa, tapar y dejar descansar 15 minutos: así se estira sin encogerse.",
+      "Dividir la masa en 8 bollos y estirar cada uno muy fino, en un disco de 18 cm. Cocinarlos en una sartén seca y bien caliente 40 segundos por lado, hasta que se inflen y tengan manchitas doradas. Apilarlos envueltos en un repasador para que queden blandos.",
+      "Usar {el porotos-negros} {porotos-negros:hervido} (remojo la noche anterior y 60 minutos de hervor).",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+      "Rehogar {el cebolla} y {el morron-rojo} en tiras con el resto {del aceite-girasol} 6 minutos. Sumar {el soja-texturizada=soja}, {el porotos-negros}, {el tomate} picado, comino, pimentón, ají molido y sal, y cocinar 10 minutos hasta que esté jugoso pero no caldoso.",
+      "Armar cada taco con 2 cucharadas de relleno y {el lechuga} en tiras finas."
+    ]
   }
 ]

@@ -1647,6 +1647,247 @@
     "Amasse metade {do porotos-alubia} com o copo de água reservado e junte à panela com o resto, inteiros.",
     "Acrescente {o fideos-secos} e cozinhe por 8 a 10 minutos, mexendo para não grudar. Acerte o sal e a pimenta e sirva com salsinha."
    ]
+  },
+  "crepes-proteicos-manzana": {
+   "titulo": "Crepes proteicos com maçã e canela",
+   "descripcion": "Crepes fininhos de farinha, leite, ovo e proteína de soja, recheados com maçã salteada com canela. Dois crepes por porção.",
+   "pasos": [
+    "Bata {o harina-trigo}, {o leche-descremada}, {o huevos}, {o proteina-soja-50} e uma pitada de sal por 30 segundos. Deixe a massa descansar 10 minutos: os crepes saem mais finos e não rasgam.",
+    "Descasque {o manzana}, corte em lâminas finas e salteie numa frigideira com umas gotas {do aceite-girasol}, canela e 2 colheres de água, por 5 minutos, até amaciar. Reserve.",
+    "Aqueça uma frigideira de 20 cm em fogo médio e pincele com o resto {do aceite-girasol}.",
+    "Despeje meia concha de massa e gire a frigideira logo para cobrir todo o fundo com uma camada fina.",
+    "Cozinhe por 1 minuto, até as bordas soltarem sozinhas, vire com uma espátula e cozinhe mais 30 segundos. Repita até acabar a massa (saem uns 4).",
+    "Recheie cada crepe com a fruta salteada, dobre em quatro e sirva morno."
+   ]
+  },
+  "manzanas-asadas-avena": {
+   "titulo": "Maçãs assadas recheadas com aveia e amendoim",
+   "descripcion": "Maçãs assadas recheadas com aveia, amendoim picado, mel e canela, servidas com iogurte natural. Uma sobremesa de inverno que custa pouco.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C.",
+    "Lave {o manzana} e, com uma faca pequena ou uma colherzinha, tire o miolo sem chegar ao fundo, como um buraco de 3 cm de largura.",
+    "Pique grosseiramente {o mani} e misture com {o avena}, {o miel}, canela e uma pitada de sal.",
+    "Recheie cada buraco apertando bem com a colher e amontoe o que sobrar por cima.",
+    "Coloque em um refratário com um dedo de água no fundo (assim não queimam) e asse por 30 a 35 minutos, até a casca enrugar e uma faca entrar sem resistência.",
+    "Sirva mornas com {o yogur-descremado} gelado por cima."
+   ]
+  },
+  "natilla-proteica-canela": {
+   "titulo": "Creme proteico de canela",
+   "descripcion": "Creme caseiro de leite, ovo e amido de milho com proteína de soja e canela, como o da avó mas com 20 g de proteína por pote.",
+   "pasos": [
+    "Separe um copo {do leche-descremada} frio e dissolva nele {o maicena} e {o proteina-soja-50}, batendo com um garfo até não ter grumos.",
+    "Aqueça o resto com um pau de canela (ou meia colher de chá em pó) até começar a soltar vapor, sem ferver.",
+    "Bata {o huevos} em outra tigela e junte uma concha da mistura quente, aos poucos e batendo: assim eles temperam e não talham.",
+    "Despeje tudo na panela junto com o que foi dissolvido e cozinhe em fogo baixo, mexendo sem parar com colher de pau, por 5 a 7 minutos, até engrossar e cobrir as costas da colher.",
+    "Desligue, tire a canela, junte {o esencia-vainilla} e adoce com adoçante a gosto.",
+    "Divida em 4 potes, cubra com filme encostado na superfície (para não formar película) e esfrie por 2 horas. Sirva com canela polvilhada."
+   ]
+  },
+  "brownie-porotos-cacao": {
+   "titulo": "Brownie de feijão-preto e cacau",
+   "descripcion": "Brownie úmido feito com feijão-preto batido, cacau e aveia: ninguém adivinha o segredo. Nove quadrados.",
+   "pasos": [
+    "Use {o porotos-negros cozido} e bem escorrido (de molho na noite anterior e 60 minutos de fervura, ou 1 hora na panela de pressão), enxaguado para não ficar com gosto de caldo.",
+    "Preaqueça o forno a 180 °C e forre uma forma quadrada de 20 cm com papel-manteiga.",
+    "Bata {o porotos-negros} com {o huevos}, {o miel} e {o aceite-girasol} até não ver nenhum pedacinho de casca: leva 1 a 2 minutos.",
+    "Junte {o cacao-amargo}, {o avena}, {o proteina-soja-50}, 1 colher de chá de fermento, uma pitada de sal e baunilha, e bata mais 20 segundos.",
+    "Despeje na forma, alise e asse por 25 minutos. Deve ficar firme nas bordas e um pouco úmido no centro: se o palito sair com migalhas úmidas, está perfeito.",
+    "Deixe esfriar totalmente antes de cortar em 9 quadrados. Na geladeira fica ainda mais gostoso."
+   ]
+  },
+  "tarta-manzana-avena": {
+   "titulo": "Torta de maçã e aveia",
+   "descripcion": "Torta com base crocante de aveia e farinha integral, recheio cremoso de leite, ovo e proteína, e maçã em lâminas por cima. Oito porções.",
+   "pasos": [
+    "Preaqueça o forno a 190 °C.",
+    "Para a base, misture {o avena}, {o harina-integral}, {o aceite-girasol}, uma pitada de sal e uns 60 ml de água gelada até ter uma massa que se une ao apertar.",
+    "Forre com a massa uma forma de torta de 24 cm, pressionando com os dedos para ficar uniforme também nas bordas. Fure o fundo com um garfo e asse por 12 minutos.",
+    "Enquanto isso, bata {o huevos} com {o leche-descremada}, {o proteina-soja-50}, {o miel}, canela e baunilha.",
+    "Descasque {o manzana}, tire o miolo e corte em lâminas de 3 mm.",
+    "Despeje o recheio líquido sobre a base e arrume as lâminas em círculos, sobrepostas como telhas.",
+    "Asse por 35 minutos a 180 °C, até o recheio firmar e as pontas da fruta começarem a dourar. Esfrie antes de cortar em 8."
+   ]
+  },
+  "scones-naranja-avena": {
+   "titulo": "Scones de laranja e aveia",
+   "descripcion": "Scones macios com raspas de laranja, aveia e um pouco de proteína de soja. Doze unidades: dois por porção com um chá.",
+   "pasos": [
+    "Preaqueça o forno a 200 °C e forre uma assadeira com papel-manteiga.",
+    "Rale a casca {do naranja} (só a parte colorida) e esprema o suco.",
+    "Misture {o harina-trigo}, {o avena}, {o proteina-soja-50}, 2 colheres de chá de fermento, uma pitada de sal e as raspas.",
+    "À parte, bata {o huevos=ovo/m} com {o leche-descremada}, {o aceite-girasol}, {o miel} e 3 colheres do suco.",
+    "Junte o úmido com o seco usando um garfo, só até formar uma massa irregular: se sovar demais, os scones ficam duros.",
+    "Abra com as mãos num disco de 2,5 cm de altura, corte em 12 triângulos e coloque na assadeira separados.",
+    "Pincele com um pouco de suco e asse por 14 a 16 minutos, até dourarem embaixo e soarem ocos ao bater."
+   ]
+  },
+  "helado-banana-mani": {
+   "titulo": "Sorvete de banana e amendoim",
+   "descripcion": "Sorvete cremoso de uma fruta só: banana congelada batida com leite em pó, cacau e pasta de amendoim. Sem máquina e sem açúcar adicionado.",
+   "pasos": [
+    "Descasque {o banana} bem madura, corte em rodelas de 1 cm e congele num saco, separadas, por pelo menos 4 horas.",
+    "Coloque as rodelas congeladas no processador ou num liquidificador potente com {o leche-polvo-descremada} e {o cacao-amargo}.",
+    "Processe em pulsos, raspando com uma espátula o que gruda nas laterais. Primeiro fica arenoso, depois em bolinhas e no fim, em 2 ou 3 minutos, cremoso como sorvete.",
+    "Junte {o mantequilla-mani} e processe mais 5 segundos, só para ficar marmorizado.",
+    "Sirva na hora como sorvete cremoso, ou passe para um pote e congele mais 1 hora para fazer bolas."
+   ]
+  },
+  "licuado-durazno-avena": {
+   "titulo": "Vitamina de pêssego, aveia e soja",
+   "descripcion": "Vitamina grossa de pêssego, leite, aveia e proteína de soja. Barata no verão e com 25 g de proteína.",
+   "pasos": [
+    "Lave {o durazno}, tire o caroço e corte em pedaços (com casca: tem fibra e não se nota batida).",
+    "Coloque primeiro {o leche-descremada} no liquidificador, depois {o avena} e {o proteina-soja-50}, e por cima a fruta e 3 ou 4 cubos de gelo. Nessa ordem as lâminas não travam.",
+    "Bata por 40 segundos na potência máxima, até não ver grumos {do avena}, e beba na hora: se esperar, engrossa."
+   ]
+  },
+  "arroz-leche-cacao": {
+   "titulo": "Arroz-doce de cacau",
+   "descripcion": "Arroz-doce cremoso com cacau 100 % e proteína de soja, para comer morno ou gelado. Quatro potes.",
+   "pasos": [
+    "Lave {o arroz-blanco} e ferva por 5 minutos em água; escorra. Essa primeira fervura tira o excesso de goma e evita que grude.",
+    "Coloque numa panela {o leche-descremada}, {o arroz-blanco}, um pau de canela e uma tira de casca de limão se tiver, e leve a uma fervura suave.",
+    "Cozinhe em fogo baixo por 30 a 35 minutos, mexendo a cada 5 minutos e raspando o fundo, até {o arroz-blanco} ficar bem macio e o líquido virar um creme.",
+    "Dissolva {o cacao-amargo} e {o proteina-soja-50} em um pouco do creme quente numa xícara, sem grumos, e volte à panela.",
+    "Cozinhe mais 3 minutos mexendo, desligue, tire a canela e adoce com {o miel}.",
+    "Divida em 4 potes. Gelado fica mais firme; se quiser mais solto, junte um fio de água quente."
+   ]
+  },
+  "peras-horno-yogur": {
+   "titulo": "Peras assadas com iogurte e aveia tostada",
+   "descripcion": "Peras assadas com canela até caramelizarem sozinhas, com iogurte gelado e aveia crocante. Sobremesa ou lanche leve.",
+   "pasos": [
+    "Preaqueça o forno a 200 °C.",
+    "Corte {o pera} ao meio no sentido do comprimento e tire o miolo com uma colherzinha.",
+    "Coloque num refratário com o lado cortado para cima, polvilhe canela, regue com {o miel} e junte 3 colheres de água no fundo.",
+    "Asse por 20 a 25 minutos, até ficarem macias e as bordas douradas. Se o fundo secar, junte mais um pouco de água.",
+    "Enquanto isso, toste {o avena} numa frigideira seca por 3 minutos, mexendo, até cheirar a biscoito.",
+    "Sirva as metades mornas com {o yogur-descremado} gelado, a calda do refratário e {o avena} por cima."
+   ]
+  },
+  "pizza-casera-soja": {
+   "titulo": "Pizza caseira com molho e soja",
+   "descripcion": "Massa caseira de pizza com molho de tomate, cebola e soja temperada, e pouco queijo. Uma pizza grande, quatro porções.",
+   "pasos": [
+    "Dissolva 10 g de fermento biológico seco em 250 ml de água morna. Junte {o harina-trigo=farinha/f}, uma colher de chá de sal e metade {do aceite-girasol}, e sove por 10 minutos, até a massa ficar lisa e elástica.",
+    "Cubra e deixe crescer num lugar morno por 1 hora, até dobrar de tamanho.",
+    "Enquanto isso, rale {o tomate} (sem a pele) e cozinhe por 10 minutos com orégano, alho e sal até engrossar.",
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
+    "Corte {o cebolla} em meia-lua fina e salteie com o resto {do aceite-girasol} e {o soja-texturizada=soja}, páprica e cominho, por 6 minutos.",
+    "Preaqueça o forno no máximo (250 °C). Abra a massa numa forma de pizza untada, cubra com o molho e asse por 10 minutos sozinha.",
+    "Retire, espalhe o refogado e {o queso-magro} em tiras, e asse mais 8 a 10 minutos, até a base ficar dourada e crocante embaixo."
+   ]
+  },
+  "tarta-zapallitos-choclo": {
+   "titulo": "Torta de abobrinha e milho",
+   "descripcion": "Torta de massa caseira recheada com abobrinha salteada, milho, cebola e ovo, com pouco queijo. Quatro porções.",
+   "pasos": [
+    "Misture {o harina-trigo=farinha/f} com uma colher de chá de sal, dois terços {do aceite-girasol} e uns 120 ml de água morna. Sove por 5 minutos até ficar lisa, cubra e deixe descansar 15 minutos: assim abre sem encolher.",
+    "Corte {o zapallito} em cubos pequenos e {o cebolla} em meia-lua. Salteie no resto {do aceite-girasol} em fogo alto por 8 minutos, até evaporar o líquido: se ficar água, a torta sai úmida.",
+    "Junte {o choclo}, tempere com sal, pimenta e noz-moscada, e deixe amornar.",
+    "Bata {o huevos} com {o queso-magro ralado} e misture com os legumes.",
+    "Preaqueça o forno a 200 °C. Abra dois terços da massa, forre uma forma de torta de 24 cm e despeje o recheio.",
+    "Abra o resto, tampe, belisque as bordas para fechar e faça um corte no centro para sair o vapor.",
+    "Asse por 35 minutos, até a tampa dourar. Deixe descansar 10 minutos antes de cortar para o recheio assentar."
+   ]
+  },
+  "empanadas-acelga-huevo": {
+   "titulo": "Empanadas de acelga e ovo assadas",
+   "descripcion": "Doze empanadas de massa caseira com acelga, cebola, ovo e um pouco de queijo, assadas. Três por porção.",
+   "pasos": [
+    "Misture {o harina-trigo=farinha/f} com uma colher de chá de sal, 40 ml {do aceite-girasol} e uns 180 ml de água morna. Sove por 5 minutos até ficar lisa, cubra e deixe descansar 15 minutos: assim abre sem encolher.",
+    "Cozinhe {o acelga} por 3 minutos, escorra, deixe amornar e aperte com as mãos até tirar toda a água. Pique fino.",
+    "Refogue {o cebolla picado fino} no resto {do aceite-girasol} por 6 minutos, junte {o acelga} com sal, pimenta e noz-moscada, e deixe esfriar totalmente: se o recheio estiver morno, a massa rasga.",
+    "Cozinhe 2 {do huevos} por 10 minutos, descasque e pique. Misture com o recheio e {o queso-magro} em cubinhos. Bata o que sobrou para pincelar.",
+    "Preaqueça o forno a 200 °C. Divida a massa em 12 bolinhas e abra cada uma num disco de 14 cm.",
+    "Coloque uma colherada cheia de recheio em cada disco, molhe a borda com água, feche e faça o repulgue (ou aperte com um garfo).",
+    "Pincele com o batido e asse em assadeira untada por 20 a 25 minutos, até dourarem."
+   ]
+  },
+  "canelones-acelga-soja": {
+   "titulo": "Canelones de acelga e soja",
+   "descripcion": "Panquecas caseiras recheadas com acelga e soja, gratinadas com molho de tomate. Oito canelones, dois por prato.",
+   "pasos": [
+    "Bata {o harina-trigo}, {o leche-descremada}, {o huevos} e uma pitada de sal. Deixe descansar 10 minutos.",
+    "Numa frigideira de 22 cm pincelada com umas gotas {do aceite-girasol}, faça 8 panquecas finas, 1 minuto de cada lado. Empilhe num prato.",
+    "Cozinhe {o acelga} por 3 minutos, escorra apertando bem e pique.",
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
+    "Refogue {o cebolla picado} no resto {do aceite-girasol} por 5 minutos. Separe um terço para o molho e ao resto junte {o acelga} e {o soja-texturizada=soja} com noz-moscada, sal e pimenta. Cozinhe 5 minutos.",
+    "Para o molho, bata {o tomate} com o que separou, sal e orégano, e cozinhe por 10 minutos.",
+    "Recheie cada panqueca com 2 colheradas, enrole e arrume num refratário sobre um pouco de molho. Cubra com o resto e asse por 20 minutos a 200 °C."
+   ]
+  },
+  "arroz-cubana": {
+   "titulo": "Arroz à cubana",
+   "descripcion": "Arroz branco com molho de tomate caseiro, ovo na chapa e banana dourada. Um prato barato que mistura doce e salgado.",
+   "pasos": [
+    "Cozinhe {o arroz-blanco} no dobro de água com sal, tampado e em fogo mínimo, por 15 minutos. Deixe descansar tampado 5 minutos.",
+    "Para o molho, refogue {o cebolla picado} em um terço {do aceite-girasol} por 4 minutos, junte {o tomate ralado}, sal e uma pitada de açúcar, e cozinhe 10 minutos até engrossar.",
+    "Descasque {o banana} e corte ao comprido em duas. Doure numa frigideira com outro terço {do aceite-girasol}, 2 minutos de cada lado.",
+    "Na mesma frigideira, com o resto {do aceite-girasol}, prepare {o huevos} na chapa até a clara firmar e a gema ainda estar mole.",
+    "Monte cada prato com uma forminha {do arroz-blanco}, o molho ao lado, {o huevos} por cima (um por prato) e a fruta dourada."
+   ]
+  },
+  "curry-lentejas-papa": {
+   "titulo": "Curry suave de lentilha e batata com arroz",
+   "descripcion": "Lentilha e batata num molho de tomate com curry e um pouco de leite que o deixa cremoso. Sobre arroz, quatro pratos.",
+   "pasos": [
+    "Lave {o lentejas} numa peneira e deixe de molho enquanto prepara o resto (10 a 15 minutos bastam).",
+    "Numa panela, refogue {o cebolla picado} {no aceite-girasol} por 5 minutos. Junte 2 colheres de chá de curry, 1 de cúrcuma, alho e um pouco de gengibre, e mexa por 1 minuto: as especiarias tostadas soltam muito mais sabor.",
+    "Acrescente {o tomate} picado, {o papa} e {o zanahoria} em cubos, {o lentejas} escorrida e 900 ml de água ou caldo. Cozinhe tampado em fogo baixo por 30 minutos, mexendo de vez em quando.",
+    "Enquanto isso, cozinhe {o arroz-blanco} no dobro de água com sal, 15 minutos tampado em fogo mínimo.",
+    "Quando {o lentejas} estiver macia, junte {o leche-descremada}, acerte o sal e cozinhe mais 3 minutos sem ferver forte.",
+    "Sirva o curry sobre {o arroz-blanco}, com coentro ou salsinha se tiver."
+   ]
+  },
+  "hamburguesas-garbanzos-zanahoria": {
+   "titulo": "Hambúrgueres de grão-de-bico e cenoura",
+   "descripcion": "Hambúrgueres de grão-de-bico, cenoura ralada e aveia, dourados na chapa e servidos no pão com alface e tomate.",
+   "pasos": [
+    "Use {o garbanzos cozido} (de molho na noite anterior e 90 minutos de fervura, ou 40 na panela de pressão) e escorra muito bem, secando com um pano de prato.",
+    "Rale {o zanahoria} fino e aperte com as mãos para tirar o suco. Pique {o cebolla} e refogue em metade {do aceite-girasol} por 4 minutos.",
+    "Amasse {o garbanzos} com um espremedor deixando alguns pedaços (não precisa de purê liso). Junte {o zanahoria}, {o cebolla}, {o avena}, {o huevos=ovo/m}, cominho, páprica, alho e sal.",
+    "Misture com as mãos e deixe descansar 10 minutos: {o avena} absorve umidade e os hambúrgueres ficam mais firmes.",
+    "Forme 4 hambúrgueres de 2 cm com as mãos úmidas e cozinhe numa chapa com o resto {do aceite-girasol}, 5 minutos de cada lado em fogo médio, sem mexer até dourar a base.",
+    "Sirva {no pan-blanco} com {o lechuga} e {o tomate} em rodelas."
+   ]
+  },
+  "ensalada-rusa-pollo": {
+   "titulo": "Salada russa com frango",
+   "descripcion": "A clássica de batata, cenoura e ovo, com frango cozido desfiado e um molho de iogurte no lugar da maionese. Quatro pratos.",
+   "pasos": [
+    "Cozinhe {o pollo-entero} em pedaços em água com sal, louro e pimenta em grão, por 35 minutos. Deixe amornar, tire pele e ossos e desfie. Guarde o caldo para outra refeição.",
+    "Descasque {o papa} e {o zanahoria} e corte em cubos de 1 cm, tudo do mesmo tamanho para cozinhar por igual.",
+    "Cozinhe os cubos em água com sal: {o zanahoria} 5 minutos sozinha, depois junte {o papa} e siga mais 8 a 10 minutos, até ficarem macios mas sem desmanchar. Escorra e esfrie.",
+    "Cozinhe {o huevos} por 10 minutos, passe para água fria, descasque e pique.",
+    "Para o molho, bata {o yogur-descremado} com {o aceite-oliva}, uma colher de chá de mostarda, alho ralado, sal e pimenta.",
+    "Misture os legumes, o desfiado e {o huevos} com o molho, com cuidado para não quebrar os cubos. Esfrie 30 minutos antes de servir."
+   ]
+  },
+  "torta-fideos-acelga": {
+   "titulo": "Fritada de macarrão com acelga",
+   "descripcion": "Macarrão misturado com ovo, acelga e queijo, dourado na frigideira como uma omelete grossa. Ótimo para aproveitar macarrão que sobrou.",
+   "pasos": [
+    "Cozinhe {o fideos-secos} al dente (ou use uns 500 g de massa cozida que sobrou) e escorra bem.",
+    "Cozinhe {o acelga} por 3 minutos, escorra apertando e pique. Refogue {o cebolla picado} em metade {do aceite-girasol} por 4 minutos e junte a verdura picada.",
+    "Bata {o huevos} com {o queso-magro ralado}, sal, pimenta e noz-moscada, e misture com {o fideos-secos} e o refogado.",
+    "Aqueça o resto {do aceite-girasol} numa frigideira antiaderente de 24 cm, despeje tudo e achate com uma espátula.",
+    "Cozinhe tampado em fogo baixo por 10 a 12 minutos, até as bordas firmarem e o centro estar quase firme.",
+    "Vire com a ajuda de um prato do mesmo tamanho e cozinhe mais 5 minutos do outro lado. Corte em 4 porções; come-se quente ou fria."
+   ]
+  },
+  "tacos-soja-porotos": {
+   "titulo": "Tacos caseiros de soja e feijão",
+   "descripcion": "Tortilhas de farinha feitas em casa com um recheio picante de soja, feijão-preto, pimentão e tomate, e alface fresca. Oito tacos, dois por prato.",
+   "pasos": [
+    "Misture {o harina-trigo=farinha/f} com uma colher de chá de sal, 20 ml {do aceite-girasol} e uns 130 ml de água morna. Sove por 5 minutos até ficar lisa, cubra e deixe descansar 15 minutos: assim abre sem encolher.",
+    "Divida a massa em 8 bolinhas e abra cada uma bem fina, num disco de 18 cm. Cozinhe numa frigideira seca e bem quente por 40 segundos de cada lado, até estufarem e terem manchinhas douradas. Empilhe enroladas num pano de prato para ficarem macias.",
+    "Use {o porotos-negros cozido} (de molho na noite anterior e 60 minutos de fervura).",
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
+    "Refogue {o cebolla} e {o morron-rojo} em tiras com o resto {do aceite-girasol} por 6 minutos. Junte {o soja-texturizada=soja}, {o porotos-negros}, {o tomate} picado, cominho, páprica, pimenta calabresa e sal, e cozinhe 10 minutos até ficar suculento mas não aguado.",
+    "Monte cada taco com 2 colheradas de recheio e {o lechuga} em tiras finas."
+   ]
   }
  }
 }
