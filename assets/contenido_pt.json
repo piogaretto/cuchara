@@ -1527,6 +1527,126 @@
     "Dez minutos antes do fim, ferva 1 litro de água com sal, despeje {o polenta} aos poucos batendo com um fouet para não empelotar e cozinhe por 5 minutos mexendo. Se engrossar demais, junte um pouco de água quente: deve ficar cremosa.",
     "Sirva {o polenta} no prato e o ensopado por cima, com o molho."
    ]
+  },
+  "tortitas-polenta-huevo": {
+   "titulo": "Bolinhos de fubá com ovo e tomate",
+   "descripcion": "Bolinhos dourados de fubá, crocantes por fora e macios por dentro, com ovo na chapa e tomate. Café da manhã salgado e baratinho.",
+   "pasos": [
+    "Ferva 200 ml de água com sal e uma pitada de orégano. Despeje {o polenta} aos poucos mexendo com um garfo e cozinhe por 2 minutos em fogo baixo até desgrudar da panela.",
+    "Deixe amornar por 5 minutos, molhe as mãos e forme 3 bolinhos achatados de 1 cm de altura.",
+    "Aqueça uma frigideira em fogo médio com metade {do aceite-girasol} e doure os bolinhos por 4 minutos de cada lado sem mexer, para formar a casquinha.",
+    "Na mesma frigideira, com o resto {do aceite-girasol}, prepare {o huevos} na chapa por 3 minutos, tampado se gostar da gema firme.",
+    "Sirva os bolinhos com {o huevos} por cima e {o tomate} em rodelas com sal e orégano."
+   ]
+  },
+  "avena-mandarina-soja": {
+   "titulo": "Aveia cremosa com tangerina",
+   "descripcion": "Aveia cozida no leite com proteína de soja e canela, com gomos de tangerina e as raspas. Fresca e barata na estação.",
+   "pasos": [
+    "Rale de leve a casca {do mandarina} (só a parte colorida) e reserve as raspas. Descasque a fruta e separe os gomos.",
+    "Em uma panela pequena, misture a frio {o leche-descremada} com {o proteina-soja-50} e canela, batendo com um garfo até não ter grumos.",
+    "Junte {o avena} e cozinhe em fogo baixo por 5 minutos, mexendo sempre para não grudar. Está pronta quando fica cremosa e a colher deixa um sulco.",
+    "Fora do fogo, misture as raspas e sirva com os gomos por cima."
+   ]
+  },
+  "pudin-pan-banana": {
+   "titulo": "Pudim de pão com banana",
+   "descripcion": "O clássico pudim de pão, feito com pão amanhecido, leite, ovo e banana madura, com proteína de soja e sem calda. Seis porções.",
+   "pasos": [
+    "Corte {o pan-blanco} em cubos e deixe de molho {no leche-descremada} morno por 15 minutos, até ficar bem macio.",
+    "Preaqueça o forno a 170 °C e leve ao forno uma assadeira com 2 cm de água para o banho-maria.",
+    "Amasse {o banana} com um garfo; quanto mais madura, mais doce fica sem açúcar.",
+    "Bata ou amasse o que ficou de molho com {o huevos}, {o proteina-soja-50}, {o esencia-vainilla}, canela e metade {do banana amassado}, até ficar uma mistura lisa.",
+    "Misture com o resto {do banana}, despeje numa forma de bolo inglês untada e coloque dentro da assadeira com água.",
+    "Asse por 45 minutos, até o centro ficar firme ao toque e uma faca sair limpa.",
+    "Deixe esfriar e leve à geladeira por 2 horas antes de desenformar: frio corta muito melhor. Corte em 6 porções."
+   ]
+  },
+  "budin-zapallo-dulce": {
+   "titulo": "Bolo doce de abóbora e aveia",
+   "descripcion": "Bolo úmido de abóbora, aveia e canela, com proteína de soja. Tem gosto de sobremesa de outono e rende oito porções.",
+   "pasos": [
+    "Descasque {o zapallo}, corte em cubos e cozinhe no vapor ou na água por 15 minutos, até ficar bem macio. Escorra muito bem e amasse: devem sair uns 400 g de purê.",
+    "Preaqueça o forno a 180 °C e unte uma forma de bolo inglês.",
+    "Bata {o huevos} com {o miel} e {o aceite-girasol} até incorporar, e junte o purê morno.",
+    "Acrescente {o avena}, {o harina-integral}, {o proteina-soja-50}, 2 colheres de chá de fermento, canela, gengibre e noz-moscada. Misture só até não ver partes secas.",
+    "Despeje na forma e asse por 45 a 50 minutos. Se dourar demais por cima antes da hora, cubra com papel-alumínio.",
+    "Está pronto quando o palito sai seco. Deixe esfriar na forma por 20 minutos antes de desenformar e corte em 8."
+   ]
+  },
+  "fideos-guisados-soja": {
+   "titulo": "Macarrão ensopado com soja",
+   "descripcion": "Macarrão cozido dentro de um ensopado de soja, batata e cenoura, como na casa da avó. Uma panela, quatro pratos.",
+   "pasos": [
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
+    "Em uma panela grande, refogue {o cebolla} e {o morron-rojo} picados {no aceite-girasol} por 6 minutos em fogo médio.",
+    "Junte {o soja-texturizada=soja} e doure por 3 minutos, mexendo, com páprica, alho, orégano e louro.",
+    "Acrescente {o tomate} picado, {o papa} e {o zanahoria} em cubos pequenos, e 1,2 litro de água ou caldo. Cozinhe tampado por 15 minutos.",
+    "Junte {o fideos-secos} direto no ensopado e cozinhe destampado pelo tempo do pacote (uns 10 minutos), mexendo de vez em quando para não grudar.",
+    "Desligue quando estiver al dente e o caldo tiver engrossado. Deixe descansar 3 minutos antes de servir: continua absorvendo."
+   ]
+  },
+  "ensalada-papa-remolacha-lentejas": {
+   "titulo": "Salada de batata, beterraba e lentilha com ovo",
+   "descripcion": "Salada completa e colorida: batata, beterraba, lentilha e ovo cozido, com um molho de azeite, vinagre e cominho.",
+   "pasos": [
+    "Lave {o remolacha} sem descascar nem cortar a raiz (assim não perde a cor) e cozinhe por 40 minutos, até a faca entrar fácil.",
+    "Ao mesmo tempo, em outra panela, cozinhe {o papa} com casca por 20 minutos e {o lentejas} numa terceira, por 25 minutos, até ficarem macias mas inteiras. Escorra.",
+    "Cozinhe {o huevos} por 10 minutos e passe para água fria.",
+    "Descasque {o remolacha} sob água fria (a pele sai com os dedos) e corte em cubos. Descasque e corte {o papa} do mesmo tamanho.",
+    "Pique {o cebolla} bem fino e deixe 5 minutos em água fria para perder o ardido.",
+    "Bata {o aceite-oliva} com vinagre, cominho, sal e pimenta. Misture com {o papa}, {o lentejas} e {o cebolla}, junte {o remolacha} no fim para não tingir tudo, e sirva com {o huevos} em quartos."
+   ]
+  },
+  "croquetas-papa-soja": {
+   "titulo": "Croquetes de batata e soja assados",
+   "descripcion": "Croquetes de purê de batata com proteína de soja e cebola, empanados e assados. Com salada de alface e tomate.",
+   "pasos": [
+    "Cozinhe {o papa} com casca por 25 minutos, descasque ainda quente e amasse. Deixe esfriar: o purê frio se modela muito mais fácil.",
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
+    "Refogue {o cebolla picado} em metade {do aceite-girasol} por 5 minutos, junte {o soja-texturizada=soja} com páprica, cominho e sal, e cozinhe mais 5 minutos até secar.",
+    "Misture o purê com {o soja-texturizada=soja} e metade {do huevos}. Prove e acerte o sal. Forme 12 croquetes com as mãos úmidas.",
+    "Preaqueça o forno a 210 °C. Passe cada croquete no resto {do huevos batido} e depois {no pan-rallado}, apertando para grudar.",
+    "Coloque em uma assadeira pincelada com o resto {do aceite-girasol} e asse por 25 minutos, virando aos 15, até dourarem e ficarem crocantes.",
+    "Sirva 3 por prato com {o lechuga} e {o tomate} com sal e vinagre."
+   ]
+  },
+  "fideos-salsa-coliflor-soja": {
+   "titulo": "Macarrão com molho branco de couve-flor e soja",
+   "descripcion": "Macarrão com um molho branco leve feito com couve-flor batida e leite, e soja dourada. Cremoso sem manteiga nem creme.",
+   "pasos": [
+    "Separe {o coliflor} em floretes e cozinhe por 10 minutos em água com sal, até ficarem bem macios. Escorra.",
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
+    "Doure {o cebolla picado} {no aceite-oliva} por 4 minutos, junte {o soja-texturizada=soja} com alho e páprica e doure mais 5 minutos. Reserve.",
+    "Para o molho, dissolva {o harina-trigo} {no leche-descremada} frio, leve ao fogo médio e mexa com um fouet por 5 minutos até engrossar.",
+    "Bata o molho com os floretes, noz-moscada, sal e pimenta até ficar liso. Se ficar grosso demais, junte um pouco da água do cozimento.",
+    "Cozinhe {o fideos-secos} al dente, escorra guardando meio copo da água e misture com o molho e {o soja-texturizada=soja}, soltando com essa água se precisar.",
+    "Sirva com {o queso-magro ralado} por cima."
+   ]
+  },
+  "revuelto-zapallitos-arroz": {
+   "titulo": "Mexido de abobrinha com arroz",
+   "descripcion": "Abobrinha salteada com cebola e ovo mexido, servida com arroz. Um clássico caseiro, rápido e muito barato.",
+   "pasos": [
+    "Cozinhe {o arroz-blanco} em água com sal por 15 minutos e escorra.",
+    "Corte {o zapallito} em cubos de 1 cm e {o cebolla} em meia-lua fina.",
+    "Aqueça {o aceite-girasol} em uma frigideira grande em fogo médio-alto e salteie {o cebolla} por 3 minutos. Junte {o zapallito} com sal e cozinhe por 8 minutos, mexendo de vez em quando, até ficar macio e quase sem líquido.",
+    "Bata {o huevos} com pimenta e noz-moscada.",
+    "Abaixe o fogo, despeje a mistura batida e mexa devagar com uma espátula por 1 a 2 minutos. Desligue quando ainda estiver úmido: termina de firmar com o calor.",
+    "Sirva na hora com {o arroz-blanco} ao lado."
+   ]
+  },
+  "minestrone-porotos": {
+   "titulo": "Minestrone de feijão e legumes",
+   "descripcion": "Sopa grossa italiana com feijão, macarrão curto e todos os legumes baratos da semana. Quatro pratos que sustentam.",
+   "pasos": [
+    "Use {o porotos-alubia cozido} (de molho na noite anterior e 50 minutos de fervura). Guarde um copo da água do cozimento: engrossa a sopa.",
+    "Em uma panela grande, refogue {o cebolla} e {o zanahoria} picadas {no aceite-oliva} por 6 minutos em fogo médio.",
+    "Junte {o papa} em cubos pequenos, {o tomate} picado, alho, louro e orégano, e 1,5 litro de água ou caldo. Ferva por 15 minutos.",
+    "Acrescente {o zapallito} em cubos e {o repollo} em tiras finas, e cozinhe mais 10 minutos.",
+    "Amasse metade {do porotos-alubia} com o copo de água reservado e junte à panela com o resto, inteiros.",
+    "Acrescente {o fideos-secos} e cozinhe por 8 a 10 minutos, mexendo para não grudar. Acerte o sal e a pimenta e sirva com salsinha."
+   ]
   }
  }
 }

@@ -6588,5 +6588,559 @@
       "Diez minutos antes de terminar, hervir 1 litro de agua con sal, echar {el polenta} en lluvia batiendo con un batidor para que no haga grumos y cocinar 5 minutos revolviendo. Si se espesa mucho, sumar un chorro de agua caliente: tiene que quedar cremosa.",
       "Servir {el polenta} en el plato y el estofado por arriba, con su salsa."
     ]
+  },
+  {
+    "id": "tortitas-polenta-huevo",
+    "titulo": "Tortitas de polenta con huevo y tomate",
+    "descripcion": "Tortitas doradas de polenta, crocantes por fuera y blandas por dentro, con huevo a la plancha y tomate. Desayuno salado de pocos pesos.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 20,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "polenta",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 100
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 120
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 5,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 10
+      }
+    ],
+    "pasos": [
+      "Hervir 200 ml de agua con sal y una pizca de orégano. Echar {el polenta} en lluvia mientras revolvés con un tenedor, y cocinar 2 minutos a fuego bajo hasta que se despegue de la olla.",
+      "Dejar entibiar 5 minutos, mojarse las manos y formar 3 tortitas de 1 cm de alto.",
+      "Calentar una sartén a fuego medio con la mitad {del aceite-girasol} y dorar las tortitas 4 minutos por lado sin moverlas, así se forma la costra.",
+      "En la misma sartén, con el resto {del aceite-girasol}, cocinar {el huevos} a la plancha 3 minutos, tapado si te gusta la yema firme.",
+      "Servir las tortitas con {el huevos} arriba y {el tomate} en rodajas con sal y orégano."
+    ]
+  },
+  {
+    "id": "avena-mandarina-soja",
+    "titulo": "Avena cremosa con mandarina",
+    "descripcion": "Avena cocida en leche con proteína de soja y canela, con gajos de mandarina y su ralladura. Fresca y barata en temporada.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 55,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 90
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 250
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 25
+      },
+      {
+        "alimento": "mandarina",
+        "cantidad": 150
+      }
+    ],
+    "pasos": [
+      "Rallar apenas la cáscara {del mandarina} (solo la parte de color) y separar la ralladura. Pelar la fruta y separar los gajos.",
+      "En una olla chica, mezclar en frío {el leche-descremada} con {el proteina-soja-50} y canela, batiendo con un tenedor hasta que no queden grumos.",
+      "Sumar {el avena} y cocinar a fuego bajo 5 minutos, revolviendo seguido para que no se pegue. Está lista cuando queda cremosa y la cuchara deja un surco.",
+      "Fuera del fuego, mezclar la ralladura y servir con los gajos por arriba."
+    ]
+  },
+  {
+    "id": "pudin-pan-banana",
+    "titulo": "Pudín de pan con banana",
+    "descripcion": "El clásico budín de pan, hecho con pan duro, leche, huevo y banana madura, con proteína de soja y sin caramelo. Seis porciones.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 60,
+    "rinde": 6,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pan-blanco",
+        "cantidad": 250,
+        "ajustable": true,
+        "minimo": 150,
+        "maximo": 350
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 700
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 80
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 300
+      },
+      {
+        "alimento": "esencia-vainilla",
+        "cantidad": 5
+      }
+    ],
+    "pasos": [
+      "Cortar {el pan-blanco} en cubos y remojarlo en {el leche-descremada} tibia 15 minutos, hasta que esté bien blando.",
+      "Precalentar el horno a 170 °C y poner a calentar una asadera con 2 cm de agua para el baño María.",
+      "Pisar {el banana} con un tenedor; mientras más madura, más dulce queda sin agregar azúcar.",
+      "Licuar o pisar lo remojado con {el huevos}, {el proteina-soja-50}, {el esencia-vainilla}, canela y la mitad {del banana} {banana:pisado}, hasta tener una mezcla pareja.",
+      "Mezclar con el resto {del banana}, volcar en un molde de budín aceitado y ponerlo dentro de la asadera con agua.",
+      "Hornear 45 minutos, hasta que el centro esté firme al tocarlo y un cuchillo salga limpio.",
+      "Dejar enfriar y llevar a la heladera 2 horas antes de desmoldar: frío se corta mucho mejor. Cortar en 6 porciones."
+    ]
+  },
+  {
+    "id": "budin-zapallo-dulce",
+    "titulo": "Budín dulce de zapallo y avena",
+    "descripcion": "Budín húmedo de zapallo, avena y canela, con proteína de soja. Sabe a postre de otoño y tiene ocho porciones.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 70,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "zapallo",
+        "cantidad": 500
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 150,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 220
+      },
+      {
+        "alimento": "harina-integral",
+        "cantidad": 80
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 100
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 50
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 30,
+        "ajustable": true,
+        "minimo": 15,
+        "maximo": 45
+      }
+    ],
+    "pasos": [
+      "Pelar {el zapallo}, {zapallo:cortarlo} en cubos y cocinarlo al vapor o hervido 15 minutos, hasta que esté bien tierno. Escurrirlo muy bien y pisarlo: tienen que salir unos 400 g de puré.",
+      "Precalentar el horno a 180 °C y aceitar un molde de budín.",
+      "Batir {el huevos} con {el miel} y {el aceite-girasol} hasta integrar, y sumar el puré tibio.",
+      "Agregar {el avena}, {el harina-integral}, {el proteina-soja-50}, 2 cucharaditas de polvo de hornear, canela, jengibre y nuez moscada. Mezclar solo hasta que no se vea seco.",
+      "Volcar en el molde y hornear 45 a 50 minutos. Si se dora mucho arriba antes de tiempo, taparlo con papel de aluminio.",
+      "Está listo cuando un palillo sale seco. Dejar enfriar en el molde 20 minutos antes de desmoldar y cortar en 8."
+    ]
+  },
+  {
+    "id": "fideos-guisados-soja",
+    "titulo": "Fideos guisados con soja",
+    "descripcion": "Fideos cocidos dentro de un guiso de soja, papa y zanahoria, como en casa de la abuela. Una olla, cuatro platos.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "fideos-secos",
+        "cantidad": 240,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 360
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 120
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 300
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 80
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 400
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+      "En una olla grande, rehogar {el cebolla} y {el morron-rojo} picados en {el aceite-girasol} 6 minutos a fuego medio.",
+      "Sumar {el soja-texturizada=soja} y dorarla 3 minutos, revolviendo, con pimentón, ajo, orégano y laurel.",
+      "Agregar {el tomate} picado, {el papa} y {el zanahoria} en cubos chicos, y 1,2 litros de agua o caldo. Cocinar tapado 15 minutos.",
+      "Sumar {el fideos-secos} directamente al guiso y cocinar destapado el tiempo que diga el paquete (unos 10 minutos), revolviendo cada tanto para que no se peguen.",
+      "Apagar cuando estén al dente y el caldo se haya espesado. Dejar reposar 3 minutos antes de servir: siguen absorbiendo."
+    ]
+  },
+  {
+    "id": "ensalada-papa-remolacha-lentejas",
+    "titulo": "Ensalada de papa, remolacha y lentejas con huevo",
+    "descripcion": "Ensalada completa y de colores: papa, remolacha, lentejas y huevo duro, con un aliño de aceite, vinagre y comino.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína",
+      "nutritiva"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "papa",
+        "cantidad": 500,
+        "ajustable": true,
+        "minimo": 250,
+        "maximo": 800
+      },
+      {
+        "alimento": "remolacha",
+        "cantidad": 400
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 160
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 220
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 100
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 25,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 40
+      }
+    ],
+    "pasos": [
+      "Lavar {el remolacha} sin pelarla ni cortarle la raíz (así no pierde color) y hervirla 40 minutos, hasta que un cuchillo entre fácil.",
+      "Al mismo tiempo, en otra olla, hervir {el papa} con cáscara 20 minutos y {el lentejas} en una tercera, 25 minutos, hasta que estén tiernas pero enteras. Escurrir.",
+      "Hervir {el huevos} 10 minutos y {huevos:pasarlo} a agua fría.",
+      "Pelar {el remolacha} bajo el chorro de agua fría (la piel sale con los dedos) y {remolacha:cortarlo} en cubos. Pelar y cortar {el papa} del mismo tamaño.",
+      "Picar {el cebolla} bien fina y dejarla 5 minutos en agua fría para que pierda el picor.",
+      "Batir {el aceite-oliva} con vinagre, comino, sal y pimienta. Mezclar con {el papa}, {el lentejas} y {el cebolla}, sumar {el remolacha} al final para que no tiña todo, y servir con {el huevos} en cuartos."
+    ]
+  },
+  {
+    "id": "croquetas-papa-soja",
+    "titulo": "Croquetas de papa y soja al horno",
+    "descripcion": "Croquetas de puré de papa con soja texturizada y cebolla, rebozadas y horneadas. Con ensalada de lechuga y tomate.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "papa",
+        "cantidad": 800,
+        "ajustable": true,
+        "minimo": 500,
+        "maximo": 1200
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 120
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "pan-rallado",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 100
+      },
+      {
+        "alimento": "lechuga",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 300
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 30
+      }
+    ],
+    "pasos": [
+      "Hervir {el papa} con cáscara 25 minutos, pelarla en caliente y pisarla. Dejarla enfriar: el puré frío se forma mucho más fácil.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+      "Rehogar {el cebolla picado} en la mitad {del aceite-girasol} 5 minutos, sumar {el soja-texturizada=soja} con pimentón, comino y sal, y cocinar 5 minutos más hasta que esté seca.",
+      "Mezclar el puré con {el soja-texturizada=soja} y la mitad {del huevos}. Probar y ajustar de sal. Formar 12 croquetas con las manos húmedas.",
+      "Precalentar el horno a 210 °C. Pasar cada croqueta por el resto {del huevos} {huevos:batido} y después por {el pan-rallado}, apretando para que se pegue.",
+      "Ponerlas en una placa pincelada con el resto {del aceite-girasol} y hornear 25 minutos, dándolas vuelta a los 15, hasta que estén doradas y crocantes.",
+      "Servir 3 por plato con {el lechuga} y {el tomate} con sal y vinagre."
+    ]
+  },
+  {
+    "id": "fideos-salsa-coliflor-soja",
+    "titulo": "Fideos con salsa blanca de coliflor y soja",
+    "descripcion": "Fideos con una salsa blanca liviana hecha con coliflor licuada y leche, y soja dorada. Cremosa sin manteca ni crema.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "fideos-secos",
+        "cantidad": 280,
+        "ajustable": true,
+        "minimo": 150,
+        "maximo": 400
+      },
+      {
+        "alimento": "coliflor",
+        "cantidad": 500
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 400
+      },
+      {
+        "alimento": "harina-trigo",
+        "cantidad": 20
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 100
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      },
+      {
+        "alimento": "queso-magro",
+        "cantidad": 40,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 60
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "Separar {el coliflor} en ramitos y hervirlos 10 minutos en agua con sal, hasta que estén muy tiernos. Escurrir.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+      "Dorar {el cebolla picado} en {el aceite-oliva} 4 minutos, sumar {el soja-texturizada=soja} con ajo y pimentón y dorar 5 minutos más. Reservar.",
+      "Para la salsa, disolver {el harina-trigo} en {el leche-descremada} fría, llevar a fuego medio y revolver con batidor 5 minutos hasta que espese.",
+      "Licuar la salsa con los ramitos, nuez moscada, sal y pimienta hasta que quede lisa. Si queda muy espesa, sumar un poco del agua de cocción.",
+      "Hervir {el fideos-secos} al dente, escurrirlos guardando medio vaso de agua y mezclarlos con la salsa y {el soja-texturizada=soja}, aflojando con esa agua si hace falta.",
+      "Servir con {el queso-magro} {queso-magro:rallado} por arriba."
+    ]
+  },
+  {
+    "id": "revuelto-zapallitos-arroz",
+    "titulo": "Revuelto de zapallitos con arroz",
+    "descripcion": "Zapallitos salteados con cebolla y huevo revuelto, servidos con arroz. Un clásico de casa, rápido y muy barato.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 30,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "zapallito",
+        "cantidad": 600
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 200
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 10,
+        "ajustable": true,
+        "minimo": 5,
+        "maximo": 15
+      }
+    ],
+    "pasos": [
+      "Hervir {el arroz-blanco} en agua con sal 15 minutos y escurrir.",
+      "Cortar {el zapallito} en cubos de 1 cm y {el cebolla} en pluma fina.",
+      "Calentar {el aceite-girasol} en una sartén grande a fuego medio-alto y saltear {el cebolla} 3 minutos. Sumar {el zapallito} con sal y cocinar 8 minutos, revolviendo de vez en cuando, hasta que esté tierno y casi sin líquido.",
+      "Batir {el huevos} con pimienta y nuez moscada.",
+      "Bajar el fuego, volcar la mezcla batida y revolver suave con una espátula 1 a 2 minutos. Apagar cuando todavía se vean húmedos: terminan de cuajar con el calor.",
+      "Servir enseguida con {el arroz-blanco} al lado."
+    ]
+  },
+  {
+    "id": "minestrone-porotos",
+    "titulo": "Minestrone de porotos y verduras",
+    "descripcion": "Sopa espesa italiana con porotos, fideos cortos y todas las verduras baratas de la semana. Cuatro platos que llenan.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína",
+      "sin lactosa",
+      "nutritiva"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "porotos-alubia",
+        "cantidad": 200
+      },
+      {
+        "alimento": "fideos-secos",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 50,
+        "maximo": 220
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "alimento": "zapallito",
+        "cantidad": 200
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 200
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 250
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 300
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-alubia} {porotos-alubia:hervido} (remojo la noche anterior y 50 minutos de hervor). Guardar un vaso del agua de cocción: espesa la sopa.",
+      "En una olla grande, rehogar {el cebolla} y {el zanahoria} picadas en {el aceite-oliva} 6 minutos a fuego medio.",
+      "Sumar {el papa} en cubos chicos, {el tomate} picado, ajo, laurel y orégano, y 1,5 litros de agua o caldo. Hervir 15 minutos.",
+      "Agregar {el zapallito} en cubos y {el repollo} en tiras finas, y cocinar 10 minutos más.",
+      "Pisar la mitad {del porotos-alubia} con el vaso de agua reservado, y sumarlos a la olla junto con el resto, enteros.",
+      "Agregar {el fideos-secos} y cocinar 8 a 10 minutos, revolviendo para que no se peguen. Ajustar de sal y pimienta y servir con perejil."
+    ]
   }
 ]
