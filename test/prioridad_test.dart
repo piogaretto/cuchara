@@ -7,7 +7,6 @@ import 'package:recetas/logic/ajustador_receta.dart';
 import 'package:recetas/logic/macros.dart';
 import 'package:recetas/logic/personalizador.dart';
 import 'package:recetas/logic/presupuesto.dart';
-import 'package:recetas/logic/texto.dart';
 import 'package:recetas/models/diario.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/receta.dart';
@@ -122,8 +121,7 @@ void main() {
       final refuerzos = r.ingredientes.where(esRefuerzo).toList();
       if (refuerzos.isEmpty) continue;
       expect(refuerzos.single.opcional, isTrue, reason: r.id);
-      final nombre = minuscula(refuerzos.single.nombre).split(' (').first;
-      expect(r.pasos.first.toLowerCase(), contains(nombre), reason: r.id);
+      expect(r.pasos.first, contains(' ${refuerzos.single.alimento.id}}'), reason: r.id);
     }
   });
 

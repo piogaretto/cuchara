@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../logic/ajustador_receta.dart';
+import '../../logic/pasos.dart';
 import '../../logic/personalizador.dart';
 import '../../logic/presupuesto.dart';
 import '../../logic/texto.dart';
@@ -244,7 +245,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                   Text(_notaPasos(ajustada.personalizacion!), style: secundario),
                 ],
                 const SizedBox(height: 12),
-                for (var k = 0; k < pasos.length; k++)
+                for (final (k, paso) in _pasos(paraVos ? filas : null, receta, pasos).indexed)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 16),
                     child: Row(
@@ -257,7 +258,26 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                             style: tema.textTheme.titleMedium?.copyWith(color: esquema.primary, fontFeatures: cifras),
                           ),
                         ),
-                        Expanded(child: Text(pasos[k], style: tema.textTheme.bodyLarge)),
+                        Expanded(
+                          child: Text.rich(
+                            TextSpan(children: [
+                              for (final t in paso)
+                                TextSpan(
+                                  text: t.texto,
+                                  style: switch (t.estado) {
+                                    EstadoTramo.texto => null,
+                                    EstadoTramo.reemplazado =>
+                                      TextStyle(color: esquema.primary, fontWeight: FontWeight.w600),
+                                    EstadoTramo.quitado => TextStyle(
+                                        color: esquema.onSurfaceVariant,
+                                        decoration: TextDecoration.lineThrough,
+                                      ),
+                                  },
+                                ),
+                            ]),
+                            style: tema.textTheme.bodyLarge,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -309,23 +329,34 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
     return partes.isEmpty ? 'queda tal cual'.tr : partes.join('; ');
   }
 
+  /// Los pasos con los ingredientes que se van a usar: con [filas] (la
+  /// versión para vos), los reemplazos ya escritos y lo que se sacó, tachado.
+  List<List<TramoPaso>> _pasos(List<_Fila>? filas, Receta receta, List<String> pasos) {
+    if (filas == null) return resolverPasos(pasos, receta.ingredientes);
+    return resolverPasos(
+      pasos,
+      [for (final f in filas) if (f.mostrado != null && f.cantidad > 0) f.mostrado!],
+      quitados: [for (final f in filas) if (f.mostrado == null || f.cantidad <= 0) f.mostrado ?? f.original],
+    );
+  }
+
   String _notaPasos(RecetaPersonalizada p) {
+    final reemplazos = [for (final c in p.cambios) if (!c.quitado) c.nuevo!];
     final frases = [
-      for (final c in p.cambios)
-        c.quitado
-            ? 'Salteá ${minuscula(c.original.nombre)}.'.tr
-            : 'Donde dice ${minuscula(c.original.nombre)}, usá ${minuscula(c.nuevo!.nombre)}'
-                '${_comoUsar[c.nuevo!.alimento.id] ?? ''}.'.tr,
+      if (reemplazos.isNotEmpty) 'Los pasos ya dicen tus reemplazos, resaltados.'.tr,
+      if (p.cambios.any((c) => c.quitado)) 'Lo tachado no va.'.tr,
+      for (final r in reemplazos) ?_comoUsar[r.alimento.id],
     ];
     return frases.join(' ');
   }
 }
 
-/// Cómo preparar los reemplazos baratos que no se usan tal cual.
+/// Cómo preparar los reemplazos que no se usan tal cual, si la receta no
+/// los traía: sus pasos no lo explican.
 Map<String, String> get _comoUsar => {
-  'soja-texturizada': ' (hidratala 10 minutos en caldo o agua caliente y escurrila bien)'.tr,
-  'gluten-trigo': ' (mezclalo con el mismo peso de caldo, amasá y hervilo 30 minutos: es seitán)'.tr,
-  'polenta': ' (cocinala en 4 veces su volumen de agua)'.tr,
+  'soja-texturizada': 'Hidratá la soja texturizada 10 minutos en caldo o agua caliente y escurrila bien antes de usarla.'.tr,
+  'gluten-trigo': 'Para el seitán, mezclá el gluten con el mismo peso de caldo, amasá y hervilo 30 minutos antes de usarlo.'.tr,
+  'polenta': 'La polenta se cocina en 4 veces su volumen de agua.'.tr,
 };
 
 class _Aviso extends StatelessWidget {

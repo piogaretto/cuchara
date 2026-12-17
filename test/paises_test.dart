@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:recetas/data/repositorio_recetas.dart';
 import 'package:recetas/logic/ajustador_receta.dart';
 import 'package:recetas/logic/calculo_calorico.dart';
+import 'package:recetas/logic/pasos.dart';
 import 'package:recetas/logic/personalizador.dart';
 import 'package:recetas/logic/presupuesto.dart';
 import 'package:recetas/models/pais.dart';
@@ -65,7 +66,7 @@ void main() {
     expect(catalogo.obtener('pechuga-pollo').fuentePrecio, startsWith('Sonda'));
     final bowl = recetas.firstWhere((r) => r.id == 'bowl-pollo-arroz');
     expect(bowl.titulo, 'Bowl de frango com arroz integral');
-    expect(bowl.pasos.first, startsWith('Cozinhe o arroz'));
+    expect(textoDePaso(resolverPaso(bowl.pasos.first, bowl.ingredientes, idioma: 'pt')!), startsWith('Cozinhe o arroz'));
     expect(bowl.etiquetas, contains('rica em proteína'));
     expect(bowl.ingredientes.first.nombre, 'Peito de frango');
     // En Argentina, mismo contenido en español y precios en pesos argentinos.
