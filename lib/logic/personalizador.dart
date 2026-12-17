@@ -199,7 +199,7 @@ void _abaratar(
         continue;
       }
       final aca = lugar.de(ing);
-      for (final alt in catalogo.alternativas(ing.alimento.id, cualquierForma: aca.cualquierForma)) {
+      for (final alt in catalogo.alternativas(ing.alimento.id, cualquierForma: aca.cualquierForma, formas: aca.formas)) {
         if (alt.precioPorKg == null || preferencias.containsKey(alt.id)) continue;
         if (aca.ocupados.contains(alt.id) || ingredientes.any((i) => i.alimento.id == alt.id)) continue;
         final nuevo = ing.equivalenteCon(alt);
@@ -235,7 +235,7 @@ Ingrediente? reemplazoAutomatico(
 }) {
   double prote(Ingrediente i) => i.cantidad * i.proteinaPor100 / 100;
   (Ingrediente, double)? mejor;
-  for (final alt in catalogo.alternativas(ing.alimento.id, cualquierForma: lugar.cualquierForma)) {
+  for (final alt in catalogo.alternativas(ing.alimento.id, cualquierForma: lugar.cualquierForma, formas: lugar.formas)) {
     if (preferencias.containsKey(alt.id) || lugar.ocupados.contains(alt.id)) continue;
     final nuevo = ing.equivalenteCon(alt);
     final dKcal = (nuevo.kcal - ing.kcal).abs() / (ing.kcal < 20 ? 20 : ing.kcal);
@@ -262,7 +262,7 @@ Alimento? reemplazoValido(
   if (otro == null ||
       otro.grupo != alimento.grupo ||
       otro.unidad != alimento.unidad ||
-      (!lugar.cualquierForma && otro.forma != alimento.forma) ||
+      !lugar.admite(alimento, otro) ||
       lugar.ocupados.contains(otro.id) ||
       preferencias.containsKey(otro.id)) {
     return null;
@@ -272,24 +272,31 @@ Alimento? reemplazoValido(
 
 /// Qué reemplazos admite un ingrediente en su receta.
 class Lugar {
-  const Lugar({this.ocupados = const {}, this.cualquierForma = false});
+  const Lugar({this.ocupados = const {}, this.cualquierForma = false, this.formas});
 
   /// Alimentos que la receta ya trae: usarlos de reemplazo repetiría un
   /// ingrediente ("la papa y la papa").
   final Set<String> ocupados;
 
-  /// Si la receta tiene pasos propios para cuando se reemplaza (`{sino id}`):
-  /// entonces vale cualquier alimento del grupo, no solo de su forma.
+  /// Si la receta tiene pasos para cualquier reemplazo (`{sino id}`).
   final bool cualquierForma;
+
+  /// Las formas de alimento que la receta sabe cocinar ahí; null, la del
+  /// original.
+  final Set<String>? formas;
+
+  bool admite(Alimento original, Alimento otro) =>
+      cualquierForma || (formas ?? {original.forma}).contains(otro.forma);
 }
 
 class LugarEnReceta {
-  LugarEnReceta(Receta receta)
-      : _ocupados = {for (final i in receta.ingredientes) i.alimento.id},
-        _conPasos = idsConPasosDeReemplazo(receta.pasos);
+  LugarEnReceta(this._receta) : _ocupados = {for (final i in _receta.ingredientes) i.alimento.id};
 
+  final Receta _receta;
   final Set<String> _ocupados;
-  final Set<String> _conPasos;
 
-  Lugar de(Ingrediente ing) => Lugar(ocupados: _ocupados, cualquierForma: _conPasos.contains(ing.origen.id));
+  Lugar de(Ingrediente ing) {
+    final formas = formasAdmitidas(_receta.pasos, ing);
+    return Lugar(ocupados: _ocupados, cualquierForma: formas == null, formas: formas);
+  }
 }

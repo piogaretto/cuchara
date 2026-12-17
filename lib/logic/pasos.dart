@@ -29,12 +29,29 @@ import 'texto.dart';
 ///   alimento (hidratar la soja), que no sirve para su reemplazo.
 /// - Uno que empieza con `{sino pollo-entero}` se muestra solo si se
 ///   reemplazó: es cómo se prepara cualquier otro alimento del grupo en ese
-///   lugar. Con pasos así, el ingrediente acepta reemplazos de todo su grupo
-///   y no solo de su misma forma ([idsConPasosDeReemplazo]).
+///   lugar. Con `{sino pollo-entero:pieza,picada}`, solo si el reemplazo es
+///   de una de esas formas ([Alimento.forma]).
+/// - Uno que empieza con `{si pechuga-pollo:picada}` se muestra si el
+///   alimento que quedó en ese lugar (el original o su reemplazo) es de esa
+///   forma: así la receta trae su técnica para una pieza (`{si
+///   pechuga-pollo:pieza}`, a la plancha) y otra para carne picada o soja
+///   (dorarla desgranándola).
+/// - `{tiempo arroz-blanco=15 minutos}` → "15 minutos", o el tiempo que
+///   corresponde al reemplazo en proporción a su cocción
+///   ([Alimento.coccion]): "30 minutos" con arroz integral.
+///
+/// Un ingrediente se reemplaza solo por alimentos de su grupo y de una forma
+/// que la receta sabe cocinar ([formasAdmitidas]). Cuando entra uno que se
+/// prepara antes (soja que se hidrata, gluten que se hace seitán) o una pieza
+/// donde la receta usaba carne picada, la app suma sola ese paso
+/// ([resolverPasos]).
 ///
 /// Las llaves que no nombran un ingrediente de la receta quedan como están:
 /// los pasos de la comunidad son texto libre.
 final RegExp referenciaEnPaso = RegExp(r'\{([^{}]+)\}');
+
+/// El `{si …}` o `{sino …}` con que empieza un paso condicional.
+final RegExp referenciaCondicional = RegExp(r'^\{(si|sino) [a-z0-9-]+(:[a-z,-]+)?\}\s*');
 
 /// Un pedazo de un paso ya resuelto.
 class TramoPaso {
@@ -86,6 +103,8 @@ class ReferenciaPaso {
     this.generoNombre,
     this.soloPalabras = false,
     this.siReemplazado = false,
+    this.formas,
+    this.esTiempo = false,
   });
 
   static final _id = RegExp(r'^[a-z0-9]+(-[a-z0-9]+)*$');
@@ -93,6 +112,17 @@ class ReferenciaPaso {
   /// null si el contenido de las llaves no tiene la forma de una referencia.
   static ReferenciaPaso? leer(String contenido, String idioma) {
     var resto = contenido.trim();
+    final cond = RegExp(r'^(si|sino) ([a-z0-9]+(?:-[a-z0-9]+)*)(?::([a-z-]+(?:,[a-z-]+)*))?$').firstMatch(resto);
+    if (cond != null) {
+      return ReferenciaPaso._(null, false, cond.group(2)!, const [], null, true,
+          siReemplazado: cond.group(1) == 'sino', formas: cond.group(3)?.split(',').toSet());
+    }
+    final tiempo = RegExp(r'^tiempo ([a-z0-9]+(?:-[a-z0-9]+)*)=(.+)$').firstMatch(resto);
+    if (tiempo != null) {
+      return ReferenciaPaso._(null, false, tiempo.group(1)!, const [], tiempo.group(2)!.trim(), false,
+          soloPalabras: true, esTiempo: true);
+    }
+    if (resto.startsWith('si ') || resto.startsWith('sino ') || resto.startsWith('tiempo ')) return null;
     final dos = resto.indexOf(':');
     if (dos > 0) {
       final id = resto.substring(0, dos).trim();
@@ -123,11 +153,6 @@ class ReferenciaPaso {
       if (nombre.isEmpty) return null;
     }
     final partes = resto.split(RegExp(r'\s+'));
-    if (partes.length >= 2 && (partes.first == 'si' || partes.first == 'sino') && nombre == null) {
-      return partes.length == 2 && _id.hasMatch(partes[1])
-          ? ReferenciaPaso._(null, false, partes[1], const [], null, true, siReemplazado: partes.first == 'sino')
-          : null;
-    }
     String? articulo;
     var mayuscula = false;
     final arts = _articulos[idioma] ?? _articulos['es']!;
@@ -157,6 +182,14 @@ class ReferenciaPaso {
   /// `{sino id}`: el paso va solo si el ingrediente se reemplazó.
   final bool siReemplazado;
 
+  /// `{si id:picada,pieza}`: el paso va solo si el alimento que quedó en ese
+  /// lugar es de una de esas formas (el original o un reemplazo).
+  final Set<String>? formas;
+
+  /// `{tiempo id=15 minutos}`: el tiempo de cocción del original, o el del
+  /// reemplazo ([Alimento.coccion]).
+  final bool esTiempo;
+
   /// El género de [nombre], si no es el del alimento.
   final Genero? generoNombre;
 
@@ -167,11 +200,12 @@ class ReferenciaPaso {
   bool get nombra => !soloPalabras;
 
   String escribir(Alimento alimento, String idioma, {bool original = true}) {
+    final listo = original ? null : _comoQueda[alimento.id]?[idioma];
     final conNombre = original && nombre != null;
-    final genero = original ? generoNombre ?? alimento.genero : alimento.genero;
+    final genero = original ? generoNombre ?? alimento.genero : listo?.$2 ?? alimento.genero;
     final partes = [
       if (articulo != null) (_articulos[idioma] ?? _articulos['es']!)[articulo]![genero.index],
-      if (!soloPalabras) conNombre ? nombre! : minuscula(alimento.nombre),
+      if (!soloPalabras) conNombre ? nombre! : listo?.$1 ?? minuscula(alimento.nombre),
       for (final p in palabras) concordar(p, genero),
     ];
     final texto = partes.join(' ');
@@ -233,7 +267,17 @@ List<TramoPaso>? resolverPaso(
     if (ref.condicion) {
       final reemplazado = ing != null && ing.reemplazado;
       final original = ing != null && !ing.reemplazado;
-      if (ref.siReemplazado ? !reemplazado : !original) return null;
+      final formas = ref.formas;
+      final va = formas != null
+          ? ing != null && formas.contains(ing.alimento.forma) && (!ref.siReemplazado || reemplazado)
+          : ref.siReemplazado
+              ? reemplazado
+              : original;
+      if (!va) return null;
+      continue;
+    }
+    if (ref.esTiempo) {
+      texto(ing == null ? ref.nombre! : tiempoPara(ref.nombre!, ing));
       continue;
     }
     if (ing != null) {
@@ -260,23 +304,98 @@ List<TramoPaso>? resolverPaso(
   return tramos.where((t) => t.texto.isNotEmpty).toList();
 }
 
-/// Los pasos de la receta, resueltos; sin los que no corresponden.
+/// Pasos que la app suma sola cuando un alimento entra en lugar de otro que
+/// se cocina distinto, por forma original y forma nueva: una pechuga en una
+/// receta pensada para carne picada o soja se pica antes de empezar.
+const _pasosDeCambio = {
+  ('picada', 'pieza'): {
+    'es': 'Picar {el ID} bien chico con cuchillo o procesadora antes de empezar.',
+    'pt': 'Pique {o ID} bem miudinho na faca ou no processador antes de começar.',
+  },
+};
+
+/// Lo que hay que hacer antes con un alimento que entra como reemplazo y no
+/// se cocina tal como se compra: la soja se hidrata y el gluten se vuelve
+/// seitán. Va antes del primer paso que lo usa.
+const _preparacion = {
+  'soja-texturizada': {
+    'es': 'Hidratar {el ID} 10 minutos en caldo caliente y {ID:escurrirlo} apretando bien.',
+    'pt': 'Hidrate {o ID} por 10 minutos em caldo quente e escorra apertando bem.',
+  },
+  'gluten-trigo': {
+    'es': 'Para el seitán: mezclar el gluten de trigo con el mismo peso de caldo y amasar '
+        '2 minutos. Formar un cilindro, hervirlo 30 minutos en caldo y dejarlo enfriar.',
+    'pt': 'Para o seitan: misture o glúten de trigo com o mesmo peso de caldo e sove por '
+        '2 minutos. Modele um cilindro, cozinhe por 30 minutos no caldo e deixe esfriar.',
+  },
+};
+
+/// Cómo se llama en los pasos un alimento que entra como reemplazo, cuando no
+/// es como se compra: el gluten de trigo ya preparado es seitán.
+const _comoQueda = {
+  'gluten-trigo': {'es': ('seitán', Genero.m), 'pt': ('seitan', Genero.m)},
+};
+
+/// [tiempo] ("15 minutos", lo que la receta dice para el original) llevado
+/// al alimento que quedó, en proporción a sus tiempos de hervor: 15 minutos
+/// de arroz blanco son 30 de arroz integral.
+String tiempoPara(String tiempo, Ingrediente ing) {
+  final antes = ing.origen.coccion, ahora = ing.alimento.coccion;
+  final m = RegExp(r'\d+').firstMatch(tiempo);
+  if (!ing.reemplazado || antes == null || ahora == null || m == null) return tiempo;
+  final v = int.parse(m.group(0)!) * ahora / antes;
+  final r = v >= 20 ? (v / 5).round() * 5 : v.round().clamp(1, 1000);
+  return tiempo.replaceRange(m.start, m.end, '$r');
+}
+
+/// Los pasos de la receta, resueltos; sin los que no corresponden y con los
+/// que suma un cambio de forma ([_pasosDeCambio]) antes del primero que usa
+/// ese ingrediente.
 List<List<TramoPaso>> resolverPasos(
   List<String> pasos,
   List<Ingrediente> ingredientes, {
   Iterable<Ingrediente> quitados = const [],
   String? idioma,
-}) => [
-      for (final p in pasos)
-        ?resolverPaso(p, ingredientes, quitados: quitados, idioma: idioma),
+}) {
+  final lengua = idioma ?? paisActual.idioma;
+  final extra = <int, List<String>>{};
+  for (final i in ingredientes) {
+    if (!i.reemplazado) continue;
+    final moldes = [
+      ?_preparacion[i.alimento.id]?[lengua],
+      ?_pasosDeCambio[(i.origen.forma, i.alimento.forma)]?[lengua],
     ];
+    if (moldes.isEmpty) continue;
+    final usa = RegExp('[{ :]${RegExp.escape(i.origen.id)}[}: =]');
+    final k = pasos.indexWhere((p) =>
+        usa.hasMatch(p.replaceFirst(referenciaCondicional, '')) &&
+        resolverPaso(p, ingredientes, quitados: quitados, idioma: lengua) != null);
+    (extra[k < 0 ? 0 : k] ??= []).addAll(moldes.map((m) => m.replaceAll('ID', i.origen.id)));
+  }
+  return [
+    for (final (k, p) in pasos.indexed) ...[
+      for (final e in extra[k] ?? const <String>[]) ?resolverPaso(e, ingredientes, idioma: lengua),
+      ?resolverPaso(p, ingredientes, quitados: quitados, idioma: lengua),
+    ],
+  ];
+}
 
-/// Los ingredientes que tienen pasos propios para cuando se reemplazan
-/// (`{sino id}`).
-Set<String> idsConPasosDeReemplazo(List<String> pasos) => {
-      for (final p in pasos)
-        for (final m in RegExp(r'\{sino ([a-z0-9-]+)\}').allMatches(p)) m.group(1)!,
-    };
+/// Las formas de alimento que la receta sabe cocinar en el lugar de
+/// [ingrediente]: la suya, las que tienen pasos propios (`{si id:forma}`) y
+/// las que la app adapta sola ([_pasosDeCambio]). null: cualquiera, porque
+/// hay pasos para cualquier reemplazo (`{sino id}`).
+Set<String>? formasAdmitidas(List<String> pasos, Ingrediente ingrediente) {
+  final id = RegExp.escape(ingrediente.origen.id);
+  final original = ingrediente.origen.forma;
+  if (pasos.any((p) => p.contains(RegExp('\\{sino $id\\}')))) return null;
+  return {
+    original,
+    for (final p in pasos)
+      for (final m in RegExp('\\{(?:si|sino) $id:([a-z,-]+)\\}').allMatches(p)) ...m.group(1)!.split(','),
+    for (final (de, a) in _pasosDeCambio.keys)
+      if (de == original) a,
+  };
+}
 
 /// El paso como texto plano.
 String textoDePaso(List<TramoPaso> tramos) => tramos.map((t) => t.texto).join();

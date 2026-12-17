@@ -80,7 +80,7 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
 
     // Solo se ofrecen alimentos del mismo grupo que la persona no evite.
     final alternativas = catalogo
-        .alternativas(widget.alimento.id)
+        .alternativas(widget.alimento.id, cualquierForma: true)
         .where((a) => !preferencias.containsKey(a.id))
         .toList();
     final nombre = minuscula(widget.alimento.nombre);

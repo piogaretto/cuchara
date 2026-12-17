@@ -22,6 +22,7 @@ class Alimento {
     this.fuentePrecio,
     this.genero = Genero.m,
     String? forma,
+    this.coccion,
   }) : _forma = forma; // ignore: prefer_initializing_formals
 
   final String id;
@@ -55,6 +56,10 @@ class Alimento {
   String get forma => _forma ?? grupo;
   final String? _forma;
 
+  /// Minutos de hervor, para los pasos que dicen cuánto se cocina
+  /// (`{tiempo id=…}`): si entra en lugar de otro, se usa el suyo.
+  final int? coccion;
+
   /// Pesos que cuesta [cantidad] g o ml. 0 si no hay precio.
   double costoPara(double cantidad) => cantidad * (precioPorKg ?? 0) / 1000;
 
@@ -72,6 +77,7 @@ class Alimento {
         fuentePrecio: fuente,
         genero: genero,
         forma: _forma,
+        coccion: coccion,
       );
 
   factory Alimento.fromJson(Map<String, dynamic> json) => Alimento(
@@ -85,6 +91,7 @@ class Alimento {
         grasaPor100: (json['grasaPor100'] as num?)?.toDouble() ?? 0,
         genero: Genero.values.byName(json['genero'] as String? ?? 'm'),
         forma: json['forma'] as String?,
+        coccion: json['coccion'] as int?,
         nutrientes: {
           for (final e in (json['nutrientes'] as Map<String, dynamic>? ?? const {}).entries)
             e.key: (e.value as num).toDouble(),
@@ -110,16 +117,17 @@ class Catalogo {
 
   /// Alimentos que pueden reemplazar a [id]: mismo grupo, misma unidad y
   /// misma [Alimento.forma], del más parecido al menos parecido (calorías y
-  /// proteína). Con [cualquierForma], todo el grupo: para las recetas que
-  /// tienen pasos propios para el reemplazo (`{sino id}`).
-  List<Alimento> alternativas(String id, {bool cualquierForma = false}) {
+  /// proteína). Con [formas], las de esas formas; con [cualquierForma], todo
+  /// el grupo: para las recetas con pasos propios para el reemplazo
+  /// (`formasAdmitidas` en `logic/pasos.dart`).
+  List<Alimento> alternativas(String id, {bool cualquierForma = false, Set<String>? formas}) {
     final base = obtener(id);
     final lista = _porId.values
         .where((a) =>
             a.id != id &&
             a.grupo == base.grupo &&
             a.unidad == base.unidad &&
-            (cualquierForma || a.forma == base.forma))
+            (cualquierForma || (formas ?? {base.forma}).contains(a.forma)))
         .toList();
     double distancia(Alimento a) =>
         (a.kcalPor100 - base.kcalPor100).abs() / 100 +
