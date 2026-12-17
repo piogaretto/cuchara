@@ -4,6 +4,9 @@
 /// principal…). Solo se reemplaza un alimento por otro del MISMO grupo, así
 /// la receta sigue teniendo sentido: la leche de un batido puede pasar a
 /// bebida de almendras, nunca a carne.
+/// Género y número gramatical: masculino, femenino y sus plurales.
+enum Genero { m, f, mp, fp }
+
 class Alimento {
   const Alimento({
     required this.id,
@@ -17,6 +20,7 @@ class Alimento {
     this.nutrientes = const {},
     this.precioPorKg,
     this.fuentePrecio,
+    this.genero = Genero.m,
   });
 
   final String id;
@@ -39,6 +43,11 @@ class Alimento {
   /// De dónde sale el precio, para mostrarlo: "Disco, 15/12/2026".
   final String? fuentePrecio;
 
+  /// Género y número del nombre, para que los pasos de una receta digan
+  /// "la pechuga" o "el tofu" según el alimento que quede
+  /// (ver `logic/pasos.dart`). En portugués sale de `contenido_pt.json`.
+  final Genero genero;
+
   /// Pesos que cuesta [cantidad] g o ml. 0 si no hay precio.
   double costoPara(double cantidad) => cantidad * (precioPorKg ?? 0) / 1000;
 
@@ -54,6 +63,7 @@ class Alimento {
         nutrientes: nutrientes,
         precioPorKg: precio,
         fuentePrecio: fuente,
+        genero: genero,
       );
 
   factory Alimento.fromJson(Map<String, dynamic> json) => Alimento(
@@ -65,6 +75,7 @@ class Alimento {
         proteinaPor100: (json['proteinaPor100'] as num?)?.toDouble() ?? 0,
         carbohidratosPor100: (json['carbohidratosPor100'] as num?)?.toDouble() ?? 0,
         grasaPor100: (json['grasaPor100'] as num?)?.toDouble() ?? 0,
+        genero: Genero.values.byName(json['genero'] as String? ?? 'm'),
         nutrientes: {
           for (final e in (json['nutrientes'] as Map<String, dynamic>? ?? const {}).entries)
             e.key: (e.value as num).toDouble(),
