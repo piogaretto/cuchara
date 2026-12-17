@@ -5509,5 +5509,515 @@
       "Licuar con {el leche-polvo-descremada}, nuez moscada, sal y pimienta.",
       "Servir con {el pan-integral} {pan-integral:tostado}."
     ]
+  },
+  {
+    "id": "huevos-revueltos-pan-tomate",
+    "titulo": "Huevos revueltos con pan y tomate",
+    "descripcion": "Dos huevos revueltos con cebolla, sobre pan tostado con tomate. Desayuno salado, rápido y barato.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "rápido"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "pan-blanco",
+        "cantidad": 80,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 130
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 120
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 40
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 4,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 8
+      }
+    ],
+    "pasos": [
+      "Rehogar {el cebolla picado} en {el aceite-girasol} 2 minutos.",
+      "Batir {el huevos} con sal y pimienta, sumarlos a la sartén y revolver a fuego bajo hasta que cuajen.",
+      "Tostar {el pan-blanco} y servir con {el tomate} en rodajas y el revuelto arriba."
+    ]
+  },
+  {
+    "id": "polenta-dulce-banana",
+    "titulo": "Polenta dulce con leche y banana",
+    "descripcion": "Polenta cocida en leche con canela y un poco de proteína de soja, con banana pisada. Llena y cuesta poco.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "polenta",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 90
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 250
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 25
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 90
+      }
+    ],
+    "pasos": [
+      "Calentar {el leche-descremada} con canela y {el proteina-soja-50}, revolviendo para que no queden grumos.",
+      "Sumar {el polenta} en lluvia y cocinar 3 minutos sin dejar de revolver, hasta que espese.",
+      "Servir con {el banana} {banana:pisado} por arriba."
+    ]
+  },
+  {
+    "id": "chocolatada-proteica",
+    "titulo": "Chocolatada proteica casera",
+    "descripcion": "Leche con cacao amargo y proteína de soja, fría o caliente. Más proteína que un yogur y mucho más barata.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína",
+      "rápido",
+      "sin cocción"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 300
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 25
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 6
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 120
+      }
+    ],
+    "pasos": [
+      "Licuar {el leche-descremada}, {el proteina-soja-50}, {el cacao-amargo} y {el banana} 30 segundos. Tomarla fría o calentarla sin que hierva."
+    ]
+  },
+  {
+    "id": "muffins-zanahoria-avena",
+    "titulo": "Muffins de zanahoria y avena",
+    "descripcion": "Muffins de avena, harina integral y zanahoria rallada, con proteína de soja y canela. Doce unidades, dos por porción.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 40,
+    "rinde": 6,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 160
+      },
+      {
+        "alimento": "harina-integral",
+        "cantidad": 80
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 90
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 150
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 150
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 30
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 180 °C.",
+      "Pisar {el banana} y batirla con {el huevos}, {el leche-descremada} y {el aceite-girasol}.",
+      "Sumar {el avena}, {el harina-integral}, {el proteina-soja-50}, 1 cucharadita de polvo de hornear y canela, y mezclar.",
+      "Agregar {el zanahoria} {zanahoria:rallado}.",
+      "Repartir en 12 moldes de muffin aceitados y hornear 22 minutos."
+    ]
+  },
+  {
+    "id": "pollo-horno-papas-boniato",
+    "titulo": "Pollo al horno con papas y boniato",
+    "descripcion": "Pollo entero trozado al horno con papa, boniato y cebolla. El corte más barato del súper para cuatro.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 70,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pollo-entero",
+        "cantidad": 700
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 600,
+        "ajustable": true,
+        "minimo": 300,
+        "maximo": 1000
+      },
+      {
+        "alimento": "boniato",
+        "cantidad": 400
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 250
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "Trozar {el pollo-entero} y condimentarlo con ajo, pimentón, orégano y sal. Sacarle la piel si querés menos grasa.",
+      "Cortar {el papa}, {el boniato} y {el cebolla} en gajos y mezclarlos con {el aceite-girasol}.",
+      "Poner todo en una asadera y hornear 1 hora a 200 °C, dando vuelta a la mitad."
+    ]
+  },
+  {
+    "id": "sopa-pollo-fideos",
+    "titulo": "Sopa de pollo con fideos y verduras",
+    "descripcion": "Sopa casera de pollo con zanahoria, papa, zapallo y fideos. Rinde cuatro platos y reconforta.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pollo-entero",
+        "cantidad": 600
+      },
+      {
+        "alimento": "fideos-secos",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 280
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 300
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 300
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      }
+    ],
+    "pasos": [
+      "Hervir {el pollo-entero} {pollo-entero:trozado} en 2 litros de agua con {el cebolla}, sal y laurel, 30 minutos, sacando la espuma.",
+      "Retirar {el pollo-entero}, {pollo-entero:desmenuzarlo} y descartar huesos y piel.",
+      "Sumar al caldo {el zanahoria}, {el papa} y {el zapallo} en cubos y cocinar 15 minutos.",
+      "Agregar {el fideos-secos} y cocinar 8 minutos. Volver {el pollo-entero} a la olla y servir."
+    ]
+  },
+  {
+    "id": "repollo-relleno-soja-arroz",
+    "titulo": "Repollo relleno de soja y arroz",
+    "descripcion": "Hojas de repollo rellenas de soja texturizada, arroz y cebolla, cocidas en salsa de tomate. Cuatro porciones bien baratas.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "repollo",
+        "cantidad": 600
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 130
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 140,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 260
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 500
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "Separar 12 hojas {del repollo} y hervirlas 3 minutos para que se ablanden.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+      "Rehogar {el cebolla} en {el aceite-girasol}, y mezclar la mitad con {el soja-texturizada=soja}, {el arroz-blanco} crudo, {el huevos=huevo/m}, pimentón y sal.",
+      "Rellenar cada hoja con una cucharada, enrollarla y acomodarlas en una olla.",
+      "Licuar {el tomate} con el resto {del cebolla} {cebolla:rehogado}, volcar sobre los rollos con medio vaso de agua y cocinar tapado 35 minutos a fuego bajo."
+    ]
+  },
+  {
+    "id": "pastel-polenta-acelga-soja",
+    "titulo": "Pastel de polenta con acelga y soja",
+    "descripcion": "Capas de polenta con un relleno de soja, acelga y tomate, gratinado al horno. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "polenta",
+        "cantidad": 220,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 320
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 120
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 500
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 400
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "Cocinar {el polenta} en 900 ml de agua con sal, revolviendo, 5 minutos. Volcar la mitad en una fuente aceitada.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+      "Hervir {el acelga} 3 minutos, {acelga:escurrirlo} y {acelga:picarlo}.",
+      "Rehogar {el cebolla} en {el aceite-girasol}, sumar {el tomate} {tomate:picado}, {el soja-texturizada=soja} y {el acelga}, con orégano y sal, y cocinar 10 minutos.",
+      "Cubrir con el relleno, tapar con el resto {del polenta} y hornear 15 minutos a 200 °C."
+    ]
+  },
+  {
+    "id": "guiso-porotos-zapallo-choclo",
+    "titulo": "Guiso de porotos, zapallo y choclo",
+    "descripcion": "Guiso espeso estilo locro, con porotos, soja, zapallo, choclo y papa. Rinde cuatro platos.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "porotos-alubia",
+        "cantidad": 200
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 80
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 500
+      },
+      {
+        "alimento": "choclo",
+        "cantidad": 200
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 300,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 600
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 60
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-alubia} {porotos-alubia:hervido} (remojo la noche anterior y 50 minutos de hervor).",
+      "Rehogar {el cebolla} y {el morron-rojo} en {el aceite-girasol} con pimentón, comino y orégano.",
+      "Sumar {el zapallo} y {el papa} en cubos, {el choclo}, {el soja-texturizada=soja} y {el porotos-alubia}, y cubrir con agua o caldo.",
+      "Cocinar tapado 35 minutos, hasta que {el zapallo} se deshaga y espese el guiso."
+    ]
+  },
+  {
+    "id": "croquetas-lentejas-arroz",
+    "titulo": "Croquetas de lentejas y arroz con ensalada de repollo",
+    "descripcion": "Croquetas al horno de lentejas, arroz y zanahoria, con ensalada de repollo. Ocho croquetas, dos por plato.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 220
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 140,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 240
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 150
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "pan-rallado",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 20,
+        "maximo": 80
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 300
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 30
+      }
+    ],
+    "pasos": [
+      "Hervir {el lentejas} 25 minutos y {el arroz-blanco} 15 minutos; escurrir bien.",
+      "Rehogar {el cebolla} en la mitad {del aceite-girasol} y mezclar con {el lentejas}, {el arroz-blanco}, {el zanahoria} {zanahoria:rallado}, {el huevos}, comino y sal. Pisar un poco.",
+      "Formar 8 croquetas, pasarlas por {el pan-rallado} y hornear 25 minutos a 200 °C en una placa aceitada, dándolas vuelta a la mitad.",
+      "Cortar {el repollo} bien fino y condimentarlo con el resto {del aceite-girasol}, vinagre y sal."
+    ]
   }
 ]

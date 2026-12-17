@@ -1307,6 +1307,103 @@
     "Bata no liquidificador com {o leche-polvo-descremada}, noz-moscada, sal e pimenta.",
     "Sirva com {o pan-integral torrado}."
    ]
+  },
+  "huevos-revueltos-pan-tomate": {
+   "titulo": "Ovos mexidos com pão e tomate",
+   "descripcion": "Dois ovos mexidos com cebola, sobre pão torrado com tomate. Café da manhã salgado, rápido e barato.",
+   "pasos": [
+    "Refogue {o cebolla picado} {no aceite-girasol} por 2 minutos.",
+    "Bata {o huevos} com sal e pimenta, junte à frigideira e mexa em fogo baixo até firmar.",
+    "Toste {o pan-blanco} e sirva com {o tomate} em rodelas e o mexido por cima."
+   ]
+  },
+  "polenta-dulce-banana": {
+   "titulo": "Polenta doce com leite e banana",
+   "descripcion": "Polenta cozida no leite com canela e um pouco de proteína de soja, com banana amassada. Sustenta e custa pouco.",
+   "pasos": [
+    "Aqueça {o leche-descremada} com canela e {o proteina-soja-50}, mexendo para não empelotar.",
+    "Junte {o polenta} aos poucos e cozinhe por 3 minutos sem parar de mexer, até engrossar.",
+    "Sirva com {o banana amassado} por cima."
+   ]
+  },
+  "chocolatada-proteica": {
+   "titulo": "Achocolatado proteico caseiro",
+   "descripcion": "Leite com cacau 100 % e proteína de soja, gelado ou quente. Mais proteína que um iogurte e muito mais barato.",
+   "pasos": [
+    "Bata {o leche-descremada}, {o proteina-soja-50}, {o cacao-amargo} e {o banana} por 30 segundos. Beba gelado ou aqueça sem deixar ferver."
+   ]
+  },
+  "muffins-zanahoria-avena": {
+   "titulo": "Muffins de cenoura e aveia",
+   "descripcion": "Muffins de aveia, farinha integral e cenoura ralada, com proteína de soja e canela. Doze unidades, dois por porção.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C.",
+    "Amasse {o banana} e bata com {o huevos}, {o leche-descremada} e {o aceite-girasol}.",
+    "Junte {o avena}, {o harina-integral}, {o proteina-soja-50}, 1 colher de chá de fermento e canela, e misture.",
+    "Acrescente {o zanahoria ralado}.",
+    "Divida em 12 forminhas de muffin untadas e asse por 22 minutos."
+   ]
+  },
+  "pollo-horno-papas-boniato": {
+   "titulo": "Frango assado com batata e batata-doce",
+   "descripcion": "Frango inteiro em pedaços assado com batata, batata-doce e cebola. O corte mais barato do mercado para quatro.",
+   "pasos": [
+    "Corte {o pollo-entero} em pedaços e tempere com alho, páprica, orégano e sal. Tire a pele se quiser menos gordura.",
+    "Corte {o papa}, {o boniato} e {o cebolla} em gomos e misture com {o aceite-girasol}.",
+    "Coloque tudo em uma assadeira e asse por 1 hora a 200 °C, virando na metade."
+   ]
+  },
+  "sopa-pollo-fideos": {
+   "titulo": "Sopa de frango com macarrão e legumes",
+   "descripcion": "Sopa caseira de frango com cenoura, batata, abóbora e macarrão. Rende quatro pratos e conforta.",
+   "pasos": [
+    "Cozinhe {o pollo-entero} em pedaços em 2 litros de água com {o cebolla}, sal e louro por 30 minutos, tirando a espuma.",
+    "Retire {o pollo-entero}, desfie e descarte ossos e pele.",
+    "Junte ao caldo {o zanahoria}, {o papa} e {o zapallo} em cubos e cozinhe por 15 minutos.",
+    "Acrescente {o fideos-secos} e cozinhe por 8 minutos. Volte {o pollo-entero} à panela e sirva."
+   ]
+  },
+  "repollo-relleno-soja-arroz": {
+   "titulo": "Charutos de repolho com soja e arroz",
+   "descripcion": "Folhas de repolho recheadas com proteína de soja, arroz e cebola, cozidas no molho de tomate. Quatro porções bem baratas.",
+   "pasos": [
+    "Separe 12 folhas {do repollo} e cozinhe por 3 minutos para amolecer.",
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
+    "Refogue {o cebolla} {no aceite-girasol} e misture metade com {o soja-texturizada=soja}, {o arroz-blanco} cru, {o huevos=ovo/m}, páprica e sal.",
+    "Recheie cada folha com uma colherada, enrole e arrume numa panela.",
+    "Bata {o tomate} com o resto {do cebolla refogado}, despeje sobre os charutos com meio copo de água e cozinhe tampado por 35 minutos em fogo baixo."
+   ]
+  },
+  "pastel-polenta-acelga-soja": {
+   "titulo": "Torta de polenta com acelga e soja",
+   "descripcion": "Camadas de polenta com recheio de soja, acelga e tomate, gratinada no forno. Quatro porções.",
+   "pasos": [
+    "Cozinhe {o polenta} em 900 ml de água com sal, mexendo, por 5 minutos. Despeje metade em um refratário untado.",
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja} por 10 minutos em caldo quente e escorra apertando bem.",
+    "Cozinhe {o acelga} por 3 minutos, escorra e pique.",
+    "Refogue {o cebolla} {no aceite-girasol}, junte {o tomate picado}, {o soja-texturizada=soja} e {o acelga}, com orégano e sal, e cozinhe por 10 minutos.",
+    "Cubra com o recheio, tampe com o resto {do polenta} e asse por 15 minutos a 200 °C."
+   ]
+  },
+  "guiso-porotos-zapallo-choclo": {
+   "titulo": "Ensopado de feijão, abóbora e milho",
+   "descripcion": "Ensopado grosso estilo locro, com feijão, soja, abóbora, milho e batata. Rende quatro pratos.",
+   "pasos": [
+    "Use {o porotos-alubia cozido} (de molho na noite anterior e 50 minutos de fervura).",
+    "Refogue {o cebolla} e {o morron-rojo} {no aceite-girasol} com páprica, cominho e orégano.",
+    "Junte {o zapallo} e {o papa} em cubos, {o choclo}, {o soja-texturizada=soja} e {o porotos-alubia}, e cubra com água ou caldo.",
+    "Cozinhe tampado por 35 minutos, até {o zapallo} desmanchar e engrossar o ensopado."
+   ]
+  },
+  "croquetas-lentejas-arroz": {
+   "titulo": "Croquetes de lentilha e arroz com salada de repolho",
+   "descripcion": "Croquetes assados de lentilha, arroz e cenoura, com salada de repolho. Oito croquetes, dois por prato.",
+   "pasos": [
+    "Cozinhe {o lentejas} por 25 minutos e {o arroz-blanco} por 15 minutos; escorra bem.",
+    "Refogue {o cebolla} em metade {do aceite-girasol} e misture com {o lentejas}, {o arroz-blanco}, {o zanahoria ralado}, {o huevos}, cominho e sal. Amasse um pouco.",
+    "Forme 8 croquetes, passe {no pan-rallado} e asse por 25 minutos a 200 °C em uma assadeira untada, virando na metade.",
+    "Corte {o repollo} bem fino e tempere com o resto {do aceite-girasol}, vinagre e sal."
+   ]
   }
  }
 }
