@@ -2179,6 +2179,121 @@
     "Enquanto isso, cozinhe {o papa} descascada em pedaços por {tiempo papa=20 minutos}, escorra e amasse com {o leche-descremada} quente, sal e noz-moscada.",
     "Sirva as milanesas recém-saídas do forno, com o purê."
    ]
+  },
+  "fideos-integrales-atun-espinaca": {
+   "titulo": "Macarrão integral com atum, tomate e espinafre",
+   "descripcion": "Molho rápido de tomate fresco com espinafre e atum, sobre macarrão integral. Grão integral, peixe e meio prato de verdura em 20 minutos.",
+   "pasos": [
+    "Ferva bastante água com sal e cozinhe {o fideos-integrales} por {tiempo fideos-integrales=10 minutos}. Reserve meia xícara da água do cozimento antes de escorrer.",
+    "Enquanto isso, pique {o cebolla} e {o tomate}. Refogue {o cebolla} {no aceite-oliva} em fogo médio por 5 minutos, junte 2 dentes de alho picados e, depois de um minuto, {o tomate} com sal. Cozinhe por 8 minutos, até desmanchar em molho.",
+    "{si atun-al-agua:lata} Escorra bem {o atun-al-agua} e desfie com um garfo.",
+    "{si atun-al-agua:pieza} Grelhe {o atun-al-agua} na chapa por {tiempo atun-al-agua=3 minutos} de cada lado e desfie.",
+    "{si atun-al-agua:picada} Doure {o atun-al-agua} em outra frigideira com umas gotas de água, soltando com uma colher de pau, 6 minutos.",
+    "Junte {o espinaca} ao molho e mexa por 1 minuto, até murchar. Desligue o fogo e acrescente {o atun-al-agua}: o calor do molho basta, assim não resseca.",
+    "Misture com {o fideos-integrales} e um pouco da água do cozimento para o molho grudar. Finalize com raspas de limão e pimenta."
+   ]
+  },
+  "dal-lentejas-espinaca-arroz": {
+   "titulo": "Dal de lentilha com espinafre e arroz integral",
+   "descripcion": "Lentilhas temperadas com tomate, cenoura e espinafre, com arroz integral e iogurte. Leguminosa e grão integral juntos completam a proteína. Quatro porções que congelam bem.",
+   "pasos": [
+    "Cozinhe {o arroz-integral} no dobro de água com sal, tampado e em fogo baixo, por {tiempo arroz-integral=30 minutos}.",
+    "Numa panela, refogue {o cebolla} picada e {o zanahoria} em cubinhos com {o aceite-girasol} por 6 minutos. Junte 3 dentes de alho, um pedaço de gengibre ralado, 1 colher de chá de cominho, 1 de cúrcuma e 1 de curry, e mexa por 1 minuto para as especiarias soltarem aroma.",
+    "Acrescente {o lentejas} lavadas, {o tomate} picado e 1 litro de água. Cozinhe com a panela semitampada por {tiempo lentejas=20 minutos}, mexendo de vez em quando, até ficarem macias e engrossar (junte água se grudar).",
+    "Junte {o espinaca} picado e cozinhe por 2 minutos. Acerte o sal e finalize com o suco de meio limão: além de refrescar, ajuda a absorver o ferro {do lentejas}.",
+    "Sirva sobre {o arroz-integral} com uma colherada {do yogur-descremado} por cima."
+   ]
+  },
+  "ensalada-alubias-atun-morron": {
+   "titulo": "Salada de feijão-branco, atum e pimentão com pão integral",
+   "descripcion": "Feijão-branco, atum, pimentão, tomate e cebola com azeite e limão. Muita fibra e proteína, sem ligar o forno.",
+   "pasos": [
+    "Use {o porotos-alubia} {porotos-alubia:cozido}: de molho desde a noite anterior e cozido por {tiempo porotos-alubia=50 minutos}, ou de uma leva guardada no freezer, {porotos-alubia:enxaguado} e {porotos-alubia:escorrido}.",
+    "Pique {o cebolla} bem fino e deixe 5 minutos na água com um pouco de vinagre: perde a ardência.",
+    "{si atun-al-agua:lata} Escorra {o atun-al-agua} e separe em lascas.",
+    "{si atun-al-agua:pieza} Grelhe {o atun-al-agua} na chapa por {tiempo atun-al-agua=3 minutos} de cada lado, deixe esfriar e separe em lascas.",
+    "{si atun-al-agua:picada} Doure {o atun-al-agua} numa frigideira com umas gotas de água, soltando com uma colher de pau, 6 minutos, e deixe amornar.",
+    "Misture {o porotos-alubia}, {o tomate} e {o morron-rojo} em cubos, {o cebolla} escorrido, {o lechuga} em tiras e {o atun-al-agua}. Tempere com {o aceite-oliva}, suco de limão, sal, pimenta e salsinha.",
+    "Sirva com {o pan-integral} torrado."
+   ]
+  },
+  "pollo-garbanzos-zapallo-asadera": {
+   "titulo": "Frango com grão-de-bico, abóbora e pimentão numa assadeira",
+   "descripcion": "Sobrecoxas de frango sem pele sobre abóbora, pimentão, cebola e grão-de-bico, tudo no forno com páprica e cominho. Só uma travessa para lavar. Quatro porções.",
+   "pasos": [
+    "Use {o garbanzos} {garbanzos:cozido}: de molho desde a noite anterior e cozido por {tiempo garbanzos=60 minutos}, ou de uma leva do freezer. Escorra e seque com um pano: assim doura no forno.",
+    "Preaqueça o forno a 220 °C. Corte {o zapallo} em cubos de 3 cm, {o morron-rojo} em tiras e {o cebolla} em gomos. Misture numa assadeira grande com {o garbanzos}, metade {do aceite-oliva}, 2 colheres de chá de páprica, 1 de cominho e sal.",
+    "Asse por 20 minutos, até {o zapallo} começar a dourar.",
+    "{si muslo-pollo:pieza} Enquanto isso, tempere {o muslo-pollo} com sal e pimenta e esfregue com alho picado e o resto {do aceite-oliva}. Coloque sobre os legumes e asse por mais {tiempo muslo-pollo=25 minutos}, até estar bem {muslo-pollo:cozido} no centro.",
+    "{si muslo-pollo:picada} Enquanto isso, doure {o muslo-pollo} numa frigideira com alho picado e o resto {do aceite-oliva}, soltando com uma colher de pau, 6 minutos. Junte à assadeira, misture e asse por mais 10 minutos.",
+    "Sirva com {o rucula} por cima e umas gotas de limão."
+   ]
+  },
+  "merluza-horno-arroz-chauchas": {
+   "titulo": "Merluza assada com arroz integral, vagem e cenoura",
+   "descripcion": "Filé de merluza assado com tomate, alho e salsinha sobre vagem e cenoura, com arroz integral. Peixe, grão integral e mais de 300 g de verdura.",
+   "pasos": [
+    "Cozinhe {o arroz-integral} no dobro de água com sal, tampado e em fogo baixo, por {tiempo arroz-integral=30 minutos}.",
+    "Preaqueça o forno a 200 °C. Corte {o zanahoria} em palitos finos e as pontas {do chauchas}. Misture numa travessa com metade {do aceite-oliva} e sal, e asse por 15 minutos.",
+    "{si merluza:pieza} Coloque {o merluza} sobre os legumes, cubra com {o tomate} em rodelas finas, alho e salsinha picados, sal e o resto {do aceite-oliva}. Asse por {tiempo merluza=12 minutos}, até estar bem {merluza:cozido} no centro.",
+    "{si merluza:picada} Junte à travessa {o tomate} em cubos. Doure {o merluza} numa frigideira com o resto {do aceite-oliva}, alho e salsinha, soltando com uma colher de pau, 6 minutos, e espalhe sobre os legumes nos últimos 5 minutos de forno.",
+    "Sirva com {o arroz-integral} e limão."
+   ]
+  },
+  "sopa-merluza-verduras": {
+   "titulo": "Sopa de merluza com batata e legumes",
+   "descripcion": "Caldo de tomate com batata, cenoura e abobrinha em que a merluza cozinha no final, em pedaços. Pouca densidade calórica e muita saciedade. Quatro porções.",
+   "pasos": [
+    "Numa panela grande, refogue {o cebolla} picada e {o zanahoria} em rodelas {no aceite-oliva} por 6 minutos, sem dourar. Junte 2 dentes de alho e 1 colher de chá de páprica e mexa por 1 minuto.",
+    "Acrescente {o tomate} picado, {o papa} em cubos de 2 cm, 1,5 litro de água, uma folha de louro e sal. Ferva tampado por {tiempo papa=12 minutos}.",
+    "Junte {o zapallito} em cubos e cozinhe por 5 minutos.",
+    "{si merluza:pieza} Acrescente {o merluza} em pedaços de 4 cm e cozinhe em fogo baixo por {tiempo merluza=5 minutos}, sem mexer, para não desmanchar.",
+    "{si merluza:picada} Doure {o merluza} à parte numa frigideira, soltando com uma colher de pau, 6 minutos, e junte à panela por 2 minutos.",
+    "Desligue, junte salsinha picada e umas gotas de limão. Sirva bem quente."
+   ]
+  },
+  "hamburguesas-atun-avena-boniato": {
+   "titulo": "Hambúrgueres de atum e aveia com batata-doce assada e salada",
+   "descripcion": "Hambúrgueres de atum, aveia, cenoura e ovo, com palitos de batata-doce assada e salada de alface e tomate. Quatro porções.",
+   "pasos": [
+    "Preaqueça o forno a 220 °C. Corte {o boniato} em palitos com casca, misture com metade {do aceite-oliva} e sal, e asse por 30 minutos numa assadeira, virando na metade.",
+    "{si atun-al-agua:lata} Escorra muito bem {o atun-al-agua}, apertando: se ficar úmido, os hambúrgueres desmancham.",
+    "{si atun-al-agua:pieza} Pique {o atun-al-agua} bem miudinho na faca ou no processador.",
+    "Numa tigela, misture {o atun-al-agua}, {o avena}, {o huevos} batidos, {o cebolla} e {o zanahoria} ralados, alho, salsinha, sal e pimenta. Deixe 10 minutos para {o avena} absorver a umidade.",
+    "Modele 8 hambúrgueres com as mãos úmidas. Cozinhe numa frigideira antiaderente com o resto {do aceite-oliva}, em fogo médio, 4 minutos de cada lado sem mexer, até ficarem dourados e firmes.",
+    "Sirva com {o boniato} e uma salada {do lechuga} e {do tomate} com limão."
+   ]
+  },
+  "revuelto-claras-espinaca-pan-integral": {
+   "titulo": "Ovos mexidos com claras, espinafre e tomate sobre pão integral",
+   "descripcion": "Ovos cremosos com claras, tomate e espinafre salteados, sobre torradas integrais. Um café da manhã salgado com verdura e quase 35 g de proteína.",
+   "pasos": [
+    "Toste {o pan-integral}.",
+    "Bata {o huevos} com {o claras} e uma pitada de sal, só até misturar.",
+    "Numa frigideira com {o aceite-oliva}, salteie {o tomate} em cubos por 2 minutos e junte {o espinaca} até murchar, 1 minuto.",
+    "Abaixe o fogo ao mínimo, despeje a mistura e mexa devagar com uma espátula por 2 a 3 minutos. Tire quando ainda estiver levemente úmido: termina de cozinhar com o próprio calor e fica cremoso.",
+    "Sirva sobre {o pan-integral} com pimenta."
+   ]
+  },
+  "porotos-soja-tostados": {
+   "titulo": "Grãos de soja tostados com páprica",
+   "descripcion": "Grãos de soja de molho, cozidos e tostados no forno até ficarem crocantes. Um dos petiscos com mais proteína e fibra por peso, e dos mais baratos. Rende 8 porções e dura uma semana num pote.",
+   "pasos": [
+    "Deixe {o porotos-soja} de molho desde a noite anterior em bastante água (dobram de tamanho).",
+    "Escorra, cozinhe {o porotos-soja} em água nova por {tiempo porotos-soja=20 minutos} e escorra de novo. Seque muito bem com um pano: a umidade é o que impede que fiquem crocantes.",
+    "Preaqueça o forno a 180 °C. Misture {o porotos-soja} com {o aceite-oliva}, sal, páprica e uma pitada de cominho, e espalhe numa camada só numa assadeira.",
+    "Asse por 40 minutos, sacudindo a assadeira a cada 10, até dourarem e fazerem barulho ao mexer. Terminam de endurecer ao esfriar.",
+    "Guarde num pote fechado, já frios. Uma porção é um punhado (uns 40 g)."
+   ]
+  },
+  "yogur-proteico-frutillas-almendras": {
+   "titulo": "Iogurte reforçado com morangos e amêndoas",
+   "descripcion": "Iogurte natural desnatado reforçado com leite em pó, com morangos e amêndoas. O dobro de proteína de um iogurte sozinho, com vitamina C e cálcio de sobra.",
+   "pasos": [
+    "Corte {o frutillas} em quartos e deixe 5 minutos com umas gotas de limão: soltam o suco e adoçam sozinhos.",
+    "Bata {o yogur-descremado} com {o leche-polvo-descremada} até não sobrar grumos: fica espesso e cremoso.",
+    "Sirva com {o frutillas} e o suco, e {o almendras picado} por cima."
+   ]
   }
  }
 }

@@ -1,0 +1,48 @@
+# Qué hace buena a una receta de Cuchara
+
+La vara con la que se escriben las recetas nuevas. `test/calidad_recetas_test.dart`
+la controla para las recetas de su lista: una receta nueva se suma ahí.
+
+## La vara (por porción)
+
+| Criterio | Mínimo | Por qué |
+|---|---|---|
+| Proteína | ≥ 20 % de las kcal (5 g cada 100 kcal) | Saciedad y músculo; ~20–25 g por comida principal alcanza para estimular la síntesis muscular (Moore, Witard; revisión en PMC11251220). |
+| Fibra | ≥ 14 g cada 1000 kcal | Referencia de la DRI (IOM). La GBD pone el óptimo en ~24 g/día. |
+| Grasa saturada | < 10 % de las kcal | Recomendación de OMS y de las guías dietarias. |
+| Almuerzo y cena | ≥ 150 g de verdura | La GBD ubica el óptimo en ~360 g/día de verdura; dos comidas la cubren. |
+| Almuerzo y cena | Pescado, ≥ 25 g de grano integral o ≥ 40 g de legumbre seca | Los tres huecos con más peso en la carga de enfermedad (ver abajo). |
+
+La sal no se cuenta porque va «a gusto»: los pasos no la cuantifican y se
+recomienda poca (la sal es el riesgo dietario n.° 1 de la GBD).
+
+## De dónde sale
+
+- **GBD 2017 Diet Collaborators, Lancet 2019** ([PMC6899507](https://pmc.ncbi.nlm.nih.gov/articles/PMC6899507)):
+  los riesgos dietarios que más muertes explican son mucha sal, pocos granos
+  integrales y poca fruta; después, pocas verduras, pocos frutos secos y poco
+  omega‑3 de pescado. Óptimos por día: integrales 125 g, legumbres 60 g,
+  frutos secos 21 g, verdura 360 g, fruta 250 g, EPA+DHA 250 mg.
+- **Guía alimentaria para la población uruguaya (MSP, 2016)**
+  ([resumen FAO](https://www.fao.org/nutrition/education/dietary-guidelines/regions/uruguay/en/)):
+  verdura y fruta en todas las comidas, pescado al menos una vez por semana,
+  cocinar con aceite, poca sal y azúcar, comida casera.
+- **Densidad energética** (Rolls, [PMC4182946](https://pmc.ncbi.nlm.nih.gov/articles/PMC4182946)):
+  platos con mucha agua y verdura (sopas, guisos) llenan con menos kcal; una
+  sopa antes de comer bajó ~20 % lo que se comió después.
+- **NRF9.3** (Drewnowski, [PubMed 20368382](https://pubmed.ncbi.nlm.nih.gov/20368382/)):
+  puntaje de densidad de nutrientes (9 a favor, 3 a limitar) que usamos para
+  comparar recetas entre sí.
+
+## Lo que mostró medir las 177 recetas (2026-12-18)
+
+- Solo 5 tenían pescado.
+- Solo 17 de 104 almuerzos y cenas tenían algún grano integral.
+- 28 de 104 tenían al menos 40 g de legumbre.
+- 22 de 177 tenían frutos secos o semillas.
+- Los desayunos casi nunca traían verdura.
+
+Las 10 recetas de `test/calidad_recetas_test.dart` apuntan a esos huecos. Las
+que tienen pescado cuestan más que la mediana ($ 120–150 la porción contra
+~$ 48): con presupuesto bajo, la app cambia el pescado por soja con la misma
+proteína, como en el resto de las recetas.

@@ -9360,5 +9360,548 @@
       "Mientras, hervir {el papa} pelada en trozos {tiempo papa=20 minutos}, escurrir y pisar con {el leche-descremada} caliente, sal y nuez moscada.",
       "Servir las milanesas recién salidas del horno, con el puré."
     ]
+  },
+  {
+    "id": "fideos-integrales-atun-espinaca",
+    "titulo": "Fideos integrales con atún, tomate y espinaca",
+    "descripcion": "Salsa rápida de tomate fresco con espinaca y atún, sobre fideos integrales. Grano entero, pescado y medio plato de verdura en 20 minutos.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 20,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "sin lactosa",
+      "rápido"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "fideos-integrales",
+        "cantidad": 80,
+        "ajustable": true,
+        "minimo": 50,
+        "maximo": 130
+      },
+      {
+        "alimento": "atun-al-agua",
+        "cantidad": 100
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 220
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 80
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 60
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 14
+      }
+    ],
+    "pasos": [
+      "Poner a hervir abundante agua con sal y cocinar {el fideos-integrales} {tiempo fideos-integrales=10 minutos}. Guardar media taza del agua de cocción antes de colar.",
+      "Mientras, picar {el cebolla} y {el tomate}. Rehogar {el cebolla} en {el aceite-oliva} a fuego medio 5 minutos, sumar 2 dientes de ajo picados y, al minuto, {el tomate} con sal. Cocinar 8 minutos, hasta que se deshaga en salsa.",
+      "{si atun-al-agua:lata} Escurrir bien {el atun-al-agua} y {atun-al-agua:desmenuzarlo} con un tenedor.",
+      "{si atun-al-agua:pieza} Cocinar {el atun-al-agua} a la plancha {tiempo atun-al-agua=3 minutos} por lado y {atun-al-agua:desmenuzarlo}.",
+      "{si atun-al-agua:picada} Dorar {el atun-al-agua} en otra sartén con unas gotas de agua, {atun-al-agua:desgranándolo} con una cuchara de madera, 6 minutos.",
+      "Sumar {el espinaca} a la salsa y revolver 1 minuto, hasta que baje. Apagar el fuego y agregar {el atun-al-agua}: con el calor de la salsa alcanza, así no se seca.",
+      "Mezclar con {el fideos-integrales} y un chorrito del agua de cocción para que la salsa se pegue. Terminar con ralladura de limón y pimienta."
+    ]
+  },
+  {
+    "id": "dal-lentejas-espinaca-arroz",
+    "titulo": "Dal de lentejas con espinaca y arroz integral",
+    "descripcion": "Lentejas especiadas con tomate, zanahoria y espinaca, con arroz integral y yogur. Legumbre y grano entero juntos completan la proteína. Cuatro porciones que se congelan bien.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 320
+      },
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 360
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 400
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 300
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 30
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 200
+      }
+    ],
+    "pasos": [
+      "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+      "En una olla, rehogar {el cebolla} picada y {el zanahoria} en cubos chicos con {el aceite-girasol} 6 minutos. Sumar 3 dientes de ajo, un trozo de jengibre rallado, 1 cucharadita de comino, 1 de cúrcuma y 1 de curry, y revolver 1 minuto para que las especias suelten aroma.",
+      "Agregar {el lentejas} enjuagadas, {el tomate} picado y 1 litro de agua. Cocinar con la olla semitapada {tiempo lentejas=20 minutos}, revolviendo de vez en cuando, hasta que estén tiernas y espese (sumar agua si se pega).",
+      "Sumar {el espinaca} picada y cocinar 2 minutos. Probar la sal y terminar con jugo de medio limón: además de dar frescura, ayuda a absorber el hierro {del lentejas}.",
+      "Servir sobre {el arroz-integral} con una cucharada {del yogur-descremado} encima."
+    ]
+  },
+  {
+    "id": "ensalada-alubias-atun-morron",
+    "titulo": "Ensalada de alubias, atún y morrón con pan integral",
+    "descripcion": "Porotos alubia, atún, morrón, tomate y cebolla con aceite de oliva y limón. Mucha fibra y proteína, sin prender el horno.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 15,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "sin lactosa",
+      "rápido"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "porotos-alubia",
+        "cantidad": 70,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 110
+      },
+      {
+        "alimento": "atun-al-agua",
+        "cantidad": 80
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 150
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 80
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 40
+      },
+      {
+        "alimento": "lechuga",
+        "cantidad": 60
+      },
+      {
+        "alimento": "pan-integral",
+        "cantidad": 40,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 80
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 14
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-alubia} {porotos-alubia:hervido}: remojados la noche anterior y hervidos {tiempo porotos-alubia=50 minutos}, o de una tanda guardada en el freezer, {porotos-alubia:enjuagado} y {porotos-alubia:escurrido}.",
+      "Picar {el cebolla} bien fina y dejarla 5 minutos en agua con un chorrito de vinagre: pierde el picor.",
+      "{si atun-al-agua:lata} Escurrir {el atun-al-agua} y separarlo en lascas.",
+      "{si atun-al-agua:pieza} Cocinar {el atun-al-agua} a la plancha {tiempo atun-al-agua=3 minutos} por lado, {atun-al-agua:dejarlo} enfriar y {atun-al-agua:separarlo} en lascas.",
+      "{si atun-al-agua:picada} Dorar {el atun-al-agua} en una sartén con unas gotas de agua, {atun-al-agua:desgranándolo}, 6 minutos, y {atun-al-agua:dejarlo} entibiar.",
+      "Mezclar {el porotos-alubia}, {el tomate} y {el morron-rojo} en cubos, {el cebolla} escurrida, {el lechuga} en tiras y {el atun-al-agua}. Condimentar con {el aceite-oliva}, jugo de limón, sal, pimienta y perejil.",
+      "Servir con {el pan-integral} tostado."
+    ]
+  },
+  {
+    "id": "pollo-garbanzos-zapallo-asadera",
+    "titulo": "Pollo con garbanzos, zapallo y morrón en una asadera",
+    "descripcion": "Muslos de pollo sin piel sobre zapallo, morrón, cebolla y garbanzos, todo en el horno con pimentón y comino. Se lava una sola fuente. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 55,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "económica",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "muslo-pollo",
+        "cantidad": 600
+      },
+      {
+        "alimento": "garbanzos",
+        "cantidad": 240,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 360
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 800
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 300
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 300
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 36
+      },
+      {
+        "alimento": "rucula",
+        "cantidad": 120
+      }
+    ],
+    "pasos": [
+      "Usar {el garbanzos} {garbanzos:hervido}: remojados la noche anterior y hervidos {tiempo garbanzos=60 minutos}, o de una tanda del freezer. Escurrir y secar con un repasador: así se doran en el horno.",
+      "Precalentar el horno a 220 °C. Cortar {el zapallo} en cubos de 3 cm, {el morron-rojo} en tiras y {el cebolla} en gajos. Mezclarlos en una asadera grande con {el garbanzos}, la mitad {del aceite-oliva}, 2 cucharaditas de pimentón, 1 de comino y sal.",
+      "Hornear 20 minutos, hasta que {el zapallo} empiece a dorarse.",
+      "{si muslo-pollo:pieza} Mientras, salpimentar {el muslo-pollo} y {muslo-pollo:frotarlo} con ajo picado y el resto {del aceite-oliva}, y {muslo-pollo:acomodarlo} sobre las verduras. Hornear {tiempo muslo-pollo=25 minutos} más, hasta que esté bien {muslo-pollo:cocido} en el centro.",
+      "{si muslo-pollo:picada} Mientras, dorar {el muslo-pollo} en una sartén con ajo picado y el resto {del aceite-oliva}, {muslo-pollo:desgranándolo} con una cuchara de madera, 6 minutos, y {muslo-pollo:sumarlo} a la asadera. Mezclar y hornear 10 minutos más.",
+      "Servir con {el rucula} por encima y unas gotas de limón."
+    ]
+  },
+  {
+    "id": "merluza-horno-arroz-chauchas",
+    "titulo": "Merluza al horno con arroz integral, chauchas y zanahoria",
+    "descripcion": "Filet de merluza al horno con tomate, ajo y perejil sobre chauchas y zanahoria, con arroz integral. Pescado, grano entero y más de 300 g de verdura.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 35,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "sin gluten",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "merluza",
+        "cantidad": 180
+      },
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 90
+      },
+      {
+        "alimento": "chauchas",
+        "cantidad": 120
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 100
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 100
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 14
+      }
+    ],
+    "pasos": [
+      "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+      "Precalentar el horno a 200 °C. Cortar {el zanahoria} en bastones finos y las puntas {del chauchas}. Mezclarlas en una fuente con la mitad {del aceite-oliva} y sal, y hornear 15 minutos.",
+      "{si merluza:pieza} Acomodar {el merluza} sobre las verduras, cubrir con {el tomate} en rodajas finas, ajo y perejil picados, sal y el resto {del aceite-oliva}. Hornear {tiempo merluza=12 minutos}, hasta que esté bien {merluza:cocido} en el centro.",
+      "{si merluza:picada} Sumar a la fuente {el tomate} en cubos. Dorar {el merluza} en una sartén con el resto {del aceite-oliva}, ajo y perejil, {merluza:desgranándolo} con una cuchara de madera, 6 minutos, y {merluza:repartirlo} sobre las verduras los últimos 5 minutos de horno.",
+      "Servir con {el arroz-integral} y limón."
+    ]
+  },
+  {
+    "id": "sopa-merluza-verduras",
+    "titulo": "Sopa de merluza con papa y verduras",
+    "descripcion": "Caldo de tomate con papa, zanahoria y zapallito donde la merluza se cocina al final, en trozos. Poca densidad calórica y mucha saciedad. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "económica",
+      "alto en proteína",
+      "sin gluten",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "merluza",
+        "cantidad": 600
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 600,
+        "ajustable": true,
+        "minimo": 300,
+        "maximo": 1400
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 300
+      },
+      {
+        "alimento": "zapallito",
+        "cantidad": 400
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 400
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 30
+      }
+    ],
+    "pasos": [
+      "En una olla grande, rehogar {el cebolla} picada y {el zanahoria} en rodajas con {el aceite-oliva} 6 minutos, sin que se doren. Sumar 2 dientes de ajo y 1 cucharadita de pimentón y revolver 1 minuto.",
+      "Agregar {el tomate} picado, {el papa} en cubos de 2 cm, 1,5 litros de agua, una hoja de laurel y sal. Hervir tapado {tiempo papa=12 minutos}.",
+      "Sumar {el zapallito} en cubos y cocinar 5 minutos.",
+      "{si merluza:pieza} Agregar {el merluza} en trozos de 4 cm y cocinar a fuego suave {tiempo merluza=5 minutos}, sin revolver, para que no se deshaga.",
+      "{si merluza:picada} Dorar {el merluza} aparte en una sartén, {merluza:desgranándolo} con una cuchara de madera, 6 minutos, y {merluza:sumarlo} a la olla 2 minutos.",
+      "Apagar, sumar perejil picado y unas gotas de limón. Se sirve bien caliente."
+    ]
+  },
+  {
+    "id": "hamburguesas-atun-avena-boniato",
+    "titulo": "Hamburguesas de atún y avena con boniato al horno y ensalada",
+    "descripcion": "Hamburguesas de atún, avena, zanahoria y huevo, con bastones de boniato al horno y ensalada de lechuga y tomate. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "alto en proteína",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "atun-al-agua",
+        "cantidad": 480
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 100
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 100
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "boniato",
+        "cantidad": 600,
+        "ajustable": true,
+        "minimo": 300,
+        "maximo": 1400
+      },
+      {
+        "alimento": "lechuga",
+        "cantidad": 240
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 400
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 36
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 220 °C. Cortar {el boniato} en bastones con cáscara, mezclarlo con la mitad {del aceite-oliva} y sal, y hornear 30 minutos en una placa, dando vuelta a la mitad.",
+      "{si atun-al-agua:lata} Escurrir muy bien {el atun-al-agua}, apretándolo: si queda húmedo, las hamburguesas se desarman.",
+      "{si atun-al-agua:pieza} Picar {el atun-al-agua} bien chico con cuchillo o procesadora.",
+      "En un bol, mezclar {el atun-al-agua}, {el avena}, {el huevos} batidos, {el cebolla} y {el zanahoria} rallados, ajo, perejil, sal y pimienta. Dejar 10 minutos para que {el avena} absorba la humedad.",
+      "Formar 8 hamburguesas con las manos húmedas. Cocinarlas en una sartén antiadherente con el resto {del aceite-oliva}, a fuego medio, 4 minutos por lado sin moverlas, hasta que estén doradas y firmes.",
+      "Servir con {el boniato} y una ensalada {del lechuga} y {el tomate} con limón."
+    ]
+  },
+  {
+    "id": "revuelto-claras-espinaca-pan-integral",
+    "titulo": "Revuelto de huevo y claras con espinaca y tomate sobre pan integral",
+    "descripcion": "Huevos cremosos con claras, tomate y espinaca salteados, sobre tostadas integrales. Un desayuno salado con verdura y casi 35 g de proteína.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "nutritiva",
+      "vegetariana",
+      "alto en proteína",
+      "rápido"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "claras",
+        "cantidad": 90
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 80
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 120
+      },
+      {
+        "alimento": "pan-integral",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 100
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 4,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 8
+      }
+    ],
+    "pasos": [
+      "Tostar {el pan-integral}.",
+      "Batir {el huevos} con {el claras} y una pizca de sal, solo hasta mezclar.",
+      "En una sartén con {el aceite-oliva}, saltear {el tomate} en cubos 2 minutos y sumar {el espinaca} hasta que baje, 1 minuto.",
+      "Bajar el fuego al mínimo, volcar el batido y revolver despacio con espátula 2 a 3 minutos. Retirar cuando todavía se vea apenas húmedo: termina de cocinarse con su calor y queda cremoso.",
+      "Servir sobre {el pan-integral} con pimienta."
+    ]
+  },
+  {
+    "id": "porotos-soja-tostados",
+    "titulo": "Porotos de soja tostados con pimentón",
+    "descripcion": "Porotos de soja remojados, hervidos y tostados al horno hasta quedar crocantes. Uno de los snacks con más proteína y fibra por peso, y de los más baratos. Rinde 8 porciones y dura una semana en un frasco.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 60,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "porotos-soja",
+        "cantidad": 320
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 16,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 24
+      }
+    ],
+    "pasos": [
+      "Remojar {el porotos-soja} la noche anterior en abundante agua (duplican su tamaño).",
+      "Escurrir, hervir {el porotos-soja} en agua nueva {tiempo porotos-soja=20 minutos} y escurrir de nuevo. Secarlos muy bien con un repasador: la humedad es lo que impide que queden crocantes.",
+      "Precalentar el horno a 180 °C. Mezclar {el porotos-soja} con {el aceite-oliva}, sal, pimentón y una pizca de comino, y extenderlos en una sola capa en una placa.",
+      "Hornear 40 minutos, sacudiendo la placa cada 10, hasta que estén dorados y suenen al moverlos. Se terminan de endurecer al enfriar.",
+      "Guardar en un frasco cerrado, ya fríos. Una porción es un puñado (unos 40 g)."
+    ]
+  },
+  {
+    "id": "yogur-proteico-frutillas-almendras",
+    "titulo": "Yogur reforzado con frutillas y almendras",
+    "descripcion": "Yogur natural descremado reforzado con leche en polvo, con frutillas y almendras. El doble de proteína que un yogur solo, con vitamina C y calcio de sobra.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "nutritiva",
+      "vegetariana",
+      "alto en proteína",
+      "sin gluten",
+      "sin cocción",
+      "rápido"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 200
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 30
+      },
+      {
+        "alimento": "frutillas",
+        "cantidad": 130
+      },
+      {
+        "alimento": "almendras",
+        "cantidad": 8
+      }
+    ],
+    "pasos": [
+      "Cortar {el frutillas} en cuartos y dejarlas 5 minutos con unas gotas de limón: largan su jugo y endulzan solas.",
+      "Batir {el yogur-descremado} con {el leche-polvo-descremada} hasta que no queden grumos: queda espeso y cremoso.",
+      "Servir con {el frutillas} y su jugo, y {el almendras} {almendras:picado} por encima."
+    ]
   }
 ]
