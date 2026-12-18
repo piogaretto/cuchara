@@ -184,6 +184,9 @@ void main() {
       await t.tap(find.text('Yogur con granola y frutillas'));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/2_detalle_$n.png'));
+      await t.tap(find.text('Cuánto de tu día cubre'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/2b_detalle_nutricion_$n.png'));
     });
     testWidgets('explorar $n', (t) async {
       await _app(t, _perfil, b);
