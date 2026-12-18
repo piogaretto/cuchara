@@ -42,7 +42,12 @@ recomienda poca (la sal es el riesgo dietario n.° 1 de la GBD).
 - 22 de 177 tenían frutos secos o semillas.
 - Los desayunos casi nunca traían verdura.
 
-Las 10 recetas de `test/calidad_recetas_test.dart` apuntan a esos huecos. Las
+Las primeras 10 recetas de `test/calidad_recetas_test.dart` apuntan a esos huecos; las 15
+siguientes (2026-12-18) priorizan además el precio: lentejas, porotos, soja, arroz y
+fideos integrales, repollo, zanahoria y acelga.
+
+`económica` en recetas nuevas: costo cada 1000 kcal ≤ el percentil 75 de las recetas
+que ya la tenían (~$ 123 en Uruguay). Las
 que tienen pescado cuestan más que la mediana ($ 120–150 la porción contra
 ~$ 48): con presupuesto bajo, la app cambia el pescado por soja con la misma
 proteína, como en el resto de las recetas.

@@ -9903,5 +9903,833 @@
       "Batir {el yogur-descremado} con {el leche-polvo-descremada} hasta que no queden grumos: queda espeso y cremoso.",
       "Servir con {el frutillas} y su jugo, y {el almendras} {almendras:picado} por encima."
     ]
+  },
+  {
+    "id": "arroz-integral-lentejas-repollo-huevo",
+    "titulo": "Arroz integral con lentejas, repollo salteado y huevo",
+    "descripcion": "Arroz integral y lentejas hervidos en la misma olla, salteados con repollo, zanahoria y cebolla, con dos huevos. Legumbre y grano entero por poca plata.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 40,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 90
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 60
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 150
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 80
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 50
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 6,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 12
+      }
+    ],
+    "pasos": [
+      "Hervir {el arroz-integral} en abundante agua con sal. A los 10 minutos sumar {el lentejas} enjuagadas y seguir {tiempo lentejas=20 minutos} más, hasta que los dos estén tiernos. Colar.",
+      "Mientras, cortar {el repollo} en tiras finas, {el zanahoria} en bastones finos y {el cebolla} en pluma.",
+      "En una sartén grande con {el aceite-girasol} a fuego fuerte, saltear {el cebolla} y {el zanahoria} 4 minutos y sumar {el repollo} 3 minutos más: tiene que quedar apenas crocante.",
+      "Agregar lo colado, salsa de soja o sal, pimentón y comino, y saltear 2 minutos.",
+      "Hacer lugar en el centro de la sartén, volcar {el huevos} batidos y revolver hasta que cuajen. Mezclar todo y servir."
+    ]
+  },
+  {
+    "id": "fideos-integrales-tuco-lentejas-soja",
+    "titulo": "Fideos integrales con tuco de lentejas, soja y zapallito",
+    "descripcion": "Un tuco espeso de lentejas, soja texturizada, zapallito y zanahoria sobre fideos integrales. Cuatro porciones; el tuco se congela bien.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "fideos-integrales",
+        "cantidad": 320,
+        "ajustable": true,
+        "minimo": 200,
+        "maximo": 480
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 200
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 80
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 600
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "zapallito",
+        "cantidad": 300
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 30
+      }
+    ],
+    "pasos": [
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente y {soja-texturizada:escurrirlo} apretando bien.",
+      "En una olla, rehogar {el cebolla} picada, {el zanahoria} rallada y {el zapallito} en cubos chicos con {el aceite-girasol} 8 minutos. Sumar 2 dientes de ajo, orégano, pimentón y una hoja de laurel.",
+      "Agregar {el soja-texturizada}, {el lentejas} enjuagadas, {el tomate} picado y 600 ml de agua. Cocinar tapado a fuego bajo {tiempo lentejas=20 minutos}, revolviendo de vez en cuando, hasta que {el lentejas} estén {lentejas:tierno} y el tuco espeso. Salar al final.",
+      "Hervir {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}, colar y servir con el tuco."
+    ]
+  },
+  {
+    "id": "pollo-guisado-lentejas-acelga",
+    "titulo": "Muslos de pollo guisados con lentejas, papa y acelga",
+    "descripcion": "Guiso de una sola olla con muslo de pollo sin piel, lentejas, papa, zanahoria y acelga. Mucha proteína y hierro por porción. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "muslo-pollo",
+        "cantidad": 500
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 240
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 600,
+        "ajustable": true,
+        "minimo": 300,
+        "maximo": 1000
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 300
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 400
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 300
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 30
+      }
+    ],
+    "pasos": [
+      "{si muslo-pollo:pieza} Cortar {el muslo-pollo} en trozos grandes y salpimentar. Dorarlo en una olla con {el aceite-girasol} a fuego fuerte, 3 minutos por lado, y {muslo-pollo:sacarlo}.",
+      "{si muslo-pollo:picada} Dorar {el muslo-pollo} en una olla con {el aceite-girasol} a fuego fuerte, {muslo-pollo:desgranándolo} con una cuchara de madera, 5 minutos, y {muslo-pollo:sacarlo}.",
+      "En la misma olla, rehogar {el cebolla} picada y {el zanahoria} en rodajas 5 minutos. Sumar 2 dientes de ajo, pimentón, comino y laurel.",
+      "Agregar {el tomate} picado, {el lentejas} enjuagadas, {el papa} en cubos, {el muslo-pollo} y 1 litro de agua. Cocinar tapado a fuego bajo {tiempo lentejas=20 minutos}, hasta que todo esté tierno.",
+      "Sumar {el acelga} picada, cocinar 5 minutos más y salar. Unas gotas de limón al servir ayudan a absorber el hierro."
+    ]
+  },
+  {
+    "id": "ensalada-lentejas-arroz-huevo-tomate",
+    "titulo": "Ensalada de lentejas, arroz integral, tomate y huevo",
+    "descripcion": "Lentejas y arroz integral fríos con tomate, zanahoria rallada, cebolla y huevo duro, con vinagreta. Se arma la noche anterior y aguanta tres días en la heladera. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 240
+      },
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 280
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 400
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 100
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 440,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 40
+      }
+    ],
+    "pasos": [
+      "Hervir {el arroz-integral} en abundante agua con sal {tiempo arroz-integral=30 minutos} y, aparte, {el lentejas} {tiempo lentejas=20 minutos}: firmes, que no se deshagan. Colar y enfriar bajo la canilla.",
+      "Hervir {el huevos=huevos/m} 10 minutos, enfriarlos en agua fría y pelarlos.",
+      "Picar {el tomate} en cubos, rallar {el zanahoria} y picar {el cebolla} bien fina.",
+      "Mezclar todo con {el aceite-oliva}, 3 cucharadas de vinagre, sal, pimienta, comino y perejil. Servir con {el huevos=huevos/m} en cuartos."
+    ]
+  },
+  {
+    "id": "tortillas-integrales-porotos-repollo",
+    "titulo": "Tortillas integrales caseras con porotos negros, soja y repollo",
+    "descripcion": "Tortillas de harina integral hechas en la sartén, rellenas de porotos negros con soja, repollo y zanahoria, con salsa de yogur. Cuatro porciones (8 tortillas).",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 240,
+        "ajustable": true,
+        "minimo": 160,
+        "maximo": 320
+      },
+      {
+        "alimento": "porotos-negros",
+        "cantidad": 240
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 60
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 400
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 300
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 36
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-negros} {porotos-negros:hervido}: remojados la noche anterior y hervidos {tiempo porotos-negros=60 minutos}, o de una tanda del freezer.",
+      "Para las tortillas: mezclar {el harina-integral} con una cucharadita de sal, la mitad {del aceite-girasol} y unos 150 ml de agua tibia, de a poco, hasta lograr una masa blanda que no se pegue. Amasar 3 minutos, tapar y dejar descansar 15 minutos.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente y {soja-texturizada:escurrirlo} apretando bien.",
+      "Rehogar {el cebolla} picada con el resto {del aceite-girasol} 5 minutos, sumar {el soja-texturizada}, comino, pimentón y ajo, y dorar 5 minutos. Agregar {el porotos-negros} y {el tomate} picado y cocinar 8 minutos, pisando una parte con un tenedor.",
+      "Cortar {el repollo} bien fino y rallar {el zanahoria}. Mezclar {el yogur-descremado} con limón, sal y ajo picado.",
+      "Dividir la masa en 8 bollos y estirarlos bien finos. Cocinarlos en una sartén seca y caliente 1 minuto por lado, hasta que hagan burbujas, y guardarlos tapados con un repasador para que sigan blandos.",
+      "Rellenar cada tortilla con el guiso, {el repollo}, {el zanahoria} y la salsa."
+    ]
+  },
+  {
+    "id": "sopa-lentejas-fideos-integrales",
+    "titulo": "Sopa espesa de lentejas, zapallo y fideos integrales",
+    "descripcion": "Sopa de lentejas con zapallo, zanahoria, acelga, soja y fideos integrales cortos. Un plato hondo que llena con pocas calorías. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "alto en proteína",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 240
+      },
+      {
+        "alimento": "fideos-integrales",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 220
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 40
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 400
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 300
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 300
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 300
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 16,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 24
+      }
+    ],
+    "pasos": [
+      "En una olla grande, rehogar {el cebolla} picada y {el zanahoria} en cubos con {el aceite-girasol} 6 minutos. Sumar ajo, pimentón, comino y laurel.",
+      "Agregar {el lentejas} enjuagadas, {el soja-texturizada}, {el zapallo} en cubos, {el tomate} picado y 2 litros de agua. Hervir tapado {tiempo lentejas=20 minutos}.",
+      "Sumar {el fideos-integrales} y {el acelga} picada y cocinar {tiempo fideos-integrales=10 minutos} más, revolviendo para que no se pegue. Salar y servir con perejil."
+    ]
+  },
+  {
+    "id": "hamburguesas-porotos-negros-avena",
+    "titulo": "Hamburguesas de porotos negros y avena con ensalada de repollo",
+    "descripcion": "Hamburguesas de porotos negros, soja y avena, doradas en sartén, con ensalada de repollo y zanahoria. Cuatro porciones (8 hamburguesas).",
+    "tipoComida": "cena",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína",
+      "sin lactosa"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "porotos-negros",
+        "cantidad": 280
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 60
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 100
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 100
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 300
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 400
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 36
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-negros} {porotos-negros:hervido}: remojados la noche anterior y hervidos {tiempo porotos-negros=60 minutos}, o de una tanda del freezer. Escurrir y secar bien.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente y {soja-texturizada:escurrirlo} apretando bien.",
+      "Pisar {el porotos-negros} con un tenedor, dejando algunos enteros. Mezclar con {el soja-texturizada}, {el avena}, {el huevos} batidos, {el cebolla} rallada, la mitad {del zanahoria} rallada, ajo, comino, pimentón y sal. Dejar 10 minutos para que tome cuerpo.",
+      "Formar 8 hamburguesas con las manos húmedas y cocinarlas en una sartén con {el aceite-girasol} a fuego medio, 4 minutos por lado, hasta que estén doradas.",
+      "Servir con {el repollo} cortado bien fino y el resto {del zanahoria} rallada, con limón y sal."
+    ]
+  },
+  {
+    "id": "pastel-soja-lentejas-pure-zapallo",
+    "titulo": "Pastel de soja y lentejas con puré de zapallo y papa",
+    "descripcion": "Relleno de soja, lentejas, zanahoria y tomate bajo un puré de zapallo y papa, gratinado en el horno. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 55,
+    "rinde": 4,
+    "etiquetas": [
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 120
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 160
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 400
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 600
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 800,
+        "ajustable": true,
+        "minimo": 400,
+        "maximo": 1200
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 100
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 30
+      }
+    ],
+    "pasos": [
+      "Hervir {el zapallo} y {el papa} en trozos {tiempo papa=20 minutos}, colar bien y pisar con {el leche-descremada} caliente, sal y nuez moscada.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente y {soja-texturizada:escurrirlo} apretando bien.",
+      "Rehogar {el cebolla} picada y {el zanahoria} rallada con {el aceite-girasol} 6 minutos. Sumar {el soja-texturizada}, ajo, pimentón y orégano y dorar 5 minutos.",
+      "Agregar {el lentejas} enjuagadas, {el tomate} picado y 400 ml de agua, y cocinar tapado {tiempo lentejas=20 minutos}, hasta que el relleno esté tierno y sin caldo.",
+      "Precalentar el horno a 200 °C. Poner el relleno en una fuente, cubrir con el puré y hornear 15 minutos, hasta que se dore arriba."
+    ]
+  },
+  {
+    "id": "merluza-pure-zapallo-ensalada-repollo",
+    "titulo": "Merluza a la plancha con puré de zapallo y ensalada de repollo",
+    "descripcion": "Filet de merluza dorado con limón, puré de zapallo y papa, y ensalada cruda de repollo y zanahoria. Pescado de la semana sin gastar de más.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 30,
+    "etiquetas": [
+      "alto en proteína",
+      "sin gluten"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "merluza",
+        "cantidad": 160
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 300
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 150,
+        "ajustable": true,
+        "minimo": 50,
+        "maximo": 300
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 40
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 120
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 60
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 14
+      }
+    ],
+    "pasos": [
+      "Hervir {el zapallo} y {el papa} en trozos {tiempo papa=20 minutos}, colar y pisar con {el leche-descremada}, sal y nuez moscada.",
+      "Cortar {el repollo} bien fino, rallar {el zanahoria} y condimentar con limón, sal y la mitad {del aceite-girasol}.",
+      "{si merluza:pieza} Secar {el merluza} con papel, {merluza:salarlo} y {merluza:cocinarlo} en una sartén bien caliente con el resto {del aceite-girasol}, {tiempo merluza=3 minutos} por lado, sin {merluza:moverlo}, hasta que se dore. Terminar con limón.",
+      "{si merluza:picada} Dorar {el merluza} en una sartén con el resto {del aceite-girasol}, sal y limón, {merluza:desgranándolo} con una cuchara de madera, 6 minutos.",
+      "Servir con el puré y la ensalada."
+    ]
+  },
+  {
+    "id": "tortilla-horno-acelga-papa-porotos",
+    "titulo": "Tortilla al horno de acelga, papa y porotos",
+    "descripcion": "Tortilla alta de huevo con acelga, papa, cebolla y porotos alubia, hecha en el horno sin dar vuelta. Se come caliente o fría. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "huevos",
+        "cantidad": 330
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 600,
+        "ajustable": true,
+        "minimo": 300,
+        "maximo": 900
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 500
+      },
+      {
+        "alimento": "porotos-alubia",
+        "cantidad": 160
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 100
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 16,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 24
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-alubia} {porotos-alubia:hervido}: remojados la noche anterior y hervidos {tiempo porotos-alubia=50 minutos}, o de una tanda del freezer.",
+      "Hervir {el papa} en rodajas finas {tiempo papa=10 minutos}, que no se deshaga, y colar. Hervir {el acelga} picada 3 minutos y escurrirla apretando bien.",
+      "Rehogar {el cebolla} en pluma con la mitad {del aceite-girasol} 6 minutos, hasta que esté transparente.",
+      "Precalentar el horno a 180 °C y aceitar una fuente con el resto {del aceite-girasol}. Batir {el huevos} con {el leche-descremada}, sal, pimienta y nuez moscada, y mezclar con {el papa}, {el acelga}, {el cebolla} y {el porotos-alubia}.",
+      "Volcar en la fuente y hornear 30 minutos, hasta que el centro esté firme al tocarlo."
+    ]
+  },
+  {
+    "id": "porotos-salsa-tostadas-huevo",
+    "titulo": "Porotos en salsa de tomate sobre tostadas integrales, con huevo",
+    "descripcion": "Porotos alubia en una salsa rápida de tomate con pimentón, sobre pan integral tostado y con un huevo. Desayuno salado con legumbre, fibra y proteína.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 15,
+    "etiquetas": [
+      "vegetariana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pan-integral",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 100
+      },
+      {
+        "alimento": "porotos-alubia",
+        "cantidad": 40
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 150
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 30
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 4,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 8
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-alubia} {porotos-alubia:hervido} de una tanda guardada en el freezer (o hervidos {tiempo porotos-alubia=50 minutos} tras remojarlos la noche anterior).",
+      "En una sartén chica con {el aceite-oliva}, rehogar {el cebolla} picada 3 minutos. Sumar {el tomate} rallado, pimentón y sal, y cocinar 4 minutos. Agregar {el porotos-alubia} y 2 cucharadas de agua y cocinar 3 minutos más, pisando algunos.",
+      "Mientras, hervir {el huevos=huevo/m} 7 minutos (yema apenas blanda) y tostar {el pan-integral}.",
+      "Servir {el porotos-alubia} sobre {el pan-integral}, con {el huevos=huevo/m} partido al medio."
+    ]
+  },
+  {
+    "id": "huevos-salsa-tomate-acelga-pan",
+    "titulo": "Huevos en salsa de tomate y acelga con pan integral",
+    "descripcion": "Dos huevos cocidos dentro de una salsa de tomate, cebolla y acelga, para mojar con pan integral. Todo en una sartén y en 20 minutos.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 20,
+    "etiquetas": [
+      "vegetariana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 250
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 60
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 80
+      },
+      {
+        "alimento": "pan-integral",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 100
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 4,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 8
+      }
+    ],
+    "pasos": [
+      "En una sartén chica con {el aceite-oliva}, rehogar {el cebolla} picada 4 minutos. Sumar ajo, comino y pimentón y revolver 30 segundos.",
+      "Agregar {el tomate} picado y sal, y cocinar 6 minutos hasta que espese. Sumar {el acelga} picada fina y cocinar 2 minutos.",
+      "Hacer dos huecos en la salsa y romper {el huevos=huevos/m} adentro, uno en cada hueco. Tapar y cocinar a fuego bajo 5 a 6 minutos, hasta que la clara esté firme y la yema todavía blanda.",
+      "Servir en la misma sartén, con {el pan-integral} tostado para mojar."
+    ]
+  },
+  {
+    "id": "yogur-cacao-banana-avena",
+    "titulo": "Yogur con cacao, banana y avena",
+    "descripcion": "Yogur descremado reforzado con leche en polvo y cacao amargo, con banana y avena. Gusto a postre de chocolate, con más de 20 g de proteína.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "vegetariana",
+      "alto en proteína",
+      "rápido",
+      "sin cocción"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 200
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 30
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 6
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 100
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 40
+      }
+    ],
+    "pasos": [
+      "Batir {el yogur-descremado} con {el leche-polvo-descremada} y {el cacao-amargo} hasta que no queden grumos.",
+      "Pisar la mitad {del banana} y {banana:mezclarlo} con el batido: endulza sin agregar azúcar.",
+      "Servir con el resto {del banana} en rodajas y {el avena} por encima."
+    ]
+  },
+  {
+    "id": "licuado-naranja-banana-yogur",
+    "titulo": "Licuado de naranja, banana, yogur y avena",
+    "descripcion": "Naranja entera, banana, yogur, leche en polvo y avena licuados con hielo. Vitamina C, fibra de la fruta entera y proteína, por poca plata.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "vegetariana",
+      "alto en proteína",
+      "rápido",
+      "sin cocción"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "naranja",
+        "cantidad": 150
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 80
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 150
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 30
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 40
+      }
+    ],
+    "pasos": [
+      "{si naranja} Pelar {el naranja} sacándole la parte blanca más gruesa y separar los gajos (entera conserva la fibra que el jugo pierde).",
+      "Licuar {el naranja}, {el banana}, {el yogur-descremado}, {el leche-polvo-descremada}, {el avena} y unos cubos de hielo, 1 minuto, hasta que quede liso. Tomar enseguida."
+    ]
+  },
+  {
+    "id": "hummus-lentejas-bastones",
+    "titulo": "Hummus de lentejas con bastones de zanahoria",
+    "descripcion": "Pasta de lentejas con yogur, limón, ajo y comino, para comer con bastones de zanahoria. Más barata que la de garbanzos y lista en media hora. Cuatro porciones.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 30,
+    "rinde": 4,
+    "etiquetas": [
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 160
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 240
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 16,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 24
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 600
+      }
+    ],
+    "pasos": [
+      "Hervir {el lentejas} en agua sin sal {tiempo lentejas=20 minutos}, hasta que estén bien {lentejas:blando}. Colar y dejar entibiar.",
+      "Procesar {el lentejas} con {el yogur-descremado}, {el aceite-oliva}, jugo de 1 limón, 1 diente de ajo, comino y sal hasta que quede bien liso. Si está muy espeso, sumar agua de a cucharadas.",
+      "Cortar {el zanahoria} en bastones y servir con el hummus. En la heladera dura 4 días."
+    ]
   }
 ]
