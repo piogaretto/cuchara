@@ -38,6 +38,19 @@ void main() {
     final cliente = MockClient((_) async => throw const SocketExceptionFalsa());
     expect(await buscarVersionPublicada(cliente: cliente, url: 'https://x/version.json'), isNull);
   });
+
+  test('si el repo de descargas todavía está vacío, mira en el de siempre', () async {
+    final pedidas = <String>[];
+    final cliente = MockClient((r) async {
+      pedidas.add(r.url.toString());
+      return r.url.path.contains('cuchara-descargas')
+          ? http.Response('Not Found', 404)
+          : http.Response(jsonEncode(json), 200);
+    });
+    final v = await buscarVersionPublicada(cliente: cliente);
+    expect(v?.codigo, 105);
+    expect(pedidas, urlsActualizaciones);
+  });
 }
 
 class SocketExceptionFalsa implements Exception {
