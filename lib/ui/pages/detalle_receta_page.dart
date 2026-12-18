@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../logic/ajustador_receta.dart';
+import '../../logic/analisis_dia.dart';
 import '../../logic/pasos.dart';
 import '../../logic/personalizador.dart';
 import '../../logic/presupuesto.dart';
@@ -15,6 +16,7 @@ import '../../state/entrenamientos.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import '../widgets/hoja_alimento.dart';
+import '../widgets/hoja_nutricion_receta.dart';
 import '../widgets/estrellas.dart';
 import 'comunidad/acciones_comunidad.dart';
 import '../widgets/hoja.dart';
@@ -52,6 +54,7 @@ class _Fila {
   double get proteina => _por100((i) => i.proteinaPor100);
   double get carbohidratos => _por100((i) => i.carbohidratosPor100);
   double get grasa => _por100((i) => i.grasaPor100);
+  double get fibra => _por100((i) => i.alimento.nutrientes['fibra'] ?? 0);
   double get costo => mostrado == null ? 0 : mostrado!.alimento.costoPara(cantidad);
 }
 
@@ -169,11 +172,22 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                 const SizedBox(height: 20),
                 _Nutrientes(
                   animar: animar,
+                  onTap: () => mostrarNutricionReceta(
+                    context,
+                    titulo: receta.titulo,
+                    porcion: [
+                      for (final f in filas)
+                        if (f.mostrado != null && f.cantidad > 0) Consumo(f.mostrado!.alimento, f.cantidad),
+                    ],
+                    perfil: perfil,
+                    paraVos: paraVos,
+                  ),
                   valores: [
                     ('kcal', suma((i) => i.kcal), ''),
                     ('proteína'.tr, suma((i) => i.proteina), ' g'),
                     ('carbohidratos'.tr, suma((i) => i.carbohidratos), ' g'),
                     ('grasa'.tr, suma((i) => i.grasa), ' g'),
+                    ('fibra'.tr, suma((i) => i.fibra), ' g'),
                   ],
                 ),
                 const SizedBox(height: 6),
@@ -389,41 +403,74 @@ class _Aviso extends StatelessWidget {
 }
 
 /// Las cifras de la porción en una sola franja, de mayor a menor importancia.
+/// Al tocarla se abre qué parte de lo que la persona necesita le da.
 class _Nutrientes extends StatelessWidget {
-  const _Nutrientes({required this.valores, required this.animar});
+  const _Nutrientes({required this.valores, required this.animar, required this.onTap});
 
   final List<(String, double, String)> valores;
   final bool animar;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     final esquema = tema.colorScheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: esquema.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
-        child: Row(
-          children: [
-            for (final (etiqueta, valor, unidad) in valores)
-              Expanded(
-                child: Column(
-                  children: [
-                    _NumeroAnimado(
-                      valor: valor,
-                      animar: animar,
-                      formato: (v) => '${v.round()}$unidad',
-                      estilo: tema.textTheme.titleLarge?.copyWith(fontFeatures: cifras),
+    return Material(
+      color: esquema.surfaceContainerHigh,
+      borderRadius: BorderRadius.circular(16),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(8, 16, 8, 10),
+          child: Column(
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final (etiqueta, valor, unidad) in valores)
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 2),
+                        child: Column(
+                          children: [
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: _NumeroAnimado(
+                                valor: valor,
+                                animar: animar,
+                                formato: (v) => '${v.round()}$unidad',
+                                estilo: tema.textTheme.titleLarge?.copyWith(fontFeatures: cifras),
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                etiqueta,
+                                maxLines: 1,
+                                style: tema.textTheme.labelSmall?.copyWith(color: esquema.onSurfaceVariant),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                    const SizedBox(height: 2),
-                    Text(etiqueta, style: tema.textTheme.labelSmall?.copyWith(color: esquema.onSurfaceVariant)),
-                  ],
-                ),
+                ],
               ),
-          ],
+              const SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'Cuánto de tu día cubre'.tr,
+                    style: tema.textTheme.labelMedium?.copyWith(color: esquema.primary),
+                  ),
+                  Icon(Icons.chevron_right, size: 18, color: esquema.primary),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
