@@ -2294,6 +2294,160 @@
     "Bata {o yogur-descremado} com {o leche-polvo-descremada} até não sobrar grumos: fica espesso e cremoso.",
     "Sirva com {o frutillas} e o suco, e {o almendras picado} por cima."
    ]
+  },
+  "arroz-integral-lentejas-repollo-huevo": {
+   "titulo": "Arroz integral com lentilha, repolho refogado e ovo",
+   "descripcion": "Arroz integral e lentilha cozidos na mesma panela, salteados com repolho, cenoura e cebola, com dois ovos. Leguminosa e grão integral por pouco dinheiro.",
+   "pasos": [
+    "Cozinhe {o arroz-integral} em bastante água com sal. Depois de 10 minutos junte {o lentejas} lavadas e cozinhe mais {tiempo lentejas=20 minutos}, até os dois ficarem macios. Escorra.",
+    "Enquanto isso, corte {o repollo} em tiras finas, {o zanahoria} em palitos finos e {o cebolla} em meia-lua.",
+    "Numa frigideira grande com {o aceite-girasol} em fogo alto, salteie {o cebolla} e {o zanahoria} por 4 minutos e junte {o repollo} por mais 3 minutos: deve ficar levemente crocante.",
+    "Acrescente o que foi escorrido, molho de soja ou sal, páprica e cominho, e salteie por 2 minutos.",
+    "Abra espaço no centro da frigideira, despeje {o huevos} batidos e mexa até firmar. Misture tudo e sirva."
+   ]
+  },
+  "fideos-integrales-tuco-lentejas-soja": {
+   "titulo": "Macarrão integral com molho de lentilha, soja e abobrinha",
+   "descripcion": "Um molho encorpado de lentilha, proteína de soja, abobrinha e cenoura sobre macarrão integral. Quatro porções; o molho congela bem.",
+   "pasos": [
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja/f} por 10 minutos em água quente e escorra apertando bem.",
+    "Numa panela, refogue {o cebolla} picada, {o zanahoria} ralada e {o zapallito} em cubinhos com {o aceite-girasol} por 8 minutos. Junte 2 dentes de alho, orégano, páprica e uma folha de louro.",
+    "Acrescente {o soja-texturizada}, {o lentejas} lavadas, {o tomate} picado e 600 ml de água. Cozinhe tampado em fogo baixo por {tiempo lentejas=20 minutos}, mexendo de vez em quando, até {o lentejas} ficarem {lentejas:macio} e o molho encorpado. Salgue no final.",
+    "Cozinhe {o fideos-integrales} em água com sal por {tiempo fideos-integrales=10 minutos}, escorra e sirva com o molho."
+   ]
+  },
+  "pollo-guisado-lentejas-acelga": {
+   "titulo": "Sobrecoxas de frango ensopadas com lentilha, batata e acelga",
+   "descripcion": "Ensopado de uma panela só com sobrecoxa de frango sem pele, lentilha, batata, cenoura e acelga. Muita proteína e ferro por porção. Quatro porções.",
+   "pasos": [
+    "{si muslo-pollo:pieza} Corte {o muslo-pollo} em pedaços grandes e tempere com sal e pimenta. Doure numa panela com {o aceite-girasol} em fogo alto, 3 minutos de cada lado, e retire.",
+    "{si muslo-pollo:picada} Doure {o muslo-pollo} numa panela com {o aceite-girasol} em fogo alto, soltando com uma colher de pau, 5 minutos, e retire.",
+    "Na mesma panela, refogue {o cebolla} picada e {o zanahoria} em rodelas por 5 minutos. Junte 2 dentes de alho, páprica, cominho e louro.",
+    "Acrescente {o tomate} picado, {o lentejas} lavadas, {o papa} em cubos, {o muslo-pollo} e 1 litro de água. Cozinhe tampado em fogo baixo por {tiempo lentejas=20 minutos}, até tudo ficar macio.",
+    "Junte {o acelga} picada, cozinhe mais 5 minutos e salgue. Umas gotas de limão ao servir ajudam a absorver o ferro."
+   ]
+  },
+  "ensalada-lentejas-arroz-huevo-tomate": {
+   "titulo": "Salada de lentilha, arroz integral, tomate e ovo",
+   "descripcion": "Lentilha e arroz integral frios com tomate, cenoura ralada, cebola e ovo cozido, com vinagrete. Pode ser montada na noite anterior e dura três dias na geladeira. Quatro porções.",
+   "pasos": [
+    "Cozinhe {o arroz-integral} em bastante água com sal por {tiempo arroz-integral=30 minutos} e, à parte, {o lentejas} por {tiempo lentejas=20 minutos}: firmes, sem desmanchar. Escorra e esfrie sob a torneira.",
+    "Cozinhe {o huevos=ovos/m} por 10 minutos, esfrie em água fria e descasque.",
+    "Pique {o tomate} em cubos, rale {o zanahoria} e pique {o cebolla} bem fino.",
+    "Misture tudo com {o aceite-oliva}, 3 colheres de vinagre, sal, pimenta, cominho e salsinha. Sirva com {o huevos=ovos/m} em quartos."
+   ]
+  },
+  "tortillas-integrales-porotos-repollo": {
+   "titulo": "Tortilhas integrais caseiras com feijão-preto, soja e repolho",
+   "descripcion": "Tortilhas de farinha integral feitas na frigideira, recheadas com feijão-preto e soja, repolho e cenoura, com molho de iogurte. Quatro porções (8 tortilhas).",
+   "pasos": [
+    "Use {o porotos-negros} {porotos-negros:cozido}: de molho desde a noite anterior e cozido por {tiempo porotos-negros=60 minutos}, ou de uma leva do freezer.",
+    "Para as tortilhas: misture {o harina-integral} com uma colher de chá de sal, metade {do aceite-girasol} e uns 150 ml de água morna, aos poucos, até formar uma massa macia que não grude. Sove por 3 minutos, cubra e deixe descansar 15 minutos.",
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja/f} por 10 minutos em água quente e escorra apertando bem.",
+    "Refogue {o cebolla} picada com o resto {do aceite-girasol} por 5 minutos, junte {o soja-texturizada}, cominho, páprica e alho, e doure por 5 minutos. Acrescente {o porotos-negros} e {o tomate} picado e cozinhe por 8 minutos, amassando uma parte com um garfo.",
+    "Corte {o repollo} bem fino e rale {o zanahoria}. Misture {o yogur-descremado} com limão, sal e alho picado.",
+    "Divida a massa em 8 bolinhas e abra bem fino. Cozinhe numa frigideira seca e quente por 1 minuto de cada lado, até fazer bolhas, e guarde cobertas com um pano para continuarem macias.",
+    "Recheie cada tortilha com o refogado, {o repollo}, {o zanahoria} e o molho."
+   ]
+  },
+  "sopa-lentejas-fideos-integrales": {
+   "titulo": "Sopa grossa de lentilha, abóbora e macarrão integral",
+   "descripcion": "Sopa de lentilha com abóbora, cenoura, acelga, soja e macarrão integral curto. Um prato fundo que sacia com poucas calorias. Quatro porções.",
+   "pasos": [
+    "Numa panela grande, refogue {o cebolla} picada e {o zanahoria} em cubos com {o aceite-girasol} por 6 minutos. Junte alho, páprica, cominho e louro.",
+    "Acrescente {o lentejas} lavadas, {o soja-texturizada}, {o zapallo} em cubos, {o tomate} picado e 2 litros de água. Ferva tampado por {tiempo lentejas=20 minutos}.",
+    "Junte {o fideos-integrales} e {o acelga} picada e cozinhe mais {tiempo fideos-integrales=10 minutos}, mexendo para não grudar. Salgue e sirva com salsinha."
+   ]
+  },
+  "hamburguesas-porotos-negros-avena": {
+   "titulo": "Hambúrgueres de feijão-preto e aveia com salada de repolho",
+   "descripcion": "Hambúrgueres de feijão-preto, soja e aveia, dourados na frigideira, com salada de repolho e cenoura. Quatro porções (8 hambúrgueres).",
+   "pasos": [
+    "Use {o porotos-negros} {porotos-negros:cozido}: de molho desde a noite anterior e cozido por {tiempo porotos-negros=60 minutos}, ou de uma leva do freezer. Escorra e seque bem.",
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja/f} por 10 minutos em água quente e escorra apertando bem.",
+    "Amasse {o porotos-negros} com um garfo, deixando alguns inteiros. Misture com {o soja-texturizada}, {o avena}, {o huevos} batidos, {o cebolla} ralada, metade {do zanahoria} ralada, alho, cominho, páprica e sal. Deixe 10 minutos para dar liga.",
+    "Modele 8 hambúrgueres com as mãos úmidas e cozinhe numa frigideira com {o aceite-girasol} em fogo médio, 4 minutos de cada lado, até dourarem.",
+    "Sirva com {o repollo} cortado bem fino e o resto {do zanahoria} ralada, com limão e sal."
+   ]
+  },
+  "pastel-soja-lentejas-pure-zapallo": {
+   "titulo": "Escondidinho de soja e lentilha com purê de abóbora e batata",
+   "descripcion": "Recheio de soja, lentilha, cenoura e tomate sob um purê de abóbora e batata, gratinado no forno. Quatro porções.",
+   "pasos": [
+    "Cozinhe {o zapallo} e {o papa} em pedaços por {tiempo papa=20 minutos}, escorra bem e amasse com {o leche-descremada} quente, sal e noz-moscada.",
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja/f} por 10 minutos em água quente e escorra apertando bem.",
+    "Refogue {o cebolla} picada e {o zanahoria} ralada com {o aceite-girasol} por 6 minutos. Junte {o soja-texturizada}, alho, páprica e orégano e doure por 5 minutos.",
+    "Acrescente {o lentejas} lavadas, {o tomate} picado e 400 ml de água, e cozinhe tampado por {tiempo lentejas=20 minutos}, até o recheio ficar macio e sem caldo.",
+    "Preaqueça o forno a 200 °C. Coloque o recheio numa travessa, cubra com o purê e asse por 15 minutos, até dourar por cima."
+   ]
+  },
+  "merluza-pure-zapallo-ensalada-repollo": {
+   "titulo": "Merluza grelhada com purê de abóbora e salada de repolho",
+   "descripcion": "Filé de merluza dourado com limão, purê de abóbora e batata, e salada crua de repolho e cenoura. O peixe da semana sem gastar demais.",
+   "pasos": [
+    "Cozinhe {o zapallo} e {o papa} em pedaços por {tiempo papa=20 minutos}, escorra e amasse com {o leche-descremada}, sal e noz-moscada.",
+    "Corte {o repollo} bem fino, rale {o zanahoria} e tempere com limão, sal e metade {do aceite-girasol}.",
+    "{si merluza:pieza} Seque {o merluza} com papel, salgue e cozinhe numa frigideira bem quente com o resto {do aceite-girasol}, {tiempo merluza=3 minutos} de cada lado, sem mexer, até dourar. Finalize com limão.",
+    "{si merluza:picada} Doure {o merluza} numa frigideira com o resto {do aceite-girasol}, sal e limão, soltando com uma colher de pau, 6 minutos.",
+    "Sirva com o purê e a salada."
+   ]
+  },
+  "tortilla-horno-acelga-papa-porotos": {
+   "titulo": "Tortilha de forno com acelga, batata e feijão",
+   "descripcion": "Tortilha alta de ovo com acelga, batata, cebola e feijão-branco, feita no forno sem virar. Boa quente ou fria. Quatro porções.",
+   "pasos": [
+    "Use {o porotos-alubia} {porotos-alubia:cozido}: de molho desde a noite anterior e cozido por {tiempo porotos-alubia=50 minutos}, ou de uma leva do freezer.",
+    "Cozinhe {o papa} em rodelas finas por {tiempo papa=10 minutos}, sem desmanchar, e escorra. Cozinhe {o acelga} picada por 3 minutos e escorra apertando bem.",
+    "Refogue {o cebolla} em meia-lua com metade {do aceite-girasol} por 6 minutos, até ficar transparente.",
+    "Preaqueça o forno a 180 °C e unte uma travessa com o resto {do aceite-girasol}. Bata {o huevos} com {o leche-descremada}, sal, pimenta e noz-moscada, e misture com {o papa}, {o acelga}, {o cebolla} e {o porotos-alubia}.",
+    "Despeje na travessa e asse por 30 minutos, até o centro ficar firme ao toque."
+   ]
+  },
+  "porotos-salsa-tostadas-huevo": {
+   "titulo": "Feijão ao molho de tomate sobre torradas integrais, com ovo",
+   "descripcion": "Feijão-branco num molho rápido de tomate com páprica, sobre pão integral torrado e com um ovo. Café da manhã salgado com leguminosa, fibra e proteína.",
+   "pasos": [
+    "Use {o porotos-alubia} {porotos-alubia:cozido} de uma leva guardada no freezer (ou cozido por {tiempo porotos-alubia=50 minutos} depois de ficar de molho na noite anterior).",
+    "Numa frigideira pequena com {o aceite-oliva}, refogue {o cebolla} picada por 3 minutos. Junte {o tomate} ralado, páprica e sal, e cozinhe por 4 minutos. Acrescente {o porotos-alubia} e 2 colheres de água e cozinhe mais 3 minutos, amassando alguns.",
+    "Enquanto isso, cozinhe {o huevos=ovo/m} por 7 minutos (gema levemente mole) e toste {o pan-integral}.",
+    "Sirva {o porotos-alubia} sobre {o pan-integral}, com {o huevos=ovo/m} cortado ao meio."
+   ]
+  },
+  "huevos-salsa-tomate-acelga-pan": {
+   "titulo": "Ovos no molho de tomate e acelga com pão integral",
+   "descripcion": "Dois ovos cozidos dentro de um molho de tomate, cebola e acelga, para molhar com pão integral. Tudo numa frigideira e em 20 minutos.",
+   "pasos": [
+    "Numa frigideira pequena com {o aceite-oliva}, refogue {o cebolla} picada por 4 minutos. Junte alho, cominho e páprica e mexa por 30 segundos.",
+    "Acrescente {o tomate} picado e sal, e cozinhe por 6 minutos até engrossar. Junte {o acelga} picada fina e cozinhe por 2 minutos.",
+    "Faça dois buracos no molho e quebre {o huevos=ovos/m} dentro, um em cada buraco. Tampe e cozinhe em fogo baixo por 5 a 6 minutos, até a clara firmar e a gema continuar mole.",
+    "Sirva na própria frigideira, com {o pan-integral} torrado para molhar."
+   ]
+  },
+  "yogur-cacao-banana-avena": {
+   "titulo": "Iogurte com cacau, banana e aveia",
+   "descripcion": "Iogurte desnatado reforçado com leite em pó e cacau, com banana e aveia. Gosto de sobremesa de chocolate, com mais de 20 g de proteína.",
+   "pasos": [
+    "Bata {o yogur-descremado} com {o leche-polvo-descremada} e {o cacao-amargo} até não sobrar grumos.",
+    "Amasse metade {do banana} e misture: adoça sem açúcar.",
+    "Sirva com o resto {do banana} em rodelas e {o avena} por cima."
+   ]
+  },
+  "licuado-naranja-banana-yogur": {
+   "titulo": "Vitamina de laranja, banana, iogurte e aveia",
+   "descripcion": "Laranja inteira, banana, iogurte, leite em pó e aveia batidos com gelo. Vitamina C, fibra da fruta inteira e proteína, por pouco dinheiro.",
+   "pasos": [
+    "{si naranja} Descasque {o naranja} tirando a parte branca mais grossa e separe os gomos (inteira, mantém a fibra que o suco perde).",
+    "Bata {o naranja}, {o banana}, {o yogur-descremado}, {o leche-polvo-descremada}, {o avena} e alguns cubos de gelo por 1 minuto, até ficar liso. Beba em seguida."
+   ]
+  },
+  "hummus-lentejas-bastones": {
+   "titulo": "Homus de lentilha com palitos de cenoura",
+   "descripcion": "Pasta de lentilha com iogurte, limão, alho e cominho, para comer com palitos de cenoura. Mais barata que a de grão-de-bico e pronta em meia hora. Quatro porções.",
+   "pasos": [
+    "Cozinhe {o lentejas} em água sem sal por {tiempo lentejas=20 minutos}, até ficarem bem moles. Escorra e deixe amornar.",
+    "Bata {o lentejas} no processador com {o yogur-descremado}, {o aceite-oliva}, suco de 1 limão, 1 dente de alho, cominho e sal até ficar bem liso. Se ficar muito grosso, junte água às colheradas.",
+    "Corte {o zanahoria} em palitos e sirva com o homus. Na geladeira dura 4 dias."
+   ]
   }
  }
 }

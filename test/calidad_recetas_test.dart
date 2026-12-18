@@ -19,6 +19,21 @@ const _conVara = [
   'revuelto-claras-espinaca-pan-integral',
   'porotos-soja-tostados',
   'yogur-proteico-frutillas-almendras',
+  'arroz-integral-lentejas-repollo-huevo',
+  'fideos-integrales-tuco-lentejas-soja',
+  'pollo-guisado-lentejas-acelga',
+  'ensalada-lentejas-arroz-huevo-tomate',
+  'tortillas-integrales-porotos-repollo',
+  'sopa-lentejas-fideos-integrales',
+  'hamburguesas-porotos-negros-avena',
+  'pastel-soja-lentejas-pure-zapallo',
+  'merluza-pure-zapallo-ensalada-repollo',
+  'tortilla-horno-acelga-papa-porotos',
+  'porotos-salsa-tostadas-huevo',
+  'huevos-salsa-tomate-acelga-pan',
+  'yogur-cacao-banana-avena',
+  'licuado-naranja-banana-yogur',
+  'hummus-lentejas-bastones',
 ];
 
 const _verduras = {'verdura-acompanamiento', 'verdura-cruda', 'hoja-verde'};
