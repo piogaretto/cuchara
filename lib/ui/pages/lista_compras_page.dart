@@ -26,7 +26,7 @@ class ListaComprasPage extends ConsumerStatefulWidget {
 class _ListaComprasPageState extends ConsumerState<ListaComprasPage> {
   late int _dias = widget.dias;
 
-  static const _opciones = [1, 3, 7];
+  static const _opciones = [1, 3, 7, 30];
 
   @override
   Widget build(BuildContext context) {
@@ -74,6 +74,7 @@ class _ListaComprasPageState extends ConsumerState<ListaComprasPage> {
                           label: Text(switch (d) {
                             1 => 'Hoy'.tr,
                             7 => 'Semana'.tr,
+                            30 => 'Mes'.tr,
                             _ => '$d días'.tr,
                           }),
                         ),
@@ -116,6 +117,8 @@ class _ListaComprasPageState extends ConsumerState<ListaComprasPage> {
             SliverToBoxAdapter(
               child: _Total(total: total, faltan: faltan.length, todos: items.length),
             ),
+            if (faltan.any((i) => i.venceAntes))
+              SliverToBoxAdapter(child: _AvisoVencen(faltan.where((i) => i.venceAntes).length)),
             for (final p in Pasillo.values)
               if (items.any((i) => i.pasillo == p)) ...[
                 SliverToBoxAdapter(child: EncabezadoSeccion(p.etiqueta)),
@@ -218,6 +221,43 @@ class _Total extends StatelessWidget {
   }
 }
 
+/// Avisa que algunas cosas no aguantan hasta el final de la compra.
+class _AvisoVencen extends StatelessWidget {
+  const _AvisoVencen(this.cuantas);
+
+  final int cuantas;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: tema.colorScheme.errorContainer, borderRadius: BorderRadius.circular(20)),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.schedule, color: tema.colorScheme.onErrorContainer),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Text(
+                  cuantas == 1
+                      ? '1 cosa vence antes. Abajo te decimos cómo comprarla para que no se eche a perder.'.tr
+                      : '$cuantas cosas vencen antes. Abajo te decimos cómo comprarlas para que no se echen a perder.'
+                            .tr,
+                  style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onErrorContainer),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _Fila extends StatelessWidget {
   const _Fila({required this.item, required this.tengo, required this.alTocar});
 
@@ -252,6 +292,26 @@ class _Fila extends StatelessWidget {
                     item.cantidadTexto,
                     style: tema.textTheme.bodyMedium?.copyWith(color: apagado, fontFeatures: cifras),
                   ),
+                  if (item.aviso != null && !tengo)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 1),
+                            child: Icon(Icons.schedule, size: 16, color: tema.colorScheme.error),
+                          ),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Text(
+                              item.aviso!,
+                              style: tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.error),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                 ],
               ),
             ),

@@ -327,6 +327,12 @@ void main() {
       await t.tap(find.text('Semana'));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/25b_lista_compras_semana_$n.png'));
+      await t.tap(find.text('Mes'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/25c_lista_compras_mes_$n.png'));
+      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -500));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/25d_lista_compras_mes_avisos_$n.png'));
     });
     testWidgets('diario $n', (t) async {
       await _app(t, _perfil, b, null, _dia, null, _diario);
