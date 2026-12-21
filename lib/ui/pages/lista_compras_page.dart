@@ -1,0 +1,272 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/traducir.dart';
+import '../../logic/lista_compras.dart';
+import '../../logic/presupuesto.dart';
+import '../../state/providers.dart';
+import '../tema/tema.dart';
+import '../widgets/comunes.dart';
+import '../widgets/hoja.dart';
+
+/// Lo que hay que comprar para comer lo que la persona puso en el día (lo
+/// guardado y lo ya anotado), para uno o varios días iguales. Junta cada
+/// alimento de todas las recetas, lo ordena por pasillo y dice cuánto sale.
+/// Lo que ya está en casa se tilda y deja de sumar.
+class ListaComprasPage extends ConsumerStatefulWidget {
+  const ListaComprasPage({super.key, this.dias = 1});
+
+  final int dias;
+
+  @override
+  ConsumerState<ListaComprasPage> createState() => _ListaComprasPageState();
+}
+
+class _ListaComprasPageState extends ConsumerState<ListaComprasPage> {
+  late int _dias = widget.dias;
+
+  static const _opciones = [1, 3, 7];
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final consumos = ref.watch(consumosParaComprarProvider);
+    final tengo = ref.watch(tengoProvider).value ?? const <String>{};
+    final items = consumos.whenData((c) => armarListaCompras(c, dias: _dias)).value;
+    final faltan = items?.where((i) => !tengo.contains(i.alimento.id)).toList() ?? const [];
+    final total = faltan.fold<double>(0, (s, i) => s + i.costo);
+    final secundario = tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant);
+
+    Future<void> copiar() async {
+      await Clipboard.setData(ClipboardData(text: listaComoTexto(items ?? const [], tengo: tengo)));
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Lista copiada. Pegala en WhatsApp o en tus notas.'.tr)));
+    }
+
+    return Scaffold(
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar.large(
+            title: Text('Lista de compras'.tr),
+            actions: [
+              if (items != null && items.isNotEmpty)
+                IconButton(tooltip: 'Copiar lista'.tr, icon: const Icon(Icons.copy_all_outlined), onPressed: copiar),
+            ],
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Todo lo que lleva lo que guardaste y anotaste hoy en Mi día, junto y por pasillo.'.tr,
+                    style: secundario,
+                  ),
+                  const SizedBox(height: 16),
+                  SegmentedButton<int>(
+                    segments: [
+                      for (final d in _opciones)
+                        ButtonSegment(
+                          value: d,
+                          label: Text(switch (d) {
+                            1 => 'Hoy'.tr,
+                            7 => 'Semana'.tr,
+                            _ => '$d días'.tr,
+                          }),
+                        ),
+                    ],
+                    selected: {_dias},
+                    showSelectedIcon: false,
+                    onSelectionChanged: (s) => setState(() => _dias = s.first),
+                  ),
+                  if (_dias > 1) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      'Para comer lo mismo $_dias días.'.tr,
+                      style: tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.onSurfaceVariant),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          if (items == null)
+            const SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.all(40),
+                child: Center(child: CircularProgressIndicator()),
+              ),
+            )
+          else if (items.isEmpty)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 32, 20, 0),
+                child: Text(
+                  'Todavía no hay nada para comprar. Guardá recetas desde Para vos o anotá lo que '
+                          'vas a comer en Mi día, y acá aparece lo que hace falta.'
+                      .tr,
+                  style: secundario,
+                ),
+              ),
+            )
+          else ...[
+            SliverToBoxAdapter(
+              child: _Total(total: total, faltan: faltan.length, todos: items.length),
+            ),
+            for (final p in Pasillo.values)
+              if (items.any((i) => i.pasillo == p)) ...[
+                SliverToBoxAdapter(child: EncabezadoSeccion(p.etiqueta)),
+                SliverList.list(
+                  children: [
+                    for (final i in items.where((i) => i.pasillo == p))
+                      _Fila(
+                        item: i,
+                        tengo: tengo.contains(i.alimento.id),
+                        alTocar: () {
+                          HapticFeedback.selectionClick();
+                          ref.read(tengoProvider.notifier).alternar(i.alimento.id);
+                        },
+                      ),
+                  ],
+                ),
+              ],
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Tildá lo que ya tenés en casa y deja de sumar. Las cantidades están '
+                              'redondeadas hacia arriba y los precios son los de referencia o los tuyos.'
+                          .tr,
+                      style: tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.onSurfaceVariant),
+                    ),
+                    if (tengo.isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      TextButton.icon(
+                        onPressed: () => ref.read(tengoProvider.notifier).vaciar(),
+                        icon: const Icon(Icons.restart_alt),
+                        label: Text('Destildar todo'.tr),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ],
+          const SliverPadding(padding: EdgeInsets.only(bottom: 32)),
+          const FinSeguro(),
+        ],
+      ),
+    );
+  }
+}
+
+class _Total extends StatelessWidget {
+  const _Total({required this.total, required this.faltan, required this.todos});
+
+  final double total;
+  final int faltan;
+  final int todos;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: tema.colorScheme.secondaryContainer, borderRadius: BorderRadius.circular(20)),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+          child: Row(
+            children: [
+              Icon(Icons.shopping_basket_outlined, color: tema.colorScheme.onSecondaryContainer),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      faltan == todos
+                          ? (todos == 1 ? '1 cosa para comprar'.tr : '$todos cosas para comprar'.tr)
+                          : 'Te faltan $faltan de $todos'.tr,
+                      style: tema.textTheme.titleMedium?.copyWith(color: tema.colorScheme.onSecondaryContainer),
+                    ),
+                    Text(
+                      'Total aproximado'.tr,
+                      style: tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.onSecondaryContainer),
+                    ),
+                  ],
+                ),
+              ),
+              Text(
+                pesos(total),
+                style: tema.textTheme.headlineSmall?.copyWith(
+                  color: tema.colorScheme.onSecondaryContainer,
+                  fontFeatures: cifras,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Fila extends StatelessWidget {
+  const _Fila({required this.item, required this.tengo, required this.alTocar});
+
+  final ItemCompra item;
+  final bool tengo;
+  final VoidCallback alTocar;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final apagado = tema.colorScheme.onSurfaceVariant;
+    return InkWell(
+      onTap: alTocar,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 4, 20, 4),
+        child: Row(
+          children: [
+            Checkbox(value: tengo, onChanged: (_) => alTocar()),
+            const SizedBox(width: 4),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.alimento.nombre,
+                    style: tema.textTheme.titleMedium?.copyWith(
+                      decoration: tengo ? TextDecoration.lineThrough : null,
+                      color: tengo ? apagado : null,
+                    ),
+                  ),
+                  Text(
+                    item.cantidadTexto,
+                    style: tema.textTheme.bodyMedium?.copyWith(color: apagado, fontFeatures: cifras),
+                  ),
+                ],
+              ),
+            ),
+            if (item.tienePrecio)
+              Text(
+                pesosDetalle(item.costo),
+                style: tema.textTheme.bodyMedium?.copyWith(
+                  color: apagado,
+                  fontFeatures: cifras,
+                  decoration: tengo ? TextDecoration.lineThrough : null,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

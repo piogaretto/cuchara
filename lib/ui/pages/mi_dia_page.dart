@@ -19,6 +19,7 @@ import '../widgets/animaciones.dart';
 import '../widgets/comunes.dart';
 import '../widgets/hoja_alimento.dart';
 import 'diario_page.dart';
+import 'lista_compras_page.dart';
 import '../widgets/hoja.dart';
 import '../../l10n/traducir.dart';
 
@@ -79,6 +80,11 @@ class MiDiaPage extends ConsumerWidget {
           title: Text('Mi día'.tr),
           actions: [
             IconButton(
+              tooltip: 'Lista de compras'.tr,
+              icon: const Icon(Icons.shopping_cart_outlined),
+              onPressed: () => abrirListaCompras(context),
+            ),
+            IconButton(
               tooltip: 'Diario'.tr,
               icon: const Icon(Icons.event_note_outlined),
               onPressed: () => Navigator.of(context).push(
@@ -108,6 +114,9 @@ class MiDiaPage extends ConsumerWidget {
     );
   }
 }
+
+void abrirListaCompras(BuildContext context) =>
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ListaComprasPage()));
 
 /// Las recetas guardadas, cada una con su "La comí" que la pasa al diario
 /// de hoy. Tocar la fila cambia porciones o la saca de las guardadas.
@@ -185,6 +194,17 @@ class _Guardadas extends ConsumerWidget {
               ),
             ),
           ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton.icon(
+              onPressed: () => abrirListaCompras(context),
+              icon: const Icon(Icons.shopping_cart_outlined),
+              label: Text('Lista de compras'.tr),
+            ),
+          ),
+        ),
       ],
     );
   }

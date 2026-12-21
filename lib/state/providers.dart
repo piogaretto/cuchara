@@ -395,3 +395,34 @@ final informeSemanalProvider = FutureProvider.family<InformeSemanal?, String>((r
   final meta = metas.isEmpty ? metaDiaria(perfil) : metas.reduce((a, b) => a + b) / metas.length;
   return armarInforme(fechas, porDia, perfil, meta);
 });
+
+/// Lo que la persona tildó en la lista de compras porque ya lo tiene.
+class TengoNotifier extends AsyncNotifier<Set<String>> {
+  @override
+  Future<Set<String>> build() => ref.read(repositorioPerfilProvider).cargarTengo();
+
+  Future<void> alternar(String alimentoId) {
+    final actual = {...?state.value};
+    if (!actual.remove(alimentoId)) actual.add(alimentoId);
+    return _guardar(actual);
+  }
+
+  Future<void> vaciar() => _guardar({});
+
+  Future<void> _guardar(Set<String> nuevo) async {
+    state = AsyncData(nuevo);
+    await ref.read(repositorioPerfilProvider).guardarTengo(nuevo);
+  }
+}
+
+final tengoProvider = AsyncNotifierProvider<TengoNotifier, Set<String>>(TengoNotifier.new);
+
+/// Todo lo del día para comprar: lo guardado para comer y lo ya anotado hoy,
+/// resuelto a alimentos (con las cantidades ajustadas de cada receta).
+final consumosParaComprarProvider = FutureProvider<List<List<Consumo>>>((ref) async {
+  final hoy = claveFecha(ref.watch(hoyProvider));
+  return [
+    ...await ref.watch(consumosGuardadasProvider.future),
+    ...await ref.watch(consumosDelDiarioProvider(hoy).future),
+  ];
+});
