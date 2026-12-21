@@ -10,7 +10,7 @@ import 'package:recetas/models/peso.dart';
 import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/diario.dart';
 import 'package:recetas/models/preferencias.dart';
-import 'package:material_ui/material_ui.dart' show CustomScrollView, Key, Scrollable, TextFormField, TextInputAction, Tooltip;
+import 'package:material_ui/material_ui.dart' show CustomScrollView, Key, SearchBar, Scrollable, TextFormField, TextInputAction, Tooltip;
 
 import 'package:recetas/main.dart';
 import 'package:recetas/data/comunidad.dart';
@@ -314,6 +314,17 @@ void main() {
       await t.drag(find.byType(CustomScrollView).first, const Offset(0, -1500));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/9c_mi_dia_minerales_$n.png'));
+    });
+    testWidgets('buscar receta para mi dia $n', (t) async {
+      await _app(t, _perfil, b, null, _guardadas, null, {'2026-12-17': _dia});
+      await t.tap(find.text('Mi día'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Agregar receta'));
+      await t.tap(find.text('Agregar receta'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(SearchBar), 'lentejas');
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/27_buscar_receta_mi_dia_$n.png'));
     });
     testWidgets('lista de compras $n', (t) async {
       await _app(t, _perfil, b, null, _guardadas, null, {'2026-12-17': _dia});

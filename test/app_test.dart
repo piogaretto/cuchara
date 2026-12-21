@@ -181,6 +181,30 @@ void main() {
     expect(find.text('Leucina'), findsOneWidget);
   });
 
+  testWidgets('Mi día: al agregar una receta se puede buscar', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    await tester.tap(find.text('Mi día'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Agregar receta'), 300);
+    await tester.tap(find.text('Agregar receta'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SearchBar), findsOneWidget);
+    await tester.enterText(find.byType(SearchBar), 'merluza al horno');
+    await tester.pumpAndSettle();
+    final merluza = find.text('Merluza al horno con arroz integral, chauchas y zanahoria');
+    expect(merluza, findsOneWidget);
+    expect(find.text('Dal de lentejas con espinaca y arroz integral'), findsNothing);
+    await tester.enterText(find.byType(SearchBar), 'zzzz');
+    await tester.pumpAndSettle();
+    expect(find.text('Nada con eso todavía.'), findsOneWidget);
+    await tester.enterText(find.byType(SearchBar), 'merluza al horno');
+    await tester.pumpAndSettle();
+    await tester.tap(merluza);
+    await tester.pumpAndSettle();
+    expect(find.byType(SearchBar), findsNothing);
+    expect(find.text('Merluza al horno con arroz integral, chauchas y zanahoria'), findsWidgets);
+  });
+
   testWidgets('Mi día sin datos del cuerpo pide completar el perfil', (tester) async {
     await _iniciar(tester, const Perfil(gastoBase: 2000));
     await tester.tap(find.text('Mi día'));
