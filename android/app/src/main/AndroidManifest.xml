@@ -7,6 +7,7 @@
     <uses-permission android:name="android.permission.health.READ_EXERCISE"/>
     <uses-permission android:name="android.permission.health.READ_TOTAL_CALORIES_BURNED"/>
     <uses-permission android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED"/>
+    <uses-permission android:name="android.permission.health.READ_WEIGHT"/>
     <!-- Recordatorios de comidas: mostrar notificaciones (Android 13 o más
          pide permiso) y volver a programarlas al reiniciar el teléfono. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>

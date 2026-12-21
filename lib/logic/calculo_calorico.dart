@@ -10,11 +10,13 @@ const Map<TipoComida, double> repartoPorComida = {
   TipoComida.snack: 0.10, // alternativa a la merienda, no se suma
 };
 
-/// Meta diaria: (gasto base + gasto extra) × factor del objetivo.
+/// Meta diaria: (gasto base + gasto extra) × factor del objetivo, más la
+/// corrección según cómo viene el peso.
 ///
-/// Ej.: 2000 + 500 = 2500 kcal, bajar de peso (×0,8) → 2000 kcal.
+/// Ej.: 2000 + 500 = 2500 kcal, bajar de peso (×0,8) → 2000 kcal; si se
+/// baja más lento de lo buscado, −100 → 1900 kcal.
 double metaDiaria(Perfil perfil) =>
-    (perfil.gastoBase + perfil.gastoExtra) * perfil.objetivo.factor;
+    (perfil.gastoBase + perfil.gastoExtra) * perfil.objetivo.factor + perfil.ajusteKcal;
 
 /// kcal objetivo para una porción de una comida de ese tipo.
 double metaPorComida(Perfil perfil, TipoComida tipo) =>

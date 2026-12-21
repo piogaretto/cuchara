@@ -14,6 +14,7 @@ import '../../models/diario.dart';
 import '../../state/entrenamientos.dart';
 import '../../state/providers.dart';
 import '../widgets/health_connect.dart';
+import '../widgets/peso.dart';
 import '../../logic/texto.dart';
 import '../tema/tema.dart';
 import 'logros_page.dart';
@@ -128,6 +129,8 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
       presupuestoMensual: _numero(_presupuesto),
       actividad: _actividad,
       proteinaPorKg: _proteinaPorKg,
+      // Lo pone la balanza (ver state/peso.dart), no el formulario.
+      ajusteKcal: ref.read(perfilProvider).value?.ajusteKcal ?? 0,
     );
   }
 
@@ -180,6 +183,11 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
       final p = nuevo.value?.presupuestoMensual;
       if (_cargado && p != _numero(_presupuesto)) {
         _presupuesto.text = p?.round().toString() ?? '';
+      }
+      // Y el peso, cuando lo trae la balanza.
+      final kg = nuevo.value?.pesoKg;
+      if (_cargado && kg != null && kg != _numero(_peso)) {
+        _peso.text = cantidadLegible(kg);
       }
     });
 
@@ -275,6 +283,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                     ),
                   ],
                 ),
+                if (perfil.value != null) const BloquePeso(),
                 Bloque(
                   titulo: 'Tu gasto'.tr,
                   icono: Icons.local_fire_department_outlined,
@@ -436,6 +445,8 @@ class _Resumen extends StatelessWidget {
       Objetivo.mantener => '',
       Objetivo.subir => ', más 12 % para subir de peso'.tr,
     };
+    final porPeso = perfil.ajusteKcal.round();
+    final ajustePeso = porPeso == 0 ? '' : ' ${porPeso > 0 ? '+' : '−'}${porPeso.abs()} kcal por cómo viene tu peso.'.tr;
     final numeros = tema.textTheme.bodyMedium?.copyWith(fontFeatures: cifras);
 
     return Column(
@@ -455,6 +466,7 @@ class _Resumen extends StatelessWidget {
         Text(
           '${hoy ? 'Hoy gastás'.tr : 'Gastás'.tr} ${total.round()} kcal'
           '${hoy && perfil.gastoExtra >= 1 ? ' (${perfil.gastoExtra.round()} entrenando)'.tr : ''}$ajuste.'
+          '$ajustePeso'
           '${presupuestoDiario(perfil) == null ? '' : ' Para comer, ${pesos(presupuestoDiario(perfil)!)} por día.'.tr}'.tr,
           style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant, fontFeatures: cifras),
         ),

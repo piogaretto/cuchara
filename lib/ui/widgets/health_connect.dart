@@ -7,6 +7,7 @@ import '../../data/health_connect.dart';
 import '../../logic/entrenamientos.dart';
 import '../../models/diario.dart';
 import '../../state/entrenamientos.dart';
+import '../../state/peso.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import '../../l10n/traducir.dart';
@@ -262,6 +263,10 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _arrancar();
+    // La meta se corrige por el peso una vez por semana: se mira al abrir.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) revisarPeso(ref);
+    });
   }
 
   @override
@@ -284,6 +289,7 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
     if (state == AppLifecycleState.resumed) {
       refrescarEntrenamientos(ref);
       _arrancar();
+      revisarPeso(ref);
     } else if (state == AppLifecycleState.paused) {
       _reloj?.cancel();
     }

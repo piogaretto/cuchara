@@ -8,6 +8,7 @@ import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/diario.dart';
 import 'package:recetas/models/pais.dart';
 import 'package:recetas/models/perfil.dart';
+import 'package:recetas/models/peso.dart';
 import 'package:recetas/models/preferencias.dart';
 import 'package:recetas/models/receta.dart';
 import 'package:recetas/state/providers.dart';
@@ -56,6 +57,22 @@ class PerfilEnMemoria extends RepositorioPerfil {
   bool guiaVista = false;
 
   bool healthConnect = false;
+
+  List<RegistroPeso> pesos = [];
+
+  @override
+  Future<List<RegistroPeso>> cargarPesos() async => pesos;
+
+  @override
+  Future<void> guardarPesos(List<RegistroPeso> p) async => pesos = p;
+
+  AjustePeso ajustePeso = const AjustePeso();
+
+  @override
+  Future<AjustePeso> cargarAjustePeso() async => ajustePeso;
+
+  @override
+  Future<void> guardarAjustePeso(AjustePeso a) async => ajustePeso = a;
 
   @override
   Future<bool> cargarHealthConnect() async => healthConnect;
@@ -187,7 +204,26 @@ class NotificadorFalso implements Notificador {
 
 /// Health Connect de mentira, con lo que anotaron las apps.
 class HealthConnectFalso implements FuenteEntrenamientos {
-  HealthConnectFalso({this.sesiones = const [], this.activas = const [], this.estadoInicial = EstadoHealthConnect.sinPermiso});
+  HealthConnectFalso({
+    this.sesiones = const [],
+    this.activas = const [],
+    this.estadoInicial = EstadoHealthConnect.sinPermiso,
+    this.pesos = const [],
+    this.conPermisoPeso = false,
+  });
+
+  List<RegistroPeso> pesos;
+  bool conPermisoPeso;
+
+  @override
+  Future<bool> permisoPeso() async => conPermisoPeso;
+
+  @override
+  Future<bool> pedirPermisoPeso() async => conPermisoPeso = true;
+
+  @override
+  Future<List<RegistroPeso>> leerPesos(DateTime desde, DateTime hasta) async =>
+      pesos.where((p) => !p.fecha.isBefore(desde) && p.fecha.isBefore(hasta)).toList();
 
   List<SesionEjercicio> sesiones;
   List<RegistroCalorias> activas;

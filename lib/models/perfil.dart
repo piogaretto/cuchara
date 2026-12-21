@@ -62,6 +62,7 @@ class Perfil {
     this.presupuestoMensual,
     this.actividad = Actividad.sedentaria,
     this.proteinaPorKg,
+    this.ajusteKcal = 0,
   });
 
   /// Lo que la persona gasta en un día normal (metabolismo + vida diaria), en kcal.
@@ -86,37 +87,36 @@ class Perfil {
   /// Proteína por kilo elegida a mano. null: la sugerida para la actividad.
   final double? proteinaPorKg;
 
+  /// Corrección de la meta, en kcal por día, según cómo viene el peso
+  /// (ver logic/peso.dart). Negativa si se baja más lento de lo buscado.
+  final double ajusteKcal;
+
   /// La proteína por kilo que se usa para las metas.
   double get proteinaGPorKg => proteinaPorKg ?? actividad.proteinaSugerida(objetivo);
 
-  /// El mismo perfil con otro presupuesto (null: sin límite).
-  Perfil conPresupuesto(double? mensual) => Perfil(
+  Perfil _copiar({double? gastoExtra, double? pesoKg, double? ajusteKcal, double? Function()? presupuesto}) => Perfil(
         gastoBase: gastoBase,
-        gastoExtra: gastoExtra,
+        gastoExtra: gastoExtra ?? this.gastoExtra,
         objetivo: objetivo,
         sexo: sexo,
         edad: edad,
-        pesoKg: pesoKg,
+        pesoKg: pesoKg ?? this.pesoKg,
         alturaCm: alturaCm,
-        presupuestoMensual: mensual,
+        presupuestoMensual: presupuesto == null ? presupuestoMensual : presupuesto(),
         actividad: actividad,
         proteinaPorKg: proteinaPorKg,
+        ajusteKcal: ajusteKcal ?? this.ajusteKcal,
       );
+
+  /// El mismo perfil con otro presupuesto (null: sin límite).
+  Perfil conPresupuesto(double? mensual) => _copiar(presupuesto: () => mensual);
 
   /// El mismo perfil con otro gasto extra (ej.: lo entrenado hoy según
   /// Health Connect).
-  Perfil conGastoExtra(double extra) => Perfil(
-        gastoBase: gastoBase,
-        gastoExtra: extra,
-        objetivo: objetivo,
-        sexo: sexo,
-        edad: edad,
-        pesoKg: pesoKg,
-        alturaCm: alturaCm,
-        presupuestoMensual: presupuestoMensual,
-        actividad: actividad,
-        proteinaPorKg: proteinaPorKg,
-      );
+  Perfil conGastoExtra(double extra) => _copiar(gastoExtra: extra);
+
+  /// El mismo perfil con el peso de la balanza y la meta corregida.
+  Perfil conPeso({double? pesoKg, double? ajusteKcal}) => _copiar(pesoKg: pesoKg, ajusteKcal: ajusteKcal);
 
   /// kcal que el cuerpo gasta por hora en reposo. Con los datos del cuerpo,
   /// Mifflin-St Jeor; si no, el gasto diario sin el 20 % de la vida diaria.
@@ -143,6 +143,7 @@ class Perfil {
         presupuestoMensual: (json['presupuestoMensual'] as num?)?.toDouble(),
         actividad: Actividad.values.asNameMap()[json['actividad']] ?? Actividad.sedentaria,
         proteinaPorKg: (json['proteinaPorKg'] as num?)?.toDouble(),
+        ajusteKcal: (json['ajusteKcal'] as num?)?.toDouble() ?? 0,
       );
 
   Map<String, dynamic> toJson() => {
@@ -156,5 +157,6 @@ class Perfil {
         if (presupuestoMensual != null) 'presupuestoMensual': presupuestoMensual,
         'actividad': actividad.name,
         if (proteinaPorKg != null) 'proteinaPorKg': proteinaPorKg,
+        if (ajusteKcal != 0) 'ajusteKcal': ajusteKcal,
       };
 }

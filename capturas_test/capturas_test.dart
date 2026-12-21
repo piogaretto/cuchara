@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:recetas/models/pais.dart';
 import 'package:recetas/models/perfil.dart';
+import 'package:recetas/models/peso.dart';
 import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/diario.dart';
 import 'package:recetas/models/preferencias.dart';
@@ -451,6 +452,50 @@ void main() {
       await t.pump(const Duration(seconds: 6));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/24_ajustes_recordatorios_$n.png'));
+    });
+    testWidgets('peso $n', (t) async {
+      // Cinco semanas pesándose casi todos los días, bajando despacio con
+      // el ruido de siempre; las últimas, de la balanza vía Health Connect.
+      const ruido = [0.3, -0.2, 0.5, 0.1, -0.4, 0.2, 0.6, -0.1, 0.0, 0.4, -0.3, 0.2, 0.1, -0.2];
+      final pesos = <RegistroPeso>[
+        for (var i = 35; i >= 0; i--)
+          if (i % 6 != 3)
+            RegistroPeso(
+              fecha: DateTime(2026, 12, 17 - i),
+              kg: 76.4 - (35 - i) * 0.025 + ruido[i % ruido.length],
+              origen: i < 10 ? 'com.sec.android.app.shealth' : null,
+            ),
+      ];
+      final hc = HealthConnectFalso(
+        estadoInicial: EstadoHealthConnect.conPermiso,
+        conPermisoPeso: true,
+        pesos: [for (final p in pesos) if (!p.aMano) p],
+      );
+      final repo = PerfilEnMemoria(_perfil)
+        ..pesos = [for (final p in pesos) if (p.aMano) p]
+        ..ajustePeso = const AjustePeso(healthConnect: true)
+        ..healthConnect = true;
+      t.view.physicalSize = const Size(1080, 2340);
+      t.view.devicePixelRatio = 2.625;
+      t.platformDispatcher.platformBrightnessTestValue = b;
+      await t.pumpWidget(ProviderScope(
+        overrides: [
+          ...datosDePrueba(_perfil, null, null, null, hc).skip(1),
+          repositorioPerfilProvider.overrideWithValue(repo),
+          hoyProvider.overrideWithValue(DateTime(2026, 12, 17)),
+        ],
+        child: const RecetasApp(),
+      ));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Perfil'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Tu peso'));
+      await t.drag(find.byType(CustomScrollView).first, const Offset(0, 120));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/25_perfil_peso_$n.png'));
+      await t.tap(find.text('Ver todo'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/26_peso_$n.png'));
     });
     testWidgets('sin perfil $n', (t) async {
       await _app(t, null, b);
