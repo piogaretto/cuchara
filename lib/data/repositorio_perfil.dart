@@ -22,6 +22,7 @@ class RepositorioPerfil {
   static const _claveHealthConnect = 'health_connect';
   static const _clavePais = 'pais';
   static const _claveRecordatorios = 'recordatorios';
+  static const _claveTengo = 'lista_compras_tengo';
 
   /// El país que eligió la persona; null si nunca eligió (automático).
   Future<Pais?> cargarPais() async => Pais.porCodigo((await SharedPreferences.getInstance()).getString(_clavePais));
@@ -56,6 +57,13 @@ class RepositorioPerfil {
 
   Future<void> guardarRecordatorios(AjustesRecordatorios a) async =>
       (await SharedPreferences.getInstance()).setString(_claveRecordatorios, jsonEncode(a.toJson()));
+
+  /// Lo que se tildó en la lista de compras porque ya está en casa.
+  Future<Set<String>> cargarTengo() async =>
+      (await SharedPreferences.getInstance()).getStringList(_claveTengo)?.toSet() ?? {};
+
+  Future<void> guardarTengo(Set<String> ids) async =>
+      (await SharedPreferences.getInstance()).setStringList(_claveTengo, ids.toList()..sort());
 
   /// Los logros que ya se festejaron. null si nunca se guardó (la primera
   /// vez se marcan todos los que ya estaban, sin festejo).

@@ -79,6 +79,14 @@ class PerfilEnMemoria extends RepositorioPerfil {
 
   @override
   Future<void> guardarLogrosVistos(Set<String> ids) async => logrosVistos = ids;
+  Set<String> tengo = {};
+
+  @override
+  Future<Set<String>> cargarTengo() async => tengo;
+
+  @override
+  Future<void> guardarTengo(Set<String> ids) async => tengo = ids;
+
   Map<String, String> elecciones = {};
 
   @override
