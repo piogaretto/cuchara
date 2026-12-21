@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../logic/analisis_dia.dart';
+import '../../logic/busqueda.dart';
 import '../../logic/nutrientes.dart';
 import '../../logic/texto.dart';
 import '../../models/alimento.dart';
@@ -547,27 +548,60 @@ class _EditarRecetaState extends State<_EditarReceta> {
   }
 }
 
-class _ElegirReceta extends ConsumerWidget {
+/// Elegir una receta para el día: con buscador arriba (título, descripción,
+/// ingredientes o etiquetas, sin importar tildes) y la lista por comida.
+class _ElegirReceta extends ConsumerStatefulWidget {
   const _ElegirReceta();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final recetas = ref.watch(recetasDisponiblesProvider).value ?? const <Receta>[];
+  ConsumerState<_ElegirReceta> createState() => _ElegirRecetaState();
+}
+
+class _ElegirRecetaState extends ConsumerState<_ElegirReceta> {
+  String _q = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final todas = ref.watch(recetasDisponiblesProvider).value ?? const <Receta>[];
+    final recetas = todas.where((r) => recetaCoincide(r, _q)).toList();
     return SizedBox(
-      height: MediaQuery.sizeOf(context).height * 0.7,
-      child: ListView(
+      height: MediaQuery.sizeOf(context).height * 0.8,
+      child: Column(
         children: [
-          for (final t in TipoComida.values)
-            if (recetas.any((r) => r.tipoComida == t)) ...[
-              EncabezadoSeccion(t.etiqueta),
-              for (final r in recetas.where((r) => r.tipoComida == t))
-                FilaReceta(
-                  titulo: r.titulo,
-                  detalle: r.descripcion,
-                  kcal: r.kcal,
-                  onTap: () => Navigator.of(context).pop(r),
-                ),
-            ],
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: SearchBar(
+              hintText: 'Buscar receta o ingrediente'.tr,
+              leading: const Icon(Icons.search),
+              elevation: const WidgetStatePropertyAll(0),
+              onChanged: (v) => setState(() => _q = v.trim()),
+            ),
+          ),
+          Expanded(
+            child: recetas.isEmpty
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Text('Nada con eso todavía.'.tr, textAlign: TextAlign.center),
+                    ),
+                  )
+                : ListView(
+                    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                    children: [
+                      for (final t in TipoComida.values)
+                        if (recetas.any((r) => r.tipoComida == t)) ...[
+                          EncabezadoSeccion(t.etiqueta),
+                          for (final r in recetas.where((r) => r.tipoComida == t))
+                            FilaReceta(
+                              titulo: r.titulo,
+                              detalle: r.descripcion,
+                              kcal: r.kcal,
+                              onTap: () => Navigator.of(context).pop(r),
+                            ),
+                        ],
+                    ],
+                  ),
+          ),
         ],
       ),
     );
