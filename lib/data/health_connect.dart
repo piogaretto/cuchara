@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:health/health.dart';
 
 import '../logic/entrenamientos.dart';
+import '../models/peso.dart';
 import '../l10n/traducir.dart';
 
 /// En qué estado está Health Connect en este teléfono.
@@ -33,6 +34,15 @@ abstract class FuenteEntrenamientos {
 
   /// Lo que se anotó entre [desde] y [hasta].
   Future<(List<SesionEjercicio>, List<RegistroCalorias>)> leer(DateTime desde, DateTime hasta);
+
+  /// Si hay permiso para leer el peso (se pide aparte de los entrenamientos).
+  Future<bool> permisoPeso();
+
+  /// Pide permiso para leer el peso. true si lo dio.
+  Future<bool> pedirPermisoPeso();
+
+  /// Las pesadas anotadas entre [desde] y [hasta] (balanzas, Samsung Health…).
+  Future<List<RegistroPeso>> leerPesos(DateTime desde, DateTime hasta);
 }
 
 /// Para pruebas, y en lo que no es Android.
@@ -51,6 +61,15 @@ class SinHealthConnect implements FuenteEntrenamientos {
   @override
   Future<(List<SesionEjercicio>, List<RegistroCalorias>)> leer(DateTime desde, DateTime hasta) async =>
       (const <SesionEjercicio>[], const <RegistroCalorias>[]);
+
+  @override
+  Future<bool> permisoPeso() async => false;
+
+  @override
+  Future<bool> pedirPermisoPeso() async => false;
+
+  @override
+  Future<List<RegistroPeso>> leerPesos(DateTime desde, DateTime hasta) async => const [];
 }
 
 class HealthConnectReal implements FuenteEntrenamientos {
@@ -105,6 +124,46 @@ class HealthConnectReal implements FuenteEntrenamientos {
 
   @override
   Future<void> instalar() => _health.installHealthConnect();
+
+  static const _peso = [HealthDataType.WEIGHT];
+  static const _accesoPeso = [HealthDataAccess.READ];
+
+  @override
+  Future<bool> permisoPeso() async {
+    if (kIsWeb || !Platform.isAndroid) return false;
+    try {
+      await _configurar();
+      return await _health.hasPermissions(_peso, permissions: _accesoPeso) == true;
+    } catch (e) {
+      debugPrint('Health Connect: $e'.tr);
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> pedirPermisoPeso() async {
+    try {
+      await _configurar();
+      await _health.requestAuthorization(_peso, permissions: _accesoPeso);
+      return await _health.hasPermissions(_peso, permissions: _accesoPeso) == true;
+    } catch (e) {
+      debugPrint('Health Connect: $e'.tr);
+      return false;
+    }
+  }
+
+  @override
+  Future<List<RegistroPeso>> leerPesos(DateTime desde, DateTime hasta) async {
+    await _configurar();
+    final puntos = await _health.getHealthDataFromTypes(types: _peso, startTime: desde, endTime: hasta);
+    return [
+      for (final p in puntos)
+        if (p.value case NumericHealthValue(:final numericValue) when numericValue > 0)
+          // Health Connect guarda el peso en kilos; se deja con la hora para
+          // quedarse con la primera pesada del día.
+          RegistroPeso(fecha: p.dateFrom, kg: numericValue.toDouble(), origen: p.sourceId),
+    ];
+  }
 
   @override
   Future<(List<SesionEjercicio>, List<RegistroCalorias>)> leer(DateTime desde, DateTime hasta) async {

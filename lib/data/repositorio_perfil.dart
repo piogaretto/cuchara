@@ -7,6 +7,7 @@ import '../models/dia.dart';
 import '../models/diario.dart';
 import '../models/pais.dart';
 import '../models/perfil.dart';
+import '../models/peso.dart';
 import '../models/preferencias.dart';
 
 /// Lo que la persona carga sobre sí misma, guardado en el teléfono.
@@ -22,6 +23,27 @@ class RepositorioPerfil {
   static const _claveHealthConnect = 'health_connect';
   static const _clavePais = 'pais';
   static const _claveRecordatorios = 'recordatorios';
+  static const _clavePesos = 'pesos';
+  static const _claveAjustePeso = 'ajuste_peso';
+
+  /// Las pesadas anotadas a mano en Cuchara.
+  Future<List<RegistroPeso>> cargarPesos() async {
+    final texto = (await SharedPreferences.getInstance()).getString(_clavePesos);
+    if (texto == null) return [];
+    return [for (final e in jsonDecode(texto) as List) RegistroPeso.fromJson(e as Map<String, dynamic>)];
+  }
+
+  Future<void> guardarPesos(List<RegistroPeso> pesos) async =>
+      (await SharedPreferences.getInstance()).setString(_clavePesos, jsonEncode([for (final p in pesos) p.toJson()]));
+
+  Future<AjustePeso> cargarAjustePeso() async {
+    final texto = (await SharedPreferences.getInstance()).getString(_claveAjustePeso);
+    if (texto == null) return const AjustePeso();
+    return AjustePeso.fromJson(jsonDecode(texto) as Map<String, dynamic>);
+  }
+
+  Future<void> guardarAjustePeso(AjustePeso a) async =>
+      (await SharedPreferences.getInstance()).setString(_claveAjustePeso, jsonEncode(a.toJson()));
 
   /// El país que eligió la persona; null si nunca eligió (automático).
   Future<Pais?> cargarPais() async => Pais.porCodigo((await SharedPreferences.getInstance()).getString(_clavePais));
