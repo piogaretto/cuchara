@@ -57,7 +57,7 @@ const gramosPorHuevo = 50.0;
 
 /// Un renglón de la lista: cuánto llevar de un alimento y cuánto cuesta.
 class ItemCompra {
-  const ItemCompra(this.alimento, this.cantidad);
+  const ItemCompra(this.alimento, this.cantidad, {this.dias = 1});
 
   final Alimento alimento;
 
@@ -70,6 +70,30 @@ class ItemCompra {
   double get costo => alimento.costoPara(cantidad);
 
   bool get tienePrecio => alimento.precioPorKg != null;
+
+  /// Para cuántos días es la compra.
+  final int dias;
+
+  /// Cuánto dura desde que se compra.
+  Duracion get duracion => duracionDe(alimento);
+
+  /// Si se echa a perder antes de terminar los [dias] de la compra.
+  bool get venceAntes => duracion.dias < dias;
+
+  /// Cuántas veces conviene comprarlo para que no se eche a perder.
+  int get veces => venceAntes ? (dias / duracion.dias).ceil() : 1;
+
+  /// Lo que se lleva cada vez, si se compra por partes.
+  String get cantidadPorVez => ItemCompra(alimento, redondearCompra(cantidad / veces)).cantidadTexto;
+
+  /// Qué hacer con lo que vence antes, o null si aguanta toda la compra.
+  String? get aviso {
+    if (!venceAntes) return null;
+    final d = duracion.dias;
+    final dura = d == 1 ? 'Dura 1 día'.tr : 'Dura unos $d días'.tr;
+    if (duracion.freezer) return '$dura. Freezá lo que no uses enseguida.'.tr;
+    return '$dura. Comprá $cantidadPorVez cada $d días.'.tr;
+  }
 
   /// "750 g", "1,2 kg", "500 ml", "1,5 l"; los huevos, en unidades.
   String get cantidadTexto {
@@ -108,7 +132,9 @@ List<ItemCompra> armarListaCompras(Iterable<List<Consumo>> comidas, {int dias = 
     total[c.alimento.id] = (total[c.alimento.id] ?? 0) + c.cantidad;
     alimentos[c.alimento.id] = c.alimento;
   }
-  final items = [for (final e in total.entries) ItemCompra(alimentos[e.key]!, redondearCompra(e.value * dias))];
+  final items = [
+    for (final e in total.entries) ItemCompra(alimentos[e.key]!, redondearCompra(e.value * dias), dias: dias),
+  ];
   items.sort((a, b) {
     final p = a.pasillo.index.compareTo(b.pasillo.index);
     return p != 0 ? p : a.alimento.nombre.compareTo(b.alimento.nombre);
@@ -127,9 +153,89 @@ String listaComoTexto(List<ItemCompra> items, {Set<String> tengo = const {}}) {
     b.write('\n\n${p.etiqueta}');
     for (final i in delPasillo) {
       b.write('\n• ${i.alimento.nombre}: ${i.cantidadTexto}');
+      if (i.aviso != null) b.write(' (${i.aviso})');
     }
   }
   final total = faltan.fold<double>(0, (s, i) => s + i.costo);
   if (total > 0) b.write('\n\n${'Total aproximado: ${pesos(total)}'.tr}');
   return b.toString();
 }
+
+/// Cuánto dura un alimento desde que se compra, guardado como corresponde
+/// (heladera lo fresco, alacena lo seco), y si se puede freezar.
+class Duracion {
+  const Duracion(this.dias, {this.freezer = false});
+
+  final int dias;
+  final bool freezer;
+}
+
+/// Lo seco del almacén, las conservas y los polvos: no vencen en un mes.
+const _larga = Duracion(180);
+
+/// Valores aproximados para un alimento fresco comprado en el súper.
+const _porAlimento = {
+  'pechuga-pollo': Duracion(2, freezer: true),
+  'pechuga-pavo': Duracion(2, freezer: true),
+  'muslo-pollo': Duracion(2, freezer: true),
+  'pollo-entero': Duracion(2, freezer: true),
+  'merluza': Duracion(2, freezer: true),
+  'bacalao': Duracion(2, freezer: true),
+  'salmon': Duracion(2, freezer: true),
+  'carne-picada-magra': Duracion(2, freezer: true),
+  'carne-picada-comun': Duracion(2, freezer: true),
+  'lomo-cerdo': Duracion(3, freezer: true),
+  'tofu-firme': Duracion(7, freezer: true),
+  'tempeh': Duracion(10, freezer: true),
+  'papa': Duracion(30),
+  'boniato': Duracion(21),
+  'zapallo': Duracion(30),
+  'brocoli': Duracion(5),
+  'coliflor': Duracion(7),
+  'zapallito': Duracion(7),
+  'chauchas': Duracion(5),
+  'zanahoria': Duracion(21),
+  'morron-rojo': Duracion(7),
+  'champinones': Duracion(5),
+  'repollo': Duracion(21),
+  'choclo': Duracion(3, freezer: true),
+  'remolacha': Duracion(21),
+  'tomate': Duracion(7),
+  'cebolla': Duracion(30),
+  'lechuga': Duracion(7),
+  'rucula': Duracion(3),
+  'banana': Duracion(5),
+  'manzana': Duracion(30),
+  'pera': Duracion(7),
+  'naranja': Duracion(21),
+  'mandarina': Duracion(14),
+  'frutillas': Duracion(3, freezer: true),
+  'arandanos': Duracion(7, freezer: true),
+  'durazno': Duracion(5),
+  'palta': Duracion(5),
+  'claras': Duracion(7),
+  'ricota-magra': Duracion(7),
+  'requeson': Duracion(7),
+  'queso-cabra': Duracion(10),
+  'pan-blanco': Duracion(2, freezer: true),
+  'galletas-arroz': _larga,
+  'pan-rallado': _larga,
+  'bebida-soja': _larga,
+  'bebida-almendras': _larga,
+};
+
+const _porGrupo = {
+  'proteina-principal': _larga, // soja texturizada, gluten, atún en lata
+  'hoja-verde': Duracion(5),
+  'verdura-acompanamiento': Duracion(7),
+  'verdura-cruda': Duracion(7),
+  'fruta': Duracion(7),
+  'leche': Duracion(7),
+  'yogur': Duracion(14),
+  'queso': Duracion(21),
+  'huevo': Duracion(28),
+  'pan': Duracion(7, freezer: true),
+  'untable': Duracion(90),
+};
+
+Duracion duracionDe(Alimento a) => _porAlimento[a.id] ?? _porGrupo[a.grupo] ?? _larga;

@@ -38,6 +38,25 @@ void main() {
     expect(texto, isNot(contains('Arroz')));
   });
 
+  test('para un mes avisa lo que vence antes y cómo comprarlo', () {
+    final c = catalogoDelArchivo();
+    final comidas = [
+      [Consumo(c.obtener('pechuga-pollo'), 150), Consumo(c.obtener('brocoli'), 100), Consumo(c.obtener('avena'), 50)],
+    ];
+    final mes = {for (final i in armarListaCompras(comidas, dias: 30)) i.alimento.id: i};
+    expect(mes['avena']!.aviso, isNull);
+    expect(mes['pechuga-pollo']!.aviso, 'Dura unos 2 días. Freezá lo que no uses enseguida.');
+    // 3 kg de brócoli que dura 5 días: seis compras de 500 g.
+    expect(mes['brocoli']!.veces, 6);
+    expect(mes['brocoli']!.aviso, 'Dura unos 5 días. Comprá 500 g cada 5 días.');
+    // Para hoy nada vence antes.
+    expect(armarListaCompras(comidas).where((i) => i.venceAntes), isEmpty);
+    // Todo el catálogo tiene una duración.
+    for (final a in c.todos) {
+      expect(duracionDe(a).dias, greaterThan(0));
+    }
+  });
+
   test('redondea hacia arriba a algo que se pueda pedir', () {
     expect(redondearCompra(12), 15);
     expect(redondearCompra(100), 100);
@@ -77,5 +96,9 @@ void main() {
     await tester.tap(find.text('Semana'));
     await tester.pumpAndSettle();
     expect(find.text('Para comer lo mismo 7 días.'), findsOneWidget);
+
+    await tester.tap(find.text('Mes'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('antes. Abajo'), findsOneWidget);
   });
 }

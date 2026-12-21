@@ -688,4 +688,11 @@ const traduccionesPt = <String, String>{
   'Total aproximado': 'Total aproximado',
   'Tildá lo que ya tenés en casa y deja de sumar. Las cantidades están redondeadas hacia arriba y los precios son los de referencia o los tuyos.': 'Marque o que você já tem em casa e deixa de somar. As quantidades estão arredondadas para cima e os preços são os de referência ou os seus.',
   'Destildar todo': 'Desmarcar tudo',
+  'Mes': 'Mês',
+  'Dura 1 día': 'Dura 1 dia',
+  'Dura unos {} días': 'Dura uns {} dias',
+  '{}. Freezá lo que no uses enseguida.': '{}. Congele o que não for usar logo.',
+  '{}. Comprá {} cada {} días.': '{}. Compre {} a cada {} dias.',
+  '1 cosa vence antes. Abajo te decimos cómo comprarla para que no se eche a perder.': '1 item vence antes. Abaixo dizemos como comprar para não estragar.',
+  '{} cosas vencen antes. Abajo te decimos cómo comprarlas para que no se echen a perder.': '{} itens vencem antes. Abaixo dizemos como comprar para não estragarem.',
 };
