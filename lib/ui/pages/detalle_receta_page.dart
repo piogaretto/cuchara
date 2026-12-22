@@ -17,6 +17,8 @@ import '../../models/receta.dart';
 import '../../state/entrenamientos.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
+import '../widgets/barra_agregar.dart';
+import '../widgets/franja_nutrientes.dart';
 import '../widgets/hoja_alimento.dart';
 import '../widgets/hoja_nutricion_receta.dart';
 import '../widgets/estrellas.dart';
@@ -27,13 +29,28 @@ import '../../l10n/traducir.dart';
 /// Una receta. Se recalcula sola cuando cambian el perfil o los alimentos
 /// que la persona evita, así lo que se toca acá se ve al instante.
 class DetalleRecetaPage extends ConsumerStatefulWidget {
-  const DetalleRecetaPage({super.key, required this.receta, this.desdeParaVos = false});
+  const DetalleRecetaPage({
+    super.key,
+    required this.receta,
+    this.desdeParaVos = false,
+    this.paraAgregar = false,
+    this.deHoy = true,
+  });
 
   /// La receta original, tal cual la escribió el autor.
   final Receta receta;
 
   /// Si se abrió desde "Para vos", arranca mostrando la versión adaptada.
   final bool desdeParaVos;
+
+  /// Si se abrió para sumarla a un día: arranca en una porción y abajo tiene
+  /// el botón "Agregar al día", que cierra la página y devuelve la
+  /// [EntradaReceta] tal como se ve.
+  final bool paraAgregar;
+
+  /// Si el día al que se suma es hoy: la meta es lo que falta de hoy. Para
+  /// otro día, la normal de esa comida.
+  final bool deHoy;
 
   @override
   ConsumerState<DetalleRecetaPage> createState() => _DetalleRecetaPageState();
@@ -61,8 +78,9 @@ class _Fila {
 }
 
 class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
-  /// Arranca en lo que rinde la receta: lo que se cocina de una vez.
-  late int _porciones = widget.receta.rinde;
+  /// Arranca en lo que rinde la receta: lo que se cocina de una vez. Para
+  /// anotarla en un día, en lo que se come: una porción.
+  late int _porciones = widget.paraAgregar ? 1 : widget.receta.rinde;
   late bool _verParaVos = widget.desdeParaVos;
 
   @override
@@ -87,7 +105,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
         ? adaptarParaPerfil(receta, perfil,
             preferencias: preferencias,
             catalogo: catalogo!,
-            meta: ref.watch(metasHoyProvider).value?[receta.tipoComida])
+            meta: widget.deHoy ? (ref.watch(metasHoyProvider).value?[receta.tipoComida]) : null)
         : null;
     final hayVersionParaVos =
         ajustada != null && (ajustada.fueAjustada || ajustada.personalizacion!.fuePersonalizada);
@@ -109,7 +127,16 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
 
     final secundario = tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant);
 
+    EntradaReceta entrada() {
+      final e = EntradaReceta(recetaId: receta.id, porciones: _porciones.toDouble(), paraVos: _verParaVos);
+      // Con las metas de ahora, para que se anote lo mismo que se está viendo.
+      return _verParaVos && ajustada != null ? e.conMetas(ajustada.meta, ajustada.metaProteina) : e;
+    }
+
     return Scaffold(
+      bottomNavigationBar: widget.paraAgregar
+          ? BarraAgregar(alAgregar: () => Navigator.of(context).pop(entrada()))
+          : null,
       body: CustomScrollView(
         slivers: [
           SliverAppBar.large(
@@ -141,24 +168,25 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                   asunto: receta.titulo,
                 ),
               ),
-              IconButton(
-                tooltip: 'Guardar en Mi día'.tr,
-                icon: const Icon(Icons.bookmark_add_outlined),
-                onPressed: () async {
-                  await ref.read(diaProvider.notifier).agregar(EntradaReceta(
-                        recetaId: receta.id,
-                        porciones: _porciones.toDouble(),
-                        paraVos: paraVos,
-                      ));
-                  if (!context.mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                    content: Text(
-                      '${_porciones == 1 ? 'Una porción guardada'.tr : '$_porciones porciones guardadas'.tr} en Mi día. '
-                      'Marcala ahí cuando la comas.'.tr,
-                    ),
-                  ));
-                },
-              ),
+              if (!widget.paraAgregar)
+                IconButton(
+                  tooltip: 'Guardar en Mi día'.tr,
+                  icon: const Icon(Icons.bookmark_add_outlined),
+                  onPressed: () async {
+                    await ref.read(diaProvider.notifier).agregar(EntradaReceta(
+                          recetaId: receta.id,
+                          porciones: _porciones.toDouble(),
+                          paraVos: paraVos,
+                        ));
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                      content: Text(
+                        '${_porciones == 1 ? 'Una porción guardada'.tr : '$_porciones porciones guardadas'.tr} en Mi día. '
+                        'Marcala ahí cuando la comas.'.tr,
+                      ),
+                    ));
+                  },
+                ),
             ],
           ),
           SliverPadding(
@@ -198,7 +226,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                   ),
                 ],
                 const SizedBox(height: 20),
-                _Nutrientes(
+                FranjaNutrientes(
                   animar: animar,
                   onTap: () => mostrarNutricionReceta(
                     context,
@@ -270,7 +298,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                         style: tema.textTheme.titleMedium,
                       ),
                     ),
-                    _NumeroAnimado(
+                    CifraAnimada(
                       valor: suma((i) => i.costo),
                       animar: animar,
                       formato: pesosDetalle,
@@ -430,81 +458,6 @@ class _Aviso extends StatelessWidget {
   }
 }
 
-/// Las cifras de la porción en una sola franja, de mayor a menor importancia.
-/// Al tocarla se abre qué parte de lo que la persona necesita le da.
-class _Nutrientes extends StatelessWidget {
-  const _Nutrientes({required this.valores, required this.animar, required this.onTap});
-
-  final List<(String, double, String)> valores;
-  final bool animar;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final tema = Theme.of(context);
-    final esquema = tema.colorScheme;
-    return Material(
-      color: esquema.surfaceContainerHigh,
-      borderRadius: BorderRadius.circular(16),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(8, 16, 8, 10),
-          child: Column(
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (final (etiqueta, valor, unidad) in valores)
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 2),
-                        child: Column(
-                          children: [
-                            FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: _NumeroAnimado(
-                                valor: valor,
-                                animar: animar,
-                                formato: (v) => '${v.round()}$unidad',
-                                estilo: tema.textTheme.titleLarge?.copyWith(fontFeatures: cifras),
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                etiqueta,
-                                maxLines: 1,
-                                style: tema.textTheme.labelSmall?.copyWith(color: esquema.onSurfaceVariant),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Cuánto de tu día cubre'.tr,
-                    style: tema.textTheme.labelMedium?.copyWith(color: esquema.primary),
-                  ),
-                  Icon(Icons.chevron_right, size: 18, color: esquema.primary),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _FilaIngrediente extends StatelessWidget {
   const _FilaIngrediente({
     required this.fila,
@@ -556,7 +509,7 @@ class _FilaIngrediente extends StatelessWidget {
           children: [
             SizedBox(
               width: 84,
-              child: _NumeroAnimado(
+              child: CifraAnimada(
                 valor: fila.cantidad * porciones,
                 animar: animar,
                 formato: (v) => v < 0.05 ? 'sin' : '${cantidadLegible(v)} $unidad',
@@ -585,7 +538,7 @@ class _FilaIngrediente extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  _NumeroAnimado(
+                  CifraAnimada(
                     valor: fila.costo * porciones,
                     animar: animar,
                     formato: pesosDetalle,
@@ -598,27 +551,6 @@ class _FilaIngrediente extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-/// El único movimiento de la app: al pasar de la receta original a la tuya
-/// (o cambiar porciones) las cantidades corren hasta su nuevo valor.
-class _NumeroAnimado extends StatelessWidget {
-  const _NumeroAnimado({required this.valor, required this.formato, required this.animar, this.estilo});
-
-  final double valor;
-  final String Function(double) formato;
-  final bool animar;
-  final TextStyle? estilo;
-
-  @override
-  Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween(end: valor),
-      duration: animar ? const Duration(milliseconds: 450) : Duration.zero,
-      curve: Curves.easeOutExpo,
-      builder: (context, v, _) => Text(formato(v), style: estilo),
     );
   }
 }

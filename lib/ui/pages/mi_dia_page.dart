@@ -18,8 +18,10 @@ import '../tema/colores_nutrientes.dart';
 import '../tema/tema.dart';
 import '../widgets/animaciones.dart';
 import '../widgets/comunes.dart';
-import '../widgets/hoja_alimento.dart';
+import '../widgets/buscador_alimentos.dart';
 import '../widgets/hoja_sugerencias.dart';
+import 'detalle_alimento_page.dart';
+import 'detalle_receta_page.dart';
 import 'diario_page.dart';
 import 'lista_compras_page.dart';
 import '../widgets/hoja.dart';
@@ -30,12 +32,18 @@ abstract interface class EditorDia {
   Future<void> agregar(EntradaDia e);
   Future<void> reemplazar(int i, EntradaDia e);
   Future<void> quitar(int i);
+
+  /// Si lo que se agrega es para hoy.
+  bool get esHoy;
 }
 
 class _EditorGuardadas implements EditorDia {
   const _EditorGuardadas(this.n);
 
   final DiaNotifier n;
+
+  @override
+  bool get esHoy => true;
 
   @override
   Future<void> agregar(EntradaDia e) => n.agregar(e);
@@ -49,10 +57,13 @@ class _EditorGuardadas implements EditorDia {
 
 /// Edita un día del diario (`aaaa-mm-dd`).
 class EditorDiario implements EditorDia {
-  const EditorDiario(this.n, this.fecha);
+  const EditorDiario(this.n, this.fecha, {required this.esHoy});
 
   final DiarioNotifier n;
   final String fecha;
+
+  @override
+  final bool esHoy;
 
   @override
   Future<void> agregar(EntradaDia e) => n.agregar(fecha, e);
@@ -104,7 +115,7 @@ class MiDiaPage extends ConsumerWidget {
           entradas: comido,
           consumos: ref.watch(consumosDelDiarioProvider(hoy)).value,
           analisis: ref.watch(analisisDiarioProvider(hoy)),
-          editor: EditorDiario(ref.read(diarioProvider.notifier), hoy),
+          editor: EditorDiario(ref.read(diarioProvider.notifier), hoy, esHoy: true),
           alIrAPerfil: alIrAPerfil,
           textoVacio: 'Todavía no anotaste nada hoy. Guardá recetas desde Para vos y marcalas '
               'acá cuando las comas, o sumá lo que comiste con los botones de abajo. '
@@ -385,22 +396,44 @@ String _nombre(EntradaDia e, Map<String, Receta> recetas, Catalogo? catalogo) =>
       EntradaAlimento(:final alimentoId) => catalogo?.buscar(alimentoId)?.nombre ?? 'Alimento que ya no existe'.tr,
     };
 
+/// Tocar una receta del buscador abre su detalle, con todo lo que se ve en
+/// Para vos; de ahí se agrega o se vuelve a la búsqueda.
 Future<void> _agregarReceta(BuildContext context, EditorDia editor) async {
-  final receta = await mostrarHoja<Receta>(
+  final entrada = await mostrarHoja<EntradaReceta>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
     useSafeArea: true,
-    builder: (_) => const _ElegirReceta(),
+    builder: (_) => _ElegirReceta(deHoy: editor.esHoy),
   );
-  if (receta != null) await editor.agregar(EntradaReceta(recetaId: receta.id));
+  if (entrada != null) await editor.agregar(entrada);
 }
 
+/// Igual que con las recetas: tocar un alimento muestra sus macros, precio y
+/// nutrientes antes de agregarlo.
 Future<void> _agregarAlimento(BuildContext context, EditorDia editor) async {
-  final alimento = await elegirAlimento(context);
-  if (alimento == null || !context.mounted) return;
-  final cantidad = await _pedirCantidad(context, alimento, 100);
-  if (cantidad != null) await editor.agregar(EntradaAlimento(alimentoId: alimento.id, cantidad: cantidad));
+  final entrada = await mostrarHoja<EntradaAlimento>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    useSafeArea: true,
+    builder: (hoja) => BuscadorAlimentos(
+      pregunta: '¿Qué alimento?'.tr,
+      alTocar: (a) async {
+        final e = await Navigator.of(hoja).push<EntradaAlimento>(
+          MaterialPageRoute(builder: (_) => DetalleAlimentoPage(alimento: a)),
+        );
+        if (e != null && hoja.mounted) Navigator.of(hoja).pop(e);
+      },
+      alSumar: (a) async {
+        final cantidad = await _pedirCantidad(hoja, a, 100);
+        if (cantidad != null && hoja.mounted) {
+          Navigator.of(hoja).pop(EntradaAlimento(alimentoId: a.id, cantidad: cantidad));
+        }
+      },
+    ),
+  );
+  if (entrada != null) await editor.agregar(entrada);
 }
 
 /// Las sugerencias para un nutriente del día: la elegida se anota, con la
@@ -585,8 +618,11 @@ class _EditarRecetaState extends State<_EditarReceta> {
 
 /// Elegir una receta para el día: con buscador arriba (título, descripción,
 /// ingredientes o etiquetas, sin importar tildes) y la lista por comida.
+/// Tocar una la abre; el "+" la agrega directo.
 class _ElegirReceta extends ConsumerStatefulWidget {
-  const _ElegirReceta();
+  const _ElegirReceta({required this.deHoy});
+
+  final bool deHoy;
 
   @override
   ConsumerState<_ElegirReceta> createState() => _ElegirRecetaState();
@@ -594,6 +630,13 @@ class _ElegirReceta extends ConsumerStatefulWidget {
 
 class _ElegirRecetaState extends ConsumerState<_ElegirReceta> {
   String _q = '';
+
+  Future<void> _ver(Receta r) async {
+    final e = await Navigator.of(context).push<EntradaReceta>(MaterialPageRoute(
+      builder: (_) => DetalleRecetaPage(receta: r, desdeParaVos: true, paraAgregar: true, deHoy: widget.deHoy),
+    ));
+    if (e != null && mounted) Navigator.of(context).pop(e);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -631,7 +674,12 @@ class _ElegirRecetaState extends ConsumerState<_ElegirReceta> {
                               titulo: r.titulo,
                               detalle: r.descripcion,
                               kcal: r.kcal,
-                              onTap: () => Navigator.of(context).pop(r),
+                              onTap: () => _ver(r),
+                              accion: IconButton(
+                                tooltip: 'Agregar sin abrir'.tr,
+                                icon: const Icon(Icons.add_circle_outline),
+                                onPressed: () => Navigator.of(context).pop(EntradaReceta(recetaId: r.id)),
+                              ),
                             ),
                         ],
                     ],
