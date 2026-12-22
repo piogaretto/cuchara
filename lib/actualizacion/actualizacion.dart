@@ -49,7 +49,10 @@ Future<VersionPublicada?> buscarVersionPublicada({
   try {
     final r = await c.get(Uri.parse(url)).timeout(const Duration(seconds: 10));
     if (r.statusCode != 200) return null;
-    return VersionPublicada.desdeJson(jsonDecode(r.body) as Map<String, dynamic>);
+    // GitHub sirve el archivo como application/octet-stream, sin charset, y
+    // `r.body` lo leería como Latin-1 ("versiÃ³n"). Siempre es UTF-8.
+    final texto = utf8.decode(r.bodyBytes);
+    return VersionPublicada.desdeJson(jsonDecode(texto) as Map<String, dynamic>);
   } catch (_) {
     return null;
   } finally {
