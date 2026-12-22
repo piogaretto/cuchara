@@ -10,7 +10,7 @@ import 'package:recetas/models/peso.dart';
 import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/diario.dart';
 import 'package:recetas/models/preferencias.dart';
-import 'package:material_ui/material_ui.dart' show CustomScrollView, Key, SearchBar, Scrollable, TextFormField, TextInputAction, Tooltip;
+import 'package:material_ui/material_ui.dart' show CustomScrollView, Image, Key, precacheImage, SearchBar, Scrollable, TextFormField, TextInputAction, Tooltip;
 
 import 'package:recetas/main.dart';
 import 'package:recetas/data/comunidad.dart';
@@ -463,6 +463,28 @@ void main() {
       await t.drag(find.byType(CustomScrollView).last, const Offset(0, -500));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/22_ajustes_health_connect_$n.png'));
+      await _ir(t, find.text('Conectar tus apps'));
+      await t.pumpAndSettle();
+      // Con lo del diario ya mandado.
+      final c = ProviderScope.containerOf(t.element(find.byType(RecetasApp)));
+      await c.read(diarioProvider.notifier).agregarVarias('2026-12-17', const [
+        EntradaReceta(recetaId: 'avena-banana'),
+        EntradaReceta(recetaId: 'bowl-pollo-arroz'),
+      ]);
+      await t.tap(find.text('Mandar mis comidas'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Conectar tus apps'));
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/29_ajustes_tus_apps_$n.png'));
+      await t.tap(find.text('Conectar tus apps'));
+      await t.pumpAndSettle();
+      // Las imágenes se decodifican fuera del reloj de la prueba.
+      await t.runAsync(() async {
+        for (final e in find.byType(Image).evaluate()) {
+          await precacheImage((e.widget as Image).image, e);
+        }
+      });
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/29b_conectar_apps_$n.png'));
     });
     testWidgets('health connect sin activar $n', (t) async {
       await _app(t, _perfil, b, null, null, null, null, HealthConnectFalso());

@@ -110,6 +110,39 @@ void main() {
     });
   });
 
+  group('sin calorías de la app', () {
+    test('se calculan con el deporte y la duración, por encima del reposo', () {
+      final r = contarEntrenamientos(
+        [SesionEjercicio(inicio: h(18), fin: h(19, 30), origen: 'com.xiaomi.wearable', met: 7)],
+        const [],
+        reposoPorHora: 70,
+      );
+      expect(r.kcal, closeTo(6 * 70 * 1.5, 0.01));
+      expect(r.entrenamientos.single.porDeporte, isTrue);
+    });
+
+    test('sin saber el deporte no se inventa nada', () {
+      final r = contarEntrenamientos(
+        [SesionEjercicio(inicio: h(18), fin: h(19), origen: 'com.xiaomi.wearable')],
+        const [],
+        reposoPorHora: 70,
+      );
+      expect(r.kcal, 0);
+    });
+
+    test('las calorías anotadas por otra app ganan, aunque sean menos', () {
+      final r = contarEntrenamientos(
+        [
+          SesionEjercicio(inicio: h(18), fin: h(19), origen: 'com.xiaomi.wearable', met: 7),
+          SesionEjercicio(inicio: h(18), fin: h(19), origen: hevy, kcalTotales: 370),
+        ],
+        const [],
+        reposoPorHora: 70,
+      );
+      expect(r.kcal, 300);
+    });
+  });
+
   test('reposo por hora: Mifflin-St Jeor o, sin datos, el gasto diario', () {
     expect(perfilEjemplo.reposoPorHora, closeTo(perfilEjemplo.metabolismoBasal! / 24, 0.001));
     expect(const Perfil(gastoBase: 2400).reposoPorHora, closeTo(2000 / 24, 0.001));

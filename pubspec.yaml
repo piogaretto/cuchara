@@ -46,6 +46,7 @@ dependencies:
   flutter_local_notifications: ^23.2.0
   timezone: ^0.11.2
   flutter_timezone: ^5.1.1
+  share_plus: ^13.3.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -75,6 +76,7 @@ flutter:
     - assets/precios_ar.json
     - assets/precios_br.json
     - assets/contenido_pt.json
+    - assets/apps/
 
   fonts:
     - family: Figtree

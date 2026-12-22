@@ -1,6 +1,6 @@
 # Política de privacidad de Cuchara
 
-_Última actualización: 16 de diciembre de 2026_
+_Última actualización: 22 de diciembre de 2026_
 
 Cuchara es una app de recetas saludables. Esta página explica qué datos usa y para qué.
 
@@ -15,9 +15,26 @@ ningún servidor.
 Si en Perfil activás **Sumar mis entrenamientos**, Cuchara lee de Health Connect
 tus entrenamientos y las calorías que gastaste en ellos (los permisos de leer
 ejercicio, calorías totales y calorías activas), solo para sumarlas a tu meta del
-día. Esos datos se usan en el teléfono: no se guardan aparte ni se mandan a ningún
-servidor. Cuchara no escribe nada en Health Connect. Podés sacar el permiso cuando
-quieras desde Perfil o desde los ajustes de Health Connect.
+día. Si activás **Traer mi peso**, lee tus pesadas para mostrar tu tendencia. Esos
+datos se usan en el teléfono: no se guardan aparte ni se mandan a ningún servidor.
+
+Si en Ajustes activás **Mandar mis comidas** o **Mandar mi peso**, Cuchara escribe
+en Health Connect lo que anotás en Mi día (con sus nutrientes) o el peso que anotás
+a mano, de los últimos 14 días. Quedan en tu teléfono, y ahí los pueden leer solo las
+apps a las que vos les des permiso en Health Connect; lo que haga cada app con ellos
+depende de su propia política. Al apagarlo, Cuchara deja de mandar; lo ya mandado se
+borra con **Dejar de mandar y borrar lo mandado**. Las copias que otra app ya haya
+guardado se borran desde esa app.
+
+En **Conectar tus apps**, Cuchara mira si tenés instaladas las apps de esa guía, solo
+para mostrarlas primero. No se manda a ningún lado.
+
+Podés sacar los permisos cuando quieras desde los ajustes de Health Connect.
+
+## Compartir recetas y listas
+
+Si tocás compartir en una receta o en la lista de compras, el texto va a la app que
+elijas (WhatsApp, por ejemplo). Cuchara no se guarda a quién ni por dónde.
 
 ## Lo que se guarda en el servidor, si creás una cuenta
 

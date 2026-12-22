@@ -14,6 +14,7 @@ class SesionEjercicio {
     required this.origen,
     this.nombre = 'Entrenamiento',
     this.kcalTotales,
+    this.met,
   });
 
   final DateTime inicio;
@@ -28,6 +29,10 @@ class SesionEjercicio {
   /// Calorías totales del entrenamiento que anotó la misma app (incluyen lo
   /// que el cuerpo gasta igual en reposo). null si no anotó.
   final double? kcalTotales;
+
+  /// Intensidad típica del deporte: cuántas veces el gasto en reposo. Sirve
+  /// para calcular las calorías si la app no las anotó. null si no se sabe.
+  final double? met;
 
   Duration get duracion => fin.difference(inicio);
 }
@@ -44,15 +49,19 @@ class RegistroCalorias {
 
 /// Un entrenamiento ya contado.
 class Entrenamiento {
-  const Entrenamiento({required this.sesion, required this.kcal, required this.estimado});
+  const Entrenamiento({required this.sesion, required this.kcal, required this.estimado, this.porDeporte = false});
 
   final SesionEjercicio sesion;
 
   /// Calorías por encima del reposo que se suman a la meta.
   final double kcal;
 
-  /// true si la app solo anotó calorías totales y se les restó el reposo.
+  /// true si la app solo anotó calorías totales y se les restó el reposo, o
+  /// si no anotó ninguna ([porDeporte]).
   final bool estimado;
+
+  /// true si la app no anotó calorías y salen del deporte y la duración.
+  final bool porDeporte;
 }
 
 class ResumenEntrenamientos {
@@ -81,8 +90,11 @@ Duration _cruce(DateTime a0, DateTime a1, DateTime b0, DateTime b1) {
 ///   (si un registro cae en parte afuera, solo cuenta la parte de adentro).
 /// - Si la app solo anotó calorías totales (Hevy hace eso), se les resta lo
 ///   que el cuerpo gasta en reposo durante ese rato: [reposoPorHora].
+/// - Si no anotó calorías (pasa con algunos relojes), se calculan con la
+///   intensidad típica del deporte ([SesionEjercicio.met]) y la duración.
 /// - Si dos apps anotaron el mismo entrenamiento (se pisan más de la mitad
-///   del más corto), cuenta el de más calorías.
+///   del más corto), cuenta el de más calorías, y uno con calorías anotadas
+///   antes que uno calculado por el deporte.
 ResumenEntrenamientos contarEntrenamientos(
   List<SesionEjercicio> sesiones,
   List<RegistroCalorias> activas, {
@@ -115,14 +127,18 @@ ResumenEntrenamientos contarEntrenamientos(
     } else if (s.kcalTotales case final total?) {
       final reposo = reposoPorHora * s.duracion.inSeconds / 3600;
       e = Entrenamiento(sesion: s, kcal: (total - reposo).clamp(0, double.infinity).toDouble(), estimado: true);
+    } else if (s.met case final met?) {
+      final kcal = (met - 1) * reposoPorHora * s.duracion.inSeconds / 3600;
+      e = Entrenamiento(sesion: s, kcal: kcal, estimado: true, porDeporte: true);
     } else {
       e = Entrenamiento(sesion: s, kcal: 0, estimado: false);
     }
     contados.add(e);
   }
 
-  // El mismo entrenamiento anotado por dos apps: queda el de más calorías.
-  contados.sort((a, b) => b.kcal.compareTo(a.kcal));
+  // El mismo entrenamiento anotado por dos apps: queda el que trae calorías
+  // de verdad y, entre esos, el de más.
+  contados.sort((a, b) => a.porDeporte == b.porDeporte ? b.kcal.compareTo(a.kcal) : (a.porDeporte ? 1 : -1));
   final quedan = <Entrenamiento>[];
   for (final e in contados) {
     final repetido = quedan.any((q) {

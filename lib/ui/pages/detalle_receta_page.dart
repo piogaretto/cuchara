@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/compartir.dart';
 import '../../logic/ajustador_receta.dart';
 import '../../logic/analisis_dia.dart';
 import '../../logic/pasos.dart';
 import '../../logic/personalizador.dart';
 import '../../logic/presupuesto.dart';
+import '../../logic/receta_como_texto.dart';
 import '../../logic/texto.dart';
 import '../../models/dia.dart';
 import '../../models/pais.dart';
@@ -113,6 +115,32 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
           SliverAppBar.large(
             title: Text(receta.titulo),
             actions: [
+              IconButton(
+                tooltip: 'Compartir receta'.tr,
+                icon: const Icon(Icons.share_outlined),
+                onPressed: () => ref.read(compartirProvider)(
+                  recetaComoTexto(
+                    titulo: receta.titulo,
+                    porciones: _porciones,
+                    kcal: suma((i) => i.kcal),
+                    proteina: suma((i) => i.proteina),
+                    ingredientes: [
+                      for (final f in filas)
+                        if (f.mostrado != null && f.cantidad > 0)
+                          (
+                            nombre: f.mostrado!.nombre,
+                            cantidad: f.cantidad * _porciones,
+                            unidad: f.mostrado!.unidad,
+                          ),
+                    ],
+                    pasos: [
+                      for (final paso in _pasos(paraVos ? filas : null, receta, pasos))
+                        [for (final t in paso) if (t.estado != EstadoTramo.quitado) t.texto].join(),
+                    ],
+                  ),
+                  asunto: receta.titulo,
+                ),
+              ),
               IconButton(
                 tooltip: 'Guardar en Mi día'.tr,
                 icon: const Icon(Icons.bookmark_add_outlined),
