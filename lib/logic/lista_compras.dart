@@ -56,6 +56,8 @@ enum Pasillo {
     'galletita-dulce' ||
     'masa' ||
     'snack' ||
+    'cocido' ||
+    'plato-listo' ||
     'harina-proteica' => Pasillo.almacen,
     _ => Pasillo.otros,
   };
@@ -383,6 +385,7 @@ const _porAlimento = {
   'leberwurst': Duracion(21),
   'queso-camembert': Duracion(10),
   'te-verde': _larga,
+  'porotos-refritos': _larga,
   'ternera-pulpa': _carneFresca,
   'chuleta-cerdo': _carneFresca,
   'cabrito': _carneFresca,
@@ -484,6 +487,8 @@ const _porGrupo = {
   'aromatico': Duracion(7, freezer: true),
   'crema': Duracion(14),
   'grasa': Duracion(60, freezer: true),
+  'cocido': Duracion(3, freezer: true),
+  'plato-listo': Duracion(3, freezer: true),
 };
 
 Duracion duracionDe(Alimento a) => _porAlimento[a.id] ?? _porGrupo[a.grupo] ?? _larga;

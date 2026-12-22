@@ -46,6 +46,7 @@ const _porcionPorGrupo = <String, double>{
   'condimento': 5,
   'galletita-dulce': 30,
   'snack': 30,
+  'plato-listo': 250,
 };
 
 /// Los que no siguen a su grupo.
@@ -105,11 +106,13 @@ const _porcionPorId = <String, double>{
 
 /// Ingredientes de cocina que no se comen solos: no sirven de sugerencia.
 const _gruposDeCocina = {'espesante', 'gelificante', 'saborizante', 'agua', 'harina', 'leudante', 'masa'};
+/// Ya cocidos: son lo mismo que el alimento crudo, que ya se sugiere.
+const _gruposRepetidos = {'cocido'};
 const _idsDeCocina = {'pan-rallado', 'ralladura-limon', 'ralladura-naranja', 'crutones'};
 
 /// No se recomiendan para sumar un nutriente, aunque traigan mucho. Sí
 /// aparecen al mostrar dónde hay más sodio, saturadas o azúcares.
-const _gruposSinRecomendar = {'condimento', 'dulce', 'endulzante', 'grasa', 'galletita-dulce', 'snack', 'fiambre'};
+const _gruposSinRecomendar = {'condimento', 'dulce', 'endulzante', 'grasa', 'galletita-dulce', 'snack', 'fiambre', 'plato-listo'};
 const _idsSinRecomendar = {
   'vino-tinto',
   'vino-blanco',
@@ -172,7 +175,7 @@ const _porcionSinDato = 30.0;
 
 /// Una porción común de [a] en su unidad, o null si no se come solo.
 double? porcionComun(Alimento a) {
-  if (_gruposDeCocina.contains(a.grupo) || _idsDeCocina.contains(a.id)) return null;
+  if (_gruposDeCocina.contains(a.grupo) || _gruposRepetidos.contains(a.grupo) || _idsDeCocina.contains(a.id)) return null;
   return _porcionPorId[a.id] ?? _porcionPorGrupo[a.grupo] ?? _porcionSinDato;
 }
 

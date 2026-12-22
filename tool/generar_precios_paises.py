@@ -9,6 +9,7 @@ tienen precio publicado), o la mediana general si el grupo no tiene ninguno.
 Uso: python3 tool/generar_precios_paises.py
 """
 import json
+import re
 import statistics
 from pathlib import Path
 
@@ -332,9 +333,9 @@ AR_AMPLIACION = {
     "galletitas-chips": (14560, "menorcoste", "Galletitas Frutigran con chips 250 g, $3.640"),
     "papas-chips": (39789, "menorcoste", "Papas fritas Lay's 95 g, $3.780"),
     "altramuces": (28000, "menorcoste", "Lupines La Tranquilina 350 g, $9799,99"),
-    "galletas-arroz": (18812, "dia-22", "Galletas de arroz Arrocitas 101 g, $1.900"),
+    "galletas-arroz": (18812, "dia-22", "Galletas de arroz Arrocitas 101 g, $1.900 (noviembre de 2026)"),
     "castanas-caju": (59800, "dia-22", "Castañas de cajú The Happy Snack 50 g, $2.990"),
-    "mermelada": (7352, "dia-22", "Mermelada de durazno Arcor 454 g, $3.338"),
+    "mermelada": (7352, "dia-22", "Mermelada de durazno Arcor 454 g, $3.338 (octubre de 2026)"),
     "jugo-naranja": (5699, "dia-22", "Jugo de naranja Pura Frutta 1 l, $5.699"),
     "caldo-verdura-ave": (26316, "menorcoste", "Caldo de gallina Knorr, 12 cubos, unos 114 g, $2999,99"),
     "caldo-carne": (26316, "menorcoste", "Caldo de carne Knorr, 12 cubos, unos 114 g, $2999,99"),
@@ -344,8 +345,8 @@ AR_AMPLIACION = {
     "tapas-tarta": (7400, "menorcoste", "Tapas de pascualina La Salteña, 2 unidades, unos 400 g, $2959,99"),
     "budin": (11312, "dia-22", "Budín marmolado Día 160 g, $1.810"),
     "mani-tostado-salado": (9980, "dia-22", "Maní pelado y salado Día 500 g, $4.990"),
-    "salame-italiano": (26010, "menorcoste", "Salame Milán 1 kg, $26009,99"),
-    "queso-parmesano-rallado": (46133, "menorcoste", "Queso rallado La Paulina 150 g, $6919,99"),
+    "salame-italiano": (26010, "menorcoste", "Salame Milán 1 kg, $26009,99 (octubre de 2026)"),
+    "queso-parmesano-rallado": (46133, "menorcoste", "Queso rallado La Paulina 150 g, $6919,99 (octubre de 2026)"),
     "peras-lata": (6134, "menorcoste", "Peras Canale 820 g, $5029,99"),
     "lechuga-manteca": (5690, "dia-22", "Lechuga mantecosa 1 kg, $5.690"),
     "zanahoria-lata": (16375, "menorcoste", "Zanahorias Bonduelle 400 g, $6549,99"),
@@ -359,17 +360,27 @@ AR_AMPLIACION = {
     "galletitas-queso": (21576, "dia-22", "Kesitas Rex 125 g, $2.697"),
     "obleas": (59999, "menorcoste", "Oblea bañada Tita 18 g, $1079,99"),
     "snack-queso": (29767, "dia-22", "Bastonitos extra queso Kranchitos 60 g, $1.786"),
-    "postre-chocolate": (16500, "dia-22", "Postre de chocolate La Serenísima 190 g, $3.135"),
-    "caramelos-duros": (8607, "dia-22", "Caramelos duros frutales Día 150 g, $1.291"),
+    "postre-chocolate": (16500, "dia-22", "Postre de chocolate La Serenísima 190 g, $3.135 (octubre de 2026)"),
+    "caramelos-duros": (8607, "dia-22", "Caramelos duros frutales Día 150 g, $1.291 (octubre de 2026)"),
     "chicle": (102999, "menorcoste", "Chicle Beldent 10 g, $1029,99"),
     "turron-mani": (13600, "menorcoste", "Turrón de maní Misky 25 g, $339,99"),
     "mani-chocolate": (33571, "dia-22", "Maní con chocolate Cuquets 70 g, $2.350"),
     "chocolate-almendras": (59935, "menorcoste", "Chocolate con almendras Milka 155 g, $9289,99"),
-    "mermelada-damasco": (7357, "dia-22", "Mermelada de damasco Arcor 454 g, $3.340"),
+    "mermelada-damasco": (7357, "dia-22", "Mermelada de damasco Arcor 454 g, $3.340 (octubre de 2026)"),
     "soda": (900, "menorcoste", "Agua con gas Saldán 2 l, $1799,99"),
     "bebida-cola-zero": (2978, "menorcoste", "Coca-Cola sin azúcar 2,25 l, $6699,99"),
-    "vino-dulce": (7107, "menorcoste", "Norton cosecha tardía 750 ml, $5329,99"),
-    "ginebra": (19757, "menorcoste", "Gin Gordon's 700 ml, $13829,99"),
+    "vino-dulce": (7107, "menorcoste", "Norton cosecha tardía 750 ml, $5329,99 (octubre de 2026)"),
+    "ginebra": (19757, "menorcoste", "Gin Gordon's 700 ml, $13829,99 (octubre de 2026)"),
+    "yogur-entero": (15789, "menorcoste", "Yogur natural entero Dahi 190 g, $2999,99 (octubre de 2026)"),
+    "galletas-integrales": (12222, "menorcoste", "Cerealitas clásicas 207 g, $2529,99"),
+    "bratwurst": (27833, "menorcoste", "Salchicha alemana ahumada Friolim 180 g, $5009,99 (octubre de 2026)"),
+    "papa-blanca": (4000, "menorcoste", "Papa blanca 1 kg, $3999,99"),
+    "pan-italiano": (6000, "menorcoste", "Ciabatta 1 kg, $5999,99"),
+    "focaccia": (6000, "menorcoste", "Fugazas 1 kg, $5999,99"),
+    "chips-batata": (43750, "menorcoste", "Batatas fritas Quento 80 g, $3499,99"),
+    "bebida-naranja": (3300, "menorcoste", "Fanta naranja zero 1,50 l, $4949,99"),
+    "pizza-muzzarella": (17756, "dia-22", "Pizza de mozzarella congelada Día 450 g, $7.990"),
+    "ravioles-queso": (9778, "menorcoste", "Ravioles 4 quesos La Salteña 450 g, $4399,99"),
 }
 
 BR_AMPLIACION = {
@@ -472,13 +483,13 @@ BR_AMPLIACION = {
     "boniato": (4.88, "sonda-22", "Batata-doce rosada 600 g, R$ 2,93"),
     "lechuga": (29.88, "sonda-22", "Alface crespa, unidade de cerca de 250 g, R$ 7,47"),
     "pan-integral": (25.18, "sonda-22", "Pão de forma integral Visconti 400 g, R$ 10,07"),
-    "mermelada-light": (81.78, "sonda-22", "Geleia light Hero 320 g, R$ 26,17"),
+    "mermelada-light": (81.78, "sonda-22", "Geleia light Hero 320 g, R$ 26,17 (setembro de 2026)"),
     "costilla-cerdo": (46.19, "sonda-22", "Costela suína 1 kg, R$ 46,19"),
     "carne-picada-cerdo": (26.38, "sonda-22", "Carne moída suína 500 g, R$ 13,19"),
     "calamar": (98.0, "peixaria", "Lula inteira 1 kg, R$ 98,00"),
     "mejillones": (79.8, "peixaria", "Mexilhão sem casca 1 kg, R$ 79,80"),
     "pulpo": (88.8, "peixaria", "Polvo nacional 1 kg, R$ 88,80"),
-    "pechuga-pavo-fiambre": (102, "sonda-22", "Peito de peru Seara 200 g, R$ 20,30"),
+    "pechuga-pavo-fiambre": (102, "sonda-22", "Peito de peru Seara 200 g, R$ 20,30 (novembro de 2026)"),
     "salame": (112, "sonda-22", "Salame Seara 100 g, R$ 11,17"),
     "porotos-lata": (26.92, "sonda-22", "Feijão carioca em conserva 490 g, R$ 13,19"),
     "portobello": (65.95, "sonda-22", "Cogumelo portobello 200 g, R$ 13,19"),
@@ -488,15 +499,15 @@ BR_AMPLIACION = {
     "aceite-sesamo": (233, "sonda-22", "Óleo de gergelim Kenko 100 ml, R$ 23,31"),
     "pan-hamburguesa": (57.5, "sonda-22", "Pão para hambúrguer Bauducco 200 g, R$ 11,50"),
     "galletitas-agua": (17.83, "sonda-22", "Biscoito água e sal Triunfo 345 g, R$ 6,15"),
-    "mermelada": (87.48, "sonda-22", "Geleia de morango Predilecta 230 g, R$ 20,12"),
+    "mermelada": (87.48, "sonda-22", "Geleia de morango Predilecta 230 g, R$ 20,12 (setembro de 2026)"),
     "mayonesa": (19.98, "sonda-22", "Maionese Hellmann's 500 g, R$ 9,99"),
     "vino-tinto": (37.99, "sonda-22", "Vinho tinto Saint Germain 750 ml, R$ 28,49"),
     "jarabe-agave": (151, "sonda-22", "Calda de agave Jasmine 330 g, R$ 49,82"),
     "chocolate-leche": (93.62, "sonda-22", "Chocolate ao leite Garoto 80 g, R$ 7,49"),
     "chocolate-blanco": (151, "sonda-22", "Chocolate branco Laka 80 g, R$ 12,09"),
     "caramelos-leche": (55.44, "sonda-22", "Bala de leite Butter Toffees 90 g, R$ 4,99"),
-    "helado-vainilla": (36.65, "sonda-22", "Sorvete de creme Nestlé 1,5 l, cerca de 750 g, R$ 27,49"),
-    "helado-chocolate": (36.65, "sonda-22", "Sorvete de chocolate Nestlé 1,5 l, cerca de 750 g, R$ 27,49"),
+    "helado-vainilla": (36.65, "sonda-22", "Sorvete de creme Nestlé 1,5 l, cerca de 750 g, R$ 27,49 (outubro de 2026)"),
+    "helado-chocolate": (36.65, "sonda-22", "Sorvete de chocolate Nestlé 1,5 l, cerca de 750 g, R$ 27,49 (outubro de 2026)"),
     "bebida-cola": (7.84, "sonda-22", "Coca-Cola 1,50 l, R$ 11,76"),
     "cerveza": (10.26, "sonda-22", "Cerveja Brahma 350 ml, R$ 3,59"),
     "vino-blanco": (24.79, "sonda-22", "Vinho branco Chalise 750 ml, R$ 18,59"),
@@ -517,7 +528,7 @@ BR_AMPLIACION = {
     "verduras-congeladas": (36.63, "sonda-22", "Mistura japonesa D'aucy 300 g, R$ 10,99"),
     "papas-fritas-congeladas": (21.5, "sonda-22", "Batata pré-frita McCain 1,50 kg, R$ 32,25"),
     "hongos-secos": (522, "sonda-22", "Funghi seco 40 g, R$ 20,89"),
-    "manzana-verde": (19.78, "sonda-22", "Maçã verde 500 g, R$ 9,89"),
+    "manzana-verde": (19.78, "sonda-22", "Maçã verde 500 g, R$ 9,89 (outubro de 2026)"),
     "durazno-lata": (24.42, "sonda-22", "Pêssego em calda Schramm 450 g, R$ 10,99"),
     "anana-lata": (48.97, "sonda-22", "Abacaxi em calda Schramm 400 g, R$ 19,59"),
     "arroz-sushi": (22.21, "sonda-22", "Arroz japonês Tio João 1 kg, R$ 22,21"),
@@ -530,7 +541,7 @@ BR_AMPLIACION = {
     "pretzels": (64.56, "sonda-22", "Stiksy 160 g, R$ 10,33"),
     "mani-tostado-salado": (39.98, "sonda-22", "Amendoim Elma Chips 400 g, R$ 15,99"),
     "chuleta-cerdo": (21.99, "sonda-22", "Bisteca suína 750 g, R$ 16,49"),
-    "charque": (156, "sonda-22", "Charque Calemba 200 g, R$ 31,23"),
+    "charque": (156, "sonda-22", "Charque Calemba 200 g, R$ 31,23 (outubro de 2026)"),
     "salchicha-ahumada": (25.9, "sonda-22", "Linguiça calabresa defumada Sadia 500 g, R$ 12,95"),
     "salame-italiano": (148, "sonda-22", "Salame italiano Sadia 100 g, R$ 14,84"),
     "carpa": (39.8, "peixaria", "Carpa inteira 1 kg, R$ 39,80"),
@@ -548,8 +559,8 @@ BR_AMPLIACION = {
     "queso-blanco": (84.17, "sonda-22", "Queijo coalho D'or 300 g, R$ 25,25"),
     "yogur-griego-frutas": (31.0, "sonda-22", "Iogurte grego com frutas Vigor 90 g, R$ 2,79"),
     "pasas-rubias": (49.88, "sonda-22", "Uva-passa branca 250 g, R$ 12,47"),
-    "manzana-gala": (12.2, "sonda-22", "Maçã gala 600 g, R$ 7,32"),
-    "manzana-fuji": (8.98, "sonda-22", "Maçã fuji 600 g, R$ 5,39"),
+    "manzana-gala": (12.2, "sonda-22", "Maçã gala 600 g, R$ 7,32 (outubro de 2026)"),
+    "manzana-fuji": (8.98, "sonda-22", "Maçã fuji 600 g, R$ 5,39 (outubro de 2026)"),
     "ciruelas-lata": (67.23, "sonda-22", "Ameixa em calda Cepêra 400 g, R$ 26,89"),
     "cerezas-marrasquino": (128, "sonda-22", "Cereja marrasquino Cepêra 125 g, R$ 15,99"),
     "nectar-durazno": (8.49, "sonda-22", "Néctar de pêssego 1 l, R$ 8,49"),
@@ -577,13 +588,18 @@ BR_AMPLIACION = {
     "flan": (35.15, "sonda-22", "Flan de caramelo Itambé 200 g, R$ 7,03"),
     "gomitas": (77.67, "sonda-22", "Bala de gelatina Fini 90 g, R$ 6,99"),
     "caramelos-duros": (46.1, "sonda-22", "Bala recheada Dori 100 g, R$ 4,61"),
-    "mermelada-damasco": (96.91, "sonda-22", "Geleia de damasco Queensberry 320 g, R$ 31,01"),
+    "mermelada-damasco": (96.91, "sonda-22", "Geleia de damasco Queensberry 320 g, R$ 31,01 (setembro de 2026)"),
     "azucar-rubia": (5.99, "sonda-22", "Açúcar demerara Native 1 kg, R$ 5,99"),
     "bebida-cola-zero": (5.5, "sonda-22", "Coca-Cola zero 2 l, R$ 10,99"),
     "te-helado": (6.23, "sonda-22", "Chá de pêssego Leão 1,50 l, R$ 9,34"),
     "cerveza-light": (13.69, "sonda-22", "Cerveja Michelob Ultra 350 ml, R$ 4,79"),
     "licor-cafe": (96.1, "sonda-22", "Licor de café Stock 720 ml, R$ 69,19"),
     "licor-crema": (93.2, "sonda-22", "Licor de doce de leite Don Luiz 750 ml, R$ 69,90"),
+    "hamburguesa-vegetal": (57.73, "sonda-22", "Hambúrguer de grão-de-bico Mr. Veggy 400 g, R$ 23,09"),
+    "pizza-muzzarella": (54.89, "sonda-22", "Pizza de mussarela Seara 440 g, R$ 24,15"),
+    "pizza-pepperoni": (52.5, "sonda-22", "Pizza de calabresa Seara 460 g, R$ 24,15"),
+    "lasana-carne": (30.82, "sonda-22", "Lasanha à bolonhesa Sadia 600 g, R$ 18,49"),
+    "ravioles-queso": (71.78, "sonda-22", "Ravióli de presunto e queijo Dona Thereza 400 g, R$ 28,71"),
 }
 
 
@@ -621,6 +637,65 @@ BR_SUPUESTOS = {
     "agua-coco": (12, "Supuesto: mucho más común que en Uruguay"),
 }
 
+# Lo que ya está cocido cuesta lo mismo que en crudo, repartido en lo que rinde:
+# id: (crudo, peso cocido / peso crudo). Vale para los tres países.
+COCIDOS = {
+    "arroz-blanco-cocido": ("arroz-blanco", 2.8),
+    "arroz-integral-cocido": ("arroz-integral", 2.6),
+    "fideos-cocidos": ("fideos-secos", 2.3),
+    "fideos-integrales-cocidos": ("fideos-integrales", 2.3),
+    "quinoa-cocida": ("quinoa", 2.8),
+    "cuscus-cocido": ("cuscus", 2.5),
+    "burgol-cocido": ("burgol", 2.8),
+    "cebada-cocida": ("cebada-perlada", 2.9),
+    "avena-cocida": ("avena", 6.0),
+    "polenta-cocida": ("polenta", 5.0),
+    "lentejas-cocidas": ("lentejas", 2.5),
+    "garbanzos-cocidos": ("garbanzos", 2.3),
+    "porotos-negros-cocidos": ("porotos-negros", 2.4),
+    "porotos-colorados-cocidos": ("porotos-colorados", 2.4),
+    "porotos-blancos-cocidos": ("porotos-alubia", 2.4),
+    "arvejas-partidas-cocidas": ("arvejas-partidas", 2.6),
+    "porotos-soja-cocidos": ("porotos-soja", 2.3),
+    "huevo-duro": ("huevos", 1.0),
+    "huevo-frito": ("huevos", 0.9),
+    "huevo-revuelto": ("huevos", 1.0),
+    "huevo-poche": ("huevos", 1.0),
+    "omelette": ("huevos", 0.95),
+    "papa-hervida": ("papa", 1.0),
+    "papa-asada": ("papa", 0.8),
+    "pure-papas": ("papa", 1.0),
+    "boniato-asado": ("boniato", 0.8),
+    "calabaza-asada": ("calabaza", 0.8),
+    "brocoli-cocido": ("brocoli", 0.95),
+    "zanahoria-cocida": ("zanahoria", 0.92),
+    "espinaca-cocida": ("espinaca", 0.75),
+    "acelga-cocida": ("acelga", 0.75),
+    "remolacha-cocida": ("remolacha", 0.95),
+    "coliflor-cocida": ("coliflor", 0.95),
+    "choclo-cocido": ("choclo", 1.0),
+    "chauchas-cocidas": ("chauchas", 0.95),
+    "repollo-cocido": ("repollo", 0.95),
+    "zapallito-cocido": ("zapallito", 0.9),
+    "berenjena-cocida": ("berenjena", 0.9),
+    "champinones-cocidos": ("champinones", 0.7),
+    "esparragos-cocidos": ("esparragos", 0.95),
+    "cebolla-cocida": ("cebolla", 0.9),
+    "pechuga-cocida": ("pechuga-pollo", 0.75),
+    "muslo-asado": ("muslo-pollo", 0.7),
+    "pavo-asado": ("pechuga-pavo", 0.75),
+    "picada-cocida": ("carne-picada-comun", 0.72),
+    "lomo-cocido": ("lomo-vacuno", 0.75),
+    "cuadril-cocido": ("cuadril", 0.75),
+    "cerdo-asado": ("lomo-cerdo", 0.75),
+    "salmon-cocido": ("salmon", 0.8),
+    "merluza-cocida": ("merluza", 0.8),
+    "tilapia-cocida": ("tilapia", 0.8),
+    "trucha-cocida": ("trucha", 0.8),
+    "camarones-cocidos": ("camarones", 0.8),
+    "higado-cocido": ("higado-vacuno", 0.7),
+}
+
 # Grupos parecidos en precio se juntan para estimar.
 FAMILIA = {
     "tuberculo": "verduras", "verdura-acompanamiento": "verduras", "verdura-cruda": "verduras", "hoja-verde": "verduras",
@@ -633,6 +708,15 @@ FAMILIA = {
     "crema": "lacteos", "grasa": "lacteos", "fruta-seca": "untables",
     "galletita-dulce": "pan", "masa": "pan", "snack": "pan",
 }
+
+
+def precio_cocido(crudo, nombre, rinde, moneda):
+    """El precio de algo ya cocido a partir de [crudo], el del alimento sin cocinar."""
+    return {
+        "porKg": redondear(crudo["porKg"] / rinde, moneda),
+        "fuente": "estimado",
+        "detalle": f"{nombre} ({crudo['porKg']:g} por kg) ÷ {rinde:g}, lo que rinde al cocinarlo",
+    }
 
 
 def relaciones(reales, uy, grupo, minimo=1):
@@ -648,6 +732,7 @@ def relaciones(reales, uy, grupo, minimo=1):
 def armar(reales, ampliacion, fuentes, moneda, supuestos):
     alimentos = json.loads((RAIZ / "assets/alimentos.json").read_text())
     uy = json.loads((RAIZ / "assets/precios.json").read_text())["precios"]
+    nombre = {a["id"]: a["nombre"] for a in alimentos}
     grupo = {a["id"]: FAMILIA.get(a["grupo"], a["grupo"]) for a in alimentos}
     nuevos = {fila[0] for fila in AMPLIACION}
     originales, general = relaciones(reales, uy, grupo)
@@ -659,6 +744,9 @@ def armar(reales, ampliacion, fuentes, moneda, supuestos):
         if i in con_fuente:
             p, f, d = con_fuente[i]
             precios[i] = {"porKg": p, "fuente": f, "detalle": d}
+        elif i in COCIDOS:
+            crudo, rinde = COCIDOS[i]
+            precios[i] = precio_cocido(precios[crudo], nombre[crudo], rinde, moneda)
         elif i in supuestos:
             p, d = supuestos[i]
             precios[i] = {"porKg": p, "fuente": "estimado", "detalle": d}
@@ -680,6 +768,19 @@ def armar(reales, ampliacion, fuentes, moneda, supuestos):
     }, general
 
 
+def cocidos_uruguay():
+    """Pone al día en precios.json los cocidos, que dependen del precio en crudo."""
+    archivo = RAIZ / "assets/precios.json"
+    texto = archivo.read_text()
+    precios = json.loads(texto)["precios"]
+    nombre = {a["id"]: a["nombre"] for a in json.loads((RAIZ / "assets/alimentos.json").read_text())}
+    for i, (crudo, rinde) in COCIDOS.items():
+        nuevo = json.dumps(precio_cocido(precios[crudo], nombre[crudo], rinde, "UYU"), ensure_ascii=False)
+        texto = re.sub(rf'(?m)^(    "{i}": )\{{.*?\}}(,?)$', lambda m: m[1] + nuevo + m[2], texto)
+    archivo.write_text(texto)
+
+
+cocidos_uruguay()
 for nombre, reales, ampliacion, fuentes, moneda, supuestos in [
     ("ar", AR, AR_AMPLIACION, AR_FUENTES, "ARS", AR_SUPUESTOS),
     ("br", BR, BR_AMPLIACION, BR_FUENTES, "BRL", BR_SUPUESTOS),
