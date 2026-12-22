@@ -114,7 +114,9 @@ jobs:
           CODIGO: ${{ steps.version.outputs.codigo }}
         run: |
           sha=$(sha256sum recetas.apk | cut -d' ' -f1)
-          jq -n \
+          # -a escribe las tildes escapadas (\u00f3): hasta la 1.14.0 la app lee
+          # el archivo como Latin-1 y si no las mostraría rotas.
+          jq -n -a \
             --argjson codigo "$CODIGO" \
             --arg nombre "$NOMBRE" \
             --arg apk "https://github.com/$REPO/releases/download/$TAG/recetas.apk" \

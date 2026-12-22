@@ -24,6 +24,17 @@ void main() {
     expect(v.esMasNuevaQue(105), isFalse);
   });
 
+  test('las tildes de las notas se leen bien aunque GitHub no diga el charset', () async {
+    const notas = 'Más recetas para el año: ñoquis y açaí.';
+    final cliente = MockClient((_) async => http.Response.bytes(
+          utf8.encode(jsonEncode({...json, 'notas': notas})),
+          200,
+          headers: {'content-type': 'application/octet-stream'},
+        ));
+    final v = await buscarVersionPublicada(cliente: cliente, url: 'https://x/version.json');
+    expect(v!.notas, notas);
+  });
+
   test('sin Release publicada (404) no hay actualización', () async {
     final cliente = MockClient((_) async => http.Response('Not Found', 404));
     expect(await buscarVersionPublicada(cliente: cliente, url: 'https://x/version.json'), isNull);
