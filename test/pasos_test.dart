@@ -47,7 +47,8 @@ Set<String> _palabrasDeAlimentos(Catalogo catalogo, List<Receta> recetas, String
   final usados = {for (final r in recetas) for (final i in r.ingredientes) i.alimento.id};
   return {
     for (final a in catalogo.todos)
-      if (!_gruposAGusto.contains(a.grupo) && !_aGusto.contains(a.id) && !_seConfunden.contains(a.id))
+      // Las comidas listas no: en un paso, "la omelette" es lo que se cocina.
+      if (a.grupo != 'plato-listo' && !_gruposAGusto.contains(a.grupo) && !_aGusto.contains(a.id) && !_seConfunden.contains(a.id))
         switch (minuscula(a.nombre)) {
           final n when !usados.contains(a.id) || genericas.contains(n.split(' ').first) => n,
           final n => n.split(' ').first,
