@@ -4512,6 +4512,160 @@
     "Acrescente {o espinaca} e mexa por 1 minuto, até murchar.",
     "Abra espaço no centro, despeje {o huevos} e {o claras} levemente batidos e mexa devagar até firmar. Misture e sirva com limão."
    ]
+  },
+  "puchero-magro-garbanzos": {
+   "titulo": "Cozido magro com grão-de-bico",
+   "descripcion": "O cozido criollo com um corte magro, grão-de-bico e muita verdura. O caldo fica para uma sopa. Quatro porções.",
+   "pasos": [
+    "Use {o garbanzos} {garbanzos:cozido}: de molho desde a noite anterior e cozido por {tiempo garbanzos=60 minutos}, ou de uma leva do freezer.",
+    "{si osobuco:guiso} Coloque {o osobuco} numa panela grande com 2,5 litros de água, {o puerro} em pedaços, louro e sal. Cozinhe tampado em fogo baixo por 1 hora e meia, tirando a espuma do início, até ficar macio.",
+    "{si osobuco:picada} Doure {o osobuco} numa frigideira, soltando com uma colher de pau, 6 minutos. À parte, ferva {o puerro} em pedaços em 2 litros de água com louro e sal por 15 minutos.",
+    "Junte ao caldo {o zanahoria} e {o papa} em pedaços grandes e cozinhe por 12 minutos.",
+    "Acrescente {o zapallo} em pedaços e {o repollo} em gomos e cozinhe mais {tiempo zapallo=15 minutos}.",
+    "Junte {o garbanzos} nos últimos 5 minutos. Sirva {o osobuco} com os legumes escorridos, um fio {do aceite-oliva} e mostarda ou salsinha com alho."
+   ]
+  },
+  "guiso-arroz-integral-porotos-soja": {
+   "titulo": "Ensopado de arroz integral, feijão e soja",
+   "descripcion": "Ensopado encorpado de uma panela só com arroz integral, feijão, soja e repolho. Sacia, congela bem e custa muito pouco. Quatro porções.",
+   "pasos": [
+    "Use {o porotos-colorados} {porotos-colorados:cozido}: de molho desde a noite anterior e cozido por {tiempo porotos-colorados=60 minutos}, ou de uma leva do freezer.",
+    "{si soja-texturizada} Hidrate {o soja-texturizada=soja/f} por 10 minutos em água quente e escorra apertando bem.",
+    "Refogue {o cebolla} picada e {o zanahoria} em cubos pequenos com {o aceite-girasol} por 6 minutos. Junte {o soja-texturizada}, 3 dentes de alho, páprica, cominho e louro, e doure por 5 minutos.",
+    "Acrescente {o tomate-lata} {tomate-lata:triturado}, {o arroz-integral} e 1 litro de água quente. Salgue e cozinhe tampado em fogo baixo por {tiempo arroz-integral=30 minutos}.",
+    "Junte {o repollo} em tiras e {o porotos-colorados} e cozinhe mais 8 minutos. Deve ficar suculento: se precisar, acrescente água quente."
+   ]
+  },
+  "ensalada-garbanzos-remolacha-huevo": {
+   "titulo": "Salada de grão-de-bico, beterraba e ovo",
+   "descripcion": "Grão-de-bico e beterraba com ovos mexidos mornos e molho de iogurte com mostarda. Duas porções.",
+   "pasos": [
+    "Use {o garbanzos} {garbanzos:cozido}: de uma leva do freezer, ou de molho desde a noite anterior e cozido por {tiempo garbanzos=60 minutos}.",
+    "Lave {o remolacha}, descasque, corte em cubos de 1 cm e cozinhe por 20 minutos, até ficar macia. Escorra e deixe esfriar.",
+    "Bata {o yogur-descremado} com metade {do aceite-oliva}, mostarda, limão, sal e pimenta.",
+    "Bata {o huevos} com {o claras} e cozinhe numa frigideira com o resto {do aceite-oliva} em fogo baixo, mexendo, até firmar.",
+    "Misture {o garbanzos}, {o remolacha}, {o zanahoria} ralada e {o lechuga} em tiras. Cubra com a mistura mexida e o molho."
+   ]
+  },
+  "fideos-integrales-coliflor-sardinas": {
+   "titulo": "Macarrão integral com couve-flor e sardinha",
+   "descripcion": "A massa siciliana com sardinha, feita com sardinha em lata, couve-flor dourada e umas uvas-passas. Duas porções.",
+   "pasos": [
+    "Corte {o coliflor} em buquês pequenos e doure numa frigideira grande com {o aceite-oliva} por 8 minutos, quase sem mexer.",
+    "Junte {o cebolla} em meia-lua, 2 dentes de alho e pimenta calabresa e cozinhe por 5 minutos. Acrescente {o tomate-lata} {tomate-lata:triturado} e {o pasas-uva}, e cozinhe por 6 minutos.",
+    "Enquanto isso, cozinhe {o fideos-integrales} em água com sal por {tiempo fideos-integrales=10 minutos}. Reserve meia xícara da água antes de escorrer.",
+    "Escorra {o sardinas-lata}, junte ao molho em pedaços grandes e aqueça por 1 minuto.",
+    "Misture com {o fideos-integrales} e um pouco da água reservada. Finalize com salsinha e raspas de limão."
+   ]
+  },
+  "sopa-lentejas-rojas-zanahoria-jengibre": {
+   "titulo": "Sopa de lentilha vermelha, cenoura e gengibre",
+   "descripcion": "A lentilha vermelha desmancha sozinha em 15 minutos e deixa uma sopa cremosa, com gengibre, cominho e iogurte. Quatro porções.",
+   "pasos": [
+    "Refogue {o cebolla} picada com {o aceite-oliva} por 5 minutos. Junte 2 dentes de alho, uma colher de gengibre ralado, cominho e cúrcuma, e mexa por 1 minuto.",
+    "Acrescente {o zanahoria} em rodelas finas, {o lentejas-rojas} {lentejas-rojas:lavado}, {o tomate-lata} {tomate-lata:triturado} e 1,4 litro de água. Cozinhe tampado por 18 minutos, até {o zanahoria} ficar macia.",
+    "Bata a sopa toda ou só a metade, como preferir. Salgue e junte suco de limão.",
+    "Sirva com {o yogur-descremado} por cima, páprica e coentro ou salsinha."
+   ]
+  },
+  "zapallo-asado-garbanzos-yogur": {
+   "titulo": "Abóbora assada com grão-de-bico crocante e iogurte",
+   "descripcion": "Gomos de abóbora dourados no forno com grão-de-bico temperado, sobre uma camada de iogurte com alho. Duas porções.",
+   "pasos": [
+    "Use {o garbanzos} {garbanzos:cozido}: de molho desde a noite anterior e cozido por {tiempo garbanzos=60 minutos}, ou de uma leva do freezer. Seque bem com um pano.",
+    "Preaqueça o forno a 220 °C. Corte {o zapallo} em gomos de 2 cm com a casca e {o cebolla} em gomos. Misture com {o garbanzos}, {o aceite-oliva}, cominho, páprica e sal numa assadeira ampla.",
+    "Asse por 30 minutos, virando uma vez, até as bordas dourarem. Junte {o espinaca} e {o semillas-zapallo} e asse mais 2 minutos.",
+    "Misture {o yogur-griego} com meio dente de alho ralado, limão e sal. Espalhe nos pratos e coloque tudo por cima."
+   ]
+  },
+  "croquetas-caballa-papa-avena": {
+   "titulo": "Croquetes de cavalinha e batata ao forno",
+   "descripcion": "Croquetes de cavalinha em lata e batata, empanados em aveia e feitos no forno, com salada de repolho. Ômega 3 barato. Três porções.",
+   "pasos": [
+    "Cozinhe {o papa} com casca em água com sal por {tiempo papa=20 minutos}, descasque e amasse. Deixe amornar.",
+    "Preaqueça o forno a 220 °C com uma assadeira untada com um terço {do aceite-girasol}.",
+    "Escorra {o caballa-lata}, desfie e misture com {o papa}, {o huevos} {huevos:batido}, um terço {do avena}, salsinha, raspas de limão e sal. Modele 12 croquetes.",
+    "Passe no resto {do avena}, apertando bem. Coloque na assadeira, regue com outro terço {do aceite-girasol} e asse por 20 minutos, virando uma vez.",
+    "Corte {o repollo} bem fino e rale {o zanahoria}. Tempere com limão, sal e o resto {do aceite-girasol}, e sirva com os croquetes."
+   ]
+  },
+  "avena-remojada-zanahoria-pasas": {
+   "titulo": "Aveia de geladeira com cenoura, passas e canela",
+   "descripcion": "Tem gosto de bolo de cenoura. Monta-se à noite num pote e de manhã está pronta.",
+   "pasos": [
+    "Rale {o zanahoria} bem fina.",
+    "Misture num pote {o avena}, {o yogur-descremado}, {o leche-descremada}, {o leche-polvo-descremada}, {o zanahoria}, {o pasas-uva}, canela e uma pitada de sal.",
+    "Tampe e deixe na geladeira a noite toda, ou pelo menos 4 horas.",
+    "Sirva com {o nueces} {nueces:picado}. Dura 3 dias, então dá para montar vários potes juntos."
+   ]
+  },
+  "revuelto-porotos-morron-pan": {
+   "titulo": "Ovos mexidos com feijão e pimentão",
+   "descripcion": "Café da manhã salgado de frigideira: ovo, claras, feijão, pimentão e tomate, com pão integral.",
+   "pasos": [
+    "Refogue {o cebolla} e {o morron-rojo} em cubos pequenos com {o aceite-oliva} por 5 minutos, com cominho e páprica.",
+    "Junte {o porotos-lata} {porotos-lata:lavado} e aqueça por 2 minutos.",
+    "Acrescente {o huevos} e {o claras} batidos com sal e mexa devagar até firmar.",
+    "Sirva com {o tomate} em cubos e {o pan-integral} {pan-integral:tostado}."
+   ]
+  },
+  "pan-integral-avena-semillas": {
+   "titulo": "Pão integral de aveia e sementes",
+   "descripcion": "Pão caseiro de forma, sem sova longa, com aveia, linhaça e girassol. Rende dez porções de duas fatias e custa muito pouco.",
+   "pasos": [
+    "Misture {o harina-integral}, {o avena}, {o proteina-soja-50}, {o semillas-girasol}, {o semillas-lino}, um sachê de fermento biológico seco e 2 colheres de chá de sal.",
+    "Acrescente {o agua} morna e {o aceite-girasol} e misture com uma colher por 2 minutos: é uma massa úmida, não precisa sovar.",
+    "Cubra e deixe crescer por 40 minutos num lugar morno. Preaqueça o forno a 200 °C.",
+    "Passe para uma forma de bolo inglês untada, alise com a mão molhada e asse por 35 a 40 minutos, até soar oco ao bater embaixo.",
+    "Deixe esfriar numa grade antes de cortar em 20 fatias. Congela em fatias e vai direto para a torradeira."
+   ]
+  },
+  "licuado-frutillas-soja-lino": {
+   "titulo": "Vitamina vegana de morango, soja e linhaça",
+   "descripcion": "Café da manhã sem laticínios com morango, banana, aveia e linhaça. Proteína vegetal completa num copo grande.",
+   "pasos": [
+    "Bata a seco {o semillas-lino} e {o avena} por 20 segundos, até virar um pó.",
+    "Junte {o bebida-soja}, {o proteina-soja-50}, {o frutillas}, {o banana} e uns cubos de gelo. Bata por 1 minuto, até ficar liso.",
+    "Deixe 3 minutos para engrossar e tome na hora."
+   ]
+  },
+  "mousse-requeson-cacao-banana": {
+   "titulo": "Mousse de cacau, cottage e banana",
+   "descripcion": "Uma sobremesa cremosa sem açúcar adicionado: a banana adoça e a chia engrossa. Duas porções.",
+   "pasos": [
+    "Bata {o requeson} no processador com {o banana}, {o cacao-amargo} e umas gotas de baunilha até ficar bem liso.",
+    "Misture {o semillas-chia} e distribua em dois copos. Leve à geladeira por pelo menos 30 minutos, para firmar.",
+    "Sirva com {o frutillas} em quartos."
+   ]
+  },
+  "galletas-avena-manzana-pasas": {
+   "titulo": "Biscoitos de aveia, maçã e passas",
+   "descripcion": "Biscoitos macios com maçã ralada, passas e canela, sem açúcar nem ovo. Oito porções de dois, bem baratos.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C. Triture {o semillas-lino} e misture com 5 colheres de água. Deixe 5 minutos: forma um gel que une a massa.",
+    "Rale {o manzana} com casca, sem escorrer.",
+    "Misture {o avena}, {o proteina-soja-50}, canela, uma colher de chá de fermento e uma pitada de sal. Junte {o manzana}, {o semillas-lino}, {o aceite-girasol} e {o pasas-uva}. Se ficar seca, acrescente água, uma colher de cada vez.",
+    "Deixe descansar 10 minutos, modele 16 biscoitos e achate numa assadeira com papel-manteiga.",
+    "Asse por 18 minutos, até as bordas dourarem. Num pote duram 4 dias; no freezer, 2 meses."
+   ]
+  },
+  "dip-porotos-negros-morron-bastones": {
+   "titulo": "Dip de feijão-preto com palitos de legumes",
+   "descripcion": "Feijão-preto batido com iogurte, limão e cominho, para comer com pimentão e cenoura. Quatro porções.",
+   "pasos": [
+    "Use {o porotos-negros} {porotos-negros:cozido} de uma leva do freezer (ou cozido por {tiempo porotos-negros=60 minutos} depois de ficar de molho na noite anterior).",
+    "Bata {o porotos-negros} no processador com {o yogur-descremado}, {o aceite-oliva}, suco de 1 limão, meio dente de alho, cominho, páprica defumada e sal, até ficar cremoso.",
+    "Corte {o morron-rojo} e {o zanahoria} em palitos e sirva com o dip. Na geladeira dura 4 dias."
+   ]
+  },
+  "bocaditos-pepino-atun-porotos": {
+   "titulo": "Canapés de pepino com atum e feijão",
+   "descripcion": "Rodelas grossas de pepino com uma pasta de atum e feijão. Fresco, sem cozinhar e com muita proteína para o peso. Duas porções.",
+   "pasos": [
+    "Amasse {o porotos-lata} {porotos-lata:lavado} com {o yogur-descremado}, limão, mostarda, pimenta e ciboulette ou salsinha.",
+    "Escorra {o atun-al-agua}, desfie e misture com a pasta.",
+    "Corte {o pepino} em rodelas de 1 cm, coloque uma colherzinha de pasta em cada uma e finalize com {o semillas-sesamo}. Coma na hora, para não soltar água."
+   ]
   }
  }
 }

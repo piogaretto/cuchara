@@ -341,6 +341,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Opciones para desayuno'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Avena cocida con manzana'), 200, scrollable: find.byType(Scrollable).last);
+    await tester.ensureVisible(find.text('Avena cocida con manzana'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Avena cocida con manzana'));
     await tester.pumpAndSettle();
     expect(find.text('Avena cocida con manzana'), findsOneWidget);

@@ -52,7 +52,7 @@ que tienen pescado cuestan más que la mediana ($ 120–150 la porción contra
 ~$ 48): con presupuesto bajo, la app cambia el pescado por soja con la misma
 proteína, como en el resto de las recetas.
 
-Las 40 de 2026-12-22 cubren lo que casi no había: carne vacuna y de cerdo magra con
+Las 55 de 2026-12-22 cubren lo que casi no había: carne vacuna y de cerdo magra con
 legumbre o grano integral, mondongo, sardinas, caballa, pescadilla, tilapia, pejerrey y
 mejillones, platos de Argentina y Brasil (carbonada, locro, feijoada, moqueca) y más
 desayunos y colaciones. Para eso, la vara cuenta también como grano integral el burgol,

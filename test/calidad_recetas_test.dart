@@ -74,6 +74,21 @@ const _conVara = [
   'fideos-integrales-acelga-mani-porotos',
   'tortitas-arvejas-avena-repollo',
   'galletas-saladas-integrales-lino',
+  'puchero-magro-garbanzos',
+  'guiso-arroz-integral-porotos-soja',
+  'ensalada-garbanzos-remolacha-huevo',
+  'fideos-integrales-coliflor-sardinas',
+  'sopa-lentejas-rojas-zanahoria-jengibre',
+  'zapallo-asado-garbanzos-yogur',
+  'croquetas-caballa-papa-avena',
+  'avena-remojada-zanahoria-pasas',
+  'revuelto-porotos-morron-pan',
+  'pan-integral-avena-semillas',
+  'licuado-frutillas-soja-lino',
+  'mousse-requeson-cacao-banana',
+  'galletas-avena-manzana-pasas',
+  'dip-porotos-negros-morron-bastones',
+  'bocaditos-pepino-atun-porotos',
 ];
 
 const _verduras = {'verdura-acompanamiento', 'verdura-cruda', 'hoja-verde'};
