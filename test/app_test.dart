@@ -181,6 +181,40 @@ void main() {
     expect(find.text('Leucina'), findsOneWidget);
   });
 
+  testWidgets('Mi día: tocar un nutriente sugiere alimentos y anota el elegido', (tester) async {
+    await _iniciar(tester, perfilEjemplo, const {'leche-descremada': PreferenciaAlimento(motivo: Motivo.meCaeMal)});
+    await tester.tap(find.text('Mi día'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Calcio'), 200);
+    await tester.tap(find.text('Calcio'));
+    await tester.pumpAndSettle();
+    expect(find.text('Te faltan 1000 mg para llegar a 1000.'), findsOneWidget);
+    expect(find.text('Leche descremada'), findsNothing);
+    await tester.tap(find.text('Más barato'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byWidgetPredicate((w) => '${w.key}'.contains('sugerencia-')).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Listo'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Anotaste'), findsOneWidget);
+    await tester.tap(find.text('Calcio'));
+    await tester.pumpAndSettle();
+    expect(find.text('Te faltan 1000 mg para llegar a 1000.'), findsNothing);
+    expect(find.textContaining('Te faltan'), findsOneWidget);
+  });
+
+  testWidgets('Mi día: un nutriente a limitar muestra dónde está, sin ofrecer anotarlo', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    await tester.tap(find.text('Mi día'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Sodio'), 200);
+    await tester.tap(find.text('Sodio'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Conviene no pasar de 2300 mg'), findsOneWidget);
+    expect(find.text('Más barato'), findsNothing);
+    expect(find.textContaining('para anotarlo'), findsNothing);
+  });
+
   testWidgets('Mi día: al agregar una receta se puede buscar', (tester) async {
     await _iniciar(tester, perfilEjemplo);
     await tester.tap(find.text('Mi día'));
