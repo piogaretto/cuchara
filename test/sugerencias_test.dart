@@ -32,6 +32,13 @@ void main() {
     expect(magnesio.indexOf('almendras'), lessThan(magnesio.indexOf('semillas-lino')));
   });
 
+  test('buscar muestra cuánto trae cualquier alimento, aunque no se recomiende', () {
+    final soja = buscarSugerencias(_n('proteina'), catalogo, 'soja texturizada').first;
+    expect(soja.alimento.id, 'soja-texturizada');
+    expect(soja.aporte, closeTo(soja.alimento.nutrientes['proteina']! * soja.porcion / 100, 0.001));
+    expect(ids(buscarSugerencias(_n('calcio'), catalogo, 'dulce de leche')), contains('dulce-leche'));
+  });
+
   test('suma las claves de un nutriente compuesto', () {
     final s = sugerirAlimentos(_n('epaDha'), catalogo).first;
     expect(s.alimento.id, 'salmon');

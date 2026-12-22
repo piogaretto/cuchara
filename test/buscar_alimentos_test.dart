@@ -28,6 +28,26 @@ void main() {
     expect(ids('nutella'), ['crema-avellanas']);
   });
 
+  test('en plural, con faltas y sin estorbos', () {
+    for (final (escrito, id) in [
+      ('huevo', 'huevos'),
+      ('bananas', 'banana'),
+      ('naranjas', 'naranja'),
+      ('zanaoria', 'zanahoria'),
+      ('muzarela', 'muzzarella'),
+      ('kinoa', 'quinoa'),
+      ('ricotta', 'ricota-entera'),
+      ('cocacola', 'bebida-cola'),
+      ('atún en lata', 'atun-al-agua'),
+      ('leche deslactosada', 'leche-sin-lactosa'),
+      ('queso.', 'queso-azul'),
+    ]) {
+      expect(ids(escrito).firstOrNull, id, reason: escrito);
+    }
+    // "te" es té, no todo lo que lleva esas letras.
+    expect(ids('te').length, lessThan(20));
+  });
+
   test('sin búsqueda están todos, y cada uno tiene su categoría', () {
     expect(ids(''), hasLength(todos.length));
     final porCategoria = {for (final c in CategoriaAlimento.values) c: ids('', categoria: c).length};

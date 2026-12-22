@@ -17,7 +17,9 @@ import '../../state/providers.dart';
 import '../tema/colores_nutrientes.dart';
 import '../tema/tema.dart';
 import '../widgets/animaciones.dart';
+import '../widgets/campo_busqueda.dart';
 import '../widgets/comunes.dart';
+import '../widgets/aporte_al_dia.dart';
 import '../widgets/buscador_alimentos.dart';
 import '../widgets/hoja_sugerencias.dart';
 import 'detalle_alimento_page.dart';
@@ -441,7 +443,7 @@ Future<void> _agregarAlimento(BuildContext context, EditorDia editor) async {
 Future<void> _sumarDeSugerencia(BuildContext context, EditorDia editor, ResultadoNutriente r) async {
   final s = await mostrarSugerencias(context, r, delDia: true);
   if (s == null || !context.mounted) return;
-  final cantidad = await _pedirCantidad(context, s.alimento, s.porcion);
+  final cantidad = await _pedirCantidad(context, s.alimento, s.porcion, sumaA: r);
   if (cantidad == null) return;
   await editor.agregar(EntradaAlimento(alimentoId: s.alimento.id, cantidad: cantidad));
   if (!context.mounted) return;
@@ -474,7 +476,14 @@ Future<void> _editar(BuildContext context, EditorDia editor, int i, EntradaDia e
 }
 
 /// Pide una cantidad en la unidad del alimento. Devuelve 0 si se pidió quitar.
-Future<double?> _pedirCantidad(BuildContext context, Alimento a, double inicial, {String? quitarTexto}) {
+/// Con [sumaA], mientras se escribe muestra cuánto suma a ese nutriente del día.
+Future<double?> _pedirCantidad(
+  BuildContext context,
+  Alimento a,
+  double inicial, {
+  String? quitarTexto,
+  ResultadoNutriente? sumaA,
+}) {
   final control = TextEditingController(text: cantidadLegible(inicial));
   return mostrarHoja<double>(
     context: context,
@@ -502,6 +511,23 @@ Future<double?> _pedirCantidad(BuildContext context, Alimento a, double inicial,
               decoration: InputDecoration(labelText: 'Cantidad'.tr, suffixText: a.unidad),
               onSubmitted: (_) => listo(),
             ),
+            if (sumaA != null) ...[
+              const SizedBox(height: 16),
+              // En un teléfono chico con el teclado abierto se desplaza esto,
+              // y los botones quedan siempre a la vista.
+              Flexible(
+                child: SingleChildScrollView(
+                  child: ValueListenableBuilder(
+                    valueListenable: control,
+                    builder: (_, v, _) => AporteAlDia(
+                      r: sumaA,
+                      alimento: a,
+                      cantidad: double.tryParse(v.text.replaceAll(',', '.')) ?? 0,
+                    ),
+                  ),
+                ),
+              ),
+            ],
             const SizedBox(height: 16),
             Row(
               children: [
@@ -616,8 +642,8 @@ class _EditarRecetaState extends State<_EditarReceta> {
   }
 }
 
-/// Elegir una receta para el día: con buscador arriba (título, descripción,
-/// ingredientes o etiquetas, sin importar tildes) y la lista por comida.
+/// Elegir una receta para el día: con buscador arriba (ver [buscarRecetas])
+/// y la lista por comida.
 /// Tocar una la abre; el "+" la agrega directo.
 class _ElegirReceta extends ConsumerStatefulWidget {
   const _ElegirReceta({required this.deHoy});
@@ -641,18 +667,27 @@ class _ElegirRecetaState extends ConsumerState<_ElegirReceta> {
   @override
   Widget build(BuildContext context) {
     final todas = ref.watch(recetasDisponiblesProvider).value ?? const <Receta>[];
-    final recetas = todas.where((r) => recetaCoincide(r, _q)).toList();
+    final recetas = buscarRecetas(todas, _q);
+    Widget fila(Receta r, String detalle) => FilaReceta(
+          titulo: r.titulo,
+          detalle: detalle,
+          kcal: r.kcal,
+          onTap: () => _ver(r),
+          accion: IconButton(
+            tooltip: 'Agregar sin abrir'.tr,
+            icon: const Icon(Icons.add_circle_outline),
+            onPressed: () => Navigator.of(context).pop(EntradaReceta(recetaId: r.id)),
+          ),
+        );
     return SizedBox(
       height: MediaQuery.sizeOf(context).height * 0.8,
       child: Column(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: SearchBar(
-              hintText: 'Buscar receta o ingrediente'.tr,
-              leading: const Icon(Icons.search),
-              elevation: const WidgetStatePropertyAll(0),
-              onChanged: (v) => setState(() => _q = v.trim()),
+            child: CampoBusqueda(
+              pregunta: 'Buscar receta o ingrediente'.tr,
+              alCambiar: (v) => setState(() => _q = v),
             ),
           ),
           Expanded(
@@ -664,25 +699,19 @@ class _ElegirRecetaState extends ConsumerState<_ElegirReceta> {
                     ),
                   )
                 : ListView(
+                    // Otra búsqueda, otra lista: arranca desde arriba.
+                    key: ValueKey(_q),
                     keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                    children: [
-                      for (final t in TipoComida.values)
-                        if (recetas.any((r) => r.tipoComida == t)) ...[
-                          EncabezadoSeccion(t.etiqueta),
-                          for (final r in recetas.where((r) => r.tipoComida == t))
-                            FilaReceta(
-                              titulo: r.titulo,
-                              detalle: r.descripcion,
-                              kcal: r.kcal,
-                              onTap: () => _ver(r),
-                              accion: IconButton(
-                                tooltip: 'Agregar sin abrir'.tr,
-                                icon: const Icon(Icons.add_circle_outline),
-                                onPressed: () => Navigator.of(context).pop(EntradaReceta(recetaId: r.id)),
-                              ),
-                            ),
-                        ],
-                    ],
+                    children: _q.isEmpty
+                        ? [
+                            for (final t in TipoComida.values)
+                              if (recetas.any((r) => r.tipoComida == t)) ...[
+                                EncabezadoSeccion(t.etiqueta),
+                                for (final r in recetas.where((r) => r.tipoComida == t)) fila(r, r.descripcion),
+                              ],
+                          ]
+                        // Al buscar, lo que mejor calza va primero, sea de la comida que sea.
+                        : [for (final r in recetas) fila(r, '${r.tipoComida.etiqueta} · ${r.descripcion}')],
                   ),
           ),
         ],

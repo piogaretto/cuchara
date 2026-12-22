@@ -1,4 +1,5 @@
 import '../models/alimento.dart';
+import 'buscar_alimentos.dart';
 import 'nutrientes.dart';
 
 /// Lo que se come de una vez de un alimento de cada grupo, en g o ml y tal
@@ -192,7 +193,7 @@ enum OrdenSugerencias {
 }
 
 class Sugerencia {
-  const Sugerencia({required this.alimento, required this.porcion, required this.aporte});
+  const Sugerencia({required this.alimento, required this.porcion, required this.aporte, this.conDato = true});
 
   final Alimento alimento;
 
@@ -202,11 +203,35 @@ class Sugerencia {
   /// Cuánto del nutriente trae la porción, en la unidad del nutriente.
   final double aporte;
 
+  /// false si no se sabe cuánto trae: [aporte] es 0.
+  final bool conDato;
+
   double get kcal => alimento.kcalPor100 * porcion / 100;
 
   /// null si no hay precio en este país.
   double? get costo => (alimento.precioPorKg ?? 0) > 0 ? alimento.costoPara(porcion) : null;
 }
+
+/// Cuánto de [n] traen 100 g o ml de [a], o null si no hay dato.
+double? nutrienteCada100(Alimento a, Nutriente n) {
+  final datos = [for (final c in n.claves) ?a.nutrientes[c]];
+  return datos.isEmpty ? null : datos.fold<double>(0, (s, v) => s + v);
+}
+
+/// Los alimentos que coinciden con [busqueda] y cuánto de [nutriente] trae
+/// una porción de cada uno, aunque sea poco o no se recomiende: es lo que la
+/// persona buscó. Lo que no tiene porción propia (lo cocido, lo de cocina),
+/// en 100 g.
+List<Sugerencia> buscarSugerencias(Nutriente nutriente, Catalogo catalogo, String busqueda) => [
+      for (final a in buscarAlimentos(catalogo.todos, busqueda))
+        if ((porcionComun(a) ?? 100, nutrienteCada100(a, nutriente)) case (final porcion, final por100))
+          Sugerencia(
+            alimento: a,
+            porcion: porcion,
+            aporte: (por100 ?? 0) * porcion / 100,
+            conDato: por100 != null,
+          ),
+    ];
 
 /// Alimentos del catálogo que traen [nutriente], para sumar lo que falta.
 /// Con [paraSumar] en false, dónde hay más, incluso lo que no se recomienda.

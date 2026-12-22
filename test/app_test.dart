@@ -205,6 +205,43 @@ void main() {
     expect(find.textContaining('Te faltan'), findsOneWidget);
   });
 
+  testWidgets('Mi día: se busca un alimento en un nutriente y se ve en cuánto queda el día', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    await tester.tap(find.text('Mi día'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Calcio'), 200);
+    await tester.tap(find.text('Calcio'));
+    await tester.pumpAndSettle();
+    Future<void> elegirLeche() async {
+      await tester.enterText(find.byType(SearchBar), 'leche descremada');
+      await tester.pumpAndSettle();
+      expect(find.text('Más barato'), findsNothing);
+      await tester.tap(find.byKey(const Key('sugerencia-leche-descremada')));
+      await tester.pumpAndSettle();
+    }
+
+    final por100 = catalogoDelArchivo().obtener('leche-descremada').nutrientes['calcio']!;
+    int pct(double ml) => (por100 * ml / 100 / 1000 * 100).round();
+    await elegirLeche();
+    await tester.enterText(find.byType(TextField).last, '100');
+    await tester.pumpAndSettle();
+    expect(find.text('Aporta ${por100.round()} mg de calcio'), findsOneWidget);
+    expect(find.text('Pasás de 0 % a ${pct(100)} %'), findsOneWidget);
+    // Se actualiza al escribir, sin aceptar nada.
+    await tester.enterText(find.byType(TextField).last, '200');
+    await tester.pumpAndSettle();
+    expect(find.text('${pct(200)} % de lo que necesitás en el día'), findsOneWidget);
+    await tester.tap(find.text('Listo'));
+    await tester.pumpAndSettle();
+    // La segunda vez parte de lo ya anotado.
+    await tester.tap(find.text('Calcio'));
+    await tester.pumpAndSettle();
+    await elegirLeche();
+    await tester.enterText(find.byType(TextField).last, '100');
+    await tester.pumpAndSettle();
+    expect(find.text('Pasás de ${pct(200)} % a ${pct(300)} %'), findsOneWidget);
+  });
+
   testWidgets('Mi día: un nutriente a limitar muestra dónde está, sin ofrecer anotarlo', (tester) async {
     await _iniciar(tester, perfilEjemplo);
     await tester.tap(find.text('Mi día'));
