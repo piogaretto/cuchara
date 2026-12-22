@@ -12,8 +12,8 @@ import 'ayuda.dart';
 void main() {
   final catalogo = catalogoDelArchivo();
 
-  test('el catálogo tiene más de 300 alimentos, sin ids ni nombres repetidos', () {
-    expect(catalogo.todos.length, greaterThan(300));
+  test('el catálogo tiene más de 550 alimentos, sin ids ni nombres repetidos', () {
+    expect(catalogo.todos.length, greaterThan(550));
     expect({for (final a in catalogo.todos) a.id}, hasLength(catalogo.todos.length));
     expect({for (final a in catalogo.todos) a.nombre.toLowerCase()}, hasLength(catalogo.todos.length));
   });

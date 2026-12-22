@@ -12,6 +12,7 @@ import '../../../models/receta.dart';
 import '../../../state/comunidad.dart';
 import '../../../state/providers.dart';
 import '../../tema/tema.dart';
+import '../../widgets/buscador_alimentos.dart';
 import '../../widgets/comunes.dart';
 import 'cuenta_page.dart';
 import '../../widgets/hoja.dart';
@@ -105,7 +106,11 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
       isScrollControlled: true,
       showDragHandle: true,
       useSafeArea: true,
-      builder: (_) => _ElegirAlimento(excluir: ya),
+      builder: (_) => BuscadorAlimentos(
+        pregunta: '¿Qué ingrediente?'.tr,
+        excluir: ya,
+        pie: '¿No está? Por ahora solo se puede usar lo del catálogo, así calculamos bien las calorías.'.tr,
+      ),
     );
     if (elegido != null) setState(() => _ingredientes.add(_Ing(elegido)));
   }
@@ -394,72 +399,6 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
                 onSelected: (v) => setState(() => ing.opcional = v),
               ),
             ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Buscador del catálogo para sumar un ingrediente.
-class _ElegirAlimento extends ConsumerStatefulWidget {
-  const _ElegirAlimento({required this.excluir});
-  final Set<String> excluir;
-
-  @override
-  ConsumerState<_ElegirAlimento> createState() => _ElegirAlimentoState();
-}
-
-class _ElegirAlimentoState extends ConsumerState<_ElegirAlimento> {
-  String _q = '';
-
-  @override
-  Widget build(BuildContext context) {
-    final catalogo = ref.watch(catalogoProvider).value;
-    final q = normalizar(_q);
-    final lista = (catalogo?.todos ?? const <Alimento>[])
-        .where((a) => !widget.excluir.contains(a.id))
-        .where((a) => q.isEmpty || normalizar(a.nombre).contains(q))
-        .toList()
-      ..sort((a, b) => a.nombre.compareTo(b.nombre));
-    final secundario =
-        Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
-
-    return SizedBox(
-      height: MediaQuery.sizeOf(context).height * 0.8,
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: SearchBar(
-              autoFocus: true,
-              hintText: '¿Qué ingrediente?'.tr,
-              leading: const Icon(Icons.search),
-              elevation: const WidgetStatePropertyAll(0),
-              onChanged: (v) => setState(() => _q = v.trim()),
-            ),
-          ),
-          Expanded(
-            child: ListView.builder(
-              itemCount: lista.length + 1,
-              itemBuilder: (context, i) {
-                if (i == lista.length) {
-                  return Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Text(
-                      '¿No está? Por ahora solo se puede usar lo del catálogo, así calculamos bien las calorías.'.tr,
-                      style: secundario,
-                    ),
-                  );
-                }
-                final a = lista[i];
-                return ListTile(
-                  title: Text(a.nombre),
-                  trailing: Text('${a.kcalPor100.round()} kcal / 100 ${a.unidad}'.tr, style: secundario),
-                  onTap: () => Navigator.of(context).pop(a),
-                );
-              },
-            ),
           ),
         ],
       ),

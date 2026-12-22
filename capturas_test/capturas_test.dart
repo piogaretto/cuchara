@@ -326,6 +326,17 @@ void main() {
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/27_buscar_receta_mi_dia_$n.png'));
     });
+    testWidgets('buscar alimento $n', (t) async {
+      await _app(t, _perfil, b);
+      await t.tap(find.text('Perfil'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Agregar alimento'));
+      await t.tap(find.text('Agregar alimento'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(SearchBar), 'aji');
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/36_buscar_alimento_$n.png'));
+    });
     testWidgets('lista de compras $n', (t) async {
       await _app(t, _perfil, b, null, _guardadas, null, {'2026-12-17': _dia});
       await t.tap(find.text('Mi día'));

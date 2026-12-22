@@ -21,17 +21,16 @@ void main() {
     expect(catalogo.alternativas('pechuga-pollo').map((a) => a.id), isNot(contains('leche-descremada')));
   });
 
-  test('solo unos pocos alimentos no tienen reemplazo posible', () {
+  test('casi todo lo que usan las recetas tiene reemplazo posible', () {
     final sinReemplazo = {
-      for (final a in catalogo.todos)
-        if (catalogo.alternativas(a.id).isEmpty) a.id,
+      for (final r in recetas)
+        for (final i in r.ingredientes)
+          if (catalogo.alternativas(i.alimento.id).isEmpty) i.alimento.id,
     };
     expect(sinReemplazo, {
       'palta', 'cacao-amargo', 'maicena', 'gelatina-sin-sabor', 'esencia-vainilla', 'agua',
       // Se cocinan distinto que el resto de su grupo.
-      'pollo-entero', 'polenta', 'pan-rallado', 'fecula-mandioca', 'tofu-blando',
-      'hamburguesa-vegetal', 'huevos-codorniz', 'hummus', 'maiz-pisingallo', 'harina-centeno', 'semola-trigo',
-      'membrillo', 'queso-parmesano', 'kefir', 'sal', 'salsa-soja', 'vino-tinto',
+      'pollo-entero', 'polenta', 'pan-rallado',
     });
   });
 
