@@ -121,11 +121,14 @@ Duration _cruce(DateTime a0, DateTime a1, DateTime b0, DateTime b1) {
 ///
 /// Con [totales] (calorías que incluyen el reposo) y [hasta] (el momento de
 /// la lectura) también cuenta el movimiento fuera de los entrenamientos.
+/// [resumen] son calorías activas de todo el día, por hora: sirven para el
+/// movimiento, pero no dicen cuánto fue cada entrenamiento.
 ResumenEntrenamientos contarEntrenamientos(
   List<SesionEjercicio> sesiones,
   List<RegistroCalorias> activas, {
   required double reposoPorHora,
   List<RegistroCalorias> totales = const [],
+  List<RegistroCalorias> resumen = const [],
   double yaContado = 0,
   DateTime? hasta,
 }) {
@@ -180,7 +183,7 @@ ResumenEntrenamientos contarEntrenamientos(
   quedan.sort((a, b) => a.sesion.inicio.compareTo(b.sesion.inicio));
   return ResumenEntrenamientos(
     quedan,
-    movimiento: _movimiento(quedan, activas, totales, reposoPorHora: reposoPorHora, hasta: hasta),
+    movimiento: _movimiento(quedan, [(activas, false), (resumen, false), (totales, true)], reposoPorHora: reposoPorHora, hasta: hasta),
     yaContado: yaContado,
   );
 }
@@ -193,8 +196,7 @@ ResumenEntrenamientos contarEntrenamientos(
 /// durante un entrenamiento, que ya se contó aparte.
 double _movimiento(
   List<Entrenamiento> entrenamientos,
-  List<RegistroCalorias> activas,
-  List<RegistroCalorias> totales, {
+  List<(List<RegistroCalorias>, bool conReposo)> listas, {
   required double reposoPorHora,
   DateTime? hasta,
 }) {
@@ -221,10 +223,10 @@ double _movimiento(
     return max(0, kcal);
   }
 
-  final porApp = <(String, bool), double>{};
-  for (final (lista, conReposo) in [(activas, false), (totales, true)]) {
+  final porApp = <(String, int), double>{};
+  for (final (i, (lista, conReposo)) in listas.indexed) {
     for (final r in lista) {
-      porApp.update((r.origen, conReposo), (v) => v + fuera(r, conReposo: conReposo),
+      porApp.update((r.origen, i), (v) => v + fuera(r, conReposo: conReposo),
           ifAbsent: () => fuera(r, conReposo: conReposo));
     }
   }

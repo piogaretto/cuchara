@@ -15,6 +15,7 @@ import 'package:recetas/models/receta.dart';
 import 'package:recetas/state/providers.dart';
 import 'package:recetas/data/apps_telefono.dart';
 import 'package:recetas/data/health_connect.dart';
+import 'package:recetas/data/salud_samsung.dart';
 import 'package:recetas/state/entrenamientos.dart';
 import 'package:recetas/logic/compartir_salud.dart';
 import 'package:recetas/logic/entrenamientos.dart';
@@ -167,7 +168,7 @@ class PerfilEnMemoria extends RepositorioPerfil {
 Map<String, String> eleccionesDePrueba = {};
 
 List<Override> datosDePrueba(Perfil? perfil,
-        [Preferencias? preferencias, List<EntradaDia>? dia, Diario? diario, FuenteEntrenamientos? healthConnect, Pais? pais, Notificador? notificador]) =>
+        [Preferencias? preferencias, List<EntradaDia>? dia, Diario? diario, FuenteEntrenamientos? healthConnect, Pais? pais, Notificador? notificador, SaludSamsung? samsung]) =>
     [
       repositorioPerfilProvider.overrideWithValue(PerfilEnMemoria(perfil, preferencias, dia, diario)
         // Las elecciones valen por el día: se cargan como de hoy.
@@ -181,6 +182,7 @@ List<Override> datosDePrueba(Perfil? perfil,
       paisDetectadoProvider.overrideWithValue(Pais.uruguay),
       repositorioRecetasProvider.overrideWithValue(RecetasDelArchivo()),
       fuenteEntrenamientosProvider.overrideWithValue(healthConnect ?? const SinHealthConnect()),
+      saludSamsungProvider.overrideWithValue(samsung ?? const SinSamsung()),
       appsTelefonoProvider.overrideWithValue(AppsFalsas({'com.hevy', 'com.strava'})),
       notificadorProvider.overrideWithValue(notificador ?? const SinNotificaciones()),
     ];
@@ -211,6 +213,24 @@ class NotificadorFalso implements Notificador {
 
   @override
   Future<void> mostrarAhora(String titulo, String cuerpo) async => mostrados.add(titulo);
+}
+
+/// Samsung Health de mentira.
+class SamsungFalso implements SaludSamsung {
+  SamsungFalso({this.conPermiso = false, this.error, this.horas = const []});
+
+  bool conPermiso;
+  ErrorSamsung? error;
+  List<RegistroCalorias> horas;
+
+  @override
+  Future<EstadoSamsung> estado() async => conPermiso ? EstadoSamsung.conPermiso : EstadoSamsung.sinPermiso;
+
+  @override
+  Future<bool> pedirPermiso() async => error == null ? conPermiso = true : throw error!;
+
+  @override
+  Future<List<RegistroCalorias>> leer(DateTime desde, DateTime hasta) async => horas;
 }
 
 /// Las apps del teléfono, de mentira.

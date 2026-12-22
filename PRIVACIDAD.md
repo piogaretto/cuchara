@@ -31,6 +31,10 @@ para mostrarlas primero. No se manda a ningún lado.
 
 Podés sacar los permisos cuando quieras desde los ajustes de Health Connect.
 
+Si tu versión de Cuchara ofrece **Leer directo de Samsung Health** y le das permiso,
+lee también las calorías activas del día de Samsung Health, para lo mismo. No escribe
+nada ahí y ese dato no sale del teléfono. El permiso se saca desde Samsung Health.
+
 ## Compartir recetas y listas
 
 Si tocás compartir en una receta o en la lista de compras, el texto va a la app que

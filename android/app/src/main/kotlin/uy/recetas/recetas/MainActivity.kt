@@ -16,6 +16,7 @@ import java.io.ByteArrayOutputStream
 class MainActivity : FlutterFragmentActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        conectarSamsung(this, flutterEngine.dartExecutor.binaryMessenger)
         // Lo usa lib/data/apps_telefono.dart.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "cuchara/apps").setMethodCallHandler { call, result ->
             when (call.method) {

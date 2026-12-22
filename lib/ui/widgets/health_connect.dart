@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/health_connect.dart';
+import '../../data/salud_samsung.dart';
 import '../../logic/entrenamientos.dart';
 import '../../models/diario.dart';
 import '../../state/compartir_salud.dart';
@@ -196,6 +197,7 @@ class KcalDeHoy extends ConsumerWidget {
               style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
             ),
         ],
+        const _SamsungDirecto(),
         const SizedBox(height: 4),
         Text(
           r == null || r.yaContado < 1
@@ -221,6 +223,55 @@ class KcalDeHoy extends ConsumerWidget {
         ),
       ],
     );
+  }
+}
+
+/// Ofrece leer las kcal de todo el día directo de Samsung Health, si esta
+/// versión de la app puede.
+class _SamsungDirecto extends ConsumerWidget {
+  const _SamsungDirecto();
+
+  Future<void> _pedir(BuildContext context, WidgetRef ref) async {
+    String? problema;
+    try {
+      if (await ref.read(saludSamsungProvider).pedirPermiso()) {
+        ref.invalidate(estadoSamsungProvider);
+        return;
+      }
+      problema = 'Sin permiso no podemos leer Samsung Health.'.tr;
+    } on ErrorSamsung catch (e) {
+      problema = 'Samsung Health no nos dejó leer: $e'.tr;
+    }
+    if (!context.mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        content: Text(problema!),
+        actions: [TextButton(onPressed: () => Navigator.of(context).pop(), child: Text('Entendido'.tr))],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tema = Theme.of(context);
+    return switch (ref.watch(estadoSamsungProvider).value) {
+      null || EstadoSamsung.noDisponible => const SizedBox.shrink(),
+      EstadoSamsung.conPermiso => Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Text(
+            'Las kcal del día se leen directo de Samsung Health.'.tr,
+            style: tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.onSurfaceVariant),
+          ),
+        ),
+      EstadoSamsung.sinPermiso => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: FilledButton.tonal(
+            onPressed: () => _pedir(context, ref),
+            child: Text('Leer directo de Samsung Health'.tr),
+          ),
+        ),
+    };
   }
 }
 

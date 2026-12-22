@@ -771,4 +771,8 @@ const traduccionesPt = <String, String>{
   'Traer mis kcal quemadas': 'Trazer minhas kcal queimadas',
   '{} kcal quemadas': '{} kcal queimadas',
   'Trae las kcal de todo el día, entrenamientos y peso. Recibe tus comidas y tu peso.': 'Traz as kcal do dia inteiro, treinos e peso. Recebe suas refeições e seu peso.',
+  'Leer directo de Samsung Health': 'Ler direto do Samsung Health',
+  'Las kcal del día se leen directo de Samsung Health.': 'As kcal do dia são lidas direto do Samsung Health.',
+  'Sin permiso no podemos leer Samsung Health.': 'Sem permissão não podemos ler o Samsung Health.',
+  'Samsung Health no nos dejó leer: {}': 'O Samsung Health não nos deixou ler: {}',
 };
