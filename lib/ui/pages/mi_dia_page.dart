@@ -19,6 +19,7 @@ import '../tema/tema.dart';
 import '../widgets/animaciones.dart';
 import '../widgets/comunes.dart';
 import '../widgets/hoja_alimento.dart';
+import '../widgets/hoja_sugerencias.dart';
 import 'diario_page.dart';
 import 'lista_compras_page.dart';
 import '../widgets/hoja.dart';
@@ -272,7 +273,11 @@ List<Widget> contenidoDelDia(
       ],
     ),
     ...switch (analisis) {
-      AsyncValue(value: final List<ResultadoNutriente> r) => seccionesDeNutrientes(context, r),
+      AsyncValue(value: final List<ResultadoNutriente> r) => seccionesDeNutrientes(
+          context,
+          r,
+          alTocar: (n) => _sumarDeSugerencia(context, editor, n),
+        ),
       AsyncValue(hasValue: true, value: null) => [
           SliverToBoxAdapter(child: FaltaPerfil(perfil: perfil, alIrAPerfil: alIrAPerfil)),
         ],
@@ -324,18 +329,34 @@ class FaltaPerfil extends StatelessWidget {
 }
 
 /// Las barras de todos los nutrientes, por sección, con las fuentes al pie.
-List<Widget> seccionesDeNutrientes(BuildContext context, List<ResultadoNutriente> resultados, {String? notaExtra}) {
+/// Tocar una muestra alimentos que lo traen; [alTocar] cambia qué se hace.
+List<Widget> seccionesDeNutrientes(
+  BuildContext context,
+  List<ResultadoNutriente> resultados, {
+  String? notaExtra,
+  void Function(ResultadoNutriente)? alTocar,
+}) {
+  final tocar = alTocar ?? (ResultadoNutriente r) => verSugerencias(context, r);
   final tema = Theme.of(context);
   final incompletos = resultados.where((r) => r.sinDato.isNotEmpty && r.total > 0).length;
   return [
-    SliverToBoxAdapter(child: _Anillos(resultados)),
+    SliverToBoxAdapter(child: _Anillos(resultados, alTocar: tocar)),
+    SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+        child: Text(
+          'Tocá un nutriente para ver qué alimentos lo tienen.'.tr,
+          style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant),
+        ),
+      ),
+    ),
     for (final seccion in Seccion.values) ...[
       SliverToBoxAdapter(
         child: EncabezadoSeccion(seccion.etiqueta, color: colorDeSeccion(seccion, tema.brightness)),
       ),
       SliverList.list(
         children: [
-          for (final r in resultados.where((r) => r.nutriente.seccion == seccion)) BarraNutriente(r),
+          for (final r in resultados.where((r) => r.nutriente.seccion == seccion)) BarraNutriente(r, alTocar: () => tocar(r)),
         ],
       ),
     ],
@@ -380,6 +401,20 @@ Future<void> _agregarAlimento(BuildContext context, EditorDia editor) async {
   if (alimento == null || !context.mounted) return;
   final cantidad = await _pedirCantidad(context, alimento, 100);
   if (cantidad != null) await editor.agregar(EntradaAlimento(alimentoId: alimento.id, cantidad: cantidad));
+}
+
+/// Las sugerencias para un nutriente del día: la elegida se anota, con la
+/// porción ya puesta para cambiarla.
+Future<void> _sumarDeSugerencia(BuildContext context, EditorDia editor, ResultadoNutriente r) async {
+  final s = await mostrarSugerencias(context, r, delDia: true);
+  if (s == null || !context.mounted) return;
+  final cantidad = await _pedirCantidad(context, s.alimento, s.porcion);
+  if (cantidad == null) return;
+  await editor.agregar(EntradaAlimento(alimentoId: s.alimento.id, cantidad: cantidad));
+  if (!context.mounted) return;
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text('Anotaste ${cantidadLegible(cantidad)} ${s.alimento.unidad} de ${minuscula(s.alimento.nombre)}.'.tr)),
+  );
 }
 
 Future<void> _editar(BuildContext context, EditorDia editor, int i, EntradaDia e, Catalogo? catalogo,
@@ -610,16 +645,10 @@ class _ElegirRecetaState extends ConsumerState<_ElegirReceta> {
 
 /// Una barra por nutriente: cuánto hay, contra cuánto se necesita.
 class BarraNutriente extends StatelessWidget {
-  const BarraNutriente(this.r, {super.key});
+  const BarraNutriente(this.r, {super.key, this.alTocar});
 
   final ResultadoNutriente r;
-
-  String _cifra(double v) {
-    if (v >= 100) return v.round().toString();
-    if (v >= 10) return cantidadLegible(v);
-    final r2 = (v * 100).round() / 100;
-    return r2.toStringAsFixed(2).replaceAll('.', ',').replaceAll(RegExp(r',?0+$'), '');
-  }
+  final VoidCallback? alTocar;
 
   @override
   Widget build(BuildContext context) {
@@ -634,12 +663,12 @@ class BarraNutriente extends StatelessWidget {
     final numeros = tema.textTheme.bodyMedium?.copyWith(fontFeatures: cifras);
 
     final cantidad = r.meta.valor == null
-        ? '${_cifra(r.total)} ${n.unidad}'
-        : '${_cifra(r.total)} / ${_cifra(r.meta.valor!)} ${n.unidad}';
+        ? '${cifraNutriente(r.total)} ${n.unidad}'
+        : '${cifraNutriente(r.total)} / ${cifraNutriente(r.meta.valor!)} ${n.unidad}';
 
     String? nota;
     if (r.pasaMaximo) {
-      nota = 'Pasa el máximo tolerable (${_cifra(r.meta.maximo!)} ${n.unidad}).'.tr;
+      nota = 'Pasa el máximo tolerable (${cifraNutriente(r.meta.maximo!)} ${n.unidad}).'.tr;
     } else if (r.pasaLimite) {
       nota = r.meta.valor == 0 ? 'Conviene evitarlas.'.tr : 'Pasa el límite recomendado.'.tr;
     } else if (r.meta.tipo == TipoMeta.limitar) {
@@ -649,51 +678,56 @@ class BarraNutriente extends StatelessWidget {
     return Semantics(
       label: '${n.nombre}: $cantidad${fraccion == null ? '' : ', ${(fraccion * 100).round()} por ciento'.tr}',
       excludeSemantics: true,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
-              children: [
-                Expanded(
-                  child: Row(
-                    children: [
-                      Flexible(child: Text('${n.nombre}${incompleto ? ' *' : ''}', style: tema.textTheme.bodyLarge)),
-                      if (cumplido) ...[
-                        const SizedBox(width: 6),
-                        Rebote(clave: cumplido, child: Icon(Icons.check_circle, size: 16, color: color)),
+      button: alTocar != null,
+      onTap: alTocar,
+      child: InkWell(
+        onTap: alTocar,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Flexible(child: Text('${n.nombre}${incompleto ? ' *' : ''}', style: tema.textTheme.bodyLarge)),
+                        if (cumplido) ...[
+                          const SizedBox(width: 6),
+                          Rebote(clave: cumplido, child: Icon(Icons.check_circle, size: 16, color: color)),
+                        ],
                       ],
-                    ],
-                  ),
-                ),
-                Text(cantidad, style: numeros?.copyWith(color: esquema.onSurfaceVariant)),
-                if (fraccion != null)
-                  SizedBox(
-                    width: 56,
-                    child: Text(
-                      '${(fraccion * 100).round()} %',
-                      textAlign: TextAlign.end,
-                      style: tema.textTheme.titleSmall?.copyWith(
-                        fontFeatures: cifras,
-                        color: alerta || cumplido || fraccion >= 0.5 ? color : null,
-                      ),
                     ),
                   ),
-              ],
-            ),
-            if (fraccion != null) ...[
-              const SizedBox(height: 6),
-              _Barra(fraccion: fraccion, color: color, fondo: color.withValues(alpha: 0.14)),
-            ],
-            if (nota != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(nota, style: tema.textTheme.bodySmall?.copyWith(color: alerta ? esquema.error : esquema.onSurfaceVariant)),
+                  Text(cantidad, style: numeros?.copyWith(color: esquema.onSurfaceVariant)),
+                  if (fraccion != null)
+                    SizedBox(
+                      width: 56,
+                      child: Text(
+                        '${(fraccion * 100).round()} %',
+                        textAlign: TextAlign.end,
+                        style: tema.textTheme.titleSmall?.copyWith(
+                          fontFeatures: cifras,
+                          color: alerta || cumplido || fraccion >= 0.5 ? color : null,
+                        ),
+                      ),
+                    ),
+                ],
               ),
-          ],
+              if (fraccion != null) ...[
+                const SizedBox(height: 6),
+                _Barra(fraccion: fraccion, color: color, fondo: color.withValues(alpha: 0.14)),
+              ],
+              if (nota != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(nota, style: tema.textTheme.bodySmall?.copyWith(color: alerta ? esquema.error : esquema.onSurfaceVariant)),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -742,9 +776,10 @@ class _Barra extends StatelessWidget {
 
 /// Energía y los tres macros en anillos de colores, arriba de las barras.
 class _Anillos extends StatelessWidget {
-  const _Anillos(this.resultados);
+  const _Anillos(this.resultados, {required this.alTocar});
 
   final List<ResultadoNutriente> resultados;
+  final void Function(ResultadoNutriente) alTocar;
 
   @override
   Widget build(BuildContext context) {
@@ -759,22 +794,28 @@ class _Anillos extends StatelessWidget {
         child: Semantics(
           label: '$etiqueta: ${(f * 100).round()} por ciento'.tr,
           excludeSemantics: true,
-          child: Column(
-            children: [
-              AnilloProgreso(
-                valor: f,
-                tamano: 68,
-                grosor: 7,
-                color: color,
-                child: NumeroAnimado(
-                  (f * 100).round(),
-                  sufijo: '%',
-                  style: tema.textTheme.titleSmall!.copyWith(color: color),
+          button: true,
+          onTap: () => alTocar(r),
+          child: InkWell(
+            onTap: () => alTocar(r),
+            borderRadius: BorderRadius.circular(12),
+            child: Column(
+              children: [
+                AnilloProgreso(
+                  valor: f,
+                  tamano: 68,
+                  grosor: 7,
+                  color: color,
+                  child: NumeroAnimado(
+                    (f * 100).round(),
+                    sufijo: '%',
+                    style: tema.textTheme.titleSmall!.copyWith(color: color),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 6),
-              Text(etiqueta, style: tema.textTheme.labelMedium?.copyWith(color: esquema.onSurfaceVariant)),
-            ],
+                const SizedBox(height: 6),
+                Text(etiqueta, style: tema.textTheme.labelMedium?.copyWith(color: esquema.onSurfaceVariant)),
+              ],
+            ),
           ),
         ),
       );

@@ -315,6 +315,18 @@ void main() {
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/9c_mi_dia_minerales_$n.png'));
     });
+    testWidgets('sugerencias por nutriente $n', (t) async {
+      await _app(t, _perfil, b, null, _guardadas, null, {'2026-12-17': _dia});
+      await t.tap(find.text('Mi día'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Vitamina C'));
+      await t.tap(find.text('Vitamina C'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/28_sugerencias_$n.png'));
+      await t.tap(find.text('Más barato'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/28b_sugerencias_barato_$n.png'));
+    });
     testWidgets('buscar receta para mi dia $n', (t) async {
       await _app(t, _perfil, b, null, _guardadas, null, {'2026-12-17': _dia});
       await t.tap(find.text('Mi día'));
