@@ -29,6 +29,15 @@ String cantidadLegible(double v) {
       : r.toStringAsFixed(1).replaceAll('.', ',');
 }
 
+/// La cantidad de un nutriente, con más decimales cuanto más chica: 120,
+/// 12,5, 0,35.
+String cifraNutriente(double v) {
+  if (v >= 100) return v.round().toString();
+  if (v >= 10) return cantidadLegible(v);
+  final r2 = (v * 100).round() / 100;
+  return r2.toStringAsFixed(2).replaceAll('.', ',').replaceAll(RegExp(r',?0+$'), '');
+}
+
 /// "Arroz integral (crudo)" → "arroz integral".
 String minuscula(String nombre) {
   final limpio = nombre.replaceAll(RegExp(r'\s*\(.*?\)'), '').trim();
