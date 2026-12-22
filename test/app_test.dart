@@ -218,6 +218,10 @@ void main() {
       expect(find.text('Más barato'), findsNothing);
       await tester.tap(find.byKey(const Key('sugerencia-leche-descremada')));
       await tester.pumpAndSettle();
+      // Arranca en tazas; acá se escribe en ml.
+      await tester.ensureVisible(find.byKey(const Key('medida-ml')));
+      await tester.tap(find.byKey(const Key('medida-ml')));
+      await tester.pumpAndSettle();
     }
 
     final por100 = catalogoDelArchivo().obtener('leche-descremada').nutrientes['calcio']!;
@@ -335,6 +339,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(SearchBar), findsNothing);
     expect(find.text('250 g'), findsOneWidget);
+  });
+
+  testWidgets('Mi día: se anotan 2 huevos medianos sin pesar y se cambian después', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    await tester.tap(find.text('Mi día'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Agregar alimento'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(SearchBar), 'huevos');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Huevos'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('En 1 mediano (44 g)'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('cantidad-alimento')), '2');
+    await tester.pumpAndSettle();
+    final huevos = catalogoDelArchivo().obtener('huevos');
+    expect(tester.widget<FranjaNutrientes>(find.byType(FranjaNutrientes)).valores.first.$2,
+        closeTo(huevos.kcalPor100 * 0.88, 0.001));
+    await tester.tap(find.text('Agregar al día'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('2 medianos (88 g)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('medida-grande')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Listo'));
+    await tester.pumpAndSettle();
+    expect(find.text('2 grandes (100 g)'), findsOneWidget);
   });
 
   testWidgets('Mi día: sin perfil, el alimento muestra igual todos los nutrientes', (tester) async {

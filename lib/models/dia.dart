@@ -15,6 +15,8 @@ sealed class EntradaDia {
         _ => EntradaAlimento(
             alimentoId: json['alimento'] as String,
             cantidad: (json['cantidad'] as num).toDouble(),
+            medida: json['medida'] as String?,
+            unidades: (json['unidades'] as num?)?.toDouble(),
           ),
       };
 }
@@ -70,13 +72,24 @@ class EntradaReceta extends EntradaDia {
 }
 
 class EntradaAlimento extends EntradaDia {
-  const EntradaAlimento({required this.alimentoId, required this.cantidad});
+  const EntradaAlimento({required this.alimentoId, required this.cantidad, this.medida, this.unidades});
 
   final String alimentoId;
 
   /// En la unidad del alimento (g o ml).
   final double cantidad;
 
+  /// Cómo lo dijo la persona, si no fue por peso: 2 ([unidades]) de "mediano"
+  /// ([medida]). Es solo para mostrarlo; las cuentas usan [cantidad].
+  final String? medida;
+  final double? unidades;
+
   @override
-  Map<String, dynamic> toJson() => {'tipo': 'alimento', 'alimento': alimentoId, 'cantidad': cantidad};
+  Map<String, dynamic> toJson() => {
+        'tipo': 'alimento',
+        'alimento': alimentoId,
+        'cantidad': cantidad,
+        if (medida != null) 'medida': medida,
+        if (unidades != null) 'unidades': unidades,
+      };
 }
