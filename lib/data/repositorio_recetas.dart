@@ -30,14 +30,16 @@ class RepositorioRecetasAsset implements RepositorioRecetas {
   Future<List<Receta>> todas(Catalogo catalogo, [Pais pais = Pais.uruguay]) async =>
       parsearRecetas(await rootBundle.loadString('assets/recetas.json'), catalogo, await _contenido(pais));
 
-  Future<String?> _contenido(Pais pais) async =>
-      pais.idioma == 'es' ? null : rootBundle.loadString('assets/contenido_${pais.idioma}.json');
+  Future<String?> _contenido(Pais pais) async {
+    final archivo = pais.archivoContenido;
+    return archivo == null ? null : rootBundle.loadString(archivo);
+  }
 }
 
 /// [precios] es el contenido de uno de los `assets/precios*.json`: precio por
 /// kg (o litro) de cada alimento en la moneda del país, con su fuente y
-/// fecha. [contenido] es `assets/contenido_pt.json` (nombres traducidos) o
-/// null para dejarlos en español.
+/// fecha. [contenido] es el de [Pais.archivoContenido] (los nombres que en ese
+/// país cambian) o null para dejarlos como en Uruguay.
 Catalogo parsearCatalogo(String texto, [String? precios, String? contenido]) {
   final datos = precios == null ? const <String, dynamic>{} : jsonDecode(precios) as Map<String, dynamic>;
   final porId = datos['precios'] as Map<String, dynamic>? ?? const {};
@@ -68,7 +70,8 @@ Catalogo parsearCatalogo(String texto, [String? precios, String? contenido]) {
 }
 
 /// Con [contenido], el título, la descripción, los pasos y las etiquetas de
-/// cada receta salen de la traducción.
+/// cada receta salen de ahí. Lo que no está queda como en recetas.json: el
+/// de Argentina trae solo lo que se dice distinto.
 List<Receta> parsearRecetas(String texto, Catalogo catalogo, [String? contenido]) {
   final lista = jsonDecode(texto) as List;
   final traduccion = contenido == null ? null : jsonDecode(contenido) as Map<String, dynamic>;
@@ -81,9 +84,8 @@ List<Receta> parsearRecetas(String texto, Catalogo catalogo, [String? contenido]
         if (t == null) return Receta.fromJson(json, catalogo);
         return Receta.fromJson({
           ...json,
-          'titulo': t['titulo'],
-          'descripcion': t['descripcion'],
-          'pasos': t['pasos'],
+          for (final campo in const ['titulo', 'descripcion', 'pasos'])
+            if (t[campo] != null) campo: t[campo],
           'etiquetas': [for (final x in json['etiquetas'] as List? ?? const []) etiquetas[x] ?? x],
         }, catalogo);
       })

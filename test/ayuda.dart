@@ -35,8 +35,7 @@ class RecetasDelArchivo implements RepositorioRecetas {
   Future<List<Receta>> todas(Catalogo catalogo, [Pais pais = Pais.uruguay]) async =>
       parsearRecetas(File('assets/recetas.json').readAsStringSync(), catalogo, _contenido(pais));
 
-  String? _contenido(Pais pais) =>
-      pais.idioma == 'es' ? null : File('assets/contenido_${pais.idioma}.json').readAsStringSync();
+  String? _contenido(Pais pais) => contenidoDelArchivo(pais);
 }
 
 class PerfilEnMemoria extends RepositorioPerfil {
@@ -330,9 +329,14 @@ class HealthConnectFalso implements FuenteEntrenamientos {
 
 
 
-Catalogo catalogoDelArchivo() => parsearCatalogo(
+/// Los nombres propios de [pais], o null si usa los de siempre (Uruguay).
+String? contenidoDelArchivo(Pais pais) =>
+    pais.archivoContenido == null ? null : File(pais.archivoContenido!).readAsStringSync();
+
+Catalogo catalogoDelArchivo([Pais pais = Pais.uruguay]) => parsearCatalogo(
       File('assets/alimentos.json').readAsStringSync(),
-      File('assets/precios.json').readAsStringSync(),
+      File(pais.archivoPrecios).readAsStringSync(),
+      contenidoDelArchivo(pais),
     );
 
 const perfilEjemplo = Perfil(

@@ -55,6 +55,11 @@ Hay tres archivos:
   `precios_ar.json` y `precios_br.json`, que arma
   `tool/generar_precios_paises.py`: lo que no tiene precio publicado se estima
   a partir del uruguayo.
+- `assets/contenido_ar.json` y `assets/contenido_pt.json`: los nombres de cada
+  país. El catálogo y las recetas se escriben como se habla en Uruguay; el de
+  Argentina trae solo lo que allá se dice distinto (batata, gaseosa, pasta de
+  maní) y el portugués, todo. Una receta nueva que nombre algo de eso en el
+  título, la descripción o los pasos necesita su entrada (hay un test).
 
 ```json
 {
