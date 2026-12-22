@@ -14,6 +14,7 @@ class FilaReceta extends StatelessWidget {
     required this.kcal,
     required this.onTap,
     this.detalleDestacado = false,
+    this.accion,
   });
 
   final String titulo;
@@ -24,6 +25,9 @@ class FilaReceta extends StatelessWidget {
   /// Pinta el detalle con el color de acento (p. ej. cuando la receta cambió).
   final bool detalleDestacado;
 
+  /// Un botón al final de la fila, aparte de tocarla.
+  final Widget? accion;
+
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
@@ -31,9 +35,9 @@ class FilaReceta extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
+        padding: EdgeInsets.fromLTRB(20, 14, accion == null ? 20 : 8, 14),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: accion == null ? CrossAxisAlignment.start : CrossAxisAlignment.center,
           children: [
             Expanded(
               child: Column(
@@ -54,6 +58,7 @@ class FilaReceta extends StatelessWidget {
             ),
             const SizedBox(width: 16),
             Kcal(kcal),
+            ?accion,
           ],
         ),
       ),
