@@ -106,6 +106,9 @@
         <package android:name="com.garmin.android.apps.connectmobile"/>
         <package android:name="com.myfitnesspal.android"/>
         <intent>
+            <action android:name="android.health.connect.action.HEALTH_HOME_SETTINGS"/>
+        </intent>
+        <intent>
             <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE"/>
         </intent>
         <intent>

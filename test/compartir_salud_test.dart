@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -158,6 +160,12 @@ void main() {
     expect(repo.compartir.enviado, isEmpty);
   });
 
+  test('cada app de la guía tiene su icono', () {
+    for (final p in paquetesConocidos) {
+      expect(File('assets/apps/$p.png').existsSync(), isTrue, reason: p);
+    }
+  });
+
   test('la receta como texto dice cantidades y pasos', () {
     final t = recetaComoTexto(
       titulo: 'Avena',
@@ -203,6 +211,8 @@ void main() {
     expect(find.text('En tu teléfono'), findsOneWidget);
     expect(find.text('Abrir Strava'), findsOneWidget);
     expect(find.text('Abrir Garmin'), findsNothing);
+    // Health Connect, la universal, va antes que cualquier app.
+    expect(t.getTopLeft(find.text('Abrir Health Connect')).dy, lessThan(t.getTopLeft(find.text('Strava')).dy));
   });
 
   testWidgets('compartir una receta manda lo que se ve', (t) async {

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/misc.dart';
 import 'package:recetas/data/repositorio_perfil.dart';
@@ -222,6 +223,9 @@ class AppsFalsas implements AppsTelefono {
 
   @override
   Future<Set<String>> instaladas(List<String> paquetes) async => estan.intersection(paquetes.toSet());
+
+  @override
+  Future<Uint8List?> icono(String paquete) async => null;
 
   @override
   Future<bool> abrir(String paquete) async {

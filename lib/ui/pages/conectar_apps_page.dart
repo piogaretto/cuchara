@@ -4,11 +4,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/apps_telefono.dart';
 import '../../data/health_connect.dart';
 import '../../l10n/traducir.dart';
+import '../../logic/texto.dart';
 import '../../models/diario.dart';
 import '../../state/apps_conectadas.dart';
+import '../../state/entrenamientos.dart';
 import '../../state/providers.dart';
 import '../widgets/comunes.dart';
 import '../widgets/hoja.dart';
+import '../widgets/icono_app.dart';
 import '../widgets/peso.dart' show minusculaFecha;
 
 /// Una app que se entiende con Cuchara por Health Connect: qué trae o
@@ -80,7 +83,6 @@ class ConectarAppsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tema = Theme.of(context);
-    final secundario = tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant);
     final conectadas = ref.watch(appsConectadasProvider).value;
     bool enElTelefono(_AppConectable a) =>
         conectadas != null &&
@@ -96,34 +98,17 @@ class ConectarAppsPage extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
             sliver: SliverList.list(
               children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Text(
-                    'Tus apps se hablan por Health Connect, de Google. Activalo una vez en cada app que uses '
-                    'y en los interruptores de Cuchara.'.tr,
-                    style: secundario,
-                  ),
-                ),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: TextButton.icon(
-                    onPressed: () => _abrir(context, ref.read(appsTelefonoProvider).abrirHealthConnect),
-                    icon: const Icon(Icons.open_in_new, size: 18),
-                    label: Text('Abrir Health Connect'.tr),
-                  ),
-                ),
-                const SizedBox(height: 8),
+                _BloqueHealthConnect(conectadas: conectadas),
                 if (tuyas.isNotEmpty) _Titulo('En tu teléfono'.tr),
                 for (final a in tuyas) _BloqueApp(app: a, conectadas: conectadas!),
                 if (tuyas.isNotEmpty && otras.isNotEmpty) _Titulo('También se pueden conectar'.tr),
                 for (final a in otras) _BloqueApp(app: a),
-                Bloque(
-                  titulo: 'Otras apps'.tr,
-                  icono: Icons.apps,
-                  children: [
-                    Text('En Ajustes del teléfono → Health Connect → Permisos de apps, cada app tiene que '
-                        'poder escribir "Ejercicio" y calorías. Cuchara solo necesita leerlos.'.tr),
-                  ],
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Text(
+                    'Los iconos son marcas de cada app. Dibujos: Simple Icons (CC0) y Arcticons (CC BY-SA 4.0).'.tr,
+                    style: tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.onSurfaceVariant),
+                  ),
                 ),
               ],
             ),
@@ -140,6 +125,61 @@ Future<void> _abrir(BuildContext context, Future<bool> Function() abrir) async {
   if (abrio || !context.mounted) return;
   ScaffoldMessenger.of(context)
       .showSnackBar(SnackBar(content: Text('No la pudimos abrir. Buscala entre tus apps o en los ajustes del teléfono.'.tr)));
+}
+
+/// Arriba de todo: la conexión que sirve para todas las apps, estén o no en
+/// la lista.
+class _BloqueHealthConnect extends ConsumerWidget {
+  const _BloqueHealthConnect({this.conectadas});
+
+  final AppsConectadas? conectadas;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tema = Theme.of(context);
+    final hayQueInstalar = ref.watch(estadoHealthConnectProvider).value == EstadoHealthConnect.hayQueInstalar;
+    // Las que no tienen su propio bloque abajo.
+    final otras = [
+      for (final p in conectadas?.ultimo.keys ?? const <String>[])
+        if (!paquetesConocidos.contains(p)) nombreApp(p),
+    ]..sort();
+    return Bloque(
+      titulo: 'Health Connect',
+      icono: Icons.favorite_outline,
+      insignia: const IconoApp(paqueteHealthConnect),
+      destacado: true,
+      bajada: 'La conexión universal, de Google. Sirve para cualquier app compatible, esté o no en esta lista.'.tr,
+      children: [
+        Text('En Permisos de apps, activá lo que querés que cada una comparta o reciba: ejercicio, '
+            'calorías, peso y nutrición. Después prendé los interruptores en Ajustes de Cuchara.'.tr),
+        if (otras.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text(
+            'También ya mandan datos: ${enumerar(otras)}.'.tr,
+            style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.primary, fontWeight: FontWeight.w600),
+          ),
+        ],
+        const SizedBox(height: 12),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: hayQueInstalar
+              ? FilledButton.icon(
+                  onPressed: () async {
+                    await ref.read(fuenteEntrenamientosProvider).instalar();
+                    ref.invalidate(estadoHealthConnectProvider);
+                  },
+                  icon: const Icon(Icons.download_outlined, size: 18),
+                  label: Text('Instalar Health Connect'.tr),
+                )
+              : FilledButton.icon(
+                  onPressed: () => _abrir(context, ref.read(appsTelefonoProvider).abrirHealthConnect),
+                  icon: const Icon(Icons.open_in_new, size: 18),
+                  label: Text('Abrir Health Connect'.tr),
+                ),
+        ),
+      ],
+    );
+  }
 }
 
 class _Titulo extends StatelessWidget {
@@ -169,13 +209,23 @@ class _BloqueApp extends ConsumerWidget {
     final ultimo = c?.ultimo[app.paquete];
     return Bloque(
       titulo: app.nombre,
-      icono: ultimo != null ? Icons.check_circle_outline : Icons.sync_alt,
+      icono: Icons.sync_alt,
+      insignia: IconoApp(app.paquete),
       bajada: app.que,
       children: [
         if (ultimo != null)
-          Text(
-            'Ya manda datos. Lo último: ${minusculaFecha(fechaLegible(ultimo, ref.watch(hoyProvider)))}.'.tr,
-            style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.primary, fontWeight: FontWeight.w600),
+          Row(
+            children: [
+              Icon(Icons.check_circle_outline, size: 18, color: tema.colorScheme.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Ya manda datos. Lo último: ${minusculaFecha(fechaLegible(ultimo, ref.watch(hoyProvider)))}.'.tr,
+                  style:
+                      tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.primary, fontWeight: FontWeight.w600),
+                ),
+              ),
+            ],
           )
         else if (c != null && c.sePuedeLeer)
           Text(

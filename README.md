@@ -202,6 +202,11 @@ cantidades en columna con cifras tabulares.
   funciona solo y sigue la configuración del sistema.
 - **Tipografía:** Figtree, incluida en la app (`assets/fonts`, licencia OFL),
   aplicada sobre la escala tipográfica de Material.
+- **Iconos de otras apps:** en "Conectar tus apps" se muestra el icono real de
+  las que están instaladas. Los de respaldo (`assets/apps`) son marcas de sus
+  dueños: Strava, Hevy y Xiaomi salen de Simple Icons (CC0); Samsung Health,
+  Google Health, Garmin Connect y MyFitnessPal, de Arcticons (CC BY-SA 4.0,
+  con trazo más grueso y fondo de color).
 - **Movimiento:** hay uno solo. Al pasar de "Original" a "Para vos" o al
   cambiar las porciones, las cantidades corren hasta su nuevo valor. Si el
   sistema tiene las animaciones desactivadas, el cambio es instantáneo.

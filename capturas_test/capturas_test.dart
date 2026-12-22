@@ -10,7 +10,7 @@ import 'package:recetas/models/peso.dart';
 import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/diario.dart';
 import 'package:recetas/models/preferencias.dart';
-import 'package:material_ui/material_ui.dart' show CustomScrollView, Key, SearchBar, Scrollable, TextFormField, TextInputAction, Tooltip;
+import 'package:material_ui/material_ui.dart' show CustomScrollView, Image, Key, precacheImage, SearchBar, Scrollable, TextFormField, TextInputAction, Tooltip;
 
 import 'package:recetas/main.dart';
 import 'package:recetas/data/comunidad.dart';
@@ -453,6 +453,13 @@ void main() {
       await _ir(t, find.text('Conectar tus apps'));
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/29_ajustes_tus_apps_$n.png'));
       await t.tap(find.text('Conectar tus apps'));
+      await t.pumpAndSettle();
+      // Las imágenes se decodifican fuera del reloj de la prueba.
+      await t.runAsync(() async {
+        for (final e in find.byType(Image).evaluate()) {
+          await precacheImage((e.widget as Image).image, e);
+        }
+      });
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/29b_conectar_apps_$n.png'));
     });
