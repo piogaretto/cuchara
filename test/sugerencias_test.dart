@@ -84,6 +84,16 @@ void main() {
     expect(para('hierro'), contains('higado-vacuno'));
     expect(para('hierro'), isNot(contains('sal')));
     expect(para('vitA'), isNot(contains('higado-vacuno')));
-    expect(ids(sugerirAlimentos(_n('sodio'), con, paraSumar: false)).first, 'sal');
+    expect(ids(sugerirAlimentos(_n('sodio'), con, paraSumar: false)), contains('sal'));
+  });
+
+  test('ninguna porción recomendada pasa sola el máximo diario', () {
+    for (final n in nutrientes) {
+      final m = n.meta(perfilEjemplo);
+      if (m.maximo == null) continue;
+      for (final s in sugerirAlimentos(n, catalogo, meta: m.valor, tope: m.maximo, maximo: 1000)) {
+        expect(s.aporte, lessThanOrEqualTo(m.maximo!), reason: '${n.clave}: ${s.alimento.id}');
+      }
+    }
   });
 }

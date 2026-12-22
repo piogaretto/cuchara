@@ -44,6 +44,8 @@ const _porcionPorGrupo = <String, double>{
   'bebida': 200,
   'aromatico': 5,
   'condimento': 5,
+  'galletita-dulce': 30,
+  'snack': 30,
 };
 
 /// Los que no siguen a su grupo.
@@ -63,16 +65,54 @@ const _porcionPorId = <String, double>{
   'limon': 30,
   'lima': 30,
   'acerola': 30,
+  'cafe-instantaneo': 2,
+  'cocoa-azucarada': 20,
+  'tomate-seco': 15,
+  'hongos-secos': 10,
+  'pure-instantaneo': 30,
+  'extracto-tomate': 20,
+  'jugo-limon': 30,
+  'tamarindo': 20,
+  'leche-evaporada': 60,
+  'yemas': 35,
+  'huevos-codorniz': 50,
+  'sardinas-lata': 90,
+  'sardinas-tomate': 90,
+  'caballa-lata': 100,
+  'salmon-lata': 100,
+  'atun-en-aceite': 120,
+  'salmon-ahumado': 40,
+  'bacalao-salado': 60,
+  // Una sola: con 30 g se pasa el máximo diario de selenio.
+  'castanas-para': 5,
 };
 
 /// Ingredientes de cocina que no se comen solos: no sirven de sugerencia.
-const _gruposDeCocina = {'espesante', 'gelificante', 'saborizante', 'agua', 'harina', 'leudante'};
+const _gruposDeCocina = {'espesante', 'gelificante', 'saborizante', 'agua', 'harina', 'leudante', 'masa'};
 const _idsDeCocina = {'pan-rallado'};
 
 /// No se recomiendan para sumar un nutriente, aunque traigan mucho. Sí
 /// aparecen al mostrar dónde hay más sodio, saturadas o azúcares.
-const _gruposSinRecomendar = {'condimento', 'dulce', 'endulzante', 'grasa'};
-const _idsSinRecomendar = {'vino-tinto'};
+const _gruposSinRecomendar = {'condimento', 'dulce', 'endulzante', 'grasa', 'galletita-dulce', 'snack', 'fiambre'};
+const _idsSinRecomendar = {
+  'vino-tinto',
+  'vino-blanco',
+  'vino-rosado',
+  'cerveza',
+  'ron',
+  'vodka',
+  'whisky',
+  'bebida-cola',
+  'bebida-lima-limon',
+  'agua-tonica',
+  'bebida-energizante',
+  'bebida-isotonica',
+  // Muy salado o frito: no es lo que conviene sumar.
+  'bacalao-salado',
+  'papas-fritas-congeladas',
+  'nuggets-pollo',
+  'medallon-pollo',
+};
 
 /// Una porción de hígado pasa el máximo diario de retinol (3000 µg): cubre
 /// la vitamina A, pero no es para recomendarla.
@@ -126,6 +166,8 @@ class Sugerencia {
 
 /// Alimentos del catálogo que traen [nutriente], para sumar lo que falta.
 /// Con [paraSumar] en false, dónde hay más, incluso lo que no se recomienda.
+/// Con [tope] (el máximo tolerable), no se recomienda nada que en una sola
+/// porción ya lo pase.
 ///
 /// Sin los de [evitados]. Por precio o por calorías solo compiten los que
 /// aportan algo que se note (un 10 % de [meta] o, sin meta, del que más
@@ -134,6 +176,7 @@ List<Sugerencia> sugerirAlimentos(
   Nutriente nutriente,
   Catalogo catalogo, {
   double? meta,
+  double? tope,
   Set<String> evitados = const {},
   OrdenSugerencias orden = OrdenSugerencias.masAporta,
   int maximo = 20,
@@ -147,7 +190,9 @@ List<Sugerencia> sugerirAlimentos(
     if (porcion == null) continue;
     final por100 = nutriente.claves.fold<double>(0, (s, c) => s + (a.nutrientes[c] ?? 0));
     if (por100 <= 0) continue;
-    todas.add(Sugerencia(alimento: a, porcion: porcion, aporte: por100 * porcion / 100));
+    final aporte = por100 * porcion / 100;
+    if (paraSumar && tope != null && aporte > tope) continue;
+    todas.add(Sugerencia(alimento: a, porcion: porcion, aporte: aporte));
   }
   if (todas.isEmpty) return const [];
   todas.sort((a, b) => b.aporte.compareTo(a.aporte));
