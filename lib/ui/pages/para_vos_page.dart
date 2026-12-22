@@ -20,7 +20,7 @@ import '../tema/tema.dart';
 import '../widgets/animaciones.dart';
 import '../widgets/comunes.dart';
 import '../widgets/hoja_presupuesto.dart';
-import '../widgets/podometro.dart';
+import '../widgets/pasos_hoy.dart';
 import '../widgets/recordatorios.dart';
 import 'detalle_receta_page.dart';
 import 'logros_page.dart';

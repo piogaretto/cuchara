@@ -717,7 +717,7 @@ const traduccionesPt = <String, String>{
   // Conectar otras apps y compartir.
   'Si entrenás con Hevy, Strava, Samsung Health u otra app que comparta con Health Connect, sumamos a tu meta las calorías de cada entrenamiento, el mismo día. Para esto solo leemos.': 'Se você treina com Hevy, Strava, Samsung Health ou outro app que compartilhe com o Health Connect, somamos à sua meta as calorias de cada treino, no mesmo dia. Para isso só lemos.',
   'Trae entrenamientos y peso. Recibe tus comidas y tu peso.': 'Traz treinos e peso. Recebe suas refeições e seu peso.',
-  'En Samsung Health: Ajustes → Health Connect. Permití ejercicio, calorías, peso y nutrición. Después abrila una vez para que sincronice.': 'No Samsung Health: Configurações → Health Connect. Permita exercício, calorias, peso e nutrição. Depois abra o app uma vez para sincronizar.',
+  'En Samsung Health: Ajustes → Health Connect. Permití pasos, ejercicio, calorías, peso y nutrición. Después abrila una vez para que sincronice.': 'No Samsung Health: Configurações → Health Connect. Permita passos, exercício, calorias, peso e nutrição. Depois abra o app uma vez para sincronizar.',
   'Google Health (antes Fitbit)': 'Google Health (antes Fitbit)',
   'En Google Health: Conexiones (arriba a la izquierda) → Apps y servicios → Health Connect.': 'No Google Health: Conexões (no alto, à esquerda) → Apps e serviços → Health Connect.',
   'Trae salidas con GPS y sus calorías. Recibe tu peso.': 'Traz atividades com GPS e suas calorias. Recebe seu peso.',
@@ -767,11 +767,9 @@ const traduccionesPt = <String, String>{
   '1 paso': '1 passo',
   '{} pasos': '{} passos',
   'Pasos de hoy': 'Passos de hoje',
-  'Contar mis pasos': 'Contar meus passos',
   'Tus pasos': 'Seus passos',
-  'Sin permiso no podemos contar tus pasos. Podés darlo en los ajustes del teléfono: Aplicaciones → Cuchara → Permisos → Actividad física.': 'Sem permissão não podemos contar seus passos. Você pode dá-la nas configurações do celular: Apps → Cuchara → Permissões → Atividade física.',
-  'Se cuentan en el momento con el sensor del teléfono. Los del reloj llegan por Health Connect, con algo de demora. Si los dos contaron lo mismo, cuenta una vez.': 'São contados na hora com o sensor do celular. Os do relógio chegam pelo Health Connect, com alguma demora. Se os dois contaram o mesmo, conta uma vez.',
-  'Se cuentan en el momento con el sensor del teléfono. Los que diste antes de activarlos y los del reloj se leen de Health Connect.': 'São contados na hora com o sensor do celular. Os que você deu antes de ativar e os do relógio são lidos do Health Connect.',
-  'Leer pasos de Health Connect': 'Ler passos do Health Connect',
   'No cambian tu meta: caminar en el día ya está en tu gasto diario.': 'Não mudam sua meta: caminhar no dia já está no seu gasto diário.',
+  'Ver mis pasos': 'Ver meus passos',
+  'Sin permiso no podemos leer tus pasos. Podés darlo cuando quieras desde Health Connect.': 'Sem permissão não podemos ler seus passos. Você pode dá-la quando quiser no Health Connect.',
+  'Los leemos de Health Connect, donde los anotan Samsung Health, tu reloj u otras apps. Con Cuchara abierta se actualizan solos, apenas esas apps los mandan.': 'Lemos do Health Connect, onde o Samsung Health, seu relógio ou outros apps os anotam. Com o Cuchara aberto, eles se atualizam sozinhos assim que esses apps enviam.',
 };

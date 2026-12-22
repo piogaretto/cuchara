@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -17,9 +16,6 @@ import 'package:recetas/state/providers.dart';
 import 'package:recetas/data/apps_telefono.dart';
 import 'package:recetas/data/health_connect.dart';
 import 'package:recetas/state/entrenamientos.dart';
-import 'package:recetas/data/sensor_pasos.dart';
-import 'package:recetas/logic/podometro.dart';
-import 'package:recetas/state/podometro.dart';
 import 'package:recetas/logic/compartir_salud.dart';
 import 'package:recetas/logic/entrenamientos.dart';
 import 'package:recetas/logic/recordatorios.dart';
@@ -65,19 +61,12 @@ class PerfilEnMemoria extends RepositorioPerfil {
   bool healthConnect = false;
 
   bool pasosActivos = false;
-  Podometro? podometro;
 
   @override
   Future<bool> cargarPasosActivos() async => pasosActivos;
 
   @override
   Future<void> guardarPasosActivos(bool activo) async => pasosActivos = activo;
-
-  @override
-  Future<Podometro?> cargarPodometro() async => podometro;
-
-  @override
-  Future<void> guardarPodometro(Podometro p) async => podometro = Podometro.fromJson(p.toJson());
 
   List<RegistroPeso> pesos = [];
 
@@ -186,8 +175,7 @@ class PerfilEnMemoria extends RepositorioPerfil {
 Map<String, String> eleccionesDePrueba = {};
 
 List<Override> datosDePrueba(Perfil? perfil,
-        [Preferencias? preferencias, List<EntradaDia>? dia, Diario? diario, FuenteEntrenamientos? healthConnect, Pais? pais, Notificador? notificador,
-        SensorPasos? sensorPasos, PerfilEnMemoria? repositorio]) =>
+        [Preferencias? preferencias, List<EntradaDia>? dia, Diario? diario, FuenteEntrenamientos? healthConnect, Pais? pais, Notificador? notificador, PerfilEnMemoria? repositorio]) =>
     [
       repositorioPerfilProvider.overrideWithValue((repositorio ?? PerfilEnMemoria(perfil, preferencias, dia, diario))
         // Las elecciones valen por el día: se cargan como de hoy.
@@ -201,7 +189,6 @@ List<Override> datosDePrueba(Perfil? perfil,
       paisDetectadoProvider.overrideWithValue(Pais.uruguay),
       repositorioRecetasProvider.overrideWithValue(RecetasDelArchivo()),
       fuenteEntrenamientosProvider.overrideWithValue(healthConnect ?? const SinHealthConnect()),
-      sensorPasosProvider.overrideWithValue(sensorPasos ?? const SinSensorPasos()),
       appsTelefonoProvider.overrideWithValue(AppsFalsas({'com.hevy', 'com.strava'})),
       notificadorProvider.overrideWithValue(notificador ?? const SinNotificaciones()),
     ];
@@ -232,41 +219,6 @@ class NotificadorFalso implements Notificador {
 
   @override
   Future<void> mostrarAhora(String titulo, String cuerpo) async => mostrados.add(titulo);
-}
-
-/// Sensor de pasos de mentira: [caminar] avisa cada paso y [contar] da la
-/// lectura del contador.
-class SensorPasosFalso implements SensorPasos {
-  SensorPasosFalso({this.conPermiso = false, this.daPermiso = true, DateTime? encendido})
-      : encendido = encendido ?? DateTime(2026, 12, 1);
-
-  bool conPermiso;
-  bool daPermiso;
-  DateTime encendido;
-  int _nanos = 0;
-  StreamController<AvisoPasos>? _salida;
-
-  bool get escuchando => _salida?.hasListener ?? false;
-
-  void caminar(int pasos) {
-    for (var i = 0; i < pasos; i++) {
-      _salida!.add(AvisoPasos(nanos: ++_nanos, encendido: encendido));
-    }
-  }
-
-  void contar(int contador) => _salida!.add(AvisoPasos(nanos: ++_nanos, encendido: encendido, contador: contador));
-
-  @override
-  Future<bool> disponible() async => true;
-
-  @override
-  Future<bool> permiso() async => conPermiso;
-
-  @override
-  Future<bool> pedirPermiso() async => conPermiso = daPermiso;
-
-  @override
-  Stream<AvisoPasos> escuchar() => (_salida = StreamController<AvisoPasos>()).stream;
 }
 
 /// Las apps del teléfono, de mentira.
@@ -320,6 +272,7 @@ class HealthConnectFalso implements FuenteEntrenamientos {
   int? pasos;
   bool conPermisoPasos;
   bool daPermisoPasos = true;
+  int lecturasPasos = 0;
 
   @override
   Future<bool> permisoPasos() async => conPermisoPasos;
@@ -328,7 +281,10 @@ class HealthConnectFalso implements FuenteEntrenamientos {
   Future<bool> pedirPermisoPasos() async => conPermisoPasos = daPermisoPasos;
 
   @override
-  Future<int?> leerPasos(DateTime desde, DateTime hasta) async => pasos;
+  Future<int?> leerPasos(DateTime desde, DateTime hasta) async {
+    lecturasPasos++;
+    return pasos;
+  }
 
   /// Lo que Cuchara escribió, por id, y cuántas veces escribió.
   final compartido = <String, RegistroCompartido>{};

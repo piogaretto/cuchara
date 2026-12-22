@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../logic/compartir_salud.dart';
-import '../logic/podometro.dart';
 import '../logic/recordatorios.dart';
 import '../models/dia.dart';
 import '../models/diario.dart';
@@ -74,7 +73,6 @@ class RepositorioPerfil {
       (await SharedPreferences.getInstance()).setBool(_claveHealthConnect, activo);
 
   static const _clavePasosActivos = 'pasos_activos';
-  static const _clavePodometro = 'podometro';
 
   /// Si la persona quiere ver sus pasos.
   Future<bool> cargarPasosActivos() async =>
@@ -82,15 +80,6 @@ class RepositorioPerfil {
 
   Future<void> guardarPasosActivos(bool activo) async =>
       (await SharedPreferences.getInstance()).setBool(_clavePasosActivos, activo);
-
-  /// Los pasos de hoy y la última lectura del contador del teléfono.
-  Future<Podometro?> cargarPodometro() async {
-    final texto = (await SharedPreferences.getInstance()).getString(_clavePodometro);
-    return texto == null ? null : Podometro.fromJson(jsonDecode(texto) as Map<String, dynamic>);
-  }
-
-  Future<void> guardarPodometro(Podometro p) async =>
-      (await SharedPreferences.getInstance()).setString(_clavePodometro, jsonEncode(p.toJson()));
 
   /// Qué se les pasa a otras apps por Health Connect y qué se mandó ya.
   Future<AjusteCompartir> cargarCompartir() async {

@@ -20,7 +20,7 @@ import 'package:recetas/models/receta.dart';
 import 'package:recetas/state/comunidad.dart';
 import 'package:recetas/state/providers.dart';
 import 'package:recetas/state/entrenamientos.dart';
-import 'package:recetas/state/podometro.dart';
+import 'package:recetas/state/pasos_hoy.dart';
 import 'package:recetas/data/health_connect.dart';
 import 'package:recetas/logic/entrenamientos.dart';
 
@@ -488,7 +488,6 @@ void main() {
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/29b_conectar_apps_$n.png'));
     });
     testWidgets('pasos $n', (t) async {
-      final sensor = SensorPasosFalso(conPermiso: true);
       final repo = PerfilEnMemoria(_perfil)
         ..pasosActivos = true
         ..guiaVista = true;
@@ -497,16 +496,12 @@ void main() {
       t.platformDispatcher.platformBrightnessTestValue = b;
       await t.pumpWidget(ProviderScope(
         overrides: [
-          ...datosDePrueba(_perfil, null, null, null, HealthConnectFalso(conPermisoPasos: true)..pasos = 3412, null, null,
-              sensor, repo),
+          ...datosDePrueba(_perfil, null, null, null, HealthConnectFalso(conPermisoPasos: true)..pasos = 3422, null, null, repo),
           hoyProvider.overrideWithValue(DateTime(2026, 12, 17)),
           relojPasosProvider.overrideWithValue(() => DateTime(2026, 12, 17, 10)),
         ],
         child: const RecetasApp(),
       ));
-      await t.pumpAndSettle();
-      sensor.contar(50000);
-      sensor.caminar(10);
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/34_para_vos_pasos_$n.png'));
       await t.tap(find.text('3.422 pasos'));

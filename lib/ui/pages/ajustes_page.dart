@@ -15,7 +15,7 @@ import '../widgets/health_connect.dart';
 import '../widgets/hoja.dart';
 import '../widgets/hoja_alimento.dart';
 import '../widgets/mi_precio.dart';
-import '../widgets/podometro.dart';
+import '../widgets/pasos_hoy.dart';
 import '../widgets/recordatorios.dart';
 import 'comunidad/seccion_cuenta.dart';
 import '../../l10n/traducir.dart';

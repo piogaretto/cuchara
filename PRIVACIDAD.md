@@ -18,10 +18,8 @@ ejercicio, calorías totales y calorías activas), solo para sumarlas a tu meta 
 día. Si activás **Traer mi peso**, lee tus pesadas para mostrar tu tendencia. Esos
 datos se usan en el teléfono: no se guardan aparte ni se mandan a ningún servidor.
 
-Si activás **Contar mis pasos**, Cuchara usa el sensor de pasos del teléfono (el
-permiso de actividad física) mientras la tenés abierta y, si le das permiso, lee de
-Health Connect el total de pasos del día. Sirven solo para mostrártelos: en el teléfono
-queda guardado el total del día y no se manda a ningún servidor.
+Si activás **Ver mis pasos**, Cuchara lee de Health Connect el total de pasos del día,
+que anotan otras apps, solo para mostrártelo. No lo guarda ni lo manda a ningún servidor.
 
 Si en Ajustes activás **Mandar mis comidas** o **Mandar mi peso**, Cuchara escribe
 en Health Connect lo que anotás en Mi día (con sus nutrientes) o el peso que anotás
