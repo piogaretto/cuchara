@@ -9,6 +9,7 @@ import '../../state/entrenamientos.dart';
 import '../../state/providers.dart';
 import '../../state/recordatorios.dart';
 import '../tema/tema.dart';
+import '../widgets/compartir_salud.dart';
 import '../widgets/comunes.dart';
 import '../widgets/health_connect.dart';
 import '../widgets/hoja.dart';
@@ -37,6 +38,7 @@ class AjustesPage extends StatelessWidget {
                   _Pais(),
                   _MisPrecios(),
                   _Entrenamientos(),
+                  BloqueTusApps(),
                   AjustesCuenta(),
                   _Version(),
                 ]),

@@ -6,9 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/health_connect.dart';
 import '../../logic/entrenamientos.dart';
 import '../../models/diario.dart';
+import '../../state/compartir_salud.dart';
 import '../../state/entrenamientos.dart';
 import '../../state/peso.dart';
 import '../../state/providers.dart';
+import '../pages/conectar_apps_page.dart';
 import '../tema/tema.dart';
 import '../../l10n/traducir.dart';
 
@@ -85,9 +87,9 @@ class SeccionHealthConnect extends ConsumerWidget {
     } else {
       detalle = [
         Text(
-          'Si entrenás con Hevy, Samsung Health u otra app que comparta con Health Connect, '
+          'Si entrenás con Hevy, Strava, Samsung Health u otra app que comparta con Health Connect, '
           'sumamos a tu meta las calorías de cada entrenamiento, el mismo día. '
-          'Solo leemos, no escribimos nada.'.tr,
+          'Para esto solo leemos.'.tr,
           style: secundario,
         ),
       ];
@@ -194,48 +196,13 @@ class _EntrenamientosDeHoy extends ConsumerWidget {
               label: Text('Actualizar'.tr),
             ),
             TextButton(
-              onPressed: () => _ayuda(context),
+              onPressed: () =>
+                  Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ConectarAppsPage())),
               child: Text('¿No aparece un entrenamiento?'.tr),
             ),
           ],
         ),
       ],
-    );
-  }
-
-  void _ayuda(BuildContext context) {
-    final tema = Theme.of(context);
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (context) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Que tus apps compartan con Health Connect'.tr, style: tema.textTheme.titleLarge),
-              const SizedBox(height: 16),
-              Text('Hevy', style: tema.textTheme.titleMedium),
-              const SizedBox(height: 4),
-              Text('Perfil → engranaje → Integraciones → Health Connect. Dale permiso para escribir '
-                  'entrenamientos y "Calorías totales quemadas".'.tr),
-              const SizedBox(height: 16),
-              Text('Samsung Health', style: tema.textTheme.titleMedium),
-              const SizedBox(height: 4),
-              Text('Ajustes → Health Connect → Permisos de apps → Samsung Health: activá ejercicio y '
-                  'calorías. Después abrí Samsung Health una vez para que sincronice.'.tr),
-              const SizedBox(height: 16),
-              Text('Otras apps'.tr, style: tema.textTheme.titleMedium),
-              const SizedBox(height: 4),
-              Text('En Ajustes del teléfono → Health Connect → Permisos de apps, cada app tiene que '
-                  'poder escribir "Ejercicio" y calorías. Cuchara solo necesita leerlos.'.tr),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
@@ -257,22 +224,39 @@ class RefrescarAlVolver extends ConsumerStatefulWidget {
 class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with WidgetsBindingObserver {
   static const cadaCuanto = Duration(minutes: 3);
   Timer? _reloj;
+  final _escuchas = <ProviderSubscription<Object?>>[];
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _arrancar();
+    // Con el contenedor y no con ref.listen: ese se pausa mientras hay otra
+    // pantalla encima, y es ahí donde se anota y se activa.
+    final c = ProviderScope.containerOf(context, listen: false);
+    _escuchas.addAll([
+      c.listen(diarioProvider, (_, _) => _compartir()),
+      c.listen(pesosManualesProvider, (_, _) => _compartir()),
+      c.listen(compartirSaludProvider.select((a) => (a.value?.comidas, a.value?.peso)), (_, _) => _compartir()),
+    ]);
     // La meta se corrige por el peso una vez por semana: se mira al abrir.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) revisarPeso(ref);
+      if (!mounted) return;
+      revisarPeso(ref);
+      _compartir();
     });
   }
+
+  /// Pasa a otras apps lo que cambió, si la persona lo activó.
+  void _compartir() => ref.read(sincronizadorSaludProvider).sincronizar();
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _reloj?.cancel();
+    for (final e in _escuchas) {
+      e.close();
+    }
     super.dispose();
   }
 
@@ -290,6 +274,7 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
       refrescarEntrenamientos(ref);
       _arrancar();
       revisarPeso(ref);
+      _compartir();
     } else if (state == AppLifecycleState.paused) {
       _reloj?.cancel();
     }

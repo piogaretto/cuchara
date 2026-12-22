@@ -440,6 +440,12 @@ void main() {
       await t.drag(find.byType(CustomScrollView).last, const Offset(0, -500));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/22_ajustes_health_connect_$n.png'));
+      await _ir(t, find.text('Conectar tus apps'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/29_ajustes_tus_apps_$n.png'));
+      await t.tap(find.text('Conectar tus apps'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/29b_conectar_apps_$n.png'));
     });
     testWidgets('health connect sin activar $n', (t) async {
       await _app(t, _perfil, b, null, null, null, null, HealthConnectFalso());

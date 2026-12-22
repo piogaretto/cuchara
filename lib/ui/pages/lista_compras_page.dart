@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/compartir.dart';
 import '../../l10n/traducir.dart';
 import '../../logic/lista_compras.dart';
 import '../../logic/presupuesto.dart';
@@ -51,8 +52,17 @@ class _ListaComprasPageState extends ConsumerState<ListaComprasPage> {
           SliverAppBar.large(
             title: Text('Lista de compras'.tr),
             actions: [
-              if (items != null && items.isNotEmpty)
+              if (items != null && items.isNotEmpty) ...[
+                IconButton(
+                  tooltip: 'Compartir lista'.tr,
+                  icon: const Icon(Icons.share_outlined),
+                  onPressed: () => ref.read(compartirProvider)(
+                    listaComoTexto(items, tengo: tengo),
+                    asunto: 'Lista de compras'.tr,
+                  ),
+                ),
                 IconButton(tooltip: 'Copiar lista'.tr, icon: const Icon(Icons.copy_all_outlined), onPressed: copiar),
+              ],
             ],
           ),
           SliverToBoxAdapter(

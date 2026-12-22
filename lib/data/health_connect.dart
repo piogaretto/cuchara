@@ -3,8 +3,10 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:health/health.dart';
 
+import '../logic/compartir_salud.dart';
 import '../logic/entrenamientos.dart';
 import '../models/peso.dart';
+import '../models/receta.dart';
 import '../l10n/traducir.dart';
 
 /// En qué estado está Health Connect en este teléfono.
@@ -22,7 +24,8 @@ enum EstadoHealthConnect {
   conPermiso,
 }
 
-/// Lee de Health Connect los entrenamientos que anotaron otras apps.
+/// Lee de Health Connect lo que anotaron otras apps y, si la persona quiere,
+/// les pasa sus comidas y su peso.
 abstract class FuenteEntrenamientos {
   Future<EstadoHealthConnect> estado();
 
@@ -43,6 +46,18 @@ abstract class FuenteEntrenamientos {
 
   /// Las pesadas anotadas entre [desde] y [hasta] (balanzas, Samsung Health…).
   Future<List<RegistroPeso>> leerPesos(DateTime desde, DateTime hasta);
+
+  /// Permisos para escribir, cada uno aparte.
+  Future<bool> permisoEscribirComidas();
+  Future<bool> pedirPermisoEscribirComidas();
+  Future<bool> permisoEscribirPeso();
+  Future<bool> pedirPermisoEscribirPeso();
+
+  /// Escribe [r], o reemplaza el que se escribió antes con ese id.
+  Future<bool> escribir(RegistroCompartido r);
+
+  /// Borra lo que se escribió con ese id.
+  Future<bool> borrarCompartido(String id);
 }
 
 /// Para pruebas, y en lo que no es Android.
@@ -70,6 +85,24 @@ class SinHealthConnect implements FuenteEntrenamientos {
 
   @override
   Future<List<RegistroPeso>> leerPesos(DateTime desde, DateTime hasta) async => const [];
+
+  @override
+  Future<bool> permisoEscribirComidas() async => false;
+
+  @override
+  Future<bool> pedirPermisoEscribirComidas() async => false;
+
+  @override
+  Future<bool> permisoEscribirPeso() async => false;
+
+  @override
+  Future<bool> pedirPermisoEscribirPeso() async => false;
+
+  @override
+  Future<bool> escribir(RegistroCompartido r) async => false;
+
+  @override
+  Future<bool> borrarCompartido(String id) async => false;
 }
 
 class HealthConnectReal implements FuenteEntrenamientos {
@@ -129,28 +162,127 @@ class HealthConnectReal implements FuenteEntrenamientos {
   static const _accesoPeso = [HealthDataAccess.READ];
 
   @override
-  Future<bool> permisoPeso() async {
+  Future<bool> permisoPeso() => _tiene(_peso, _accesoPeso);
+
+  Future<bool> _tiene(List<HealthDataType> tipos, List<HealthDataAccess> acceso) async {
     if (kIsWeb || !Platform.isAndroid) return false;
     try {
       await _configurar();
-      return await _health.hasPermissions(_peso, permissions: _accesoPeso) == true;
+      return await _health.hasPermissions(tipos, permissions: acceso) == true;
     } catch (e) {
       debugPrint('Health Connect: $e'.tr);
       return false;
     }
   }
 
-  @override
-  Future<bool> pedirPermisoPeso() async {
+  Future<bool> _pedir(List<HealthDataType> tipos, List<HealthDataAccess> acceso) async {
     try {
       await _configurar();
-      await _health.requestAuthorization(_peso, permissions: _accesoPeso);
-      return await _health.hasPermissions(_peso, permissions: _accesoPeso) == true;
+      await _health.requestAuthorization(tipos, permissions: acceso);
+      return await _health.hasPermissions(tipos, permissions: acceso) == true;
     } catch (e) {
       debugPrint('Health Connect: $e'.tr);
       return false;
     }
   }
+
+  static const _comidas = [HealthDataType.NUTRITION];
+  static const _escritura = [HealthDataAccess.WRITE];
+
+  @override
+  Future<bool> permisoEscribirComidas() => _tiene(_comidas, _escritura);
+
+  @override
+  Future<bool> pedirPermisoEscribirComidas() => _pedir(_comidas, _escritura);
+
+  @override
+  Future<bool> permisoEscribirPeso() => _tiene(_peso, _escritura);
+
+  @override
+  Future<bool> pedirPermisoEscribirPeso() => _pedir(_peso, _escritura);
+
+  @override
+  Future<bool> escribir(RegistroCompartido r) async {
+    await _configurar();
+    // Con el mismo id, Health Connect se queda con la versión más nueva.
+    final version = DateTime.now().millisecondsSinceEpoch.toDouble();
+    switch (r) {
+      case PesoCompartido(:final kg):
+        return _health.writeHealthData(
+          value: kg,
+          type: HealthDataType.WEIGHT,
+          startTime: r.inicio,
+          clientRecordId: r.id,
+          clientRecordVersion: version,
+          recordingMethod: RecordingMethod.manual,
+        );
+      case ComidaCompartida(nutrientes: final n):
+        return _health.writeMeal(
+          mealType: switch (r.tipo) {
+            TipoComida.desayuno => MealType.BREAKFAST,
+            TipoComida.almuerzo => MealType.LUNCH,
+            TipoComida.cena => MealType.DINNER,
+            TipoComida.merienda || TipoComida.snack => MealType.SNACK,
+            null => MealType.UNKNOWN,
+          },
+          startTime: r.inicio,
+          endTime: r.fin,
+          clientRecordId: r.id,
+          clientRecordVersion: version,
+          recordingMethod: RecordingMethod.manual,
+          name: r.nombre,
+          caloriesConsumed: n['energia'],
+          protein: n['proteina'],
+          carbohydrates: n['carbohidratos'],
+          fatTotal: n['grasa'],
+          fiber: n['fibra'],
+          sugar: n['azucares'],
+          fatSaturated: n['saturadas'],
+          fatMonounsaturated: n['monoinsaturadas'],
+          fatPolyunsaturated: n['poliinsaturadas'],
+          fatTransMonoenoic: n['trans'],
+          cholesterol: n['colesterol'],
+          vitaminA: n['vitA'],
+          b1Thiamin: n['b1'],
+          b2Riboflavin: n['b2'],
+          b3Niacin: n['b3'],
+          b5PantothenicAcid: n['b5'],
+          b6Pyridoxine: n['b6'],
+          b9Folate: n['folato'],
+          b12Cobalamin: n['b12'],
+          vitaminC: n['vitC'],
+          vitaminD: n['vitD'],
+          vitaminE: n['vitE'],
+          vitaminK: n['vitK'],
+          calcium: n['calcio'],
+          copper: n['cobre'],
+          iron: n['hierro'],
+          magnesium: n['magnesio'],
+          manganese: n['manganeso'],
+          phosphorus: n['fosforo'],
+          potassium: n['potasio'],
+          selenium: n['selenio'],
+          sodium: n['sodio'],
+          zinc: n['zinc'],
+        );
+    }
+  }
+
+  @override
+  Future<bool> borrarCompartido(String id) async {
+    await _configurar();
+    return _health.deleteByClientRecordId(
+      dataTypeKey: esIdDeComida(id) ? HealthDataType.NUTRITION : HealthDataType.WEIGHT,
+      clientRecordId: id,
+    );
+  }
+
+  /// El paquete de Cuchara: su propio peso, ya anotado a mano, no se vuelve
+  /// a leer.
+  static const _cuchara = 'uy.recetas.recetas';
+
+  @override
+  Future<bool> pedirPermisoPeso() => _pedir(_peso, _accesoPeso);
 
   @override
   Future<List<RegistroPeso>> leerPesos(DateTime desde, DateTime hasta) async {
@@ -158,7 +290,7 @@ class HealthConnectReal implements FuenteEntrenamientos {
     final puntos = await _health.getHealthDataFromTypes(types: _peso, startTime: desde, endTime: hasta);
     return [
       for (final p in puntos)
-        if (p.value case NumericHealthValue(:final numericValue) when numericValue > 0)
+        if (p.value case NumericHealthValue(:final numericValue) when numericValue > 0 && p.sourceId != _cuchara)
           // Health Connect guarda el peso en kilos; se deja con la hora para
           // quedarse con la primera pesada del día.
           RegistroPeso(fecha: p.dateFrom, kg: numericValue.toDouble(), origen: p.sourceId),
@@ -241,7 +373,11 @@ String nombreApp(String paquete) => switch (paquete) {
       'com.google.android.apps.fitness' => 'Fit',
       'com.google.android.apps.healthdata' => 'Health Connect',
       'com.strava' => 'Strava',
-      'com.fitbit.FitbitMobile' => 'Fitbit',
+      'com.fitbit.FitbitMobile' => 'Google Health',
+      'com.xiaomi.wearable' => 'Mi Fitness',
+      'com.huami.watch.hmwatchmanager' => 'Zepp',
+      'com.myfitnesspal.android' => 'MyFitnessPal',
+      'com.runtastic.android' => 'adidas Running',
       'com.garmin.android.apps.connectmobile' => 'Garmin',
       _ => paquete.split('.').last,
     };
