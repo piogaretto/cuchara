@@ -1,10 +1,12 @@
 /// Cuántas calorías gastó la persona entrenando en un día, a partir de lo que
 /// otras apps (Hevy, Samsung Health…) anotaron en Health Connect.
 ///
-/// Solo cuentan los entrenamientos (sesiones de ejercicio). Lo que se mueve
-/// en el resto del día (caminar, pasos) ya está en el gasto diario del
-/// perfil, así que sumarlo sería contarlo dos veces.
+/// Los entrenamientos (sesiones de ejercicio) suman enteros. Lo que se mueve
+/// en el resto del día (caminar, por ejemplo) ya está en parte en el gasto
+/// diario del perfil: suma solo lo que lo pasa.
 library;
+
+import 'dart:math';
 
 /// Un entrenamiento que anotó alguna app.
 class SesionEjercicio {
@@ -65,7 +67,7 @@ class Entrenamiento {
 }
 
 class ResumenEntrenamientos {
-  const ResumenEntrenamientos(this.entrenamientos);
+  const ResumenEntrenamientos(this.entrenamientos, {this.movimiento = 0, this.yaContado = 0});
 
   static const vacio = ResumenEntrenamientos([]);
 
@@ -73,7 +75,28 @@ class ResumenEntrenamientos {
   /// mismo entrenamiento, queda uno solo.
   final List<Entrenamiento> entrenamientos;
 
+  /// Las calorías de los entrenamientos.
   double get kcal => entrenamientos.fold(0, (s, e) => s + e.kcal);
+
+  /// Calorías por encima del reposo gastadas fuera de los entrenamientos.
+  final double movimiento;
+
+  /// Cuánto movimiento ya incluye el gasto diario del perfil.
+  final double yaContado;
+
+  /// Todo lo que se quemó en el día por encima del reposo.
+  double get quemadas => kcal + movimiento;
+
+  /// Lo que se suma al gasto diario del perfil.
+  double get extra => kcal + max(0, movimiento - yaContado);
+
+  /// Si se ve distinto de [otro]: para no rehacer las recetas porque sí.
+  bool cambioDesde(ResumenEntrenamientos? otro) =>
+      otro == null ||
+      otro.entrenamientos.length != entrenamientos.length ||
+      otro.kcal.round() != kcal.round() ||
+      otro.movimiento.round() != movimiento.round() ||
+      otro.yaContado.round() != yaContado.round();
 }
 
 /// Cuánto se superponen dos intervalos.
@@ -95,10 +118,19 @@ Duration _cruce(DateTime a0, DateTime a1, DateTime b0, DateTime b1) {
 /// - Si dos apps anotaron el mismo entrenamiento (se pisan más de la mitad
 ///   del más corto), cuenta el de más calorías, y uno con calorías anotadas
 ///   antes que uno calculado por el deporte.
+///
+/// Con [totales] (calorías que incluyen el reposo) y [hasta] (el momento de
+/// la lectura) también cuenta el movimiento fuera de los entrenamientos.
+/// [resumen] son calorías activas de todo el día, por hora: sirven para el
+/// movimiento, pero no dicen cuánto fue cada entrenamiento.
 ResumenEntrenamientos contarEntrenamientos(
   List<SesionEjercicio> sesiones,
   List<RegistroCalorias> activas, {
   required double reposoPorHora,
+  List<RegistroCalorias> totales = const [],
+  List<RegistroCalorias> resumen = const [],
+  double yaContado = 0,
+  DateTime? hasta,
 }) {
   final contados = <Entrenamiento>[];
   for (final s in sesiones) {
@@ -149,5 +181,54 @@ ResumenEntrenamientos contarEntrenamientos(
     if (!repetido) quedan.add(e);
   }
   quedan.sort((a, b) => a.sesion.inicio.compareTo(b.sesion.inicio));
-  return ResumenEntrenamientos(quedan);
+  return ResumenEntrenamientos(
+    quedan,
+    movimiento: _movimiento(quedan, [(activas, false), (resumen, false), (totales, true)], reposoPorHora: reposoPorHora, hasta: hasta),
+    yaContado: yaContado,
+  );
+}
+
+/// Calorías por encima del reposo fuera de los entrenamientos.
+///
+/// Dos apps ven el mismo movimiento: no se suman, vale la que vio más. Una
+/// misma app puede anotar calorías activas, totales (se les resta el reposo)
+/// o las dos: también vale la mayor. De cada registro se saca lo que cae
+/// durante un entrenamiento, que ya se contó aparte.
+double _movimiento(
+  List<Entrenamiento> entrenamientos,
+  List<(List<RegistroCalorias>, bool conReposo)> listas, {
+  required double reposoPorHora,
+  DateTime? hasta,
+}) {
+  double fuera(RegistroCalorias r, {required bool conReposo}) {
+    // Un registro del día entero puede terminar a la medianoche que viene.
+    final fin = hasta != null && r.fin.isAfter(hasta) ? hasta : r.fin;
+    final largo = fin.difference(r.inicio);
+    if (largo <= Duration.zero) {
+      final adentro = entrenamientos.any((e) => !r.inicio.isBefore(e.sesion.inicio) && !r.inicio.isAfter(e.sesion.fin));
+      // Un total sin duración no dice cuánto fue reposo.
+      return adentro || conReposo ? 0 : r.kcal;
+    }
+    var kcal = r.kcal - (conReposo ? reposoPorHora * largo.inSeconds / 3600 : 0);
+    final activo = max(0.0, kcal);
+    for (final e in entrenamientos) {
+      final cruce = _cruce(e.sesion.inicio, e.sesion.fin, r.inicio, fin);
+      if (cruce == Duration.zero) continue;
+      // En un registro largo el entrenamiento pesa más que su duración.
+      kcal -= max(
+        activo * cruce.inMilliseconds / largo.inMilliseconds,
+        e.kcal * cruce.inMilliseconds / e.sesion.duracion.inMilliseconds,
+      );
+    }
+    return max(0, kcal);
+  }
+
+  final porApp = <(String, int), double>{};
+  for (final (i, (lista, conReposo)) in listas.indexed) {
+    for (final r in lista) {
+      porApp.update((r.origen, i), (v) => v + fuera(r, conReposo: conReposo),
+          ifAbsent: () => fuera(r, conReposo: conReposo));
+    }
+  }
+  return porApp.values.fold(0, max);
 }

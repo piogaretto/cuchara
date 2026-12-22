@@ -20,7 +20,7 @@ import '../tema/tema.dart';
 import '../widgets/animaciones.dart';
 import '../widgets/comunes.dart';
 import '../widgets/hoja_presupuesto.dart';
-import '../widgets/pasos_hoy.dart';
+import '../widgets/kcal_quemadas.dart';
 import '../widgets/recordatorios.dart';
 import 'detalle_receta_page.dart';
 import 'logros_page.dart';
@@ -156,7 +156,7 @@ class _ResumenDia extends ConsumerWidget {
     final juego = ref.watch(juegoProvider).value;
     final racha = juego?.estadisticas.racha ?? 0;
     final total = comidas.isEmpty ? 1 : comidas.length;
-    // Con Health Connect, la meta suma lo que ya se entrenó hoy.
+    // Con Health Connect, la meta suma lo que ya se quemó de más hoy.
     final perfilHoy = ref.watch(perfilHoyProvider).value ?? perfil;
     // Sin peso no hay meta de proteína.
     final macrosHoy = perfilHoy.pesoKg == null ? null : macrosDe(perfilHoy);
@@ -216,7 +216,7 @@ class _ResumenDia extends ConsumerWidget {
                       [
                         perfil.objetivo.etiqueta,
                         if (entrenado != null)
-                          entrenado.kcal < 1 ? 'sin entrenar aún'.tr : '+${entrenado.kcal.round()} kcal entrenando'.tr,
+                          entrenado.extra < 1 ? 'sin kcal extra aún'.tr : '+${entrenado.extra.round()} kcal extra'.tr,
                       ].join(' · '),
                       style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant, fontFeatures: cifras),
                     ),
@@ -235,7 +235,7 @@ class _ResumenDia extends ConsumerWidget {
             spacing: 8,
             runSpacing: 4,
             children: [
-              const ChipPasos(),
+              const ChipKcalQuemadas(),
               ActionChip(
                 tooltip: 'Racha'.tr,
                 avatar: Icon(

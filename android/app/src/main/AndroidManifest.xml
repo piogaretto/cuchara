@@ -8,8 +8,6 @@
     <uses-permission android:name="android.permission.health.READ_TOTAL_CALORIES_BURNED"/>
     <uses-permission android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED"/>
     <uses-permission android:name="android.permission.health.READ_WEIGHT"/>
-    <!-- Los pasos de hoy (opcional), que anotan otras apps. -->
-    <uses-permission android:name="android.permission.health.READ_STEPS"/>
     <!-- Mandar comidas y peso a otras apps (opcional, en Ajustes). -->
     <uses-permission android:name="android.permission.health.WRITE_NUTRITION"/>
     <uses-permission android:name="android.permission.health.WRITE_WEIGHT"/>

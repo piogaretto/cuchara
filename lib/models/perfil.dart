@@ -122,6 +122,13 @@ class Perfil {
   /// Mifflin-St Jeor; si no, el gasto diario sin el 20 % de la vida diaria.
   double get reposoPorHora => (metabolismoBasal ?? gastoBase / 1.2) / 24;
 
+  /// kcal de moverse en el día que [gastoBase] ya incluye: lo que tiene por
+  /// encima del reposo.
+  double get movimientoIncluido {
+    final m = gastoBase - reposoPorHora * 24;
+    return m > 0 ? m : 0;
+  }
+
   /// Alcanza para calcular requerimientos de nutrientes.
   bool get tieneDatosCorporales => sexo != null && edad != null && pesoKg != null;
 

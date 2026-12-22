@@ -12,14 +12,11 @@ ningún servidor.
 
 ## Health Connect (opcional)
 
-Si en Perfil activás **Sumar mis entrenamientos**, Cuchara lee de Health Connect
-tus entrenamientos y las calorías que gastaste en ellos (los permisos de leer
+Si en Perfil activás **Sumar mis kcal quemadas**, Cuchara lee de Health Connect
+tus entrenamientos y las calorías que quemaste en el día (los permisos de leer
 ejercicio, calorías totales y calorías activas), solo para sumarlas a tu meta del
 día. Si activás **Traer mi peso**, lee tus pesadas para mostrar tu tendencia. Esos
 datos se usan en el teléfono: no se guardan aparte ni se mandan a ningún servidor.
-
-Si activás **Ver mis pasos**, Cuchara lee de Health Connect el total de pasos del día,
-que anotan otras apps, solo para mostrártelo. No lo guarda ni lo manda a ningún servidor.
 
 Si en Ajustes activás **Mandar mis comidas** o **Mandar mi peso**, Cuchara escribe
 en Health Connect lo que anotás en Mi día (con sus nutrientes) o el peso que anotás
@@ -33,6 +30,10 @@ En **Conectar tus apps**, Cuchara mira si tenés instaladas las apps de esa guí
 para mostrarlas primero. No se manda a ningún lado.
 
 Podés sacar los permisos cuando quieras desde los ajustes de Health Connect.
+
+Si tu versión de Cuchara ofrece **Leer directo de Samsung Health** y le das permiso,
+lee también las calorías activas del día de Samsung Health, para lo mismo. No escribe
+nada ahí y ese dato no sale del teléfono. El permiso se saca desde Samsung Health.
 
 ## Compartir recetas y listas
 

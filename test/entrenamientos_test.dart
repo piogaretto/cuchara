@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:recetas/data/health_connect.dart';
+import 'package:recetas/data/salud_samsung.dart';
 import 'package:recetas/logic/calculo_calorico.dart';
 import 'package:recetas/logic/entrenamientos.dart';
 import 'package:recetas/models/dia.dart';
@@ -9,6 +10,8 @@ import 'package:recetas/models/receta.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/state/entrenamientos.dart';
 import 'package:recetas/state/providers.dart';
+import 'package:recetas/main.dart';
+import 'package:recetas/ui/widgets/health_connect.dart';
 
 import 'ayuda.dart';
 
@@ -143,6 +146,79 @@ void main() {
     });
   });
 
+  group('kcal de todo el día', () {
+    const google = 'com.fitbit.FitbitMobile';
+    ResumenEntrenamientos contar({
+      List<SesionEjercicio> sesiones = const [],
+      List<RegistroCalorias> activas = const [],
+      List<RegistroCalorias> totales = const [],
+      double yaContado = 0,
+      DateTime? hasta,
+    }) =>
+        contarEntrenamientos(sesiones, activas,
+            totales: totales, reposoPorHora: 70, yaContado: yaContado, hasta: hasta ?? h(12));
+
+    test('de las totales se resta el reposo, hasta la hora en que se lee', () {
+      final r = contar(totales: [
+        RegistroCalorias(inicio: h(0), fin: DateTime(2026, 12, 17), origen: google, kcal: 70 * 12 + 250),
+      ]);
+      expect(r.movimiento, closeTo(250, 0.01));
+      expect(r.quemadas, closeTo(250, 0.01));
+    });
+
+    test('a la meta suma solo lo que pasa del movimiento ya incluido', () {
+      final activas = [RegistroCalorias(inicio: h(9), fin: h(10), origen: google, kcal: 250)];
+      expect(contar(activas: activas, yaContado: 300).extra, 0);
+      expect(contar(activas: activas, yaContado: 200).extra, 50);
+    });
+
+    test('dos apps que ven el mismo movimiento no se suman', () {
+      final r = contar(activas: [
+        RegistroCalorias(inicio: h(9), fin: h(10), origen: google, kcal: 250),
+        RegistroCalorias(inicio: h(9), fin: h(10), origen: samsung, kcal: 200),
+      ], totales: [
+        RegistroCalorias(inicio: h(9), fin: h(10), origen: google, kcal: 300),
+      ]);
+      expect(r.movimiento, 250);
+    });
+
+    test('el entrenamiento no se cuenta también como movimiento', () {
+      final sesiones = [SesionEjercicio(inicio: h(8), fin: h(9), origen: samsung, kcalTotales: 470)];
+      final entreno = RegistroCalorias(inicio: h(8), fin: h(9), origen: samsung, kcal: 470);
+      // Samsung Health: solo el total del entrenamiento.
+      final solo = contar(sesiones: sesiones, totales: [entreno]);
+      expect((solo.kcal, solo.movimiento), (400, 0));
+      // Con un registro de todo el día que ya lo incluye.
+      final dia = contar(sesiones: sesiones, totales: [
+        entreno,
+        RegistroCalorias(inicio: h(0), fin: h(12), origen: samsung, kcal: 70 * 12 + 550),
+      ]);
+      expect(dia.movimiento, closeTo(150, 0.01));
+      expect(dia.quemadas, closeTo(550, 0.01));
+      // Y si otra app lo anotó minuto a minuto.
+      final otra = contar(sesiones: sesiones, activas: [
+        RegistroCalorias(inicio: h(8, 30), fin: h(8, 31), origen: google, kcal: 9),
+        RegistroCalorias(inicio: h(10), fin: h(10, 1), origen: google, kcal: 5),
+      ]);
+      expect(otra.movimiento, 5);
+    });
+  });
+
+  test('el resumen por hora de Samsung Health no cambia el entrenamiento y completa el movimiento', () {
+    final r = contarEntrenamientos(
+      [SesionEjercicio(inicio: h(8), fin: h(8, 30), origen: samsung, kcalTotales: 335)],
+      const [],
+      totales: [RegistroCalorias(inicio: h(8), fin: h(8, 30), origen: samsung, kcal: 335)],
+      resumen: [
+        RegistroCalorias(inicio: h(8), fin: h(9), origen: samsung, kcal: 320),
+        RegistroCalorias(inicio: h(9), fin: h(10), origen: samsung, kcal: 45),
+      ],
+      reposoPorHora: 70,
+      hasta: h(12),
+    );
+    expect((r.kcal, r.movimiento, r.quemadas), (300, 65, 365));
+  });
+
   test('reposo por hora: Mifflin-St Jeor o, sin datos, el gasto diario', () {
     expect(perfilEjemplo.reposoPorHora, closeTo(perfilEjemplo.metabolismoBasal! / 24, 0.001));
     expect(const Perfil(gastoBase: 2400).reposoPorHora, closeTo(2000 / 24, 0.001));
@@ -236,5 +312,58 @@ void main() {
       final p = await c.read(perfilDelDiaProvider(claveFecha(hoy)).future);
       expect(p!.gastoExtra, 0);
     });
+  });
+
+  testWidgets('las kcal nuevas de Health Connect aparecen solas en Para vos', (t) async {
+    final dia = DateTime.now();
+    RegistroCalorias camine(double kcal) => RegistroCalorias(
+        inicio: DateTime(dia.year, dia.month, dia.day),
+        fin: DateTime(dia.year, dia.month, dia.day, 0, 1),
+        origen: samsung,
+        kcal: kcal);
+    final hc = HealthConnectFalso(estadoInicial: EstadoHealthConnect.conPermiso)..activas = [camine(100)];
+    await t.pumpWidget(ProviderScope(
+      overrides: datosDePrueba(perfilEjemplo, null, null, null, hc),
+      child: const RecetasApp(),
+    ));
+    await t.pumpAndSettle();
+    expect(find.text('100 kcal quemadas'), findsOneWidget);
+    hc.activas = [camine(112)];
+    await t.pump(RefrescarAlVolver.cadaCuantoHoy);
+    await t.pumpAndSettle();
+    expect(find.text('112 kcal quemadas'), findsOneWidget);
+    // Sin nada nuevo, pregunta una vez y no rehace la meta.
+    final lecturas = hc.lecturas;
+    await t.pump(RefrescarAlVolver.cadaCuantoHoy);
+    await t.pumpAndSettle();
+    expect(hc.lecturas, lecturas + 1);
+  });
+
+  testWidgets('Samsung Health directo: explica el error y, con permiso, trae las kcal', (t) async {
+    final dia = DateTime.now();
+    final samsungHealth = SamsungFalso(error: const ErrorSamsung('2003', 'ERR_ACCESS_CONTROL'), horas: [
+      RegistroCalorias(
+          inicio: DateTime(dia.year, dia.month, dia.day),
+          fin: DateTime(dia.year, dia.month, dia.day, 0, 1),
+          origen: samsung,
+          kcal: 212),
+    ]);
+    await t.pumpWidget(ProviderScope(
+      overrides: datosDePrueba(perfilEjemplo, null, null, null,
+          HealthConnectFalso(estadoInicial: EstadoHealthConnect.conPermiso), null, null, samsungHealth),
+      child: const RecetasApp(),
+    ));
+    await t.pumpAndSettle();
+    await t.tap(find.text('0 kcal quemadas'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Leer directo de Samsung Health'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('2003'), findsOneWidget);
+    await t.tap(find.text('Entendido').last);
+    await t.pumpAndSettle();
+    samsungHealth.error = null;
+    await t.tap(find.text('Leer directo de Samsung Health'));
+    await t.pumpAndSettle();
+    expect(find.text('212 kcal quemadas'), findsOneWidget);
   });
 }
