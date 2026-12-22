@@ -10824,14 +10824,18 @@
       },
       {
         "alimento": "porotos-pallares",
-        "cantidad": 300
+        "cantidad": 300,
+        "ajustable": true,
+        "minimo": 200,
+        "maximo": 480
       },
       {
         "alimento": "choclo",
         "cantidad": 500,
         "ajustable": true,
         "minimo": 300,
-        "maximo": 900
+        "maximo": 1100,
+        "fijo": true
       },
       {
         "alimento": "zapallo",
@@ -10876,6 +10880,7 @@
     "rinde": 4,
     "etiquetas": [
       "nutritiva",
+      "económica",
       "sin gluten",
       "sin lactosa",
       "alto en proteína"
@@ -11045,7 +11050,7 @@
   {
     "id": "milanesas-nalga-avena-ensalada",
     "titulo": "Milanesas de nalga al horno rebozadas en avena",
-    "descripcion": "Milanesas crocantes hechas al horno, con avena en lugar de pan rallado y ensalada de repollo, zanahoria y manzana. Cuatro porciones.",
+    "descripcion": "Milanesas crocantes hechas al horno, con avena en lugar de pan rallado, con boniatos asados y ensalada de repollo, zanahoria y manzana. Cuatro porciones.",
     "tipoComida": "almuerzo",
     "tiempoMinutos": 40,
     "rinde": 4,
@@ -11071,6 +11076,13 @@
         "cantidad": 110
       },
       {
+        "alimento": "boniato",
+        "cantidad": 500,
+        "ajustable": true,
+        "minimo": 200,
+        "maximo": 1500
+      },
+      {
         "alimento": "repollo",
         "cantidad": 400
       },
@@ -11091,12 +11103,13 @@
       }
     ],
     "pasos": [
-      "Precalentar el horno a 220 °C con una placa adentro. Procesar {el avena} unos segundos con ajo, orégano, sal y pimienta: tiene que quedar gruesa, no hecha polvo.",
+      "Precalentar el horno a 220 °C con una placa adentro. Cortar {el boniato} en gajos, salar y hornear en otra fuente 30 minutos.",
+      "Procesar {el avena} unos segundos con ajo, orégano, sal y pimienta: tiene que quedar gruesa, no hecha polvo.",
       "{si nalga:bife} Cortar {el nalga} en bifes finos y aplastarlos un poco. Pasarlos por {el huevos} {huevos:batido} y después por {el avena}, apretando bien.",
       "{si nalga:picada} Mezclar {el nalga} con {el huevos} {huevos:batido} y un tercio {del avena}, formar 8 medallones finos y pasarlos por el resto, apretando bien.",
       "Untar la placa caliente con la mitad {del aceite-girasol}, acomodar las milanesas, pincelarlas con un poco más y hornear 8 minutos por lado, hasta que estén doradas.",
       "Mientras, cortar {el repollo} bien fino, rallar {el zanahoria} y cortar {el manzana} en bastones. Mezclar con limón, sal y el resto {del aceite-girasol}.",
-      "Servir las milanesas recién salidas, con la ensalada. Crudas y separadas con film, se guardan 2 meses en el freezer."
+      "Servir las milanesas recién salidas, con {el boniato} y la ensalada. Crudas y separadas con film, se guardan 2 meses en el freezer."
     ]
   },
   {
@@ -11108,6 +11121,7 @@
     "rinde": 2,
     "etiquetas": [
       "nutritiva",
+      "económica",
       "sin lactosa",
       "alto en proteína"
     ],
@@ -11411,9 +11425,9 @@
     ]
   },
   {
-    "id": "corvina-horno-papas-tomate-porotos",
-    "titulo": "Corvina a la portuguesa con papas y porotos",
-    "descripcion": "Filetes de corvina al horno sobre papas, morrón, cebolla y tomate, con porotos que se empapan del jugo. Todo en una fuente. Dos porciones.",
+    "id": "pescadilla-horno-papas-tomate-porotos",
+    "titulo": "Pescadilla a la portuguesa con papas y porotos",
+    "descripcion": "Filetes de pescadilla al horno sobre papas, morrón, cebolla y tomate, con porotos que se empapan del jugo. Todo en una fuente. Dos porciones.",
     "tipoComida": "cena",
     "tiempoMinutos": 45,
     "rinde": 2,
@@ -11425,7 +11439,7 @@
     ],
     "ingredientes": [
       {
-        "alimento": "corvina",
+        "alimento": "pescadilla",
         "cantidad": 360
       },
       {
@@ -11462,8 +11476,8 @@
     "pasos": [
       "Precalentar el horno a 210 °C. Cortar {el papa} en rodajas de medio centímetro, mezclarlas en una fuente con la mitad {del aceite-oliva} y sal, y hornear 15 minutos.",
       "Mientras, rehogar {el cebolla} y {el morron-rojo} en tiras con el resto {del aceite-oliva} 6 minutos. Sumar {el tomate} picado, ajo, pimentón y orégano, y cocinar 6 minutos más. Agregar {el porotos-lata} {porotos-lata:enjuagado}.",
-      "{si corvina:pieza} Acomodar {el corvina} {corvina:salado} sobre {el papa}, cubrir con la salsa y hornear 12 a 15 minutos, hasta que se separe en lascas con un tenedor.",
-      "{si corvina:picada} Dorar {el corvina} en una sartén con unas gotas de agua, {corvina:desgranándolo} con una cuchara de madera, 6 minutos. {corvina:Mezclarlo} con la salsa, cubrir {el papa} y hornear 12 minutos.",
+      "{si pescadilla:pieza} Acomodar {el pescadilla} {pescadilla:salado} sobre {el papa}, cubrir con la salsa y hornear 12 a 15 minutos, hasta que se separe en lascas con un tenedor.",
+      "{si pescadilla:picada} Dorar {el pescadilla} en una sartén con unas gotas de agua, {pescadilla:desgranándolo} con una cuchara de madera, 6 minutos. {pescadilla:Mezclarlo} con la salsa, cubrir {el papa} y hornear 12 minutos.",
       "Servir con perejil y limón."
     ]
   },
@@ -11491,7 +11505,8 @@
       },
       {
         "alimento": "morron-rojo",
-        "cantidad": 300
+        "cantidad": 300,
+        "fijo": true
       },
       {
         "alimento": "morron-verde",
@@ -11525,7 +11540,7 @@
       }
     ],
     "pasos": [
-      "Cortar {el tilapia} en trozos grandes y marinar 15 minutos con jugo de limón, ajo y sal.",
+      "{si tilapia:pieza} Cortar {el tilapia} en trozos grandes y marinar 15 minutos con jugo de limón, ajo y sal.",
       "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}. Sumar {el arvejas-congeladas} los últimos 5.",
       "En una cazuela ancha con {el aceite-oliva}, cocinar {el cebolla}, {el morron-rojo} y {el morron-verde} en aros finos 8 minutos. Agregar pimentón y {el tomate} en rodajas, tapar y cocinar 8 minutos más.",
       "{si tilapia:pieza} Acomodar {el tilapia} sobre las verduras, bañar con {el leche-coco} y cocinar tapado a fuego suave 6 a 8 minutos, sin revolver.",
@@ -11685,7 +11700,7 @@
         "cantidad": 150,
         "ajustable": true,
         "minimo": 100,
-        "maximo": 280
+        "maximo": 420
       },
       {
         "alimento": "tomate-lata",
@@ -11847,7 +11862,7 @@
   {
     "id": "cuadril-chimichurri-ensalada-porotos",
     "titulo": "Cuadril con chimichurri y ensalada de porotos",
-    "descripcion": "Bife de cuadril a la plancha con chimichurri casero y una ensalada fresca de porotos colorados, tomate y morrón. Dos porciones.",
+    "descripcion": "Bife de cuadril a la plancha con chimichurri casero y una ensalada fresca de porotos frutilla, tomate y morrón. Dos porciones.",
     "tipoComida": "cena",
     "tiempoMinutos": 25,
     "rinde": 2,
@@ -11862,7 +11877,7 @@
         "cantidad": 280
       },
       {
-        "alimento": "porotos-colorados",
+        "alimento": "porotos-frutilla",
         "cantidad": 110,
         "ajustable": true,
         "minimo": 80,
@@ -11897,9 +11912,9 @@
       }
     ],
     "pasos": [
-      "Usar {el porotos-colorados} {porotos-colorados:hervido} y fríos: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-colorados=60 minutos}.",
+      "Usar {el porotos-frutilla} {porotos-frutilla:hervido} y fríos: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-frutilla=60 minutos}.",
       "Para el chimichurri: picar {el perejil} con 2 dientes de ajo y mezclar con orégano, ají molido, 2 cucharadas de vinagre, 2 de agua, sal y dos tercios {del aceite-oliva}. Dejar reposar.",
-      "Mezclar {el porotos-colorados} con {el tomate} y {el morron-verde} en cubos, {el cebolla} en pluma fina y {el lechuga} en tiras. Condimentar con la mitad del chimichurri.",
+      "Mezclar {el porotos-frutilla} con {el tomate} y {el morron-verde} en cubos, {el cebolla} en pluma fina y {el lechuga} en tiras. Condimentar con la mitad del chimichurri.",
       "{si cuadril:bife} Untar {el cuadril} con el resto {del aceite-oliva} y cocinar en una plancha muy caliente 3 minutos por lado. Salar, dejar reposar 3 minutos y cortar en tiras a contraveta.",
       "{si cuadril:picada} Dorar {el cuadril} en una sartén muy caliente con el resto {del aceite-oliva}, {cuadril:desgranándolo} con una cuchara de madera, 6 minutos. Salar.",
       "Servir {el cuadril} con el resto del chimichurri y la ensalada al lado."
@@ -11908,9 +11923,9 @@
   {
     "id": "albondigas-carne-avena-tuco-zapallitos",
     "titulo": "Albóndigas de carne y avena en tuco con zapallitos",
-    "descripcion": "Albóndigas magras unidas con avena, cocidas directo en la salsa de tomate con zapallito y zanahoria. Sin freír. Cuatro porciones.",
+    "descripcion": "Albóndigas magras unidas con avena, cocidas directo en la salsa de tomate con papa, zapallito y zanahoria. Sin freír. Cuatro porciones.",
     "tipoComida": "cena",
-    "tiempoMinutos": 45,
+    "tiempoMinutos": 55,
     "rinde": 4,
     "etiquetas": [
       "nutritiva",
@@ -11932,6 +11947,13 @@
       {
         "alimento": "huevos",
         "cantidad": 55
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 500,
+        "ajustable": true,
+        "minimo": 200,
+        "maximo": 1500
       },
       {
         "alimento": "zapallito",
@@ -11959,8 +11981,8 @@
     ],
     "pasos": [
       "Mezclar {el carne-picada-magra} con {el avena}, {el huevos} {huevos:batido}, la mitad {del cebolla} rallada, ajo, perejil, sal y pimienta. Dejar reposar 10 minutos, para que {el avena} absorba el jugo.",
-      "Rehogar el resto {del cebolla} picada y {el zanahoria} rallada en una olla ancha con {el aceite-oliva} 6 minutos. Sumar ajo, orégano, laurel, {el tomate-lata} {tomate-lata:triturado} y una taza de agua, y salar.",
-      "Formar 20 albóndigas con las manos húmedas y acomodarlas en la salsa cuando hierva. Cocinar tapado a fuego bajo 12 minutos, sin revolver.",
+      "Rehogar el resto {del cebolla} picada y {el zanahoria} rallada en una olla ancha con {el aceite-oliva} 6 minutos. Sumar ajo, orégano, laurel, {el tomate-lata} {tomate-lata:triturado}, {el papa} en cubos de 2 cm y 2 tazas de agua. Salar y cocinar tapado 10 minutos.",
+      "Formar 20 albóndigas con las manos húmedas y acomodarlas en la salsa hirviendo. Cocinar tapado a fuego bajo 12 minutos, sin revolver.",
       "Sumar {el zapallito} en cubos, mover la olla para que la salsa cubra todo y cocinar destapado 10 minutos más.",
       "Servir con albahaca o perejil. En la heladera duran 3 días y se congelan bien con su salsa."
     ]
@@ -12202,26 +12224,29 @@
     ]
   },
   {
-    "id": "salteado-lentejas-champinones-huevo",
-    "titulo": "Salteado de lentejas, champiñones y espinaca con huevo",
-    "descripcion": "Lentejas salteadas con champiñones bien dorados y espinaca, con huevo revuelto en la misma sartén. Dos porciones.",
+    "id": "cebada-lentejas-champinones-huevo",
+    "titulo": "Cebada integral con lentejas, champiñones y huevo",
+    "descripcion": "Cebada integral y lentejas salteadas con champiñones bien dorados y espinaca, con huevo revuelto en la misma sartén. Dos porciones.",
     "tipoComida": "cena",
-    "tiempoMinutos": 30,
+    "tiempoMinutos": 75,
     "rinde": 2,
     "etiquetas": [
       "nutritiva",
       "vegetariana",
-      "sin gluten",
       "sin lactosa",
       "alto en proteína"
     ],
     "ingredientes": [
       {
-        "alimento": "lentejas",
-        "cantidad": 140,
+        "alimento": "cebada-integral",
+        "cantidad": 70,
         "ajustable": true,
-        "minimo": 90,
-        "maximo": 240
+        "minimo": 40,
+        "maximo": 150
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 90
       },
       {
         "alimento": "champinones",
@@ -12256,9 +12281,10 @@
       }
     ],
     "pasos": [
-      "Hervir {el lentejas} en agua con laurel {tiempo lentejas=20 minutos}, hasta que estén tiernas pero enteras. Colar.",
+      "Hervir {el cebada-integral} en abundante agua con sal {tiempo cebada-integral=60 minutos}, hasta que esté tierna pero firme, y colar. Si se remoja la noche anterior, tarda bastante menos.",
+      "En otra olla, hervir {el lentejas} en agua con laurel {tiempo lentejas=20 minutos}, hasta que estén tiernas pero enteras. Colar.",
       "Dorar {el champinones} en láminas en una sartén grande bien caliente con la mitad {del aceite-oliva}, 5 minutos sin tocar casi. Recién ahí salar.",
-      "Sumar el resto {del aceite-oliva}, {el cebolla} picada, {el zanahoria} rallada y ajo, y cocinar 4 minutos. Agregar {el lentejas}, pimentón y comino, y saltear 3 minutos.",
+      "Sumar el resto {del aceite-oliva}, {el cebolla} picada, {el zanahoria} rallada y ajo, y cocinar 4 minutos. Agregar {el cebada-integral}, {el lentejas}, pimentón y comino, y saltear 3 minutos.",
       "Agregar {el espinaca} y revolver 1 minuto, hasta que baje.",
       "Hacer lugar en el centro, volcar {el huevos} y {el claras} apenas batidos y revolver suave hasta que cuajen. Mezclar y servir con limón."
     ]
@@ -12478,15 +12504,15 @@
     "ingredientes": [
       {
         "alimento": "yogur-descremado",
-        "cantidad": 200
+        "cantidad": 170
       },
       {
         "alimento": "kiwi",
-        "cantidad": 120
+        "cantidad": 100
       },
       {
         "alimento": "manzana",
-        "cantidad": 80
+        "cantidad": 60
       },
       {
         "alimento": "espinaca",
@@ -12494,9 +12520,9 @@
       },
       {
         "alimento": "avena",
-        "cantidad": 20,
+        "cantidad": 15,
         "ajustable": true,
-        "minimo": 5,
+        "minimo": 0,
         "maximo": 50
       },
       {
@@ -12597,7 +12623,8 @@
       },
       {
         "alimento": "banana",
-        "cantidad": 200
+        "cantidad": 200,
+        "fijo": true
       },
       {
         "alimento": "aceite-girasol",
@@ -12638,9 +12665,9 @@
       },
       {
         "alimento": "salvado-avena",
-        "cantidad": 20,
+        "cantidad": 15,
         "ajustable": true,
-        "minimo": 10,
+        "minimo": 5,
         "maximo": 40
       },
       {

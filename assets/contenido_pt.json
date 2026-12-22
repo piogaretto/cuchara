@@ -4130,14 +4130,15 @@
   },
   "milanesas-nalga-avena-ensalada": {
    "titulo": "Bife à milanesa de forno com aveia",
-   "descripcion": "Milanesas crocantes feitas no forno, com aveia no lugar da farinha de rosca e salada de repolho, cenoura e maçã. Quatro porções.",
+   "descripcion": "Milanesas crocantes feitas no forno, com aveia no lugar da farinha de rosca, com batata-doce assada e salada de repolho, cenoura e maçã. Quatro porções.",
    "pasos": [
-    "Preaqueça o forno a 220 °C com uma assadeira dentro. Triture {o avena} por alguns segundos com alho, orégano, sal e pimenta: deve ficar grossa, não virar pó.",
+    "Preaqueça o forno a 220 °C com uma assadeira dentro. Corte {o boniato} em gomos, salgue e asse em outra travessa por 30 minutos.",
+    "Triture {o avena} por alguns segundos com alho, orégano, sal e pimenta: deve ficar grossa, não virar pó.",
     "{si nalga:bife} Corte {o nalga} em bifes finos e bata um pouco. Passe {pelo huevos} {huevos:batido} e depois {pelo avena}, apertando bem.",
     "{si nalga:picada} Misture {o nalga} com {o huevos} {huevos:batido} e um terço {do avena}, modele 8 medalhões finos e passe no resto, apertando bem.",
     "Unte a assadeira quente com metade {do aceite-girasol}, acomode as milanesas, pincele com mais um pouco e asse por 8 minutos de cada lado, até dourar.",
     "Enquanto isso, corte {o repollo} bem fino, rale {o zanahoria} e corte {o manzana} em palitos. Misture com limão, sal e o resto {do aceite-girasol}.",
-    "Sirva as milanesas assim que saírem do forno, com a salada. Cruas e separadas com filme, duram 2 meses no freezer."
+    "Sirva as milanesas assim que saírem do forno, com {o boniato} e a salada. Cruas e separadas com filme, duram 2 meses no freezer."
    ]
   },
   "wok-cerdo-fideos-integrales": {
@@ -4197,22 +4198,11 @@
     "Desligue o fogo, espere 2 minutos e misture {o yogur-descremado}: se ferver, talha. Sirva com {o arroz-integral}."
    ]
   },
-  "corvina-horno-papas-tomate-porotos": {
-   "titulo": "Corvina à portuguesa com batata e feijão",
-   "descripcion": "Filés de corvina assados sobre batata, pimentão, cebola e tomate, com feijão que absorve o caldo. Tudo numa travessa. Duas porções.",
-   "pasos": [
-    "Preaqueça o forno a 210 °C. Corte {o papa} em rodelas de meio centímetro, misture numa travessa com metade {do aceite-oliva} e sal, e asse por 15 minutos.",
-    "Enquanto isso, refogue {o cebolla} e {o morron-rojo} em tiras com o resto {do aceite-oliva} por 6 minutos. Junte {o tomate} picado, alho, páprica e orégano, e cozinhe mais 6 minutos. Acrescente {o porotos-lata} {porotos-lata:lavado}.",
-    "{si corvina:pieza} Coloque {o corvina} {corvina:salgado} sobre {o papa}, cubra com o molho e asse por 12 a 15 minutos, até se separar em lascas com um garfo.",
-    "{si corvina:picada} Doure {o corvina} numa frigideira com umas gotas de água, soltando com uma colher de pau, 6 minutos. Misture com o molho, cubra {o papa} e asse por 12 minutos.",
-    "Sirva com salsinha e limão."
-   ]
-  },
   "moqueca-liviana-tilapia": {
    "titulo": "Moqueca leve de tilápia com arroz integral",
    "descripcion": "A moqueca de peixe com pimentões, tomate e coentro, com leite de coco na medida certa para perfumar. Com arroz integral e ervilha. Quatro porções.",
    "pasos": [
-    "Corte {o tilapia} em pedaços grandes e deixe marinar 15 minutos com suco de limão, alho e sal.",
+    "{si tilapia:pieza} Corte {o tilapia} em pedaços grandes e deixe marinar 15 minutos com suco de limão, alho e sal.",
     "Cozinhe {o arroz-integral} no dobro de água com sal, tampado e em fogo baixo, por {tiempo arroz-integral=30 minutos}. Junte {o arvejas-congeladas} nos últimos 5.",
     "Numa panela larga com {o aceite-oliva}, cozinhe {o cebolla}, {o morron-rojo} e {o morron-verde} em rodelas finas por 8 minutos. Acrescente páprica e {o tomate} em rodelas, tampe e cozinhe mais 8 minutos.",
     "{si tilapia:pieza} Coloque {o tilapia} sobre os legumes, regue com {o leche-coco} e cozinhe tampado em fogo baixo por 6 a 8 minutos, sem mexer.",
@@ -4281,11 +4271,11 @@
   },
   "cuadril-chimichurri-ensalada-porotos": {
    "titulo": "Alcatra com chimichurri e salada de feijão",
-   "descripcion": "Bife de alcatra na chapa com chimichurri caseiro e uma salada fresca de feijão-vermelho, tomate e pimentão. Duas porções.",
+   "descripcion": "Bife de alcatra na chapa com chimichurri caseiro e uma salada fresca de feijão-rajado, tomate e pimentão. Duas porções.",
    "pasos": [
-    "Use {o porotos-colorados} {porotos-colorados:cozido} e frio: de uma leva do freezer, ou de molho desde a noite anterior e cozido por {tiempo porotos-colorados=60 minutos}.",
+    "Use {o porotos-frutilla} {porotos-frutilla:cozido} e frio: de uma leva do freezer, ou de molho desde a noite anterior e cozido por {tiempo porotos-frutilla=60 minutos}.",
     "Para o chimichurri: pique {o perejil} com 2 dentes de alho e misture com orégano, pimenta calabresa, 2 colheres de vinagre, 2 de água, sal e dois terços {do aceite-oliva}. Deixe descansar.",
-    "Misture {o porotos-colorados} com {o tomate} e {o morron-verde} em cubos, {o cebolla} em meia-lua fina e {o lechuga} em tiras. Tempere com metade do chimichurri.",
+    "Misture {o porotos-frutilla} com {o tomate} e {o morron-verde} em cubos, {o cebolla} em meia-lua fina e {o lechuga} em tiras. Tempere com metade do chimichurri.",
     "{si cuadril:bife} Unte {o cuadril} com o resto {do aceite-oliva} e grelhe numa chapa muito quente por 3 minutos de cada lado. Salgue, deixe descansar 3 minutos e corte em tiras contra as fibras.",
     "{si cuadril:picada} Doure {o cuadril} numa frigideira muito quente com o resto {do aceite-oliva}, soltando com uma colher de pau, 6 minutos. Salgue.",
     "Sirva {o cuadril} com o resto do chimichurri e a salada ao lado."
@@ -4293,11 +4283,11 @@
   },
   "albondigas-carne-avena-tuco-zapallitos": {
    "titulo": "Almôndegas de carne e aveia ao molho com abobrinha",
-   "descripcion": "Almôndegas magras ligadas com aveia, cozidas direto no molho de tomate com abobrinha e cenoura. Sem fritar. Quatro porções.",
+   "descripcion": "Almôndegas magras ligadas com aveia, cozidas direto no molho de tomate com batata, abobrinha e cenoura. Sem fritar. Quatro porções.",
    "pasos": [
     "Misture {o carne-picada-magra} com {o avena}, {o huevos} {huevos:batido}, metade {do cebolla} ralada, alho, salsinha, sal e pimenta. Deixe descansar 10 minutos, para {o avena} absorver o suco.",
-    "Refogue o resto {do cebolla} picada e {o zanahoria} ralada numa panela larga com {o aceite-oliva} por 6 minutos. Junte alho, orégano, louro, {o tomate-lata} {tomate-lata:triturado} e uma xícara de água, e salgue.",
-    "Modele 20 almôndegas com as mãos úmidas e coloque no molho quando ferver. Cozinhe tampado em fogo baixo por 12 minutos, sem mexer.",
+    "Refogue o resto {do cebolla} picada e {o zanahoria} ralada numa panela larga com {o aceite-oliva} por 6 minutos. Junte alho, orégano, louro, {o tomate-lata} {tomate-lata:triturado}, {o papa} em cubos de 2 cm e 2 xícaras de água. Salgue e cozinhe tampado por 10 minutos.",
+    "Modele 20 almôndegas com as mãos úmidas e coloque no molho fervendo. Cozinhe tampado em fogo baixo por 12 minutos, sem mexer.",
     "Junte {o zapallito} em cubos, balance a panela para o molho cobrir tudo e cozinhe sem tampa por mais 10 minutos.",
     "Sirva com manjericão ou salsinha. Na geladeira duram 3 dias e congelam bem com o molho."
    ]
@@ -4345,17 +4335,6 @@
     "{si pejerrey:pieza} Seque {o pejerrey}, passe {pelo claras} {claras:batido} e depois {pelo avena}. Coloque na mesma assadeira, regue com outro terço {do aceite-oliva} e asse por 10 a 12 minutos, virando uma vez.",
     "{si pejerrey:picada} Misture {o pejerrey} com {o claras} {claras:batido} e metade {do avena}, modele 6 medalhões finos e passe no resto. Coloque na mesma assadeira, regue com outro terço {do aceite-oliva} e asse por 15 minutos, virando uma vez.",
     "Corte {o repollo} bem fino, rale {o zanahoria} e corte {o tomate} em gomos. Tempere com limão, sal e o resto {do aceite-oliva}, e sirva ao lado."
-   ]
-  },
-  "salteado-lentejas-champinones-huevo": {
-   "titulo": "Lentilha salteada com cogumelos, espinafre e ovo",
-   "descripcion": "Lentilha salteada com cogumelos bem dourados e espinafre, com ovo mexido na mesma frigideira. Duas porções.",
-   "pasos": [
-    "Cozinhe {o lentejas} em água com louro por {tiempo lentejas=20 minutos}, até ficar macia mas inteira. Escorra.",
-    "Doure {o champinones} em fatias numa frigideira grande bem quente com metade {do aceite-oliva}, 5 minutos quase sem mexer. Só então salgue.",
-    "Junte o resto {do aceite-oliva}, {o cebolla} picada, {o zanahoria} ralada e alho, e cozinhe por 4 minutos. Acrescente {o lentejas}, páprica e cominho, e salteie por 3 minutos.",
-    "Acrescente {o espinaca} e mexa por 1 minuto, até murchar.",
-    "Abra espaço no centro, despeje {o huevos} e {o claras} levemente batidos e mexa devagar até firmar. Misture e sirva com limão."
    ]
   },
   "avena-pera-nueces-canela": {
@@ -4509,6 +4488,29 @@
     "Acrescente {o aceite-girasol} e {o agua} aos poucos, até formar uma massa firme que não grude. Cubra e deixe descansar 10 minutos.",
     "Abra entre dois papéis-manteiga o mais fino possível, 2 mm. Tire o papel de cima, marque quadrados com uma faca e fure com um garfo.",
     "Asse por 18 a 20 minutos, até as bordas dourarem. Terminam de ficar crocantes ao esfriar."
+   ]
+  },
+  "pescadilla-horno-papas-tomate-porotos": {
+   "titulo": "Pescada à portuguesa com batata e feijão",
+   "descripcion": "Filés de pescada assados sobre batata, pimentão, cebola e tomate, com feijão que absorve o caldo. Tudo numa travessa. Duas porções.",
+   "pasos": [
+    "Preaqueça o forno a 210 °C. Corte {o papa} em rodelas de meio centímetro, misture numa travessa com metade {do aceite-oliva} e sal, e asse por 15 minutos.",
+    "Enquanto isso, refogue {o cebolla} e {o morron-rojo} em tiras com o resto {do aceite-oliva} por 6 minutos. Junte {o tomate} picado, alho, páprica e orégano, e cozinhe mais 6 minutos. Acrescente {o porotos-lata} {porotos-lata:lavado}.",
+    "{si pescadilla:pieza} Coloque {o pescadilla} {pescadilla:salgado} sobre {o papa}, cubra com o molho e asse por 12 a 15 minutos, até se separar em lascas com um garfo.",
+    "{si pescadilla:picada} Doure {o pescadilla} numa frigideira com umas gotas de água, soltando com uma colher de pau, 6 minutos. Misture com o molho, cubra {o papa} e asse por 12 minutos.",
+    "Sirva com salsinha e limão."
+   ]
+  },
+  "cebada-lentejas-champinones-huevo": {
+   "titulo": "Cevada integral com lentilha, cogumelos e ovo",
+   "descripcion": "Cevada integral e lentilha salteadas com cogumelos bem dourados e espinafre, com ovo mexido na mesma frigideira. Duas porções.",
+   "pasos": [
+    "Cozinhe {o cebada-integral} em bastante água com sal por {tiempo cebada-integral=60 minutos}, até ficar macia mas firme, e escorra. Se ficar de molho na noite anterior, leva bem menos tempo.",
+    "Em outra panela, cozinhe {o lentejas} em água com louro por {tiempo lentejas=20 minutos}, até ficar macia mas inteira. Escorra.",
+    "Doure {o champinones} em fatias numa frigideira grande bem quente com metade {do aceite-oliva}, 5 minutos quase sem mexer. Só então salgue.",
+    "Junte o resto {do aceite-oliva}, {o cebolla} picada, {o zanahoria} ralada e alho, e cozinhe por 4 minutos. Acrescente {o cebada-integral}, {o lentejas}, páprica e cominho, e salteie por 3 minutos.",
+    "Acrescente {o espinaca} e mexa por 1 minuto, até murchar.",
+    "Abra espaço no centro, despeje {o huevos} e {o claras} levemente batidos e mexa devagar até firmar. Misture e sirva com limão."
    ]
   }
  }
