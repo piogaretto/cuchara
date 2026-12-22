@@ -8,6 +8,7 @@ import '../../logic/entrenamientos.dart';
 import '../../models/diario.dart';
 import '../../state/compartir_salud.dart';
 import '../../state/entrenamientos.dart';
+import '../../state/pasos_hoy.dart';
 import '../../state/peso.dart';
 import '../../state/providers.dart';
 import '../pages/conectar_apps_page.dart';
@@ -249,6 +250,7 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
       if (!mounted) return;
       revisarPeso(ref);
       _compartir();
+      ref.read(pasosHoyProvider.notifier).arrancar();
     });
   }
 
@@ -280,8 +282,10 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
       _arrancar();
       revisarPeso(ref);
       _compartir();
+      ref.read(pasosHoyProvider.notifier).arrancar();
     } else if (state == AppLifecycleState.paused) {
       _reloj?.cancel();
+      ref.read(pasosHoyProvider.notifier).parar();
     }
   }
 

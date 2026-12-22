@@ -717,7 +717,7 @@ const traduccionesPt = <String, String>{
   // Conectar otras apps y compartir.
   'Si entrenás con Hevy, Strava, Samsung Health u otra app que comparta con Health Connect, sumamos a tu meta las calorías de cada entrenamiento, el mismo día. Para esto solo leemos.': 'Se você treina com Hevy, Strava, Samsung Health ou outro app que compartilhe com o Health Connect, somamos à sua meta as calorias de cada treino, no mesmo dia. Para isso só lemos.',
   'Trae entrenamientos y peso. Recibe tus comidas y tu peso.': 'Traz treinos e peso. Recebe suas refeições e seu peso.',
-  'En Samsung Health: Ajustes → Health Connect. Permití ejercicio, calorías, peso y nutrición. Después abrila una vez para que sincronice.': 'No Samsung Health: Configurações → Health Connect. Permita exercício, calorias, peso e nutrição. Depois abra o app uma vez para sincronizar.',
+  'En Samsung Health: Ajustes → Health Connect. Permití pasos, ejercicio, calorías, peso y nutrición. Después abrila una vez para que sincronice.': 'No Samsung Health: Configurações → Health Connect. Permita passos, exercício, calorias, peso e nutrição. Depois abra o app uma vez para sincronizar.',
   'Google Health (antes Fitbit)': 'Google Health (antes Fitbit)',
   'En Google Health: Conexiones (arriba a la izquierda) → Apps y servicios → Health Connect.': 'No Google Health: Conexões (no alto, à esquerda) → Apps e serviços → Health Connect.',
   'Trae salidas con GPS y sus calorías. Recibe tu peso.': 'Traz atividades com GPS e suas calorias. Recebe seu peso.',
@@ -764,4 +764,12 @@ const traduccionesPt = <String, String>{
   'En Permisos de apps, activá lo que querés que cada una comparta o reciba: ejercicio, calorías, peso y nutrición. Después prendé los interruptores en Ajustes de Cuchara.': 'Em Permissões de apps, ative o que você quer que cada um compartilhe ou receba: exercício, calorias, peso e nutrição. Depois ligue os interruptores nas Configurações do Cuchara.',
   'También ya mandan datos: {}.': 'Também já enviam dados: {}.',
   'Los iconos son marcas de cada app. Dibujos: Simple Icons (CC0) y Arcticons (CC BY-SA 4.0).': 'Os ícones são marcas de cada app. Desenhos: Simple Icons (CC0) e Arcticons (CC BY-SA 4.0).',
+  '1 paso': '1 passo',
+  '{} pasos': '{} passos',
+  'Pasos de hoy': 'Passos de hoje',
+  'Tus pasos': 'Seus passos',
+  'No cambian tu meta: caminar en el día ya está en tu gasto diario.': 'Não mudam sua meta: caminhar no dia já está no seu gasto diário.',
+  'Ver mis pasos': 'Ver meus passos',
+  'Sin permiso no podemos leer tus pasos. Podés darlo cuando quieras desde Health Connect.': 'Sem permissão não podemos ler seus passos. Você pode dá-la quando quiser no Health Connect.',
+  'Los leemos de Health Connect, donde los anotan Samsung Health, tu reloj u otras apps. Con Cuchara abierta se actualizan solos, apenas esas apps los mandan.': 'Lemos do Health Connect, onde o Samsung Health, seu relógio ou outros apps os anotam. Com o Cuchara aberto, eles se atualizam sozinhos assim que esses apps enviam.',
 };

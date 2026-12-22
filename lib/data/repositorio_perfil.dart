@@ -72,6 +72,15 @@ class RepositorioPerfil {
   Future<void> guardarHealthConnect(bool activo) async =>
       (await SharedPreferences.getInstance()).setBool(_claveHealthConnect, activo);
 
+  static const _clavePasosActivos = 'pasos_activos';
+
+  /// Si la persona quiere ver sus pasos.
+  Future<bool> cargarPasosActivos() async =>
+      (await SharedPreferences.getInstance()).getBool(_clavePasosActivos) ?? false;
+
+  Future<void> guardarPasosActivos(bool activo) async =>
+      (await SharedPreferences.getInstance()).setBool(_clavePasosActivos, activo);
+
   /// Qué se les pasa a otras apps por Health Connect y qué se mandó ya.
   Future<AjusteCompartir> cargarCompartir() async {
     final texto = (await SharedPreferences.getInstance()).getString(_claveCompartir);

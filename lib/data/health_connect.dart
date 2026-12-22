@@ -47,6 +47,14 @@ abstract class FuenteEntrenamientos {
   /// Las pesadas anotadas entre [desde] y [hasta] (balanzas, Samsung Health…).
   Future<List<RegistroPeso>> leerPesos(DateTime desde, DateTime hasta);
 
+  /// Permiso para leer los pasos, aparte de lo demás.
+  Future<bool> permisoPasos();
+  Future<bool> pedirPermisoPasos();
+
+  /// Los pasos entre [desde] y [hasta], de todas las apps y sin repetir.
+  /// null si no se pudo leer.
+  Future<int?> leerPasos(DateTime desde, DateTime hasta);
+
   /// Permisos para escribir, cada uno aparte.
   Future<bool> permisoEscribirComidas();
   Future<bool> pedirPermisoEscribirComidas();
@@ -90,6 +98,15 @@ class SinHealthConnect implements FuenteEntrenamientos {
 
   @override
   Future<List<RegistroPeso>> leerPesos(DateTime desde, DateTime hasta) async => const [];
+
+  @override
+  Future<bool> permisoPasos() async => false;
+
+  @override
+  Future<bool> pedirPermisoPasos() async => false;
+
+  @override
+  Future<int?> leerPasos(DateTime desde, DateTime hasta) async => null;
 
   @override
   Future<bool> permisoEscribirComidas() async => false;
@@ -194,6 +211,25 @@ class HealthConnectReal implements FuenteEntrenamientos {
     } catch (e) {
       debugPrint('Health Connect: $e'.tr);
       return false;
+    }
+  }
+
+  static const _pasos = [HealthDataType.STEPS];
+
+  @override
+  Future<bool> permisoPasos() => _tiene(_pasos, const [HealthDataAccess.READ]);
+
+  @override
+  Future<bool> pedirPermisoPasos() => _pedir(_pasos, const [HealthDataAccess.READ]);
+
+  @override
+  Future<int?> leerPasos(DateTime desde, DateTime hasta) async {
+    try {
+      await _configurar();
+      return await _health.getTotalStepsInInterval(desde, hasta);
+    } catch (e) {
+      debugPrint('Health Connect: $e'.tr);
+      return null;
     }
   }
 

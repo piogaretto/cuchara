@@ -20,6 +20,7 @@ import 'package:recetas/models/receta.dart';
 import 'package:recetas/state/comunidad.dart';
 import 'package:recetas/state/providers.dart';
 import 'package:recetas/state/entrenamientos.dart';
+import 'package:recetas/state/pasos_hoy.dart';
 import 'package:recetas/data/health_connect.dart';
 import 'package:recetas/logic/entrenamientos.dart';
 
@@ -485,6 +486,27 @@ void main() {
       });
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/29b_conectar_apps_$n.png'));
+    });
+    testWidgets('pasos $n', (t) async {
+      final repo = PerfilEnMemoria(_perfil)
+        ..pasosActivos = true
+        ..guiaVista = true;
+      t.view.physicalSize = const Size(1080, 2340);
+      t.view.devicePixelRatio = 2.625;
+      t.platformDispatcher.platformBrightnessTestValue = b;
+      await t.pumpWidget(ProviderScope(
+        overrides: [
+          ...datosDePrueba(_perfil, null, null, null, HealthConnectFalso(conPermisoPasos: true)..pasos = 3422, null, null, repo),
+          hoyProvider.overrideWithValue(DateTime(2026, 12, 17)),
+          relojPasosProvider.overrideWithValue(() => DateTime(2026, 12, 17, 10)),
+        ],
+        child: const RecetasApp(),
+      ));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/34_para_vos_pasos_$n.png'));
+      await t.tap(find.text('3.422 pasos'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/34b_pasos_$n.png'));
     });
     testWidgets('health connect sin activar $n', (t) async {
       await _app(t, _perfil, b, null, null, null, null, HealthConnectFalso());
