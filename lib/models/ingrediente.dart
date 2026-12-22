@@ -1,7 +1,7 @@
 import 'alimento.dart';
 
 /// Grupos que están en la receta por la proteína.
-const gruposProteicos = {'proteina-principal', 'proteina-en-polvo', 'harina-proteica'};
+const gruposProteicos = {'proteina-principal', 'marisco', 'achura', 'proteina-en-polvo', 'harina-proteica'};
 
 /// Un ingrediente de una receta: un [alimento] del catálogo con su cantidad
 /// para UNA porción.

@@ -28,16 +28,28 @@ String _paso(String paso, List<Ingrediente> ings, {List<Ingrediente> quitados = 
   return tramos == null ? '(oculto)' : textoDePaso(tramos);
 }
 
-/// Palabras que, sueltas en un paso, nombran un alimento del catálogo: la
-/// primera de su nombre (o el nombre entero si la primera es genérica, como
-/// "bebida") y algunas más que se usan solas.
-Set<String> _palabrasDeAlimentos(Catalogo catalogo, String idioma) {
+/// Lo que los pasos nombran suelto porque se pone a gusto y no se pesa: sal y
+/// especias, ajo y hierbas (también la de verdeo), levadura, limón y azúcar.
+const _gruposAGusto = {'agua', 'condimento', 'aromatico', 'leudante'};
+const _aGusto = {'limon', 'jugo-limon', 'azucar', 'azucar-mascabo', 'cebolla-verdeo'};
+
+/// Alimentos que se llaman como un plato o como otra palabra: "servir el
+/// hummus", "un molde de budín", "hasta que quede lisa".
+const _seConfunden = {'hummus', 'budin', 'lisa'};
+
+/// Palabras que, sueltas en un paso, nombran un alimento del catálogo. De los
+/// que usa alguna receta, la primera de su nombre (o el nombre entero si es
+/// genérica, como "bebida"); de los demás, el nombre entero: "crema" o "masa"
+/// solas no son la crema de avellanas ni la masa filo. Y algunas más que se
+/// usan solas.
+Set<String> _palabrasDeAlimentos(Catalogo catalogo, List<Receta> recetas, String idioma) {
   const genericas = {'galletas', 'bebida', 'copos', 'semillas', 'pasta', 'biscoitos', 'flocos', 'sementes'};
+  final usados = {for (final r in recetas) for (final i in r.ingredientes) i.alimento.id};
   return {
     for (final a in catalogo.todos)
-      if (a.grupo != 'agua')
+      if (!_gruposAGusto.contains(a.grupo) && !_aGusto.contains(a.id) && !_seConfunden.contains(a.id))
         switch (minuscula(a.nombre)) {
-          final n when genericas.contains(n.split(' ').first) => n,
+          final n when !usados.contains(a.id) || genericas.contains(n.split(' ').first) => n,
           final n => n.split(' ').first,
         },
     ...(idioma == 'pt'
@@ -69,8 +81,8 @@ bool _vaConElOriginal(String paso, Receta r) {
 
 /// Lo que se puede nombrar suelto: no es un ingrediente de la receta.
 const _permitidos = {
-  'es': ['salsa de soja', 'cebolla en polvo', 'nuez moscada', 'pan proteico'],
-  'pt': ['molho de soja', 'cebola em pó', 'noz-moscada', 'pão proteico'],
+  'es': ['tamaño de una nuez', 'salsa de soja', 'cebolla en polvo', 'nuez moscada', 'pan proteico'],
+  'pt': ['como cream cheese', 'molho de soja', 'cebola em pó', 'noz-moscada', 'pão proteico'],
 };
 
 void main() {
@@ -135,7 +147,7 @@ void main() {
     group('recetas en ${idioma == 'es' ? 'español' : 'portugués'}', () {
       final catalogo = _catalogo(idioma);
       final recetas = _recetas(catalogo, idioma);
-      final palabras = _palabrasDeAlimentos(catalogo, idioma);
+      final palabras = _palabrasDeAlimentos(catalogo, recetas, idioma);
       final patron = RegExp(
         '(?<![\\p{L}-])(${[for (final p in palabras) ...{p, '${p}s', '${p}es'}].map(RegExp.escape).join('|')})(?![\\p{L}-])',
         caseSensitive: false,
@@ -246,7 +258,7 @@ void main() {
     });
 
     test('en la sopa, el zapallo no se cambia por la papa que ya está', () {
-      final p = personalizar(recetas['sopa-pollo-fideos']!, noMeGusta('zapallo'), es);
+      final p = personalizar(recetas['sopa-pollo-fideos']!, {...noMeGusta('zapallo'), ...noMeGusta('calabaza')}, es);
       expect(p.cambios.single.nuevo!.alimento.id, 'boniato');
     });
 

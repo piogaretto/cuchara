@@ -7,6 +7,7 @@ import '../../models/alimento.dart';
 import '../../models/preferencias.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
+import 'buscador_alimentos.dart';
 import 'mi_precio.dart';
 import 'hoja.dart';
 import '../../l10n/traducir.dart';
@@ -29,7 +30,12 @@ Future<Alimento?> elegirAlimento(BuildContext context, {bool ocultarEvitados = f
     isScrollControlled: true,
     showDragHandle: true,
     useSafeArea: true,
-    builder: (_) => _BuscadorAlimentos(ocultarEvitados: ocultarEvitados),
+    builder: (_) => Consumer(
+      builder: (context, ref, _) => BuscadorAlimentos(
+        pregunta: '¿Qué alimento?'.tr,
+        excluir: ocultarEvitados ? (ref.watch(preferenciasProvider).value ?? const {}).keys.toSet() : const {},
+      ),
+    ),
   );
 }
 
@@ -216,62 +222,5 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
     if (r < 0.8) return 'más liviano'.tr;
     if (r > 1.25) return 'más calórico'.tr;
     return 'parecido en calorías'.tr;
-  }
-}
-
-class _BuscadorAlimentos extends ConsumerStatefulWidget {
-  const _BuscadorAlimentos({required this.ocultarEvitados});
-
-  final bool ocultarEvitados;
-
-  @override
-  ConsumerState<_BuscadorAlimentos> createState() => _BuscadorAlimentosState();
-}
-
-class _BuscadorAlimentosState extends ConsumerState<_BuscadorAlimentos> {
-  String _q = '';
-
-  @override
-  Widget build(BuildContext context) {
-    final catalogo = ref.watch(catalogoProvider).value;
-    final preferencias = ref.watch(preferenciasProvider).value ?? const {};
-    final q = normalizar(_q);
-    final lista =
-        (catalogo?.todos ?? const <Alimento>[])
-            .where((a) => !widget.ocultarEvitados || !preferencias.containsKey(a.id))
-            .where((a) => q.isEmpty || normalizar(a.nombre).contains(q))
-            .toList()
-          ..sort((a, b) => a.nombre.compareTo(b.nombre));
-
-    return SizedBox(
-      height: MediaQuery.sizeOf(context).height * 0.8,
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: SearchBar(
-              autoFocus: true,
-              hintText: '¿Qué alimento?'.tr,
-              leading: const Icon(Icons.search),
-              elevation: const WidgetStatePropertyAll(0),
-              onChanged: (v) => setState(() => _q = v.trim()),
-            ),
-          ),
-          Expanded(
-            child: ListView.builder(
-              itemCount: lista.length,
-              itemBuilder: (context, i) => ListTile(
-                title: Text(lista[i].nombre),
-                trailing: Text(
-                  '${lista[i].kcalPor100.round()} kcal / 100 ${lista[i].unidad}'.tr,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(fontFeatures: cifras),
-                ),
-                onTap: () => Navigator.of(context).pop(lista[i]),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }

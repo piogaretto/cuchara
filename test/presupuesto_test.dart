@@ -146,6 +146,6 @@ void main() {
     expect(catalogo.obtener('pechuga-pollo').fuentePrecio, 'Supermercados Disco, 15/12/2026');
     expect(catalogo.obtener('soja-texturizada').fuentePrecio, startsWith('Precio que pasó j'));
     expect(catalogo.obtener('gluten-trigo').fuentePrecio, startsWith('El Naranjo'));
-    expect(catalogo.obtener('tempeh').fuentePrecio, startsWith('estimado'));
+    expect(catalogo.obtener('yogur-soja').fuentePrecio, startsWith('estimado'));
   });
 }
