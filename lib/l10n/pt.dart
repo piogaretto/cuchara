@@ -713,7 +713,7 @@ const traduccionesPt = <String, String>{
   'No hay alimentos que aporten bastante en una porción.': 'Não há alimentos que forneçam o bastante em uma porção.',
   '{} % del día': '{} % do dia',
   'Cada cifra es de una porción común. Los cereales, las legumbres y las carnes están en crudo. No mostramos lo que marcaste que no comés.': 'Cada valor é de uma porção comum. Os cereais, as leguminosas e as carnes estão crus. Não mostramos o que você marcou que não come.',
-  'Anotaste {} {} de {}.': 'Você anotou {} {} de {}.',
+  'Anotaste {}: {}.': 'Você anotou {}: {}.',
   // Conectar otras apps y compartir.
   'Si entrenás con Hevy, Strava, Samsung Health u otra app que comparta con Health Connect, sumamos a tu meta las calorías de cada entrenamiento, el mismo día. Para esto solo leemos.': 'Se você treina com Hevy, Strava, Samsung Health ou outro app que compartilhe com o Health Connect, somamos à sua meta as calorias de cada treino, no mesmo dia. Para isso só lemos.',
   'Trae entrenamientos y peso. Recibe tus comidas y tu peso.': 'Traz treinos e peso. Recebe suas refeições e seu peso.',
@@ -780,6 +780,8 @@ const traduccionesPt = <String, String>{
   '{} de {} {}': '{} de {} {}',
   'Quedás en {} {} en el día': 'Você fica com {} {} no dia',
   'Agregar sin abrir': 'Adicionar sem abrir',
+  'Elegí una medida si no lo pesaste.': 'Escolha uma medida se você não pesou.',
+  'Cambiar la medida': 'Mudar a medida',
   'En {}.': 'Em {}.',
   'En {}, unos {} en el súper.': 'Em {}, cerca de {} no mercado.',
   'Todos los nutrientes': 'Todos os nutrientes',

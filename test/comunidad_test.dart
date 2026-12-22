@@ -213,6 +213,21 @@ void main() {
     await tester.enterText(find.byWidgetPredicate((w) => w is TextField && w.decoration?.suffixText != null && w.decoration?.labelText == null).first, '150');
     await tester.ensureVisible(find.widgetWithText(TextFormField, 'Paso 1'));
     await tester.enterText(find.widgetWithText(TextFormField, 'Paso 1'), 'Mezclar todo.');
+    // Un ingrediente que se cuenta: 2 huevos grandes, sin pesarlos.
+    await tester.ensureVisible(find.text('Agregar ingrediente'));
+    await tester.tap(find.text('Agregar ingrediente'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(SearchBar), 'huevos');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Huevos'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('medidas-huevos')));
+    await tester.tap(find.byKey(const Key('medidas-huevos')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Grande · 50 g'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+        find.byWidgetPredicate((w) => w is TextField && w.textAlign == TextAlign.end).last, '2');
     // Desde Explorar arranca marcada para compartir.
     await tester.ensureVisible(find.text('Guardar y compartir'));
     await tester.tap(find.text('Guardar y compartir'));
@@ -221,7 +236,7 @@ void main() {
     final subida = comunidad.recetas.values.single;
     expect(subida.titulo, 'Ensalada tibia');
     expect(subida.estado, EstadoReceta.pendiente);
-    expect(subida.ingredientes.single.cantidad, 150); // rinde 1
+    expect([for (final i in subida.ingredientes) i.cantidad], [150, 100]); // rinde 1
     expect(subida.rinde, 1);
     // Todavía no aparece en Explorar.
     expect(find.text('Ensalada tibia'), findsNothing);

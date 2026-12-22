@@ -16,25 +16,30 @@ import '../../widgets/buscador_alimentos.dart';
 import '../../widgets/comunes.dart';
 import 'cuenta_page.dart';
 import '../../widgets/hoja.dart';
+import '../../widgets/selector_cantidad.dart';
 import '../../../l10n/traducir.dart';
 
 /// Un ingrediente mientras se edita.
 class _Ing {
+  /// Lo que ya estaba guardado vuelve en medidas solo si es exacto.
   _Ing(this.alimento, {double? cantidad, this.ajustable = false, this.opcional = false})
-      : cantidad = TextEditingController(text: cantidad == null ? '' : cantidadLegible(cantidad));
+      : cantidad = cantidad == null
+            ? ControlCantidad.vacio(alimento)
+            : ControlCantidad.aproximado(alimento, cantidad, tolerancia: 0.001);
 
   final Alimento alimento;
-  final TextEditingController cantidad;
+  final ControlCantidad cantidad;
   bool ajustable;
   bool opcional;
 
-  double? get valor => double.tryParse(cantidad.text.replaceAll(',', '.'));
+  /// En g o ml.
+  double get valor => cantidad.cantidad;
 
   /// [valor] es para la receta entera; se guarda por porción. Si se puede
   /// ajustar, el ajustador la mueve entre la mitad y una vez y media.
   Ingrediente? aIngrediente(int rinde) {
     final total = valor;
-    if (total == null || total <= 0) return null;
+    if (total <= 0) return null;
     final v = total / rinde;
     return Ingrediente(
       alimento: alimento,
@@ -87,7 +92,7 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
 
   @override
   void dispose() {
-    for (final c in [_titulo, _descripcion, _tiempo, _etiquetas, _rinde, ..._pasos, for (final i in _ingredientes) i.cantidad]) {
+    for (final c in <ChangeNotifier>[_titulo, _descripcion, _tiempo, _etiquetas, _rinde, ..._pasos, for (final i in _ingredientes) i.cantidad]) {
       c.dispose();
     }
     super.dispose();
@@ -366,15 +371,18 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
               SizedBox(
                 width: 104,
                 child: TextFormField(
-                  controller: ing.cantidad,
+                  controller: ing.cantidad.texto,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   textAlign: TextAlign.end,
                   style: const TextStyle(fontFeatures: cifras),
-                  decoration: InputDecoration(suffixText: ing.alimento.unidad, isDense: true),
+                  decoration: InputDecoration(
+                    suffixText: ing.cantidad.medida == null ? ing.alimento.unidad : null,
+                    isDense: true,
+                  ),
                   onChanged: (_) => setState(() {}),
                   validator: (_) {
                     final v = ing.valor;
-                    return v == null || v <= 0 || v > 20000 ? 'Cantidad'.tr : null;
+                    return v <= 0 || v > 20000 ? 'Cantidad'.tr : null;
                   },
                 ),
               ),
@@ -388,6 +396,7 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
           Wrap(
             spacing: 8,
             children: [
+              MenuMedidas(control: ing.cantidad, alCambiar: () => setState(() {})),
               FilterChip(
                 label: Text('Se ajusta'.tr),
                 selected: ing.ajustable,
