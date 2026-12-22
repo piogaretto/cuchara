@@ -32,7 +32,7 @@
   "tomate": "Tomate",
   "cebolla": "Cebola",
   "espinaca": "Espinafre",
-  "acelga": "Acelga",
+  "acelga": "Acelga-suíça",
   "rucula": "Rúcula",
   "lechuga": "Alface",
   "aceite-oliva": "Azeite de oliva",
@@ -63,7 +63,7 @@
   "semillas-lino": "Linhaça",
   "huevos": "Ovos",
   "claras": "Claras de ovo",
-  "queso-magro": "Queijo magro",
+  "queso-magro": "Queijo minas frescal light",
   "ricota-magra": "Ricota magra",
   "queso-cabra": "Queijo de cabra fresco",
   "pan-integral": "Pão integral",
@@ -91,7 +91,7 @@
   "cacao-amargo": "Cacau em pó 100 %",
   "soja-texturizada": "Proteína texturizada de soja (seca)",
   "gluten-trigo": "Glúten de trigo (para seitan)",
-  "muslo-pollo": "Coxa de frango sem pele",
+  "muslo-pollo": "Sobrecoxa de frango sem pele",
   "pollo-entero": "Frango inteiro com pele",
   "carne-picada-comun": "Carne moída comum (80/20)",
   "lomo-cerdo": "Lombo suíno",
@@ -156,7 +156,7 @@
   "frankfurter": "Salsicha",
   "morcilla": "Morcela",
   "huevos-codorniz": "Ovos de codorna",
-  "porotos-pallares": "Feijão-de-lima (seco)",
+  "porotos-pallares": "Feijão-fava (seco)",
   "porotos-mung": "Feijão-mungo (seco)",
   "porotos-azuki": "Feijão-azuki (seco)",
   "porotos-caupi": "Feijão-fradinho (seco)",
@@ -189,14 +189,14 @@
   "salvado-trigo": "Farelo de trigo",
   "germen-trigo": "Gérmen de trigo",
   "mandioca": "Mandioca",
-  "calabaza": "Abóbora-manteiga",
-  "name": "Inhame",
+  "calabaza": "Abóbora paulista (butternut)",
+  "name": "Cará",
   "berenjena": "Berinjela",
   "esparragos": "Aspargos",
   "alcaucil": "Alcachofra",
   "repollitos-bruselas": "Couve-de-bruxelas",
   "repollo-colorado": "Repolho roxo",
-  "repollo-chino": "Acelga chinesa",
+  "repollo-chino": "Acelga (couve-chinesa)",
   "morron-verde": "Pimentão verde",
   "morron-amarillo": "Pimentão amarelo",
   "nabo": "Nabo",
@@ -322,7 +322,7 @@
   "mostaza": "Mostarda",
   "ketchup": "Ketchup",
   "mayonesa": "Maionese",
-  "salsa-soja": "Molho de soja",
+  "salsa-soja": "Molho de soja (shoyu)",
   "vinagre-manzana": "Vinagre de maçã",
   "vinagre-vino": "Vinagre de vinho tinto",
   "aceto-balsamico": "Vinagre balsâmico",
@@ -463,7 +463,7 @@
   "bife-ancho": "Filé de costela (ancho)",
   "colita-cuadril": "Maminha",
   "picana": "Picanha",
-  "entrana": "Entranha (skirt)",
+  "entrana": "Entranha",
   "paleta-vacuna": "Paleta bovina",
   "roast-beef": "Miolo de acém",
   "falda": "Peito bovino",
@@ -488,7 +488,7 @@
   "pate": "Patê de fígado",
   "pepperoni": "Pepperoni",
   "caballa-fresca": "Cavalinha",
-  "pez-espada": "Peixe-espada",
+  "pez-espada": "Espadarte (meca)",
   "lisa": "Tainha",
   "mero": "Garoupa",
   "bagre": "Bagre",
@@ -517,7 +517,7 @@
   "chirivia": "Pastinaca",
   "colinabo": "Couve-rábano",
   "cardo": "Cardo",
-  "malanga": "Inhame-taro",
+  "malanga": "Inhame (taro)",
   "brotes-alfalfa": "Brotos de alfafa",
   "brotes-bambu": "Brotos de bambu em conserva",
   "tomate-seco": "Tomates secos",
@@ -601,7 +601,7 @@
   "mix-frutos-secos": "Mix de castanhas",
   "castanas-europeas": "Castanhas portuguesas",
   "mani-tostado-salado": "Amendoim torrado salgado",
-  "mazapan": "Pasta de amêndoas doce",
+  "mazapan": "Marzipã",
   "mantequilla-caju": "Pasta de castanha-de-caju",
   "semillas-canamo": "Sementes de cânhamo",
   "altramuces": "Tremoços",
@@ -949,7 +949,7 @@
   "brocoli-cocido": "Brócolis cozido",
   "zanahoria-cocida": "Cenoura cozida",
   "espinaca-cocida": "Espinafre cozido",
-  "acelga-cocida": "Acelga cozida",
+  "acelga-cocida": "Acelga-suíça cozida",
   "remolacha-cocida": "Beterraba cozida",
   "coliflor-cocida": "Couve-flor cozida",
   "choclo-cocido": "Milho verde cozido",
@@ -973,7 +973,7 @@
   "trucha-cocida": "Truta assada",
   "camarones-cocidos": "Camarões cozidos",
   "higado-cocido": "Fígado bovino cozido",
-  "pizza-muzzarella": "Pizza de mussarela",
+  "pizza-muzzarella": "Pizza de muçarela",
   "pizza-pepperoni": "Pizza de pepperoni",
   "lasana-carne": "Lasanha à bolonhesa",
   "lasana-verdura": "Lasanha de legumes",
@@ -1619,7 +1619,7 @@
   "mix-frutos-secos": "m",
   "castanas-europeas": "fp",
   "mani-tostado-salado": "m",
-  "mazapan": "f",
+  "mazapan": "m",
   "mantequilla-caju": "f",
   "semillas-canamo": "fp",
   "altramuces": "mp",
@@ -2572,7 +2572,7 @@
   },
   "pizza-proteica": {
    "titulo": "Pizza proteica de massa com glúten",
-   "descripcion": "Massa de pizza com farinha e glúten, molho de tomate e queijo magro. Uma pizza, quatro porções.",
+   "descripcion": "Massa de pizza com farinha e glúten, molho de tomate e queijo minas light. Uma pizza, quatro porções.",
    "pasos": [
     "Misture {o harina-trigo}, {o gluten-trigo}, 7 g de fermento, sal, 260 ml de água morna e metade {do aceite-girasol}. Sove por 8 minutos e deixe crescer por 40 minutos.",
     "Abra numa forma de pizza untada com o resto {do aceite-girasol} e asse por 8 minutos a 220 °C.",
@@ -2936,8 +2936,8 @@
    ]
   },
   "tostadas-requeson-huevo-tomate": {
-   "titulo": "Torradas com requeijão, ovo e tomate",
-   "descripcion": "Pão integral torrado com ricota fresca, tomate e ovo na chapa. Um café da manhã salgado que sustenta.",
+   "titulo": "Torradas com cottage, ovo e tomate",
+   "descripcion": "Pão integral torrado com cottage, tomate e ovo na chapa. Um café da manhã salgado que sustenta.",
    "pasos": [
     "Toste {o pan-integral}.",
     "Prepare {o huevos=ovo/m} na chapa ou cozido.",
@@ -3003,8 +3003,8 @@
    ]
   },
   "requeson-banana-avena": {
-   "titulo": "Ricota fresca com banana e aveia tostada",
-   "descripcion": "Ricota fresca cremosa com banana, aveia tostada e canela. Proteína do leite sem cozinhar nada.",
+   "titulo": "Cottage com banana e aveia tostada",
+   "descripcion": "Cottage cremoso com banana, aveia tostada e canela. Proteína do leite sem cozinhar nada.",
    "pasos": [
     "Toste {o avena} em uma frigideira seca por 2 minutos, mexendo.",
     "Sirva {o requeson} com {o banana} em rodelas, {o avena}, canela e {o miel} se quiser."
@@ -3031,7 +3031,7 @@
   },
   "galletas-arroz-queso-tomate": {
    "titulo": "Biscoitos de arroz com queijo e tomate",
-   "descripcion": "Biscoitos de arroz com queijo magro e tomate. Um lanche crocante e leve.",
+   "descripcion": "Biscoitos de arroz com queijo minas light e tomate. Um lanche crocante e leve.",
    "pasos": [
     "Cubra {o galletas-arroz} com fatias {do queso-magro} e rodelas {do tomate}, com orégano e pimenta."
    ]
@@ -4277,7 +4277,7 @@
   },
   "locro-liviano-cerdo": {
    "titulo": "Locro leve de lombo suíno",
-   "descripcion": "Locro de milho, feijão-de-lima e abóbora com um corte magro no lugar de bacon e linguiça. Encorpado como o de sempre, com metade da gordura. Seis porções, congela bem.",
+   "descripcion": "Locro de milho, feijão-fava e abóbora com um corte magro no lugar de bacon e linguiça. Encorpado como o de sempre, com metade da gordura. Seis porções, congela bem.",
    "pasos": [
     "Use {o porotos-pallares} {porotos-pallares:cozido}: de molho desde a noite anterior e cozido por {tiempo porotos-pallares=60 minutos}, ou de uma leva do freezer. Guarde o caldo.",
     "{si lomo-cerdo:pieza} Corte {o lomo-cerdo} em cubos de 2 cm e doure numa panela grande com metade {do aceite-girasol}, 5 minutos. Retire.",
@@ -4383,7 +4383,7 @@
   },
   "curry-pollo-coliflor-yogur": {
    "titulo": "Curry de frango, couve-flor e ervilha com iogurte",
-   "descripcion": "Coxa de frango num molho de tomate e curry suavizado com iogurte no lugar do creme, com couve-flor, ervilha e arroz integral. Quatro porções.",
+   "descripcion": "Sobrecoxa de frango num molho de tomate e curry suavizado com iogurte no lugar do creme, com couve-flor, ervilha e arroz integral. Quatro porções.",
    "pasos": [
     "Cozinhe {o arroz-integral} no dobro de água com sal, tampado e em fogo baixo, por {tiempo arroz-integral=30 minutos}.",
     "{si muslo-pollo:pieza} Corte {o muslo-pollo} em pedaços de 3 cm e doure numa panela com {o aceite-girasol}, 5 minutos. Retire.",

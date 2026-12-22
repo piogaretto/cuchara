@@ -8,8 +8,11 @@ import 'package:recetas/logic/personalizador.dart';
 import 'package:recetas/logic/texto.dart';
 import 'package:recetas/models/alimento.dart';
 import 'package:recetas/models/ingrediente.dart';
+import 'package:recetas/models/pais.dart';
 import 'package:recetas/models/preferencias.dart';
 import 'package:recetas/models/receta.dart';
+
+import 'ayuda.dart';
 
 Catalogo _catalogo(String idioma) => parsearCatalogo(
       File('assets/alimentos.json').readAsStringSync(),
@@ -144,10 +147,12 @@ void main() {
     });
   });
 
-  for (final idioma in ['es', 'pt']) {
-    group('recetas en ${idioma == 'es' ? 'español' : 'portugués'}', () {
-      final catalogo = _catalogo(idioma);
-      final recetas = _recetas(catalogo, idioma);
+  for (final pais in Pais.values) {
+    group('recetas en ${pais.nombre}', () {
+      final idioma = pais.idioma;
+      final catalogo = catalogoDelArchivo(pais);
+      final recetas =
+          parsearRecetas(File('assets/recetas.json').readAsStringSync(), catalogo, contenidoDelArchivo(pais));
       final palabras = _palabrasDeAlimentos(catalogo, recetas, idioma);
       final patron = RegExp(
         '(?<![\\p{L}-])(${[for (final p in palabras) ...{p, '${p}s', '${p}es'}].map(RegExp.escape).join('|')})(?![\\p{L}-])',

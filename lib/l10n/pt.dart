@@ -619,7 +619,7 @@ const traduccionesPt = <String, String>{
   'Mandar uno de prueba': 'Enviar um de teste',
   'Tus recetas ya vienen ajustadas a tu objetivo.': 'Suas receitas já vêm ajustadas ao seu objetivo.',
   'Para recibirlos, permití las notificaciones de Cuchara en los ajustes del teléfono.': 'Para recebê-los, permita as notificações do Cuchara nas configurações do celular.',
-  'Listo. Los horarios se cambian en Ajustes, con el engranaje de Perfil.': 'Pronto. Os horários são alterados em Ajustes, na engrenagem do Perfil.',
+  'Listo. Los horarios se cambian en Ajustes, con el engranaje de Perfil.': 'Pronto. Os horários são alterados em Configurações, na engrenagem do Perfil.',
   '¿Te avisamos? Al mediodía y a la noche te contamos cuánta proteína te falta y qué podés comer.': 'Quer que a gente avise? Ao meio-dia e à noite contamos quanta proteína falta e o que você pode comer.',
   'Ahora no': 'Agora não',
   'Recordatorios de comidas': 'Lembretes de refeições',

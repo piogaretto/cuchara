@@ -1,0 +1,162 @@
+{
+ "_nota": "Lo que en Argentina se llama distinto que en Uruguay, por id. Lo que no está acá se muestra como en alimentos.json y recetas.json. De una receta va solo lo que cambia (titulo, descripcion o pasos).",
+ "alimentos": {
+  "boniato": "Batata",
+  "boniato-asado": "Batata asada",
+  "chips-batata": "Chips de batata",
+  "calabaza": "Calabaza (anco)",
+  "calabaza-asada": "Calabaza asada",
+  "mantequilla-mani": "Pasta de maní",
+  "mantequilla-almendras": "Pasta de almendras",
+  "mantequilla-caju": "Pasta de castañas de cajú",
+  "galletitas-mani": "Galletitas de pasta de maní",
+  "frankfurter": "Salchichas",
+  "frankfurter-pollo": "Salchichas de pollo",
+  "frankfurter-pavo": "Salchichas de pavo",
+  "bebida-cola": "Gaseosa cola",
+  "bebida-lima-limon": "Gaseosa de lima limón",
+  "bebida-naranja": "Gaseosa de naranja",
+  "bebida-uva": "Gaseosa de uva",
+  "bebida-cola-zero": "Gaseosa cola sin azúcar",
+  "pochoclo": "Pochoclo sin aceite",
+  "pochoclo-caramelo": "Pochoclo acaramelado",
+  "maiz-pisingallo": "Maíz pisingallo (para pochoclo)",
+  "pure-tomate": "Puré de tomate",
+  "vainillas": "Vainillas",
+  "tapas-tarta": "Tapas de tarta",
+  "pan-blanco": "Pan blanco",
+  "pan-pita": "Pan árabe (pita)",
+  "pan-pita-integral": "Pan árabe integral (pita)",
+  "picana": "Tapa de cuadril (picaña)",
+  "costilla-cerdo": "Costillita de cerdo",
+  "chuleta-cerdo": "Costeleta de cerdo con hueso",
+  "leche-semidescremada": "Leche parcialmente descremada",
+  "cocoa-azucarada": "Cacao azucarado en polvo",
+  "papas-chips": "Papas fritas de paquete",
+  "feijoa": "Feijoa (falsa guayaba)",
+  "pomelo-chino": "Pomelo chino (pampelmusa)",
+  "queso-magro": "Queso cremoso light",
+  "queso-dambo": "Queso danbo (de máquina)",
+  "requeson": "Queso cottage",
+  "porotos-frutilla": "Porotos cranberry (secos)"
+ },
+ "generos": {
+  "boniato": "f",
+  "boniato-asado": "f",
+  "calabaza": "f",
+  "calabaza-asada": "f",
+  "frankfurter": "fp",
+  "frankfurter-pollo": "fp",
+  "frankfurter-pavo": "fp",
+  "bebida-cola": "f",
+  "bebida-lima-limon": "f",
+  "bebida-naranja": "f",
+  "bebida-uva": "f",
+  "bebida-cola-zero": "f",
+  "pure-tomate": "m",
+  "tapas-tarta": "fp",
+  "cocoa-azucarada": "m",
+  "feijoa": "f",
+  "pomelo-chino": "m"
+ },
+ "recetas": {
+  "avena-banana": {
+   "titulo": "Avena con banana y pasta de maní"
+  },
+  "salmon-boniato-brocoli": {
+   "titulo": "Salmón al horno con batata y brócoli",
+   "descripcion": "Salmón con omega-3 y vitamina D, batata con vitamina A y brócoli con vitamina C y K. De lo más completo que hay."
+  },
+  "licuado-cacao-mani": {
+   "descripcion": "Leche, banana, pasta de maní, cacao y avena licuados. Proteína, magnesio y potasio para después de entrenar."
+  },
+  "chivito-seitan": {
+   "titulo": "Chivito uruguayo al plato de seitán",
+   "descripcion": "El sándwich uruguayo servido al plato, con bife de seitán: huevo, lechuga, tomate, morrón y papas al horno."
+  },
+  "pizza-proteica": {
+   "descripcion": "Masa de pizza con harina y gluten, salsa de tomate y queso cremoso light. Una pizza, cuatro porciones."
+  },
+  "pollo-verduras-lentejas": {
+   "descripcion": "Pechuga al horno con batata, morrón y brócoli asados sobre lentejas. Proteína magra, hierro, vitamina A y C."
+  },
+  "carne-magra-verduras": {
+   "titulo": "Carne magra salteada con brócoli y batata",
+   "descripcion": "Carne picada magra salteada con brócoli y morrón, con batata al horno. Hierro, zinc, B12, vitamina A y C."
+  },
+  "merluza-pure-brocoli": {
+   "titulo": "Merluza al limón con puré de batata y brócoli",
+   "descripcion": "Merluza con puré de batata, brócoli y semillas de lino: liviano y muy completo."
+  },
+  "tostadas-requeson-huevo-tomate": {
+   "titulo": "Tostadas con queso cottage, huevo y tomate",
+   "descripcion": "Pan integral tostado con queso cottage, tomate y huevo a la plancha. Un desayuno salado que llena."
+  },
+  "galletas-proteicas-mani": {
+   "descripcion": "Galletitas blandas de avena, banana, pasta de maní y proteína de soja. Tres por porción."
+  },
+  "requeson-banana-avena": {
+   "titulo": "Queso cottage con banana y avena tostada",
+   "descripcion": "Queso cottage cremoso con banana, avena tostada y canela. Proteína de la leche sin cocinar nada."
+  },
+  "barritas-avena-mani-soja": {
+   "descripcion": "Barritas sin horno de avena, pasta de maní, proteína de soja y miel. Diez unidades para llevar."
+  },
+  "galletas-arroz-queso-tomate": {
+   "descripcion": "Galletas de arroz con queso cremoso light y tomate. Un picoteo crocante y liviano."
+  },
+  "porotos-negros-boniato-soja": {
+   "titulo": "Cazuela de porotos negros, batata y soja",
+   "descripcion": "Porotos negros con soja, batata y tomate, con comino y pimentón. Sobre un poco de arroz."
+  },
+  "pollo-horno-papas-boniato": {
+   "titulo": "Pollo al horno con papas y batata",
+   "descripcion": "Pollo entero trozado al horno con papa, batata y cebolla. El corte más barato del súper para cuatro."
+  },
+  "helado-banana-mani": {
+   "descripcion": "Helado cremoso de una sola fruta: banana congelada licuada con leche en polvo, cacao y pasta de maní. Sin máquina y sin azúcar agregada."
+  },
+  "torta-fideos-acelga": {
+   "titulo": "Tortilla de fideos con acelga"
+  },
+  "bolitas-avena-cacao": {
+   "descripcion": "Bocaditos sin horno de avena, cacao, pasta de maní y leche en polvo. Doce bolitas que duran una semana en la heladera."
+  },
+  "hamburguesas-atun-avena-boniato": {
+   "titulo": "Hamburguesas de atún y avena con batata al horno y ensalada",
+   "descripcion": "Hamburguesas de atún, avena, zanahoria y huevo, con bastones de batata al horno y ensalada de lechuga y tomate. Cuatro porciones."
+  },
+  "milanesas-nalga-avena-ensalada": {
+   "descripcion": "Milanesas crocantes hechas al horno, con avena en lugar de pan rallado, con batatas asadas y ensalada de repollo, zanahoria y manzana. Cuatro porciones."
+  },
+  "pita-integral-pollo-pepino-yogur": {
+   "titulo": "Pan árabe integral con pollo, pepino y yogur",
+   "descripcion": "Pan árabe integral relleno de pollo con orégano y limón, garbanzos, verduras frescas y salsa de yogur y pepino. Dos porciones."
+  },
+  "cuadril-chimichurri-ensalada-porotos": {
+   "descripcion": "Bife de cuadril a la plancha con chimichurri casero y una ensalada fresca de porotos cranberry, tomate y morrón. Dos porciones."
+  },
+  "pejerrey-avena-boniato-ensalada": {
+   "titulo": "Pejerrey al horno con costra de avena y batata",
+   "descripcion": "Filetes de pejerrey crocantes sin freír, con bastones de batata y ensalada de repollo. Dos porciones."
+  },
+  "panqueques-integrales-requeson-frutillas": {
+   "titulo": "Panqueques integrales con queso cottage y frutillas",
+   "descripcion": "Panqueques finos de harina integral rellenos de queso cottage con ralladura de limón y frutillas. Dos porciones."
+  },
+  "tostadas-garbanzos-tomate-pepino": {
+   "descripcion": "Garbanzos pisados con queso cottage y limón sobre pan integral, con tomate y pepino. Dos porciones; la pasta dura 3 días."
+  },
+  "faina-horno-tomate": {
+   "titulo": "Fainá al horno con tomate y queso cottage",
+   "descripcion": "La fainá de siempre, con harina de garbanzo y menos aceite, servida con tomate y queso cottage. Más proteína y fibra que cualquier masa. Seis porciones."
+  },
+  "galletas-saladas-integrales-lino": {
+   "descripcion": "Galletitas crocantes de harina integral con semillas, para acompañar un hummus o un queso untable. Ocho porciones; en una lata duran dos semanas.",
+   "titulo": "Galletitas saladas integrales con lino y girasol"
+  },
+  "mousse-requeson-cacao-banana": {
+   "titulo": "Mousse de cacao, queso cottage y banana"
+  }
+ }
+}

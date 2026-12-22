@@ -25,6 +25,7 @@ enum Pais {
     moneda: 'ARS',
     nombreMoneda: 'pesos',
     archivoPrecios: 'assets/precios_ar.json',
+    archivoContenido: 'assets/contenido_ar.json',
     dondePrecios: 'súper de Buenos Aires',
     factor: 30,
     montosSugeridos: [120000, 180000, 270000, 400000, 600000],
@@ -39,6 +40,7 @@ enum Pais {
     moneda: 'BRL',
     nombreMoneda: 'reales',
     archivoPrecios: 'assets/precios_br.json',
+    archivoContenido: 'assets/contenido_pt.json',
     dondePrecios: 'supermercado de São Paulo',
     factor: 0.094,
     montosSugeridos: [400, 600, 850, 1200, 1900],
@@ -54,6 +56,7 @@ enum Pais {
     required this.moneda,
     required this.nombreMoneda,
     required this.archivoPrecios,
+    this.archivoContenido,
     required this.dondePrecios,
     required this.factor,
     required this.montosSugeridos,
@@ -79,6 +82,12 @@ enum Pais {
 
   /// JSON con el precio de referencia de cada alimento, en esta moneda.
   final String archivoPrecios;
+
+  /// JSON con los nombres de alimentos y recetas que en este país se dicen
+  /// distinto (en Argentina, batata y no boniato; en Brasil, todo en
+  /// portugués). null en Uruguay: es como están escritos el catálogo y las
+  /// recetas.
+  final String? archivoContenido;
 
   /// De dónde salen los precios de referencia, para explicarlo.
   final String dondePrecios;

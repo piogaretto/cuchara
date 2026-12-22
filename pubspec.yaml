@@ -75,6 +75,7 @@ flutter:
     - assets/precios.json
     - assets/precios_ar.json
     - assets/precios_br.json
+    - assets/contenido_ar.json
     - assets/contenido_pt.json
     - assets/apps/
 

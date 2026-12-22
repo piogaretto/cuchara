@@ -1238,8 +1238,8 @@
   },
   {
     "id": "galletas-avena-banana",
-    "titulo": "Galletas de avena y banana",
-    "descripcion": "Galletas blandas de dos ingredientes y un poco de maní. Doce galletas, tres por merienda.",
+    "titulo": "Galletitas de avena y banana",
+    "descripcion": "Galletitas blandas de dos ingredientes y un poco de maní. Doce galletitas, tres por merienda.",
     "tipoComida": "merienda",
     "tiempoMinutos": 25,
     "rinde": 4,
@@ -1277,7 +1277,7 @@
       "Mezclar {el proteina-soja-50} con {el avena}.",
       "Pisar {el banana} bien {banana:maduro} con un tenedor.",
       "Mezclar con {el avena}, {el mani picado=maní} y canela.",
-      "Formar 12 galletas en una placa con papel manteca.",
+      "Formar 12 galletitas en una placa con papel manteca.",
       "Hornear 15 minutos a 180 °C. Se guardan una semana en un frasco."
     ]
   },
@@ -3917,7 +3917,7 @@
   },
   {
     "id": "lentejas-guisadas-arroz",
-    "titulo": "Lentejas guisadas con calabaza y arroz",
+    "titulo": "Lentejas guisadas con zapallo y arroz",
     "descripcion": "Un guiso de lentejas clásico, más espeso, con zapallo, zanahoria y arroz.",
     "tipoComida": "cena",
     "tiempoMinutos": 45,
@@ -4682,8 +4682,8 @@
   },
   {
     "id": "galletas-proteicas-mani",
-    "titulo": "Galletas proteicas de avena y maní",
-    "descripcion": "Galletas blandas de avena, banana, mantequilla de maní y proteína de soja. Tres por porción.",
+    "titulo": "Galletitas proteicas de avena y maní",
+    "descripcion": "Galletitas blandas de avena, banana, mantequilla de maní y proteína de soja. Tres por porción.",
     "tipoComida": "merienda",
     "tiempoMinutos": 25,
     "rinde": 6,
@@ -4729,7 +4729,7 @@
       "Precalentar el horno a 180 °C.",
       "Pisar {el banana} y {banana:mezclarlo} con {el huevos=huevo/m} y {el mantequilla-mani}.",
       "Sumar {el avena}, {el proteina-soja-50} y {el cacao-amargo} (si usás) con una pizca de sal y canela.",
-      "Formar 18 galletas en una placa con papel manteca y hornear 12 minutos.",
+      "Formar 18 galletitas en una placa con papel manteca y hornear 12 minutos.",
       "Dejar enfriar: se ponen firmes al enfriarse."
     ]
   },
@@ -13756,8 +13756,8 @@
   },
   {
     "id": "galletas-avena-manzana-pasas",
-    "titulo": "Galletas de avena, manzana y pasas",
-    "descripcion": "Galletas blandas con manzana rallada, pasas y canela, sin azúcar ni huevo. Ocho porciones de dos, muy baratas.",
+    "titulo": "Galletitas de avena, manzana y pasas",
+    "descripcion": "Galletitas blandas con manzana rallada, pasas y canela, sin azúcar ni huevo. Ocho porciones de dos, muy baratas.",
     "tipoComida": "merienda",
     "tiempoMinutos": 35,
     "rinde": 8,
@@ -13804,7 +13804,7 @@
       "Precalentar el horno a 180 °C. Moler {el semillas-lino} y mezclarlas con 5 cucharadas de agua. Dejar 5 minutos: forman un gel que une la masa.",
       "Rallar {el manzana} con cáscara, sin escurrirla.",
       "Mezclar {el avena}, {el proteina-soja-50}, canela, una cucharadita de polvo de hornear y una pizca de sal. Sumar {el manzana}, {el semillas-lino}, {el aceite-girasol} y {el pasas-uva}. Si queda seca, agregar agua de a una cucharada.",
-      "Dejar reposar 10 minutos, formar 16 galletas y aplastarlas en una placa con papel de horno.",
+      "Dejar reposar 10 minutos, formar 16 galletitas y aplastarlas en una placa con papel de horno.",
       "Hornear 18 minutos, hasta que los bordes se doren. En un frasco duran 4 días; en el freezer, 2 meses."
     ]
   },
