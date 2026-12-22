@@ -30,7 +30,7 @@ void main() {
     expect(sinReemplazo, {
       'palta', 'cacao-amargo', 'maicena', 'gelatina-sin-sabor', 'esencia-vainilla', 'agua',
       // Se cocinan distinto que el resto de su grupo.
-      'pollo-entero', 'polenta', 'pan-rallado',
+      'pollo-entero', 'polenta', 'pan-rallado', 'harina-mani',
     });
   });
 
