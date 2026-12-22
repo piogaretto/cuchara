@@ -65,11 +65,25 @@ void main() {
 
   test('un alimento de un grupo nuevo entra solo, con una porción prudente; sin precio no va en Más barato', () {
     const nuevo = Alimento(
-        id: 'higado', nombre: 'Hígado', grupo: 'achuras', unidad: 'g', kcalPor100: 135, nutrientes: {'hierro': 20});
+        id: 'higado', nombre: 'Hígado', grupo: 'grupo-nuevo', unidad: 'g', kcalPor100: 135, nutrientes: {'hierro': 20});
     final con = Catalogo([...catalogo.todos, nuevo]);
     final l = sugerirAlimentos(_n('hierro'), con, meta: meta('hierro'));
     expect(l.firstWhere((s) => s.alimento.id == 'higado').porcion, 30);
     expect(ids(sugerirAlimentos(_n('hierro'), con, meta: meta('hierro'), orden: OrdenSugerencias.masBarato, maximo: 200)),
         isNot(contains('higado')));
+  });
+
+  test('las especias y el hígado no se recomiendan, pero la sal aparece al cuidar el sodio', () {
+    const sal = Alimento(
+        id: 'sal', nombre: 'Sal', grupo: 'condimento', unidad: 'g', kcalPor100: 0, nutrientes: {'sodio': 38758, 'hierro': 90});
+    const higado = Alimento(
+        id: 'higado-vacuno', nombre: 'Hígado', grupo: 'achura', unidad: 'g', kcalPor100: 135,
+        nutrientes: {'vitA': 4968, 'hierro': 4.9});
+    final con = Catalogo([...catalogo.todos, sal, higado]);
+    List<String> para(String clave) => ids(sugerirAlimentos(_n(clave), con, meta: meta(clave), maximo: 200));
+    expect(para('hierro'), contains('higado-vacuno'));
+    expect(para('hierro'), isNot(contains('sal')));
+    expect(para('vitA'), isNot(contains('higado-vacuno')));
+    expect(ids(sugerirAlimentos(_n('sodio'), con, paraSumar: false)).first, 'sal');
   });
 }

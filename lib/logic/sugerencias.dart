@@ -31,6 +31,18 @@ const _porcionPorGrupo = <String, double>{
   'harina-proteica': 30,
   'leche-en-polvo': 25,
   'cacao': 10,
+  'marisco': 120,
+  'achura': 100,
+  'fiambre': 40,
+  'legumbre-cocida': 120,
+  'conserva': 40,
+  'tomate-conserva': 80,
+  'fruta-seca': 30,
+  'crema': 20,
+  'grasa': 10,
+  'dulce': 20,
+  'bebida': 200,
+  'aromatico': 5,
   'condimento': 5,
 };
 
@@ -43,11 +55,35 @@ const _porcionPorId = <String, double>{
   'ricota-magra': 80,
   'requeson': 80,
   'galletas-arroz': 20,
+  'anchoas': 15,
+  'salvado-trigo': 12,
+  'germen-trigo': 12,
+  'coco-rallado': 12,
+  'queso-parmesano': 15,
+  'limon': 30,
+  'lima': 30,
+  'acerola': 30,
 };
 
 /// Ingredientes de cocina que no se comen solos: no sirven de sugerencia.
-const _gruposDeCocina = {'espesante', 'gelificante', 'saborizante', 'agua', 'harina'};
+const _gruposDeCocina = {'espesante', 'gelificante', 'saborizante', 'agua', 'harina', 'leudante'};
 const _idsDeCocina = {'pan-rallado'};
+
+/// No se recomiendan para sumar un nutriente, aunque traigan mucho. Sí
+/// aparecen al mostrar dónde hay más sodio, saturadas o azúcares.
+const _gruposSinRecomendar = {'condimento', 'dulce', 'endulzante', 'grasa'};
+const _idsSinRecomendar = {'vino-tinto'};
+
+/// Una porción de hígado pasa el máximo diario de retinol (3000 µg): cubre
+/// la vitamina A, pero no es para recomendarla.
+const _sinRecomendarPorNutriente = {
+  'vitA': {'higado-vacuno', 'higado-pollo'},
+};
+
+bool _recomendable(Alimento a, Nutriente n) =>
+    !_gruposSinRecomendar.contains(a.grupo) &&
+    !_idsSinRecomendar.contains(a.id) &&
+    !(_sinRecomendarPorNutriente[n.clave]?.contains(a.id) ?? false);
 
 /// La porción de un grupo que todavía no está en [_porcionPorGrupo]:
 /// prudente, para no sugerir de más algo que se come de a poco.
@@ -89,6 +125,7 @@ class Sugerencia {
 }
 
 /// Alimentos del catálogo que traen [nutriente], para sumar lo que falta.
+/// Con [paraSumar] en false, dónde hay más, incluso lo que no se recomienda.
 ///
 /// Sin los de [evitados]. Por precio o por calorías solo compiten los que
 /// aportan algo que se note (un 10 % de [meta] o, sin meta, del que más
@@ -100,10 +137,12 @@ List<Sugerencia> sugerirAlimentos(
   Set<String> evitados = const {},
   OrdenSugerencias orden = OrdenSugerencias.masAporta,
   int maximo = 20,
+  bool paraSumar = true,
 }) {
   final todas = <Sugerencia>[];
   for (final a in catalogo.todos) {
     if (evitados.contains(a.id)) continue;
+    if (paraSumar && !_recomendable(a, nutriente)) continue;
     final porcion = porcionComun(a);
     if (porcion == null) continue;
     final por100 = nutriente.claves.fold<double>(0, (s, c) => s + (a.nutrientes[c] ?? 0));

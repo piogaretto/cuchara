@@ -69,7 +69,7 @@ class _HojaSugerenciasState extends ConsumerState<HojaSugerencias> {
     final conOrden = !_cuidado && widget.r.meta.tipo == TipoMeta.alcanzar;
     final lista = catalogo == null
         ? const <Sugerencia>[]
-        : sugerirAlimentos(n, catalogo, meta: meta, evitados: evitados, orden: _orden);
+        : sugerirAlimentos(n, catalogo, meta: meta, evitados: evitados, orden: _orden, paraSumar: conOrden);
     final color = _cuidado ? esquema.error : colorDeNutriente(n, tema.brightness);
     final elegir = widget.delDia && !_cuidado;
     final secundario = tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant);
