@@ -37,9 +37,6 @@ String pesosDetalle(double valor) {
   return texto.endsWith(',0') ? texto.substring(0, texto.length - 2) : texto;
 }
 
-/// Un número con punto de miles: "3.412".
-String conMiles(int n) => _miles('$n');
-
 String _miles(String entero) => entero.replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '.');
 
 String _conDecimales(double valor, int decimales) {

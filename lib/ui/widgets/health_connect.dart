@@ -8,7 +8,6 @@ import '../../logic/entrenamientos.dart';
 import '../../models/diario.dart';
 import '../../state/compartir_salud.dart';
 import '../../state/entrenamientos.dart';
-import '../../state/pasos_hoy.dart';
 import '../../state/peso.dart';
 import '../../state/providers.dart';
 import '../pages/conectar_apps_page.dart';
@@ -25,7 +24,7 @@ class SeccionHealthConnect extends ConsumerWidget {
 
   final bool compacto;
 
-  Future<void> _activar(BuildContext context, WidgetRef ref, bool activar) async {
+  static Future<void> activar(BuildContext context, WidgetRef ref, bool activar) async {
     final notifier = ref.read(healthConnectActivoProvider.notifier);
     if (!activar) {
       await notifier.poner(false);
@@ -40,7 +39,7 @@ class SeccionHealthConnect extends ConsumerWidget {
       refrescarEntrenamientos(ref);
     } else if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('Sin permiso no podemos ver tus entrenamientos. '
+        content: Text('Sin permiso no podemos ver tus kcal. '
             'Podés darlo cuando quieras desde acá o desde Health Connect.'.tr),
       ));
       refrescarEntrenamientos(ref);
@@ -79,17 +78,17 @@ class SeccionHealthConnect extends ConsumerWidget {
             style: secundario),
         const SizedBox(height: 8),
         FilledButton.tonal(
-          onPressed: () => _activar(context, ref, true),
+          onPressed: () => activar(context, ref, true),
           child: Text('Dar permiso de nuevo'.tr),
         ),
       ];
     } else if (activo) {
-      detalle = [const _EntrenamientosDeHoy()];
+      detalle = [const KcalDeHoy()];
     } else {
       detalle = [
         Text(
-          'Si entrenás con Hevy, Strava, Samsung Health u otra app que comparta con Health Connect, '
-          'sumamos a tu meta las calorías de cada entrenamiento, el mismo día. '
+          'Si usás Google Health, Samsung Health, Hevy, Strava u otra app que comparta con Health Connect, '
+          'sumamos a tu meta las kcal que quemás, el mismo día. '
           'Para esto solo leemos.'.tr,
           style: secundario,
         ),
@@ -102,10 +101,10 @@ class SeccionHealthConnect extends ConsumerWidget {
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           secondary: Icon(Icons.favorite_outline, color: esquema.primary),
-          title: Text('Sumar mis entrenamientos'.tr),
+          title: Text('Sumar mis kcal quemadas'.tr),
           subtitle: Text(compacto ? 'Desde Health Connect (Hevy, Samsung Health…)'.tr : 'Desde Health Connect'.tr),
           value: activo && estado == EstadoHealthConnect.conPermiso,
-          onChanged: estado == EstadoHealthConnect.hayQueInstalar ? null : (v) => _activar(context, ref, v),
+          onChanged: estado == EstadoHealthConnect.hayQueInstalar ? null : (v) => activar(context, ref, v),
         ),
         ...detalle,
       ],
@@ -113,9 +112,9 @@ class SeccionHealthConnect extends ConsumerWidget {
   }
 }
 
-/// Lo que se entrenó hoy y cuánto suma.
-class _EntrenamientosDeHoy extends ConsumerWidget {
-  const _EntrenamientosDeHoy();
+/// Lo que se quemó hoy y cuánto suma.
+class KcalDeHoy extends ConsumerWidget {
+  const KcalDeHoy({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -157,19 +156,29 @@ class _EntrenamientosDeHoy extends ConsumerWidget {
       children: [
         if (resumen.isLoading && r == null)
           const Padding(padding: EdgeInsets.all(8), child: LinearProgressIndicator())
-        else if (r == null || r.entrenamientos.isEmpty)
+        else if (r == null || r.quemadas < 1 && r.entrenamientos.isEmpty)
           Text(
-            'Hoy todavía no hay entrenamientos. Cuando entrenes, aparecen acá y la meta sube sola.'.tr,
+            'Hoy todavía no llegaron kcal de tus apps. Cuando lleguen, aparecen acá.'.tr,
             style: secundario,
           )
         else ...[
           for (final e in r.entrenamientos) fila(e),
+          if (r.movimiento >= 1)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                children: [
+                  Expanded(child: Text('Moverte en el día'.tr, style: tema.textTheme.bodyLarge)),
+                  Text('${r.movimiento.round()} kcal', style: tema.textTheme.bodyLarge?.copyWith(fontFeatures: cifras)),
+                ],
+              ),
+            ),
           const Divider(height: 16),
           Text.rich(
             TextSpan(children: [
               TextSpan(text: 'Hoy suman '.tr),
               TextSpan(
-                text: '${r.kcal.round()} kcal',
+                text: '${r.extra.round()} kcal',
                 style: TextStyle(color: esquema.primary, fontWeight: FontWeight.w600),
               ),
               TextSpan(text: ' a tu gasto diario.'.tr),
@@ -189,8 +198,10 @@ class _EntrenamientosDeHoy extends ConsumerWidget {
         ],
         const SizedBox(height: 4),
         Text(
-          'Caminar y moverte en el día ya está en tu gasto diario: solo sumamos entrenamientos. '
-          'Si dos apps anotan el mismo, cuenta una vez.'.tr,
+          r == null || r.yaContado < 1
+              ? 'Si dos apps anotan lo mismo, cuenta una vez.'.tr
+              : 'Tu gasto diario ya incluye ${r.yaContado.round()} kcal de moverte en el día: de eso sumamos solo '
+                  'lo que lo pasa. Si dos apps anotan lo mismo, cuenta una vez.'.tr,
           style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
         ),
         Wrap(
@@ -204,7 +215,7 @@ class _EntrenamientosDeHoy extends ConsumerWidget {
             TextButton(
               onPressed: () =>
                   Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ConectarAppsPage())),
-              child: Text('¿No aparece un entrenamiento?'.tr),
+              child: Text('¿Falta algo?'.tr),
             ),
           ],
         ),
@@ -215,11 +226,15 @@ class _EntrenamientosDeHoy extends ConsumerWidget {
 
 /// Vuelve a leer los entrenamientos cada vez que la persona vuelve a la app
 /// (puede haber entrenado con Hevy o Samsung Health mientras tanto) y, con
-/// la app abierta, cada pocos minutos: los relojes y Hevy a veces mandan el
+/// la app abierta, lo de hoy cada pocos segundos y el resto cada pocos
+/// minutos: los relojes y Hevy a veces mandan el
 /// entrenamiento a Health Connect un rato después. Mi día y Para vos se
 /// actualizan solos con la meta nueva.
 class RefrescarAlVolver extends ConsumerStatefulWidget {
   const RefrescarAlVolver({super.key, required this.child});
+
+  /// Cada cuánto se mira si hoy hay kcal nuevas.
+  static const cadaCuantoHoy = Duration(seconds: 10);
 
   final Widget child;
 
@@ -230,6 +245,7 @@ class RefrescarAlVolver extends ConsumerStatefulWidget {
 class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with WidgetsBindingObserver {
   static const cadaCuanto = Duration(minutes: 3);
   Timer? _reloj;
+  Timer? _relojHoy;
   final _escuchas = <ProviderSubscription<Object?>>[];
 
   @override
@@ -250,7 +266,6 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
       if (!mounted) return;
       revisarPeso(ref);
       _compartir();
-      ref.read(pasosHoyProvider.notifier).arrancar();
     });
   }
 
@@ -261,6 +276,7 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _reloj?.cancel();
+    _relojHoy?.cancel();
     for (final e in _escuchas) {
       e.close();
     }
@@ -270,6 +286,8 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
   /// Solo con Health Connect activado: sin él no hay nada que releer.
   void _arrancar() {
     _reloj?.cancel();
+    _relojHoy?.cancel();
+    _relojHoy = Timer.periodic(RefrescarAlVolver.cadaCuantoHoy, (_) => revisarHoy(ref));
     _reloj = Timer.periodic(cadaCuanto, (_) {
       if (ref.read(healthConnectActivoProvider).value == true) refrescarEntrenamientos(ref);
     });
@@ -282,10 +300,9 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
       _arrancar();
       revisarPeso(ref);
       _compartir();
-      ref.read(pasosHoyProvider.notifier).arrancar();
     } else if (state == AppLifecycleState.paused) {
       _reloj?.cancel();
-      ref.read(pasosHoyProvider.notifier).parar();
+      _relojHoy?.cancel();
     }
   }
 

@@ -60,14 +60,6 @@ class PerfilEnMemoria extends RepositorioPerfil {
 
   bool healthConnect = false;
 
-  bool pasosActivos = false;
-
-  @override
-  Future<bool> cargarPasosActivos() async => pasosActivos;
-
-  @override
-  Future<void> guardarPasosActivos(bool activo) async => pasosActivos = activo;
-
   List<RegistroPeso> pesos = [];
 
   @override
@@ -175,9 +167,9 @@ class PerfilEnMemoria extends RepositorioPerfil {
 Map<String, String> eleccionesDePrueba = {};
 
 List<Override> datosDePrueba(Perfil? perfil,
-        [Preferencias? preferencias, List<EntradaDia>? dia, Diario? diario, FuenteEntrenamientos? healthConnect, Pais? pais, Notificador? notificador, PerfilEnMemoria? repositorio]) =>
+        [Preferencias? preferencias, List<EntradaDia>? dia, Diario? diario, FuenteEntrenamientos? healthConnect, Pais? pais, Notificador? notificador]) =>
     [
-      repositorioPerfilProvider.overrideWithValue((repositorio ?? PerfilEnMemoria(perfil, preferencias, dia, diario))
+      repositorioPerfilProvider.overrideWithValue(PerfilEnMemoria(perfil, preferencias, dia, diario)
         // Las elecciones valen por el día: se cargan como de hoy.
         ..elecciones = {
           if (eleccionesDePrueba.isNotEmpty) '_fecha': claveFecha(soloFecha(DateTime.now())),
@@ -249,10 +241,10 @@ class HealthConnectFalso implements FuenteEntrenamientos {
   HealthConnectFalso({
     this.sesiones = const [],
     this.activas = const [],
+    this.totales = const [],
     this.estadoInicial = EstadoHealthConnect.sinPermiso,
     this.pesos = const [],
     this.conPermisoPeso = false,
-    this.conPermisoPasos = false,
   });
 
   List<RegistroPeso> pesos;
@@ -267,24 +259,6 @@ class HealthConnectFalso implements FuenteEntrenamientos {
   @override
   Future<List<RegistroPeso>> leerPesos(DateTime desde, DateTime hasta) async =>
       pesos.where((p) => !p.fecha.isBefore(desde) && p.fecha.isBefore(hasta)).toList();
-
-  /// Los pasos del día que juntó Health Connect. null: no se pudo leer.
-  int? pasos;
-  bool conPermisoPasos;
-  bool daPermisoPasos = true;
-  int lecturasPasos = 0;
-
-  @override
-  Future<bool> permisoPasos() async => conPermisoPasos;
-
-  @override
-  Future<bool> pedirPermisoPasos() async => conPermisoPasos = daPermisoPasos;
-
-  @override
-  Future<int?> leerPasos(DateTime desde, DateTime hasta) async {
-    lecturasPasos++;
-    return pasos;
-  }
 
   /// Lo que Cuchara escribió, por id, y cuántas veces escribió.
   final compartido = <String, RegistroCompartido>{};
@@ -329,6 +303,7 @@ class HealthConnectFalso implements FuenteEntrenamientos {
 
   List<SesionEjercicio> sesiones;
   List<RegistroCalorias> activas;
+  List<RegistroCalorias> totales;
   EstadoHealthConnect estadoInicial;
   int lecturas = 0;
 
@@ -345,11 +320,13 @@ class HealthConnectFalso implements FuenteEntrenamientos {
   Future<void> instalar() async {}
 
   @override
-  Future<(List<SesionEjercicio>, List<RegistroCalorias>)> leer(DateTime desde, DateTime hasta) async {
+  Future<ActividadLeida> leer(DateTime desde, DateTime hasta) async {
     lecturas++;
-    return (
-      sesiones.where((s) => !s.inicio.isBefore(desde) && s.inicio.isBefore(hasta)).toList(),
-      activas.where((r) => r.fin.isAfter(desde) && r.inicio.isBefore(hasta)).toList(),
+    bool cruza(RegistroCalorias r) => r.fin.isAfter(desde) && r.inicio.isBefore(hasta);
+    return ActividadLeida(
+      sesiones: sesiones.where((s) => !s.inicio.isBefore(desde) && s.inicio.isBefore(hasta)).toList(),
+      activas: activas.where(cruza).toList(),
+      totales: totales.where(cruza).toList(),
     );
   }
 }

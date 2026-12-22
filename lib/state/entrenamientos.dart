@@ -35,7 +35,10 @@ class HealthConnectActivoNotifier extends AsyncNotifier<bool> {
 final healthConnectActivoProvider =
     AsyncNotifierProvider<HealthConnectActivoNotifier, bool>(HealthConnectActivoNotifier.new);
 
-/// Los entrenamientos de un día (`aaaa-mm-dd`) según Health Connect. null si
+/// La hora. Se reemplaza en las pruebas.
+final relojProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+/// Los entrenamientos y las calorías quemadas de un día (`aaaa-mm-dd`) según Health Connect. null si
 /// no está activado, no hay permiso o no se pudo leer: entonces vale el
 /// gasto extra que la persona puso a mano.
 final entrenamientosProvider = FutureProvider.family<ResumenEntrenamientos?, String>((ref, fecha) async {
@@ -43,30 +46,56 @@ final entrenamientosProvider = FutureProvider.family<ResumenEntrenamientos?, Str
   if (await ref.watch(estadoHealthConnectProvider.future) != EstadoHealthConnect.conPermiso) return null;
   final perfil = await ref.watch(perfilProvider.future);
   if (perfil == null) return null;
+  return _leerDia(ref.watch(fuenteEntrenamientosProvider), perfil, fecha, ref.watch(relojProvider)());
+});
+
+Future<ResumenEntrenamientos?> _leerDia(
+    FuenteEntrenamientos fuente, Perfil perfil, String fecha, DateTime ahora) async {
   final dia = fechaDeClave(fecha);
   final manana = DateTime(dia.year, dia.month, dia.day + 1);
   try {
-    final (sesiones, activas) = await ref.watch(fuenteEntrenamientosProvider).leer(dia, manana);
-    return contarEntrenamientos(sesiones, activas, reposoPorHora: perfil.reposoPorHora);
+    final leido = await fuente.leer(dia, manana);
+    return contarEntrenamientos(
+      leido.sesiones,
+      leido.activas,
+      totales: leido.totales,
+      reposoPorHora: perfil.reposoPorHora,
+      yaContado: perfil.movimientoIncluido,
+      hasta: ahora.isBefore(manana) ? ahora : manana,
+    );
   } catch (e) {
     debugPrint('Health Connect: $e'.tr);
     return null;
   }
-});
+}
 
 /// El perfil de un día: con Health Connect, el gasto extra es lo que se
-/// entrenó ese día; sin él, el promedio que se puso a mano.
+/// quemó de más ese día; sin él, el promedio que se puso a mano.
 final perfilDelDiaProvider = FutureProvider.family<Perfil?, String>((ref, fecha) async {
   final perfil = await ref.watch(perfilProvider.future);
   if (perfil == null) return null;
   final entrenado = await ref.watch(entrenamientosProvider(fecha).future);
-  return entrenado == null ? perfil : perfil.conGastoExtra(entrenado.kcal);
+  return entrenado == null ? perfil : perfil.conGastoExtra(entrenado.extra);
 });
 
 /// El perfil de hoy (ver [perfilDelDiaProvider]).
 final perfilHoyProvider = FutureProvider<Perfil?>(
   (ref) => ref.watch(perfilDelDiaProvider(claveFecha(ref.watch(hoyProvider))).future),
 );
+
+/// Mira si hoy hay calorías nuevas en Health Connect, que no avisa: hay que
+/// preguntar. Solo si cambió algo se rehacen la meta y las recetas.
+Future<void> revisarHoy(WidgetRef ref) async {
+  if (ref.read(healthConnectActivoProvider).value != true) return;
+  if (ref.read(estadoHealthConnectProvider).value != EstadoHealthConnect.conPermiso) return;
+  final perfil = ref.read(perfilProvider).value;
+  final fecha = claveFecha(ref.read(hoyProvider));
+  final deHoy = entrenamientosProvider(fecha);
+  if (perfil == null || ref.read(deHoy).isLoading) return;
+  final nuevo = await _leerDia(ref.read(fuenteEntrenamientosProvider), perfil, fecha, ref.read(relojProvider)());
+  if (nuevo == null || !ref.context.mounted) return;
+  if (nuevo.cambioDesde(ref.read(deHoy).value)) ref.invalidate(deHoy);
+}
 
 /// Vuelve a leer Health Connect (al volver a la app o al tocar Actualizar).
 /// Sin Health Connect activado no hay nada que releer.
