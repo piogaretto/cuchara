@@ -83,13 +83,29 @@ const _porcionPorId = <String, double>{
   'atun-en-aceite': 120,
   'salmon-ahumado': 40,
   'bacalao-salado': 60,
+  'charque': 60,
+  'arenque-escabeche': 60,
+  'almejas-lata': 80,
+  'cangrejo-lata': 80,
+  'huevas': 15,
+  'caviar': 15,
+  'huevo-polvo': 12,
+  'clara-polvo': 20,
+  'suero-polvo': 15,
+  'queso-parmesano-rallado': 15,
+  'tomate-seco-aceite': 20,
+  'jugo-maracuya': 60,
+  'salvado-arroz': 12,
+  'salvado-maiz': 12,
+  // Un café chico.
+  'cafe-expreso': 40,
   // Una sola: con 30 g se pasa el máximo diario de selenio.
   'castanas-para': 5,
 };
 
 /// Ingredientes de cocina que no se comen solos: no sirven de sugerencia.
 const _gruposDeCocina = {'espesante', 'gelificante', 'saborizante', 'agua', 'harina', 'leudante', 'masa'};
-const _idsDeCocina = {'pan-rallado'};
+const _idsDeCocina = {'pan-rallado', 'ralladura-limon', 'ralladura-naranja', 'crutones'};
 
 /// No se recomiendan para sumar un nutriente, aunque traigan mucho. Sí
 /// aparecen al mostrar dónde hay más sodio, saturadas o azúcares.
@@ -107,8 +123,33 @@ const _idsSinRecomendar = {
   'agua-tonica',
   'bebida-energizante',
   'bebida-isotonica',
+  'cerveza-light',
+  'vino-dulce',
+  'sake',
+  'ginebra',
+  'licor-cafe',
+  'licor-crema',
+  'ponche-huevo',
+  'bebida-naranja',
+  'bebida-uva',
+  'bebida-cola-zero',
+  'ginger-ale',
+  'te-helado',
+  'malta',
+  'granadina',
+  // Más azúcar agregada que fruta.
+  'nectar-durazno',
+  'nectar-damasco',
+  'nectar-pera',
+  'nectar-mango',
+  'nectar-papaya',
+  'nectar-guayaba',
+  'jugo-arandano',
   // Muy salado o frito: no es lo que conviene sumar.
   'bacalao-salado',
+  'charque',
+  'fideos-ramen',
+  'caviar',
   'papas-fritas-congeladas',
   'nuggets-pollo',
   'medallon-pollo',
@@ -117,7 +158,7 @@ const _idsSinRecomendar = {
 /// Una porción de hígado pasa el máximo diario de retinol (3000 µg): cubre
 /// la vitamina A, pero no es para recomendarla.
 const _sinRecomendarPorNutriente = {
-  'vitA': {'higado-vacuno', 'higado-pollo'},
+  'vitA': {'higado-vacuno', 'higado-pollo', 'higado-cerdo'},
 };
 
 bool _recomendable(Alimento a, Nutriente n) =>

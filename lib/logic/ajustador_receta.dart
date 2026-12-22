@@ -142,6 +142,10 @@ const topeSubaProteina = 1.5;
 /// suelen quedarse cortas de proteína.
 bool esRefuerzo(Ingrediente i) => i.opcional && i.ajustable && i.cantidad == 0 && i.maximo > 0;
 
+/// Cuánto puede alejarse una receta de las kcal y la proteína de la comida
+/// (en [RecetaAjustada.encaje]) para entrar en el presupuesto.
+const _margenAlAbaratar = 0.05;
+
 /// La receta lista para esa comida: con lo que la persona no come
 /// cambiado, ajustada a las kcal y la proteína ([meta] o, sin eso, la
 /// normal del perfil) y, si cargó presupuesto, dentro de él.
@@ -149,7 +153,8 @@ bool esRefuerzo(Ingrediente i) => i.opcional && i.ajustable && i.cantidad == 0 &
 /// Abaratar se hace sobre la receta base, pero ajustar puede agrandar las
 /// cantidades (más proteína, más kcal) y volver a pasarla del presupuesto.
 /// Entonces, si la versión ajustada se pasa, se vuelve a abaratar apuntando
-/// más abajo, en proporción, y se ajusta de nuevo, mientras mejore. Así una
+/// más abajo, en proporción, y se ajusta de nuevo, mientras mejore y no se
+/// aleje de las metas ([_margenAlAbaratar]). Así una
 /// receta con pollo que queda cara al subir la proteína pasa a soja o
 /// gluten, con la misma proteína, y entra.
 RecetaAjustada adaptarParaPerfil(
@@ -169,11 +174,12 @@ RecetaAjustada adaptarParaPerfil(
 
   var a = adaptar(null);
   if (presupuesto == null || presupuesto <= 0 || !a.personalizacion!.disponible) return a;
+  final tope = a.encaje + _margenAlAbaratar;
   var apuntar = presupuesto;
   for (var i = 0; i < 4 && a.costo > presupuesto; i++) {
     apuntar *= presupuesto / a.costo;
     final otra = adaptar(apuntar);
-    if (otra.puntaje >= a.puntaje - 0.001) break;
+    if (otra.puntaje >= a.puntaje - 0.001 || otra.encaje > tope) break;
     a = otra;
   }
   return a;
