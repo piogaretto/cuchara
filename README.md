@@ -42,7 +42,7 @@ Hay tres archivos:
 
 - `assets/alimentos.json`: el catálogo. Cada alimento tiene sus valores
   **cada 100 g/ml** y un `grupo` que dice qué papel cumple en una receta
-  (`leche`, `cereal`, `proteina-principal`, `fruta`, `aceite`…). Son 609. Los
+  (`leche`, `cereal`, `proteina-principal`, `fruta`, `aceite`…). Son 1016. Los
   que no se cocinan igual que el resto de su grupo llevan una `forma` (`bife`,
   `hierba`, `con-sabor`…): solo se reemplazan entre los de la misma forma.
 - `assets/recetas.json`: las recetas, que nombran alimentos del catálogo.
