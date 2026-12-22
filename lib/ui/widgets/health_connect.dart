@@ -9,6 +9,7 @@ import '../../models/diario.dart';
 import '../../state/compartir_salud.dart';
 import '../../state/entrenamientos.dart';
 import '../../state/peso.dart';
+import '../../state/podometro.dart';
 import '../../state/providers.dart';
 import '../pages/conectar_apps_page.dart';
 import '../tema/tema.dart';
@@ -249,6 +250,7 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
       if (!mounted) return;
       revisarPeso(ref);
       _compartir();
+      ref.read(podometroProvider.notifier).arrancar();
     });
   }
 
@@ -265,11 +267,12 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
     super.dispose();
   }
 
-  /// Solo con Health Connect activado: sin él no hay nada que releer.
+  /// Cada cosa se relee solo si está activada.
   void _arrancar() {
     _reloj?.cancel();
     _reloj = Timer.periodic(cadaCuanto, (_) {
       if (ref.read(healthConnectActivoProvider).value == true) refrescarEntrenamientos(ref);
+      ref.read(podometroProvider.notifier).releer();
     });
   }
 
@@ -280,8 +283,10 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
       _arrancar();
       revisarPeso(ref);
       _compartir();
+      ref.read(podometroProvider.notifier).arrancar();
     } else if (state == AppLifecycleState.paused) {
       _reloj?.cancel();
+      ref.read(podometroProvider.notifier).parar();
     }
   }
 

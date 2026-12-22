@@ -14,8 +14,11 @@ import java.io.ByteArrayOutputStream
 
 // FlutterFragmentActivity: el pedido de permisos de Health Connect lo necesita.
 class MainActivity : FlutterFragmentActivity() {
+    private var sensorPasos: SensorPasos? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        sensorPasos = SensorPasos(this, flutterEngine.dartExecutor.binaryMessenger)
         // Lo usa lib/data/apps_telefono.dart.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "cuchara/apps").setMethodCallHandler { call, result ->
             when (call.method) {
@@ -26,6 +29,17 @@ class MainActivity : FlutterFragmentActivity() {
                 else -> result.notImplemented()
             }
         }
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        sensorPasos?.parar()
+        sensorPasos = null
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        sensorPasos?.alResponderPermiso(requestCode)
     }
 
     private fun instalada(paquete: String): Boolean =
