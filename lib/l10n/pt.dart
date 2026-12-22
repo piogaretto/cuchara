@@ -404,6 +404,7 @@ const traduccionesPt = <String, String>{
   'No encontramos ese alimento.': 'Não encontramos esse alimento.',
   'Bebidas': 'Bebidas',
   'Dulces y snacks': 'Doces e snacks',
+  'Cocidos y comidas listas': 'Cozidos e pratos prontos',
   'Condimentos y salsas': 'Temperos e molhos',
   'Legumbres y frutos secos': 'Leguminosas e castanhas',
   'Cereales y panes': 'Cereais e pães',

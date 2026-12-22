@@ -13,6 +13,7 @@ enum CategoriaAlimento {
   condimentos,
   dulces,
   bebidas,
+  listas,
   otros;
 
   String get etiqueta => switch (this) {
@@ -25,6 +26,7 @@ enum CategoriaAlimento {
         CategoriaAlimento.condimentos => 'Condimentos y salsas'.tr,
         CategoriaAlimento.dulces => 'Dulces y snacks'.tr,
         CategoriaAlimento.bebidas => 'Bebidas'.tr,
+        CategoriaAlimento.listas => 'Cocidos y comidas listas'.tr,
         CategoriaAlimento.otros => 'Otros'.tr,
       };
 
@@ -44,6 +46,7 @@ enum CategoriaAlimento {
         'condimento' || 'aromatico' || 'aceite' => CategoriaAlimento.condimentos,
         'dulce' || 'endulzante' || 'galletita-dulce' || 'snack' => CategoriaAlimento.dulces,
         'bebida' || 'agua' => CategoriaAlimento.bebidas,
+        'cocido' || 'plato-listo' => CategoriaAlimento.listas,
         _ => CategoriaAlimento.otros,
       };
 }
@@ -126,6 +129,22 @@ const _sinonimos = {
   'kanikama': 'surimi',
   'grasa-cerdo': 'manteca lardo',
   'kefir': 'bulgaros',
+  'pancho': 'hot dog perro caliente',
+  'panqueques': 'pancakes hotcakes',
+  'waffles': 'gofres',
+  'lasana-carne': 'lasagna bolognesa',
+  'lasana-verdura': 'lasagna',
+  'pizza-pepperoni': 'calabresa',
+  'fideos-cocidos': 'pasta tallarines hervidos',
+  'fideos-con-queso': 'mac and cheese macarrones',
+  'hamburguesa-con-queso': 'cheeseburger',
+  'avena-cocida': 'porridge',
+  'batido-chocolate': 'batido licuado',
+  'batido-vainilla': 'batido licuado',
+  'picada-cocida': 'molida',
+  'ensalada-repollo': 'coleslaw',
+  'papa-hervida': 'patata',
+  'boniato-asado': 'batata camote',
   'pak-choi': 'bok choy acelga china',
   'chips-batata': 'batata camote',
   'melon-casaba': 'melao',
