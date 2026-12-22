@@ -187,10 +187,14 @@ class Bloque extends StatelessWidget {
     required this.children,
     this.bajada,
     this.destacado = false,
+    this.insignia,
   });
 
   final String titulo;
   final IconData icono;
+
+  /// Va en lugar de [icono]: por ejemplo, el icono de otra app.
+  final Widget? insignia;
   final String? bajada;
   final List<Widget> children;
 
@@ -217,8 +221,8 @@ class Bloque extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(icono, size: 20, color: esquema.primary),
-                  const SizedBox(width: 10),
+                  insignia ?? Icon(icono, size: 20, color: esquema.primary),
+                  SizedBox(width: insignia == null ? 10 : 12),
                   Expanded(
                     child: Text(titulo, style: tema.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
                   ),

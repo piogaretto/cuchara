@@ -8,6 +8,9 @@
     <uses-permission android:name="android.permission.health.READ_TOTAL_CALORIES_BURNED"/>
     <uses-permission android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED"/>
     <uses-permission android:name="android.permission.health.READ_WEIGHT"/>
+    <!-- Mandar comidas y peso a otras apps (opcional, en Ajustes). -->
+    <uses-permission android:name="android.permission.health.WRITE_NUTRITION"/>
+    <uses-permission android:name="android.permission.health.WRITE_WEIGHT"/>
     <!-- Recordatorios de comidas: mostrar notificaciones (Android 13 o más
          pide permiso) y volver a programarlas al reiniciar el teléfono. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
@@ -94,6 +97,17 @@
     <queries>
         <!-- Saber si Health Connect está instalado. -->
         <package android:name="com.google.android.apps.healthdata"/>
+        <!-- La guía "Conectar tus apps": cuáles están y abrirlas. -->
+        <package android:name="com.sec.android.app.shealth"/>
+        <package android:name="com.fitbit.FitbitMobile"/>
+        <package android:name="com.strava"/>
+        <package android:name="com.hevy"/>
+        <package android:name="com.xiaomi.wearable"/>
+        <package android:name="com.garmin.android.apps.connectmobile"/>
+        <package android:name="com.myfitnesspal.android"/>
+        <intent>
+            <action android:name="android.health.connect.action.HEALTH_HOME_SETTINGS"/>
+        </intent>
         <intent>
             <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE"/>
         </intent>

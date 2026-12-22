@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/misc.dart';
 import 'package:recetas/data/repositorio_perfil.dart';
@@ -12,8 +13,10 @@ import 'package:recetas/models/peso.dart';
 import 'package:recetas/models/preferencias.dart';
 import 'package:recetas/models/receta.dart';
 import 'package:recetas/state/providers.dart';
+import 'package:recetas/data/apps_telefono.dart';
 import 'package:recetas/data/health_connect.dart';
 import 'package:recetas/state/entrenamientos.dart';
+import 'package:recetas/logic/compartir_salud.dart';
 import 'package:recetas/logic/entrenamientos.dart';
 import 'package:recetas/logic/recordatorios.dart';
 import 'package:recetas/data/notificaciones.dart';
@@ -79,6 +82,14 @@ class PerfilEnMemoria extends RepositorioPerfil {
 
   @override
   Future<void> guardarHealthConnect(bool activo) async => healthConnect = activo;
+
+  AjusteCompartir compartir = const AjusteCompartir();
+
+  @override
+  Future<AjusteCompartir> cargarCompartir() async => compartir;
+
+  @override
+  Future<void> guardarCompartir(AjusteCompartir a) async => compartir = a;
 
   AjustesRecordatorios recordatorios = const AjustesRecordatorios();
 
@@ -171,6 +182,7 @@ List<Override> datosDePrueba(Perfil? perfil,
       paisDetectadoProvider.overrideWithValue(Pais.uruguay),
       repositorioRecetasProvider.overrideWithValue(RecetasDelArchivo()),
       fuenteEntrenamientosProvider.overrideWithValue(healthConnect ?? const SinHealthConnect()),
+      appsTelefonoProvider.overrideWithValue(AppsFalsas({'com.hevy', 'com.strava'})),
       notificadorProvider.overrideWithValue(notificador ?? const SinNotificaciones()),
     ];
 
@@ -202,6 +214,29 @@ class NotificadorFalso implements Notificador {
   Future<void> mostrarAhora(String titulo, String cuerpo) async => mostrados.add(titulo);
 }
 
+/// Las apps del teléfono, de mentira.
+class AppsFalsas implements AppsTelefono {
+  AppsFalsas([this.estan = const {}]);
+
+  Set<String> estan;
+  final abiertas = <String>[];
+
+  @override
+  Future<Set<String>> instaladas(List<String> paquetes) async => estan.intersection(paquetes.toSet());
+
+  @override
+  Future<Uint8List?> icono(String paquete) async => null;
+
+  @override
+  Future<bool> abrir(String paquete) async {
+    abiertas.add(paquete);
+    return estan.contains(paquete);
+  }
+
+  @override
+  Future<bool> abrirHealthConnect() async => true;
+}
+
 /// Health Connect de mentira, con lo que anotaron las apps.
 class HealthConnectFalso implements FuenteEntrenamientos {
   HealthConnectFalso({
@@ -224,6 +259,47 @@ class HealthConnectFalso implements FuenteEntrenamientos {
   @override
   Future<List<RegistroPeso>> leerPesos(DateTime desde, DateTime hasta) async =>
       pesos.where((p) => !p.fecha.isBefore(desde) && p.fecha.isBefore(hasta)).toList();
+
+  /// Lo que Cuchara escribió, por id, y cuántas veces escribió.
+  final compartido = <String, RegistroCompartido>{};
+  int escrituras = 0;
+  bool daPermisoEscribir = true;
+  bool conPermisoComidas = false;
+  bool conPermisoEscribirPeso = false;
+
+  @override
+  Future<bool> permisoEscribirComidas() async => conPermisoComidas;
+
+  @override
+  Future<bool> pedirPermisoEscribirComidas() async => conPermisoComidas = daPermisoEscribir;
+
+  @override
+  Future<bool> permisoEscribirPeso() async => conPermisoEscribirPeso;
+
+  @override
+  Future<bool> pedirPermisoEscribirPeso() async => conPermisoEscribirPeso = daPermisoEscribir;
+
+  @override
+  Future<bool> escribir(RegistroCompartido r) async {
+    escrituras++;
+    compartido[r.id] = r;
+    return true;
+  }
+
+  @override
+  Future<bool> borrarCompartido(String id) async => compartido.remove(id) != null;
+
+  @override
+  Future<bool> borrarComidas() async {
+    compartido.removeWhere((id, _) => esIdDeComida(id));
+    return true;
+  }
+
+  @override
+  Future<bool> borrarPesos() async {
+    compartido.removeWhere((id, _) => !esIdDeComida(id));
+    return true;
+  }
 
   List<SesionEjercicio> sesiones;
   List<RegistroCalorias> activas;

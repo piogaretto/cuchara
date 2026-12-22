@@ -26,9 +26,10 @@ enum Pasillo {
     'hoja-verde' ||
     'fruta' ||
     'tuberculo' ||
+    'aromatico' ||
     'palta' => Pasillo.verduleria,
-    'proteina-principal' || 'huevo' => Pasillo.carnes,
-    'leche' || 'yogur' || 'queso' || 'untable' => Pasillo.lacteos,
+    'proteina-principal' || 'marisco' || 'achura' || 'fiambre' || 'huevo' => Pasillo.carnes,
+    'leche' || 'yogur' || 'queso' || 'crema' || 'grasa' || 'untable' => Pasillo.lacteos,
     'cereal' ||
     'legumbre' ||
     'pan' ||
@@ -44,6 +45,17 @@ enum Pasillo {
     'gelificante' ||
     'saborizante' ||
     'leche-en-polvo' ||
+    'legumbre-cocida' ||
+    'conserva' ||
+    'tomate-conserva' ||
+    'fruta-seca' ||
+    'dulce' ||
+    'bebida' ||
+    'condimento' ||
+    'leudante' ||
+    'galletita-dulce' ||
+    'masa' ||
+    'snack' ||
     'harina-proteica' => Pasillo.almacen,
     _ => Pasillo.otros,
   };
@@ -173,6 +185,9 @@ class Duracion {
 /// Lo seco del almacén, las conservas y los polvos: no vencen en un mes.
 const _larga = Duracion(180);
 
+/// Un corte entero de carne en la heladera.
+const _carneFresca = Duracion(3, freezer: true);
+
 /// Valores aproximados para un alimento fresco comprado en el súper.
 const _porAlimento = {
   'pechuga-pollo': Duracion(2, freezer: true),
@@ -222,6 +237,152 @@ const _porAlimento = {
   'pan-rallado': _larga,
   'bebida-soja': _larga,
   'bebida-almendras': _larga,
+  'bebida-arroz': _larga,
+  'lomo-vacuno': _carneFresca,
+  'cuadril': _carneFresca,
+  'nalga': _carneFresca,
+  'bife-angosto': _carneFresca,
+  'vacio': _carneFresca,
+  'aguja': _carneFresca,
+  'osobuco': _carneFresca,
+  'asado-de-tira': _carneFresca,
+  'bondiola': _carneFresca,
+  'costilla-cerdo': _carneFresca,
+  'cordero': _carneFresca,
+  'carne-picada-cerdo': Duracion(2, freezer: true),
+  'carne-picada-pollo': Duracion(2, freezer: true),
+  'pata-pollo': Duracion(2, freezer: true),
+  'alitas-pollo': Duracion(2, freezer: true),
+  'tilapia': Duracion(2, freezer: true),
+  'trucha': Duracion(2, freezer: true),
+  'lenguado': Duracion(2, freezer: true),
+  'corvina': Duracion(2, freezer: true),
+  'atun-fresco': Duracion(2, freezer: true),
+  'cazon': Duracion(2, freezer: true),
+  'tofu-blando': Duracion(5),
+  'arvejas-congeladas': _larga,
+  'mandioca': Duracion(5, freezer: true),
+  'calabaza': Duracion(30),
+  'name': Duracion(21),
+  'esparragos': Duracion(4, freezer: true),
+  'repollo-colorado': Duracion(21),
+  'portobello': Duracion(5),
+  'girgolas': Duracion(5),
+  'shiitake': Duracion(7),
+  'nabo': Duracion(14),
+  'apio': Duracion(14),
+  'puerro': Duracion(10, freezer: true),
+  'brotes-soja': Duracion(3),
+  'berro': Duracion(3),
+  'anana': Duracion(5, freezer: true),
+  'mango': Duracion(5, freezer: true),
+  'papaya': Duracion(5, freezer: true),
+  'kiwi': Duracion(14),
+  'granada': Duracion(21),
+  'membrillo': Duracion(21),
+  'pomelo': Duracion(21),
+  'limon': Duracion(21),
+  'lima': Duracion(21),
+  'cerezas': Duracion(5, freezer: true),
+  'frambuesas': Duracion(2, freezer: true),
+  'moras': Duracion(2, freezer: true),
+  'acerola': Duracion(3, freezer: true),
+  'higo': Duracion(3),
+  'coco-fresco': Duracion(5, freezer: true),
+  'hummus': Duracion(7),
+  'queso-parmesano': Duracion(60),
+  'queso-crema': Duracion(14),
+  'queso-crema-light': Duracion(14),
+  'ricota-entera': Duracion(7),
+  'queso-brie': Duracion(10),
+  'queso-feta': Duracion(10),
+  'galletitas-agua': _larga,
+  'tostadas': _larga,
+  'medialuna': Duracion(2, freezer: true),
+  'ajo': Duracion(60),
+  'jengibre': Duracion(21, freezer: true),
+  'jugo-naranja': Duracion(2),
+  'cafe': _larga,
+  'peceto': _carneFresca,
+  'bola-de-lomo': _carneFresca,
+  'bife-ancho': _carneFresca,
+  'colita-cuadril': _carneFresca,
+  'picana': _carneFresca,
+  'entrana': _carneFresca,
+  'paleta-vacuna': _carneFresca,
+  'roast-beef': _carneFresca,
+  'falda': _carneFresca,
+  'solomillo-cerdo': _carneFresca,
+  'paleta-cerdo': _carneFresca,
+  'pierna-cerdo': _carneFresca,
+  'conejo': _carneFresca,
+  'cordero-picado': Duracion(2, freezer: true),
+  'pato': Duracion(2, freezer: true),
+  'pavo-entero': Duracion(2, freezer: true),
+  'caballa-fresca': Duracion(2, freezer: true),
+  'pez-espada': Duracion(2, freezer: true),
+  'lisa': Duracion(2, freezer: true),
+  'mero': Duracion(2, freezer: true),
+  'bagre': Duracion(2, freezer: true),
+  'pejerrey': Duracion(2, freezer: true),
+  'pan-frances': Duracion(2, freezer: true),
+  'bagel': Duracion(2, freezer: true),
+  'nuggets-pollo': _larga,
+  'medallon-pollo': _larga,
+  'espinaca-congelada': _larga,
+  'brocoli-congelado': _larga,
+  'choclo-congelado': _larga,
+  'verduras-congeladas': _larga,
+  'papas-fritas-congeladas': _larga,
+  'pure-instantaneo': _larga,
+  'hongos-secos': _larga,
+  'leche-evaporada': _larga,
+  'durazno-lata': _larga,
+  'anana-lata': _larga,
+  'coctel-frutas': _larga,
+  'pure-manzana': _larga,
+  'galletas-integrales': _larga,
+  'salmon-ahumado': Duracion(14),
+  'apio-nabo': Duracion(14),
+  'chirivia': Duracion(14),
+  'colinabo': Duracion(14),
+  'bacalao-salado': Duracion(60),
+  'queso-romano': Duracion(60),
+  'tofu-frito': Duracion(7),
+  'yemas': Duracion(7),
+  'leche-chocolatada': Duracion(7),
+  'kanikama': Duracion(7),
+  'jugo-tomate': Duracion(7),
+  'falafel': Duracion(5, freezer: true),
+  'ostras': Duracion(5, freezer: true),
+  'platano-macho': Duracion(5, freezer: true),
+  'litchi': Duracion(5, freezer: true),
+  'guanabana': Duracion(5, freezer: true),
+  'chirimoya': Duracion(5, freezer: true),
+  'malanga': Duracion(21),
+  'arandano-rojo': Duracion(21),
+  'quinoto': Duracion(21),
+  'manzana-verde': Duracion(30),
+  'tamarindo': _larga,
+  'brotes-alfalfa': Duracion(3),
+  'brotes-lentejas': Duracion(3),
+  'verdolaga': Duracion(3),
+  'pitanga': Duracion(3),
+  'arvejas-frescas': Duracion(3),
+  'jugo-pomelo': Duracion(2),
+  'jugo-limon': Duracion(2),
+  'pasta-fresca': Duracion(2),
+  'queso-fresco': Duracion(5),
+  'bizcochuelo': Duracion(5),
+  'masa-hojaldre': Duracion(30, freezer: true),
+  'masa-filo': Duracion(30, freezer: true),
+  'tapas-tarta': Duracion(30, freezer: true),
+  'levadura-fresca': Duracion(21, freezer: true),
+  'kimchi': Duracion(21),
+  'pepperoni': Duracion(21),
+  'leberwurst': Duracion(21),
+  'queso-camembert': Duracion(10),
+  'te-verde': _larga,
 };
 
 const _porGrupo = {
@@ -236,6 +397,12 @@ const _porGrupo = {
   'huevo': Duracion(28),
   'pan': Duracion(7, freezer: true),
   'untable': Duracion(90),
+  'marisco': Duracion(2, freezer: true),
+  'achura': Duracion(2, freezer: true),
+  'fiambre': Duracion(5, freezer: true),
+  'aromatico': Duracion(7, freezer: true),
+  'crema': Duracion(14),
+  'grasa': Duracion(60, freezer: true),
 };
 
 Duracion duracionDe(Alimento a) => _porAlimento[a.id] ?? _porGrupo[a.grupo] ?? _larga;

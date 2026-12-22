@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../logic/compartir_salud.dart';
 import '../logic/recordatorios.dart';
 import '../models/dia.dart';
 import '../models/diario.dart';
@@ -25,6 +26,7 @@ class RepositorioPerfil {
   static const _claveRecordatorios = 'recordatorios';
   static const _clavePesos = 'pesos';
   static const _claveAjustePeso = 'ajuste_peso';
+  static const _claveCompartir = 'compartir_salud';
 
   /// Las pesadas anotadas a mano en Cuchara.
   Future<List<RegistroPeso>> cargarPesos() async {
@@ -69,6 +71,16 @@ class RepositorioPerfil {
 
   Future<void> guardarHealthConnect(bool activo) async =>
       (await SharedPreferences.getInstance()).setBool(_claveHealthConnect, activo);
+
+  /// Qué se les pasa a otras apps por Health Connect y qué se mandó ya.
+  Future<AjusteCompartir> cargarCompartir() async {
+    final texto = (await SharedPreferences.getInstance()).getString(_claveCompartir);
+    if (texto == null) return const AjusteCompartir();
+    return AjusteCompartir.fromJson(jsonDecode(texto) as Map<String, dynamic>);
+  }
+
+  Future<void> guardarCompartir(AjusteCompartir a) async =>
+      (await SharedPreferences.getInstance()).setString(_claveCompartir, jsonEncode(a.toJson()));
 
   /// Qué recordatorios quiere la persona y a qué hora.
   Future<AjustesRecordatorios> cargarRecordatorios() async {
