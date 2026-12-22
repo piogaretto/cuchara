@@ -3,8 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/health_connect.dart';
 import '../../l10n/traducir.dart';
+import '../../logic/compartir_salud.dart';
 import '../../state/compartir_salud.dart';
 import '../../state/entrenamientos.dart';
+import '../../logic/texto.dart';
 import '../pages/conectar_apps_page.dart';
 import 'comunes.dart';
 
@@ -34,6 +36,26 @@ class BloqueTusApps extends ConsumerWidget {
     await notifier.poner(ajuste.copiar(comidas: comidas, peso: peso));
   }
 
+  Future<void> _borrar(BuildContext context, WidgetRef ref) async {
+    final ok = await ref.read(sincronizadorSaludProvider).dejarDeMandar();
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(ok
+          ? 'Listo: borramos de Health Connect lo que mandó Cuchara. En Mi día sigue todo.'.tr
+          : 'No pudimos borrar todo. Podés hacerlo desde los ajustes de Health Connect.'.tr),
+    ));
+  }
+
+  /// "12 comidas y 3 pesadas".
+  static String _cuanto(Iterable<String> ids) {
+    final comidas = ids.where(esIdDeComida).length;
+    final pesadas = ids.length - comidas;
+    return enumerar([
+      if (comidas > 0) comidas == 1 ? '1 comida'.tr : '$comidas comidas'.tr,
+      if (pesadas > 0) pesadas == 1 ? '1 pesada'.tr : '$pesadas pesadas'.tr,
+    ]);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final estado = ref.watch(estadoHealthConnectProvider).value;
@@ -60,6 +82,20 @@ class BloqueTusApps extends ConsumerWidget {
           value: sePuede && ajuste.peso && permisos.peso,
           onChanged: sePuede ? (v) => _cambiar(context, ref, peso: v) : null,
         ),
+        if (ajuste != null && ajuste.enviado.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text(
+            'Mandado en los últimos 14 días: ${_cuanto(ajuste.enviado.keys)}.'.tr,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              onPressed: () => _borrar(context, ref),
+              child: Text('Dejar de mandar y borrar lo mandado'.tr),
+            ),
+          ),
+        ],
         ListTile(
           contentPadding: EdgeInsets.zero,
           title: Text('Conectar tus apps'.tr),

@@ -143,6 +143,21 @@ void main() {
     expect(comidas.single.fin, ahora);
   });
 
+  test('dejar de mandar apaga y borra todo lo mandado', () async {
+    final (c, hc, repo) = armar(diario: {
+      ayer: const [EntradaAlimento(alimentoId: 'banana', cantidad: 100)],
+    });
+    await c.read(pesosManualesProvider.future);
+    await c.read(pesosManualesProvider.notifier).anotar(hoy, 74.3);
+    // Con una sincronización a medio hacer.
+    final corrida = sincronizar(c);
+    expect(await c.read(sincronizadorSaludProvider).dejarDeMandar(), isTrue);
+    await corrida;
+    expect(hc.compartido, isEmpty);
+    expect(repo.compartir.activo, isFalse);
+    expect(repo.compartir.enviado, isEmpty);
+  });
+
   test('la receta como texto dice cantidades y pasos', () {
     final t = recetaComoTexto(
       titulo: 'Avena',
@@ -185,7 +200,9 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('Conectar tus apps'));
     await t.pumpAndSettle();
-    expect(find.text('Strava'), findsOneWidget);
+    expect(find.text('En tu teléfono'), findsOneWidget);
+    expect(find.text('Abrir Strava'), findsOneWidget);
+    expect(find.text('Abrir Garmin'), findsNothing);
   });
 
   testWidgets('compartir una receta manda lo que se ve', (t) async {

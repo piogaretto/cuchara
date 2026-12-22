@@ -175,9 +175,14 @@ class _EntrenamientosDeHoy extends ConsumerWidget {
             ]),
             style: tema.textTheme.bodyLarge?.copyWith(fontFeatures: cifras),
           ),
-          if (r.entrenamientos.any((e) => e.estimado))
+          if (r.entrenamientos.any((e) => e.estimado && !e.porDeporte))
             Text(
               '~: aproximado. La app anotó calorías totales y les restamos lo que gastás igual en reposo.'.tr,
+              style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
+            ),
+          if (r.entrenamientos.any((e) => e.porDeporte))
+            Text(
+              '~: aproximado. Si la app no anotó calorías, las calculamos con el deporte, la duración y tus datos.'.tr,
               style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
             ),
         ],

@@ -58,6 +58,11 @@ abstract class FuenteEntrenamientos {
 
   /// Borra lo que se escribió con ese id.
   Future<bool> borrarCompartido(String id);
+
+  /// Borra todo lo que escribió Cuchara, de cualquier fecha. Lo de otras apps
+  /// no se toca: Health Connect no deja.
+  Future<bool> borrarComidas();
+  Future<bool> borrarPesos();
 }
 
 /// Para pruebas, y en lo que no es Android.
@@ -103,6 +108,12 @@ class SinHealthConnect implements FuenteEntrenamientos {
 
   @override
   Future<bool> borrarCompartido(String id) async => false;
+
+  @override
+  Future<bool> borrarComidas() async => false;
+
+  @override
+  Future<bool> borrarPesos() async => false;
 }
 
 class HealthConnectReal implements FuenteEntrenamientos {
@@ -277,6 +288,21 @@ class HealthConnectReal implements FuenteEntrenamientos {
     );
   }
 
+  @override
+  Future<bool> borrarComidas() => _borrarTodo(HealthDataType.NUTRITION);
+
+  @override
+  Future<bool> borrarPesos() => _borrarTodo(HealthDataType.WEIGHT);
+
+  Future<bool> _borrarTodo(HealthDataType tipo) async {
+    await _configurar();
+    return _health.delete(
+      type: tipo,
+      startTime: DateTime(2026),
+      endTime: DateTime.now().add(const Duration(days: 1)),
+    );
+  }
+
   /// El paquete de Cuchara: su propio peso, ya anotado a mano, no se vuelve
   /// a leer.
   static const _cuchara = 'uy.recetas.recetas';
@@ -310,11 +336,13 @@ class HealthConnectReal implements FuenteEntrenamientos {
     for (final p in puntos) {
       final v = p.value;
       if (p.type == HealthDataType.WORKOUT && v is WorkoutHealthValue) {
+        final (nombre, met) = deporte(v.workoutActivityType);
         sesiones.add(SesionEjercicio(
           inicio: p.dateFrom,
           fin: p.dateTo,
           origen: p.sourceId,
-          nombre: nombreDeporte(v.workoutActivityType),
+          nombre: nombre,
+          met: met,
           kcalTotales: v.totalEnergyBurned?.toDouble(),
         ));
       } else if (p.type == HealthDataType.ACTIVE_ENERGY_BURNED && v is NumericHealthValue) {
@@ -330,41 +358,55 @@ class HealthConnectReal implements FuenteEntrenamientos {
   }
 }
 
-/// El deporte en palabras de acá.
-String nombreDeporte(HealthWorkoutActivityType t) => switch (t) {
+/// El deporte en palabras de acá, y su intensidad en MET (cuántas veces el
+/// gasto en reposo) según el Compendium of Physical Activities 2024, a ritmo
+/// moderado. null si no se sabe qué deporte es.
+(String, double?) deporte(HealthWorkoutActivityType t) => switch (t) {
       HealthWorkoutActivityType.STRENGTH_TRAINING ||
       HealthWorkoutActivityType.WEIGHTLIFTING ||
       HealthWorkoutActivityType.TRADITIONAL_STRENGTH_TRAINING ||
       HealthWorkoutActivityType.FUNCTIONAL_STRENGTH_TRAINING =>
-        'Fuerza'.tr,
-      HealthWorkoutActivityType.CALISTHENICS => 'Calistenia'.tr,
-      HealthWorkoutActivityType.BIKING || HealthWorkoutActivityType.HAND_CYCLING => 'Bici'.tr,
-      HealthWorkoutActivityType.BIKING_STATIONARY => 'Bici fija'.tr,
-      HealthWorkoutActivityType.RUNNING || HealthWorkoutActivityType.RUNNING_TREADMILL => 'Correr'.tr,
-      HealthWorkoutActivityType.WALKING || HealthWorkoutActivityType.WALKING_TREADMILL => 'Caminata'.tr,
-      HealthWorkoutActivityType.HIKING => 'Senderismo'.tr,
+        ('Fuerza'.tr, 3.5),
+      HealthWorkoutActivityType.CALISTHENICS => ('Calistenia'.tr, 3.8),
+      HealthWorkoutActivityType.BIKING || HealthWorkoutActivityType.HAND_CYCLING => ('Bici'.tr, 7.0),
+      HealthWorkoutActivityType.BIKING_STATIONARY => ('Bici fija'.tr, 6.8),
+      HealthWorkoutActivityType.RUNNING || HealthWorkoutActivityType.RUNNING_TREADMILL => ('Correr'.tr, 7.5),
+      HealthWorkoutActivityType.WALKING || HealthWorkoutActivityType.WALKING_TREADMILL => ('Caminata'.tr, 3.8),
+      HealthWorkoutActivityType.HIKING => ('Senderismo'.tr, 6.0),
       HealthWorkoutActivityType.SWIMMING ||
       HealthWorkoutActivityType.SWIMMING_POOL ||
       HealthWorkoutActivityType.SWIMMING_OPEN_WATER =>
-        'Natación'.tr,
-      HealthWorkoutActivityType.SOCCER => 'Fútbol'.tr,
-      HealthWorkoutActivityType.BASKETBALL => 'Básquetbol'.tr,
-      HealthWorkoutActivityType.TENNIS || HealthWorkoutActivityType.PADDLE_SPORTS => 'Tenis o pádel'.tr,
-      HealthWorkoutActivityType.YOGA => 'Yoga',
-      HealthWorkoutActivityType.PILATES => 'Pilates',
-      HealthWorkoutActivityType.HIGH_INTENSITY_INTERVAL_TRAINING => 'HIIT',
-      HealthWorkoutActivityType.ROWING || HealthWorkoutActivityType.ROWING_MACHINE => 'Remo'.tr,
-      HealthWorkoutActivityType.ELLIPTICAL => 'Elíptica'.tr,
+        ('Natación'.tr, 5.8),
+      HealthWorkoutActivityType.SOCCER => ('Fútbol'.tr, 7.0),
+      HealthWorkoutActivityType.BASKETBALL => ('Básquetbol'.tr, 7.5),
+      HealthWorkoutActivityType.TENNIS || HealthWorkoutActivityType.PADDLE_SPORTS => ('Tenis o pádel'.tr, 7.0),
+      HealthWorkoutActivityType.YOGA => ('Yoga', 2.3),
+      HealthWorkoutActivityType.PILATES => ('Pilates', 2.8),
+      HealthWorkoutActivityType.HIGH_INTENSITY_INTERVAL_TRAINING => ('HIIT', 7.0),
+      HealthWorkoutActivityType.ROWING || HealthWorkoutActivityType.ROWING_MACHINE => ('Remo'.tr, 5.0),
+      HealthWorkoutActivityType.ELLIPTICAL => ('Elíptica'.tr, 5.0),
       HealthWorkoutActivityType.DANCING ||
       HealthWorkoutActivityType.CARDIO_DANCE ||
       HealthWorkoutActivityType.SOCIAL_DANCE =>
-        'Baile'.tr,
+        ('Baile'.tr, 4.8),
       HealthWorkoutActivityType.BOXING ||
       HealthWorkoutActivityType.KICKBOXING ||
       HealthWorkoutActivityType.MARTIAL_ARTS =>
-        'Artes marciales'.tr,
-      _ => 'Entrenamiento'.tr,
+        ('Artes marciales'.tr, 5.8),
+      _ => ('Entrenamiento'.tr, null),
     };
+
+/// Las apps que la guía explica cómo conectar (las mismas de `<queries>` en
+/// el AndroidManifest).
+const paquetesConocidos = [
+  'com.sec.android.app.shealth',
+  'com.fitbit.FitbitMobile',
+  'com.strava',
+  'com.hevy',
+  'com.xiaomi.wearable',
+  'com.garmin.android.apps.connectmobile',
+  'com.myfitnesspal.android',
+];
 
 /// Nombre corto de la app que anotó el entrenamiento.
 String nombreApp(String paquete) => switch (paquete) {

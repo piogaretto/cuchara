@@ -12,6 +12,7 @@ import 'package:recetas/models/peso.dart';
 import 'package:recetas/models/preferencias.dart';
 import 'package:recetas/models/receta.dart';
 import 'package:recetas/state/providers.dart';
+import 'package:recetas/data/apps_telefono.dart';
 import 'package:recetas/data/health_connect.dart';
 import 'package:recetas/state/entrenamientos.dart';
 import 'package:recetas/logic/compartir_salud.dart';
@@ -180,6 +181,7 @@ List<Override> datosDePrueba(Perfil? perfil,
       paisDetectadoProvider.overrideWithValue(Pais.uruguay),
       repositorioRecetasProvider.overrideWithValue(RecetasDelArchivo()),
       fuenteEntrenamientosProvider.overrideWithValue(healthConnect ?? const SinHealthConnect()),
+      appsTelefonoProvider.overrideWithValue(AppsFalsas({'com.hevy', 'com.strava'})),
       notificadorProvider.overrideWithValue(notificador ?? const SinNotificaciones()),
     ];
 
@@ -209,6 +211,26 @@ class NotificadorFalso implements Notificador {
 
   @override
   Future<void> mostrarAhora(String titulo, String cuerpo) async => mostrados.add(titulo);
+}
+
+/// Las apps del teléfono, de mentira.
+class AppsFalsas implements AppsTelefono {
+  AppsFalsas([this.estan = const {}]);
+
+  Set<String> estan;
+  final abiertas = <String>[];
+
+  @override
+  Future<Set<String>> instaladas(List<String> paquetes) async => estan.intersection(paquetes.toSet());
+
+  @override
+  Future<bool> abrir(String paquete) async {
+    abiertas.add(paquete);
+    return estan.contains(paquete);
+  }
+
+  @override
+  Future<bool> abrirHealthConnect() async => true;
 }
 
 /// Health Connect de mentira, con lo que anotaron las apps.
@@ -262,6 +284,18 @@ class HealthConnectFalso implements FuenteEntrenamientos {
 
   @override
   Future<bool> borrarCompartido(String id) async => compartido.remove(id) != null;
+
+  @override
+  Future<bool> borrarComidas() async {
+    compartido.removeWhere((id, _) => esIdDeComida(id));
+    return true;
+  }
+
+  @override
+  Future<bool> borrarPesos() async {
+    compartido.removeWhere((id, _) => !esIdDeComida(id));
+    return true;
+  }
 
   List<SesionEjercicio> sesiones;
   List<RegistroCalorias> activas;

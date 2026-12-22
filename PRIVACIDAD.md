@@ -23,7 +23,11 @@ en Health Connect lo que anotás en Mi día (con sus nutrientes) o el peso que a
 a mano, de los últimos 14 días. Quedan en tu teléfono, y ahí los pueden leer solo las
 apps a las que vos les des permiso en Health Connect; lo que haga cada app con ellos
 depende de su propia política. Al apagarlo, Cuchara deja de mandar; lo ya mandado se
-borra desde los ajustes de Health Connect.
+borra con **Dejar de mandar y borrar lo mandado**. Las copias que otra app ya haya
+guardado se borran desde esa app.
+
+En **Conectar tus apps**, Cuchara mira si tenés instaladas las apps de esa guía, solo
+para mostrarlas primero. No se manda a ningún lado.
 
 Podés sacar los permisos cuando quieras desde los ajustes de Health Connect.
 

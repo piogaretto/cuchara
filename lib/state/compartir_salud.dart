@@ -37,16 +37,45 @@ class SincronizadorSalud {
 
   final Ref _ref;
   bool _corriendo = false;
+  Future<void> _actual = Future.value();
   bool _otraVez = false;
 
   /// Si ya está corriendo, da otra vuelta al terminar: dos a la vez podrían
   /// pisarse.
-  Future<void> sincronizar() async {
+  Future<void> sincronizar() {
     if (_corriendo) {
       _otraVez = true;
-      return;
+      return _actual;
     }
     _corriendo = true;
+    return _actual = _correr();
+  }
+
+  /// Apaga todo y borra de Health Connect lo que mandó Cuchara. false si algo
+  /// no se pudo borrar.
+  Future<bool> dejarDeMandar() async {
+    final notifier = _ref.read(compartirSaludProvider.notifier);
+    final ajuste = await _ref.read(compartirSaludProvider.future);
+    await notifier.poner(ajuste.copiar(comidas: false, peso: false));
+    // Si estaba mandando, que termine: si no, escribiría después de borrar.
+    await _actual;
+    final enviado = {...(await _ref.read(compartirSaludProvider.future)).enviado};
+    final fuente = _ref.read(fuenteEntrenamientosProvider);
+    try {
+      if (enviado.keys.any(esIdDeComida) && await fuente.borrarComidas()) {
+        enviado.removeWhere((id, _) => esIdDeComida(id));
+      }
+      if (enviado.keys.any((id) => !esIdDeComida(id)) && await fuente.borrarPesos()) {
+        enviado.removeWhere((id, _) => !esIdDeComida(id));
+      }
+    } catch (e) {
+      debugPrint('Health Connect: $e');
+    }
+    await notifier.poner((await _ref.read(compartirSaludProvider.future)).copiar(enviado: enviado));
+    return enviado.isEmpty;
+  }
+
+  Future<void> _correr() async {
     try {
       do {
         _otraVez = false;

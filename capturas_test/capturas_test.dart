@@ -442,6 +442,15 @@ void main() {
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/22_ajustes_health_connect_$n.png'));
       await _ir(t, find.text('Conectar tus apps'));
       await t.pumpAndSettle();
+      // Con lo del diario ya mandado.
+      final c = ProviderScope.containerOf(t.element(find.byType(RecetasApp)));
+      await c.read(diarioProvider.notifier).agregarVarias('2026-12-17', const [
+        EntradaReceta(recetaId: 'avena-banana'),
+        EntradaReceta(recetaId: 'bowl-pollo-arroz'),
+      ]);
+      await t.tap(find.text('Mandar mis comidas'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Conectar tus apps'));
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/29_ajustes_tus_apps_$n.png'));
       await t.tap(find.text('Conectar tus apps'));
       await t.pumpAndSettle();

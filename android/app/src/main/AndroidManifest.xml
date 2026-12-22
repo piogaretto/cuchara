@@ -97,6 +97,14 @@
     <queries>
         <!-- Saber si Health Connect está instalado. -->
         <package android:name="com.google.android.apps.healthdata"/>
+        <!-- La guía "Conectar tus apps": cuáles están y abrirlas. -->
+        <package android:name="com.sec.android.app.shealth"/>
+        <package android:name="com.fitbit.FitbitMobile"/>
+        <package android:name="com.strava"/>
+        <package android:name="com.hevy"/>
+        <package android:name="com.xiaomi.wearable"/>
+        <package android:name="com.garmin.android.apps.connectmobile"/>
+        <package android:name="com.myfitnesspal.android"/>
         <intent>
             <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE"/>
         </intent>
