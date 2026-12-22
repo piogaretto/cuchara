@@ -128,11 +128,11 @@ aminoácidos esenciales.
   con la actividad: las DRI no lo hacen. Si pasás una ingesta máxima tolerable
   (UL), la barra se pone roja.
 - **La composición de los alimentos** viene de USDA SR28, de dominio público.
-- **Las medidas caseras** (un huevo mediano, una taza) están en `assets/medidas.json` y las genera
-  `tool/generar_medidas.py` con los pesos de USDA SR28 y las correcciones de `A_MANO`.
   `assets/alimentos.json` se genera con `tool/generar_alimentos.py`, que dice
   qué alimento de USDA corresponde a cada uno. Si falta un dato, el nutriente
   aparece con un asterisco.
+- **Las medidas caseras** (un huevo mediano, una taza) están en `assets/medidas.json` y las genera
+  `tool/generar_medidas.py` con los pesos de USDA SR28 y las correcciones de `A_MANO`.
 - Las tablas son para mayores de 14 años, sin embarazo ni lactancia.
 
 ## Racha, nivel y logros
