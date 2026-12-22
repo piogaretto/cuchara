@@ -42,14 +42,19 @@ Hay tres archivos:
 
 - `assets/alimentos.json`: el catálogo. Cada alimento tiene sus valores
   **cada 100 g/ml** y un `grupo` que dice qué papel cumple en una receta
-  (`leche`, `cereal`, `proteina-principal`, `fruta`, `aceite`…).
+  (`leche`, `cereal`, `proteina-principal`, `fruta`, `aceite`…). Son 332. Los
+  que no se cocinan igual que el resto de su grupo llevan una `forma` (`bife`,
+  `hierba`, `con-sabor`…): solo se reemplazan entre los de la misma forma.
 - `assets/recetas.json`: las recetas, que nombran alimentos del catálogo.
   Las cantidades son **por porción**.
 - `assets/precios.json`: el precio aproximado de cada alimento en Uruguay,
   en pesos por kg (o por litro si se mide en ml), con su fuente: Disco, Ta-Ta,
   El Naranjo o la Lista Inteligente del MEF, con fecha. Los que dicen
   `"fuente": "estimado"` son supuestos a revisar. Un alimento nuevo necesita
-  su precio (hay un test que lo controla).
+  su precio (hay un test que lo controla). Los de Argentina y Brasil están en
+  `precios_ar.json` y `precios_br.json`, que arma
+  `tool/generar_precios_paises.py`: lo que no tiene precio publicado se estima
+  a partir del uruguayo.
 
 ```json
 {

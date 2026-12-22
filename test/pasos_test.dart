@@ -28,14 +28,26 @@ String _paso(String paso, List<Ingrediente> ings, {List<Ingrediente> quitados = 
   return tramos == null ? '(oculto)' : textoDePaso(tramos);
 }
 
+/// Lo que los pasos nombran suelto porque se pone a gusto y no se pesa: sal y
+/// especias, ajo y hierbas (también la de verdeo), levadura, limón y azúcar.
+const _gruposAGusto = {'agua', 'condimento', 'aromatico', 'leudante'};
+const _aGusto = {'limon', 'azucar', 'azucar-mascabo', 'cebolla-verdeo'};
+
 /// Palabras que, sueltas en un paso, nombran un alimento del catálogo: la
 /// primera de su nombre (o el nombre entero si la primera es genérica, como
 /// "bebida") y algunas más que se usan solas.
 Set<String> _palabrasDeAlimentos(Catalogo catalogo, String idioma) {
-  const genericas = {'galletas', 'bebida', 'copos', 'semillas', 'pasta', 'biscoitos', 'flocos', 'sementes'};
+  const genericas = {
+    'galletas', 'bebida', 'copos', 'semillas', 'pasta', 'biscoitos', 'flocos', 'sementes',
+    // Nombran también la comida que se está haciendo o una parte de ella.
+    'agua', 'jugo', 'crema', 'dulce', 'puré', 'bife', 'hamburguesa', 'tortillas', 'tostadas',
+    'água', 'suco', 'creme', 'cream', 'doce', 'polpa', 'hambúrguer', 'tortilha', 'torrada', 'torradas', 'biscoito',
+  };
+  // El plato que se llama igual que el alimento comprado ("servir el hummus").
+  const platos = {'hummus'};
   return {
     for (final a in catalogo.todos)
-      if (a.grupo != 'agua')
+      if (!_gruposAGusto.contains(a.grupo) && !_aGusto.contains(a.id) && !platos.contains(a.id))
         switch (minuscula(a.nombre)) {
           final n when genericas.contains(n.split(' ').first) => n,
           final n => n.split(' ').first,
@@ -69,8 +81,8 @@ bool _vaConElOriginal(String paso, Receta r) {
 
 /// Lo que se puede nombrar suelto: no es un ingrediente de la receta.
 const _permitidos = {
-  'es': ['salsa de soja', 'cebolla en polvo', 'nuez moscada', 'pan proteico'],
-  'pt': ['molho de soja', 'cebola em pó', 'noz-moscada', 'pão proteico'],
+  'es': ['papel manteca', 'tamaño de una nuez', 'salsa de soja', 'cebolla en polvo', 'nuez moscada', 'pan proteico'],
+  'pt': ['como cream cheese', 'molho de soja', 'cebola em pó', 'noz-moscada', 'pão proteico'],
 };
 
 void main() {
@@ -246,7 +258,7 @@ void main() {
     });
 
     test('en la sopa, el zapallo no se cambia por la papa que ya está', () {
-      final p = personalizar(recetas['sopa-pollo-fideos']!, noMeGusta('zapallo'), es);
+      final p = personalizar(recetas['sopa-pollo-fideos']!, {...noMeGusta('zapallo'), ...noMeGusta('calabaza')}, es);
       expect(p.cambios.single.nuevo!.alimento.id, 'boniato');
     });
 

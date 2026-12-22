@@ -29,7 +29,9 @@ void main() {
     expect(sinReemplazo, {
       'palta', 'cacao-amargo', 'maicena', 'gelatina-sin-sabor', 'esencia-vainilla', 'agua',
       // Se cocinan distinto que el resto de su grupo.
-      'pollo-entero', 'atun-al-agua', 'polenta', 'pan-rallado',
+      'pollo-entero', 'polenta', 'pan-rallado', 'fecula-mandioca', 'tofu-blando',
+      'hamburguesa-vegetal', 'huevos-codorniz', 'hummus', 'maiz-pisingallo', 'harina-centeno', 'semola-trigo',
+      'membrillo', 'queso-parmesano', 'kefir', 'sal', 'salsa-soja', 'vino-tinto',
     });
   });
 
