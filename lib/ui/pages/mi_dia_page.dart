@@ -383,7 +383,8 @@ List<Widget> seccionesDeNutrientes(
             'Requerimientos: Ingestas Dietéticas de Referencia (DRI) de las Academias '
                 'Nacionales de EE. UU. Proteína y aminoácidos según tu peso; carbohidratos '
                 'y grasas según tu meta de calorías (50 % y 30 %).'.tr,
-            'Composición de los alimentos: USDA SR28.'.tr,
+            'Composición de los alimentos: USDA SR28, TACO (NEPA/UNICAMP) y BLS (Max Rubner-Institut); '
+                    'las comidas caseras se calculan con una receta común.'.tr,
             if (incompletos > 0)
               'El asterisco marca nutrientes sin dato para algún alimento: el total real puede ser algo mayor.'.tr,
           ].join(' '),

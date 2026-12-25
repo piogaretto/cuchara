@@ -4,8 +4,13 @@ Uso: python3 tool/generar_alimentos.py <carpeta con food_des.tsv, nut_data.tsv>
 Los TSV salen de los archivos FOOD_DES y NUT_DATA de SR28 (por ejemplo,
 sr28nut.zip en https://sourceforge.net/projects/nut/files/), sin las `~` y con
 tabulaciones en lugar de `^`.
+
+Lo que no está en USDA (comidas rioplatenses y brasileñas) sale de
+tool/otros_alimentos.py.
 """
 import json, sys, os
+
+from otros_alimentos import CASERAS, TABLAS
 
 # Nutriente -> número USDA (NUTR_NO). Valores cada 100 g.
 NUTRIENTES = {
@@ -1055,6 +1060,35 @@ AMPLIACION = [
     ('pastel-pollo', 'Tarta de pollo', 'plato-listo', None, 'f', 'g', 1, '22906', None),
 ]
 
+def fila(id_, nombre, grupo, forma, coccion, unidad, genero, fuente, nut, macros=None):
+    macros = macros or nut
+    return {
+        'id': id_, 'nombre': nombre, 'grupo': grupo,
+        **({'forma': forma} if forma else {}),
+        **({'coccion': coccion} if coccion else {}),
+        'unidad': unidad, 'genero': genero, **fuente,
+        'kcalPor100': round(macros['energia'], 1),
+        'proteinaPor100': round(macros.get('proteina', 0), 2),
+        'carbohidratosPor100': round(macros.get('carbohidratos', 0), 2),
+        'grasaPor100': round(macros.get('grasa', 0), 2),
+        'nutrientes': nut,
+    }
+
+def casera(ingredientes, rinde, alimentos):
+    """Nutrientes cada 100 g (o ml) de una comida hecha con [ingredientes].
+
+    Un nutriente que falta en ingredientes que son más del 10 % del peso (sin
+    contar el agua) queda sin dato, en lugar de sumar de menos.
+    """
+    peso = sum(c for i, c in ingredientes.items() if i != 'agua')
+    nut = {}
+    for clave in NUTRIENTES:
+        sin_dato = sum(c for i, c in ingredientes.items() if i != 'agua' and clave not in alimentos[i]['nutrientes'])
+        if sin_dato <= peso * 0.1:
+            total = sum(c * alimentos[i]['nutrientes'].get(clave, 0) for i, c in ingredientes.items())
+            nut[clave] = round(total / rinde, 4)
+    return nut
+
 def main(carpeta):
     datos = {}
     for linea in open(os.path.join(carpeta, 'nut_data.tsv'), encoding='utf-8'):
@@ -1079,17 +1113,19 @@ def main(carpeta):
             valor = next((d[n] for n in nros if n in d), None)
             if valor is not None:
                 nut[clave] = round(valor * densidad, 4)
-        salida.append({
-            'id': id_, 'nombre': nombre, 'grupo': grupo,
-            **({'forma': forma} if forma else {}),
-            **({'coccion': coccion} if coccion else {}),
-            'unidad': unidad, 'genero': genero, 'usda': ndb,
-            'kcalPor100': round(d['208'] * densidad, 1),
-            'proteinaPor100': round(d.get('203', 0) * densidad, 2),
-            'carbohidratosPor100': round(d.get('205', 0) * densidad, 2),
-            'grasaPor100': round(d.get('204', 0) * densidad, 2),
-            'nutrientes': nut,
-        })
+        salida.append(fila(id_, nombre, grupo, forma, coccion, unidad, genero, {'usda': ndb}, nut,
+                           {k: d.get(NUTRIENTES[k], 0) * densidad for k in ('energia', 'proteina', 'carbohidratos', 'grasa')}))
+    with open(os.path.join(os.path.dirname(__file__), 'otras_tablas.json'), encoding='utf-8') as f:
+        tablas = json.load(f)
+    # Con su propia forma: nunca entran solos en una receta en lugar de otro
+    # alimento; se usan si la persona los elige.
+    for (id_, nombre, genero, grupo, forma, unidad, origen) in TABLAS:
+        salida.append(fila(id_, nombre, grupo, forma or id_, None, unidad, genero, {'fuente': origen}, tablas[origen]['nutrientes']))
+    por_id = {a['id']: a for a in salida}
+    for (id_, nombre, genero, grupo, unidad, ingredientes, rinde) in CASERAS:
+        por_id[id_] = fila(id_, nombre, grupo, id_, None, unidad, genero, {'fuente': 'receta'},
+                           casera(ingredientes, rinde, por_id))
+        salida.append(por_id[id_])
     with open('assets/alimentos.json', 'w', encoding='utf-8') as f:
         f.write('[\n' + ',\n'.join('  ' + json.dumps(a, ensure_ascii=False) for a in salida) + '\n]\n')
     faltan = {k: sum(1 for a in salida if k not in a['nutrientes']) for k in NUTRIENTES}
