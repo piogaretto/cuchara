@@ -3,6 +3,12 @@
  "unidad": "precio por kg, o por litro si el alimento se mide en ml",
  "relacionConUruguay": 0.0939,
  "fuentes": {
+  "sonda-24": {
+   "nombre": "Sonda Supermercados (São Paulo)",
+   "url": "https://www.sondadelivery.com.br",
+   "fecha": "2026-12-24",
+   "nota": "Preço da loja online; o detalhe diz se a página era uma cópia de um mês anterior."
+  },
   "sonda": {
    "nombre": "Sonda Supermercados (São Paulo)",
    "url": "https://www.sondadelivery.com.br",
@@ -4782,7 +4788,7 @@
   "calabaza-asada": {
    "porKg": 10.06,
    "fuente": "estimado",
-   "detalle": "Calabaza (8.05 por kg) ÷ 0.8, lo que rinde al cocinarlo"
+   "detalle": "Calabacín (8.05 por kg) ÷ 0.8, lo que rinde al cocinarlo"
   },
   "brocoli-cocido": {
    "porKg": 61.32,
@@ -5138,6 +5144,966 @@
    "porKg": 41.71,
    "fuente": "estimado",
    "detalle": "Precio uruguayo ($ 600) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "acai-pulpa": {
+   "porKg": 57.2,
+   "fuente": "sonda-24",
+   "detalle": "Polpa de açaí De Marchi 100 g, R$ 5,72"
+  },
+  "acai-guarana": {
+   "porKg": 37.57,
+   "fuente": "sonda-24",
+   "detalle": "Açaí com guaraná Eco Fresh 1000 g, R$ 37,57"
+  },
+  "caju": {
+   "porKg": 15,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "cupuacu": {
+   "porKg": 20,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "jabuticaba": {
+   "porKg": 18,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "caja-pulpa": {
+   "porKg": 25,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "umbu": {
+   "porKg": 12,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "fruta-pan": {
+   "porKg": 10,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "atemoya": {
+   "porKg": 18,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "pequi": {
+   "porKg": 20,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "chontaduro": {
+   "porKg": 18,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "pinon-araucaria": {
+   "porKg": 20,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "dulce-guayaba": {
+   "porKg": 28.36,
+   "fuente": "sonda-24",
+   "detalle": "Goiabada cascão Anhembi 500 g, R$ 14,18"
+  },
+  "dulce-membrillo": {
+   "porKg": 20.56,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 158) × 0.13, la relación de precios de alimentos parecidos"
+  },
+  "dulce-zapallo": {
+   "porKg": 32.53,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.13, la relación de precios de alimentos parecidos"
+  },
+  "rapadura": {
+   "porKg": 16,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "pacoca": {
+   "porKg": 58.95,
+   "fuente": "sonda-24",
+   "detalle": "Paçoca rolha Guimarães 220 g, R$ 12,97 (outubro de 2026)"
+  },
+  "cocada": {
+   "porKg": 78.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.13, la relación de precios de alimentos parecidos"
+  },
+  "quindim": {
+   "porKg": 91.08,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.13, la relación de precios de alimentos parecidos"
+  },
+  "dulce-banana": {
+   "porKg": 65.06,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.13, la relación de precios de alimentos parecidos"
+  },
+  "curau": {
+   "porKg": 26.02,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.13, la relación de precios de alimentos parecidos"
+  },
+  "mazamorra-leche": {
+   "porKg": 19.52,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.13, la relación de precios de alimentos parecidos"
+  },
+  "pamonha": {
+   "porKg": 24.33,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "torta-chocolate": {
+   "porKg": 55.49,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0925, la relación de precios de alimentos parecidos"
+  },
+  "torta-coco": {
+   "porKg": 55.49,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0925, la relación de precios de alimentos parecidos"
+  },
+  "torta-maiz": {
+   "porKg": 46.24,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0925, la relación de precios de alimentos parecidos"
+  },
+  "torta-mandioca": {
+   "porKg": 46.24,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0925, la relación de precios de alimentos parecidos"
+  },
+  "harina-lacteada": {
+   "porKg": 48.57,
+   "fuente": "sonda-24",
+   "detalle": "Farinha láctea Nestlé 600 g, R$ 29,14 (novembro de 2026)"
+  },
+  "farina": {
+   "porKg": 9.89,
+   "fuente": "sonda-24",
+   "detalle": "Farinha de mandioca Da Terrinha 1000 g, R$ 9,89"
+  },
+  "farina-tostada": {
+   "porKg": 9.89,
+   "fuente": "sonda-24",
+   "detalle": "Farinha de mandioca torrada Kicaldo 1000 g, R$ 9,89"
+  },
+  "farofa": {
+   "porKg": 13.73,
+   "fuente": "sonda-24",
+   "detalle": "Farofa pronta Da Terrinha 400 g, R$ 5,49"
+  },
+  "mandioca-cocida": {
+   "porKg": 16.48,
+   "fuente": "estimado",
+   "detalle": "Mandioca (16.48 por kg) ÷ 1, lo que rinde al cocinarlo"
+  },
+  "mandioca-frita": {
+   "porKg": 24.33,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "biscoito-polvilho": {
+   "porKg": 72.5,
+   "fuente": "sonda-24",
+   "detalle": "Biscoito de polvilho Cassini 100 g, R$ 7,25 (outubro de 2026)"
+  },
+  "tapioca-manteca": {
+   "porKg": 27.8,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "cuscuz-maiz": {
+   "porKg": 9.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 100) × 0.0939, la relación general"
+  },
+  "jilo": {
+   "porKg": 9,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "maxixe": {
+   "porKg": 9,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "taioba": {
+   "porKg": 10,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "yuyo-colorado": {
+   "porKg": 25.45,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.127, la relación de precios de alimentos parecidos"
+  },
+  "arracacha": {
+   "porKg": 12,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "arracacha-cocida": {
+   "porKg": 12.0,
+   "fuente": "estimado",
+   "detalle": "Arracacha (mandioquinha) (12 por kg) ÷ 1, lo que rinde al cocinarlo"
+  },
+  "surubi": {
+   "porKg": 45,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "surubi-cocido": {
+   "porKg": 60.0,
+   "fuente": "estimado",
+   "detalle": "Surubí (45 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "sabalo": {
+   "porKg": 22,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "sabalo-cocido": {
+   "porKg": 29.33,
+   "fuente": "estimado",
+   "detalle": "Sábalo (22 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "mojarra": {
+   "porKg": 22,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "sardina-fresca": {
+   "porKg": 29.8,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.119, la relación de precios de alimentos parecidos"
+  },
+  "sardina-cocida": {
+   "porKg": 39.73,
+   "fuente": "estimado",
+   "detalle": "Sardina fresca (29.8 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "cornalitos-fritos": {
+   "porKg": 38.23,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 550) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "merluza-frita": {
+   "porKg": 48.66,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "giba": {
+   "porKg": 42,
+   "fuente": "estimado",
+   "detalle": "Supuesto: alimento común en Brasil"
+  },
+  "giba-cocida": {
+   "porKg": 64.62,
+   "fuente": "estimado",
+   "detalle": "Giba de cebú (cupim) (42 por kg) ÷ 0.65, lo que rinde al cocinarlo"
+  },
+  "muslo-pollo-piel": {
+   "porKg": 26.22,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 220) × 0.119, la relación de precios de alimentos parecidos"
+  },
+  "pechuga-pollo-piel": {
+   "porKg": 35.76,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.119, la relación de precios de alimentos parecidos"
+  },
+  "pollo-asado": {
+   "porKg": 24.82,
+   "fuente": "estimado",
+   "detalle": "Pollo entero con piel (11.17 por kg) ÷ 0.45, lo que rinde al cocinarlo"
+  },
+  "chorizo-pollo": {
+   "porKg": 32.62,
+   "fuente": "sonda-24",
+   "detalle": "Linguiça de frango Seara 600 g, R$ 19,57"
+  },
+  "chorizo-pollo-cocido": {
+   "porKg": 43.49,
+   "fuente": "estimado",
+   "detalle": "Chorizo de pollo (32.62 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "chorizo-cerdo-cocido": {
+   "porKg": 32.48,
+   "fuente": "estimado",
+   "detalle": "Chorizo fresco de cerdo (24.36 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "charque-cocido": {
+   "porKg": 156.0,
+   "fuente": "estimado",
+   "detalle": "Charque (carne seca) (156 por kg) ÷ 1, lo que rinde al cocinarlo"
+  },
+  "asado-cocido": {
+   "porKg": 65.42,
+   "fuente": "estimado",
+   "detalle": "Asado de tira (32.71 por kg) ÷ 0.5, lo que rinde al cocinarlo"
+  },
+  "picana-cocida": {
+   "porKg": 120.6,
+   "fuente": "estimado",
+   "detalle": "Picaña (90.42 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "nalga-cocida": {
+   "porKg": 99.85,
+   "fuente": "estimado",
+   "detalle": "Nalga (64.9 por kg) ÷ 0.65, lo que rinde al cocinarlo"
+  },
+  "peceto-cocido": {
+   "porKg": 102.7,
+   "fuente": "estimado",
+   "detalle": "Peceto (66.75 por kg) ÷ 0.65, lo que rinde al cocinarlo"
+  },
+  "falda-cocida": {
+   "porKg": 60.52,
+   "fuente": "estimado",
+   "detalle": "Falda vacuna (39.34 por kg) ÷ 0.65, lo que rinde al cocinarlo"
+  },
+  "paleta-cocida-vacuna": {
+   "porKg": 72.31,
+   "fuente": "estimado",
+   "detalle": "Paleta vacuna (47 por kg) ÷ 0.65, lo que rinde al cocinarlo"
+  },
+  "osobuco-cocido": {
+   "porKg": 88.89,
+   "fuente": "estimado",
+   "detalle": "Osobuco (40 por kg) ÷ 0.45, lo que rinde al cocinarlo"
+  },
+  "lengua-cocida": {
+   "porKg": 45.66,
+   "fuente": "estimado",
+   "detalle": "Lengua vacuna (29.68 por kg) ÷ 0.65, lo que rinde al cocinarlo"
+  },
+  "mondongo-cocido": {
+   "porKg": 44.1,
+   "fuente": "estimado",
+   "detalle": "Mondongo (30.87 por kg) ÷ 0.7, lo que rinde al cocinarlo"
+  },
+  "corazones-pollo-cocidos": {
+   "porKg": 64.29,
+   "fuente": "estimado",
+   "detalle": "Corazones de pollo (45 por kg) ÷ 0.7, lo que rinde al cocinarlo"
+  },
+  "pierna-cerdo-asada": {
+   "porKg": 51.35,
+   "fuente": "estimado",
+   "detalle": "Pierna de cerdo (33.38 por kg) ÷ 0.65, lo que rinde al cocinarlo"
+  },
+  "costilla-cerdo-asada": {
+   "porKg": 76.98,
+   "fuente": "estimado",
+   "detalle": "Costilla de cerdo (46.19 por kg) ÷ 0.6, lo que rinde al cocinarlo"
+  },
+  "hamburguesa-cocida": {
+   "porKg": 55.71,
+   "fuente": "estimado",
+   "detalle": "Carne picada común (80/20) (41.78 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "albondigas-fritas": {
+   "porKg": 38.23,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 550) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "porotos-carioca-cocidos": {
+   "porKg": 4.44,
+   "fuente": "estimado",
+   "detalle": "Porotos pinto (secos) (10.66 por kg) ÷ 2.4, lo que rinde al cocinarlo"
+  },
+  "porotos-caupi-cocidos": {
+   "porKg": 3.16,
+   "fuente": "estimado",
+   "detalle": "Porotos caupí (secos) (7.59 por kg) ÷ 2.4, lo que rinde al cocinarlo"
+  },
+  "queso-minas": {
+   "porKg": 47.9,
+   "fuente": "sonda-24",
+   "detalle": "Queijo minas frescal Tirolez 500 g, R$ 23,95 (novembro de 2026)"
+  },
+  "queso-minas-curado": {
+   "porKg": 107,
+   "fuente": "sonda-24",
+   "detalle": "Queijo minas meia cura Cruzília 460 g, R$ 49,03 (novembro de 2026)"
+  },
+  "requeijao": {
+   "porKg": 34.95,
+   "fuente": "sonda-24",
+   "detalle": "Requeijão Vigor 200 g, R$ 6,99"
+  },
+  "petit-suisse": {
+   "porKg": 41.22,
+   "fuente": "sonda-24",
+   "detalle": "Danoninho morango 320 g, R$ 13,19"
+  },
+  "bebida-lactea": {
+   "porKg": 8.04,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 100) × 0.0804, la relación de precios de alimentos parecidos"
+  },
+  "leche-fermentada": {
+   "porKg": 31.38,
+   "fuente": "sonda-24",
+   "detalle": "Leite fermentado Yakult 480 ml, R$ 15,06"
+  },
+  "mate-cocido": {
+   "porKg": 0.8,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 10) × 0.0804, la relación de precios de alimentos parecidos"
+  },
+  "jugo-cana": {
+   "porKg": 16.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.0804, la relación de precios de alimentos parecidos"
+  },
+  "bebida-guarana": {
+   "porKg": 4.75,
+   "fuente": "sonda-24",
+   "detalle": "Guaraná Antarctica 2000 ml, R$ 9,49"
+  },
+  "cachaca": {
+   "porKg": 57.99,
+   "fuente": "sonda-24",
+   "detalle": "Cachaça prata Cabaré 700 ml, R$ 40,59 (novembro de 2026)"
+  },
+  "jugo-caju": {
+   "porKg": 20.09,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0804, la relación de precios de alimentos parecidos"
+  },
+  "capuchino-polvo": {
+   "porKg": 104.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 800) × 0.13, la relación de precios de alimentos parecidos"
+  },
+  "noquis-papa": {
+   "porKg": 21.51,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 229) × 0.0939, la relación general"
+  },
+  "coxinha": {
+   "porKg": 85.44,
+   "fuente": "sonda-24",
+   "detalle": "Coxinha de frango com requeijão 90 g, R$ 7,69"
+  },
+  "croqueta-carne": {
+   "porKg": 41.71,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "empada-pollo": {
+   "porKg": 48.66,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "kibe-frito": {
+   "porKg": 45.18,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 650) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "kibe-horno": {
+   "porKg": 41.71,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "pastel-carne-frito": {
+   "porKg": 48.66,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "pastel-queso-frito": {
+   "porKg": 48.66,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "acaraje": {
+   "porKg": 41.71,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "arroz-carrero": {
+   "porKg": 24.33,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "baiao-de-dois": {
+   "porKg": 17.38,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "bife-caballo": {
+   "porKg": 41.71,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "croquetas-arroz": {
+   "porKg": 20.85,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "camarones-bahiana": {
+   "porKg": 48.66,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "ninos-envueltos": {
+   "porKg": 24.33,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "cuscuz-paulista": {
+   "porKg": 20.85,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "guiso-mondongo": {
+   "porKg": 24.33,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "estrogonof-carne": {
+   "porKg": 34.76,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "estrogonof-pollo": {
+   "porKg": 27.8,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "porotos-tropeiro": {
+   "porKg": 20.85,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "feijoada": {
+   "porKg": 24.33,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "fideos-bolonesa": {
+   "porKg": 20.85,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "pure-zapallo": {
+   "porKg": 10.43,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "ensalada-rusa": {
+   "porKg": 17.38,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "salpicon-pollo": {
+   "porKg": 24.33,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "tabule": {
+   "porKg": 17.38,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "vaca-atolada": {
+   "porKg": 24.33,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "vatapa": {
+   "porKg": 27.8,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "yakisoba": {
+   "porKg": 24.33,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0695, la relación de precios de alimentos parecidos"
+  },
+  "bebida-avena": {
+   "porKg": 18.98,
+   "fuente": "sonda-24",
+   "detalle": "Bebida de aveia Nude 1000 ml, R$ 18,98 (outubro de 2026)"
+  },
+  "skyr": {
+   "porKg": 43.51,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0967, la relación de precios de alimentos parecidos"
+  },
+  "levadura-nutricional": {
+   "porKg": 225.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2500) × 0.09, la relación de precios de alimentos parecidos"
+  },
+  "seitan-cocido": {
+   "porKg": 42.27,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0939, la relación general"
+  },
+  "milanesa-carne": {
+   "porKg": 56.07,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "milanesa-carne-horno": {
+   "porKg": 60.94,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "milanesa-pollo": {
+   "porKg": 29.66,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "milanesa-pollo-horno": {
+   "porKg": 31.6,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "milanesa-napolitana": {
+   "porKg": 48.4,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "milanesa-soja": {
+   "porKg": 11.72,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "faina": {
+   "porKg": 4.96,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "torta-frita": {
+   "porKg": 5.32,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "choripan": {
+   "porKg": 23.41,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "chivito": {
+   "porKg": 80.77,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "pancho-muzzarella": {
+   "porKg": 30.46,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "empanada-jamon-queso": {
+   "porKg": 25.0,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "empanada-pollo": {
+   "porKg": 20.62,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "empanada-verdura": {
+   "porKg": 15.4,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "empanada-humita": {
+   "porKg": 16.18,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "tortilla-papa": {
+   "porKg": 13.07,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "revuelto-gramajo": {
+   "porKg": 19.09,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "polenta-tuco": {
+   "porKg": 13.67,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "guiso-lentejas-chorizo": {
+   "porKg": 13.29,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "arroz-con-pollo": {
+   "porKg": 12.07,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "puchero": {
+   "porKg": 19.66,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "humita": {
+   "porKg": 20.49,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "locro": {
+   "porKg": 23.26,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "pascualina": {
+   "porKg": 19.74,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "tarta-jamon-queso": {
+   "porKg": 28.21,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "tarta-zapallitos-queso": {
+   "porKg": 16.0,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "pastel-carne": {
+   "porKg": 21.19,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "canelones-verdura": {
+   "porKg": 19.4,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "noquis-tuco": {
+   "porKg": 13.07,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "sorrentinos": {
+   "porKg": 19.49,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "pizza-casera": {
+   "porKg": 20.34,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "fugazzeta": {
+   "porKg": 20.37,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "sandwich-miga": {
+   "porKg": 30.77,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "sandwich-caliente": {
+   "porKg": 34.65,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "sandwich-milanesa": {
+   "porKg": 34.31,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "ensalada-mixta": {
+   "porKg": 25.26,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "ensalada-zanahoria-huevo": {
+   "porKg": 11.44,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "ensalada-cesar": {
+   "porKg": 48.59,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "ensalada-tomate-muzzarella": {
+   "porKg": 34.75,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "huevos-rellenos": {
+   "porKg": 34.28,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "bunuelos-acelga": {
+   "porKg": 12.52,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "vitel-tone": {
+   "porKg": 89.01,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "matambre-relleno": {
+   "porKg": 42.87,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "pure-mixto": {
+   "porKg": 13.61,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "salsa-blanca": {
+   "porKg": 10.24,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "tuco-carne": {
+   "porKg": 32.4,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "chimichurri": {
+   "porKg": 33.4,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "salsa-criolla": {
+   "porKg": 23.05,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "pasta-frola": {
+   "porKg": 21.07,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "alfajor-maicena": {
+   "porKg": 32.33,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "alfajor-chocolate": {
+   "porKg": 38.9,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "panqueque-dulce-leche": {
+   "porKg": 17.83,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "budin-pan": {
+   "porKg": 10.36,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "arroz-con-leche-casero": {
+   "porKg": 7.79,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "isla-flotante": {
+   "porKg": 13.88,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "ensalada-frutas": {
+   "porKg": 8.83,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "postre-chaja": {
+   "porKg": 49.13,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "torta-ricota": {
+   "porKg": 26.13,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "bizcochos-grasa": {
+   "porKg": 8.97,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "pan-casero": {
+   "porKg": 5.98,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "scon-queso": {
+   "porKg": 22.62,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "cafe-con-leche": {
+   "porKg": 4.5,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "cafe-con-leche-descremada": {
+   "porKg": 4.5,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "cafe-cortado": {
+   "porKg": 6.72,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "capuchino": {
+   "porKg": 6.09,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "submarino": {
+   "porKg": 14.81,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "te-con-leche": {
+   "porKg": 2.95,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "limonada": {
+   "porKg": 2.25,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "licuado-banana": {
+   "porKg": 5.26,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "licuado-frutilla": {
+   "porKg": 9.97,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "clerico": {
+   "porKg": 18.55,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
   }
  }
 }

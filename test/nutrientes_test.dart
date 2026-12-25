@@ -38,9 +38,18 @@ void main() {
     }
   });
 
-  test('todos los alimentos tienen datos USDA de los nutrientes principales', () {
+  test('todos los alimentos tienen datos de los nutrientes principales', () {
+    // Salen de BLS, que se consigue solo con macros y sodio.
+    const sinMinerales = {'bebida-avena', 'skyr', 'levadura-nutricional', 'seitan-cocido'};
     for (final a in catalogo.todos) {
-      for (final clave in ['energia', 'proteina', 'carbohidratos', 'grasa', 'calcio', 'hierro', 'sodio']) {
+      for (final clave in [
+        'energia',
+        'proteina',
+        'carbohidratos',
+        'grasa',
+        'sodio',
+        if (!sinMinerales.contains(a.id)) ...['calcio', 'hierro'],
+      ]) {
         expect(a.nutrientes.containsKey(clave), isTrue, reason: '${a.nombre} sin $clave');
       }
     }
