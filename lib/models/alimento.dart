@@ -1,3 +1,5 @@
+import 'medida.dart';
+
 /// Un alimento del catálogo, con sus valores cada 100 g (o 100 ml).
 ///
 /// El [grupo] dice qué papel cumple en una receta (leche, cereal, proteína
@@ -23,7 +25,10 @@ class Alimento {
     this.genero = Genero.m,
     String? forma,
     this.coccion,
-  }) : _forma = forma; // ignore: prefer_initializing_formals
+    this.medidas = const [],
+    String? medidaInicial,
+  }) : _forma = forma, // ignore: prefer_initializing_formals
+        _medidaInicial = medidaInicial; // ignore: prefer_initializing_formals
 
   final String id;
   final String nombre;
@@ -60,6 +65,17 @@ class Alimento {
   /// (`{tiempo id=…}`): si entra en lugar de otro, se usa el suyo.
   final int? coccion;
 
+  /// En qué se puede contar además de por peso: chico, mediano, taza… Salen
+  /// de `assets/medidas.json`.
+  final List<Medida> medidas;
+
+  Medida? medida(String clave) => medidas.where((m) => m.clave == clave).firstOrNull;
+
+  /// La que se usa normalmente: un huevo mediano, una rebanada de pan. null
+  /// si lo normal es pesarlo (la carne, el arroz crudo).
+  Medida? get medidaInicial => _medidaInicial == null ? null : medida(_medidaInicial);
+  final String? _medidaInicial;
+
   /// Pesos que cuesta [cantidad] g o ml. 0 si no hay precio.
   double costoPara(double cantidad) => cantidad * (precioPorKg ?? 0) / 1000;
 
@@ -78,6 +94,8 @@ class Alimento {
         genero: genero,
         forma: _forma,
         coccion: coccion,
+        medidas: medidas,
+        medidaInicial: _medidaInicial,
       );
 
   factory Alimento.fromJson(Map<String, dynamic> json) => Alimento(
@@ -92,6 +110,11 @@ class Alimento {
         genero: Genero.values.byName(json['genero'] as String? ?? 'm'),
         forma: json['forma'] as String?,
         coccion: json['coccion'] as int?,
+        medidas: [
+          for (final e in (json['medidas'] as Map<String, dynamic>? ?? const {}).entries)
+            Medida(e.key, (e.value as num).toDouble()),
+        ],
+        medidaInicial: json['medidaInicial'] as String?,
         nutrientes: {
           for (final e in (json['nutrientes'] as Map<String, dynamic>? ?? const {}).entries)
             e.key: (e.value as num).toDouble(),

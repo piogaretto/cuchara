@@ -30,6 +30,7 @@ class RecetasDelArchivo implements RepositorioRecetas {
         File('assets/alimentos.json').readAsStringSync(),
         File(pais.archivoPrecios).readAsStringSync(),
         _contenido(pais),
+        File('assets/medidas.json').readAsStringSync(),
       );
 
   @override
@@ -361,6 +362,7 @@ Catalogo catalogoDelArchivo([Pais pais = Pais.uruguay]) => parsearCatalogo(
       File('assets/alimentos.json').readAsStringSync(),
       File(pais.archivoPrecios).readAsStringSync(),
       contenidoDelArchivo(pais),
+      File('assets/medidas.json').readAsStringSync(),
     );
 
 const perfilEjemplo = Perfil(

@@ -6,11 +6,12 @@ import '../../logic/buscar_alimentos.dart';
 import '../../models/alimento.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
+import 'campo_busqueda.dart';
 
 /// Buscador del catálogo, por nombre o por tipo de alimento. Al tocar uno,
-/// cierra la hoja y lo devuelve.
+/// cierra la hoja y lo devuelve, salvo que se diga otra cosa con [alTocar].
 class BuscadorAlimentos extends ConsumerStatefulWidget {
-  const BuscadorAlimentos({super.key, required this.pregunta, this.excluir = const {}, this.pie});
+  const BuscadorAlimentos({super.key, required this.pregunta, this.excluir = const {}, this.pie, this.alTocar, this.alSumar});
 
   final String pregunta;
 
@@ -19,6 +20,12 @@ class BuscadorAlimentos extends ConsumerStatefulWidget {
 
   /// Texto al final de la lista.
   final String? pie;
+
+  /// Qué hacer al tocar un alimento, en vez de devolverlo.
+  final void Function(Alimento)? alTocar;
+
+  /// Si está, cada fila lleva un "+" para sumarlo sin abrirlo.
+  final void Function(Alimento)? alSumar;
 
   @override
   ConsumerState<BuscadorAlimentos> createState() => _BuscadorAlimentosState();
@@ -53,7 +60,11 @@ class _BuscadorAlimentosState extends ConsumerState<BuscadorAlimentos> {
         .textTheme
         .bodySmall
         ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant, fontFeatures: cifras);
-    final pie = lista.isEmpty ? 'No encontramos ese alimento.'.tr : null;
+    final pie = lista.isNotEmpty
+        ? null
+        : _categoria == null
+            ? 'No encontramos ese alimento.'.tr
+            : 'No está en ${_categoria!.etiqueta}. Tocá de nuevo ese filtro para buscar en todos.'.tr;
 
     return SizedBox(
       height: MediaQuery.sizeOf(context).height * 0.8,
@@ -61,12 +72,10 @@ class _BuscadorAlimentosState extends ConsumerState<BuscadorAlimentos> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: SearchBar(
-              autoFocus: true,
-              hintText: widget.pregunta,
-              leading: const Icon(Icons.search),
-              elevation: const WidgetStatePropertyAll(0),
-              onChanged: (v) => _cambiar(() => _q = v.trim()),
+            child: CampoBusqueda(
+              autofoco: true,
+              pregunta: widget.pregunta,
+              alCambiar: (v) => _cambiar(() => _q = v),
             ),
           ),
           SizedBox(
@@ -90,6 +99,7 @@ class _BuscadorAlimentosState extends ConsumerState<BuscadorAlimentos> {
           Expanded(
             child: ListView.builder(
               controller: _scroll,
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               itemCount: lista.length + 1,
               itemBuilder: (context, i) {
                 if (i == lista.length) {
@@ -99,8 +109,20 @@ class _BuscadorAlimentosState extends ConsumerState<BuscadorAlimentos> {
                 final a = lista[i];
                 return ListTile(
                   title: Text(a.nombre),
-                  trailing: Text('${a.kcalPor100.round()} kcal / 100 ${a.unidad}'.tr, style: secundario),
-                  onTap: () => Navigator.of(context).pop(a),
+                  contentPadding: widget.alSumar == null ? null : const EdgeInsets.only(left: 16, right: 8),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text('${a.kcalPor100.round()} kcal / 100 ${a.unidad}'.tr, style: secundario),
+                      if (widget.alSumar case final sumar?)
+                        IconButton(
+                          tooltip: 'Agregar sin abrir'.tr,
+                          icon: const Icon(Icons.add_circle_outline),
+                          onPressed: () => sumar(a),
+                        ),
+                    ],
+                  ),
+                  onTap: () => widget.alTocar == null ? Navigator.of(context).pop(a) : widget.alTocar!(a),
                 );
               },
             ),

@@ -78,8 +78,9 @@ class ResultadoNutriente {
 }
 
 /// Suma todos los nutrientes de lo que se come y los compara con lo que la
-/// persona necesita. [perfil] debe tener datos corporales.
-List<ResultadoNutriente> analizarDia(List<Consumo> consumos, Perfil perfil) {
+/// persona necesita. [perfil] debe tener datos corporales; sin perfil, solo
+/// los totales, sin metas.
+List<ResultadoNutriente> analizarDia(List<Consumo> consumos, Perfil? perfil) {
   return [
     for (final n in nutrientes)
       () {
@@ -96,7 +97,7 @@ List<ResultadoNutriente> analizarDia(List<Consumo> consumos, Perfil perfil) {
             }
           }
         }
-        return ResultadoNutriente(nutriente: n, total: total, meta: n.meta(perfil), sinDato: sinDato);
+        return ResultadoNutriente(nutriente: n, total: total, meta: perfil == null ? Meta.sinReferencia : n.meta(perfil), sinDato: sinDato);
       }(),
   ];
 }

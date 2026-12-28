@@ -14,10 +14,13 @@ import statistics
 from pathlib import Path
 
 from generar_alimentos import AMPLIACION
+from otros_alimentos import CASERAS, TABLAS
 
 RAIZ = Path(__file__).resolve().parent.parent
 
 AR_FUENTES = {
+    "dia-24": {"nombre": "Supermercados Día", "url": "https://diaonline.supermercadosdia.com.ar", "fecha": "2026-12-24",
+               "nota": "Precio de lista de la tienda online (sin ofertas)."},
     "dia": {"nombre": "Supermercados Día", "url": "https://diaonline.supermercadosdia.com.ar", "fecha": "2026-12-16",
             "nota": "Precio de lista de la tienda online (sin ofertas)."},
     "dia-22": {"nombre": "Supermercados Día", "url": "https://diaonline.supermercadosdia.com.ar", "fecha": "2026-12-22",
@@ -71,6 +74,8 @@ AR = {
 }
 
 BR_FUENTES = {
+    "sonda-24": {"nombre": "Sonda Supermercados (São Paulo)", "url": "https://www.sondadelivery.com.br", "fecha": "2026-12-24",
+                 "nota": "Preço da loja online; o detalhe diz se a página era uma cópia de um mês anterior."},
     "sonda": {"nombre": "Sonda Supermercados (São Paulo)", "url": "https://www.sondadelivery.com.br", "fecha": "2026-12-16",
               "nota": "Preço da loja online; alguns itens com oferta do dia."},
     "sonda-22": {"nombre": "Sonda Supermercados (São Paulo)", "url": "https://www.sondadelivery.com.br", "fecha": "2026-12-22",
@@ -603,6 +608,37 @@ BR_AMPLIACION = {
 }
 
 
+# Precios de lo que sale de otros_alimentos.py. Van aparte: no entran en la
+# relación con Uruguay, para no mover las estimaciones del resto.
+AR_OTROS = {
+    "dulce-membrillo": (5820, "dia-24", "Dulce de membrillo Día 500 g, $2.910"),
+    "alfajor-chocolate": (32200, "dia-24", "Alfajor clásico Terrabusi 50 g, $1.610"),
+    "noquis-papa": (3900, "dia-24", "Ñoquis Día 1000 g, $3.900 (copia del 16 de diciembre)"),
+    "milanesa-soja": (15140, "dia-24", "Milanesas de soja Día 290 g, $4.390"),
+}
+BR_OTROS = {
+    "acai-pulpa": (57.2, "sonda-24", "Polpa de açaí De Marchi 100 g, R$ 5,72"),
+    "acai-guarana": (37.57, "sonda-24", "Açaí com guaraná Eco Fresh 1000 g, R$ 37,57"),
+    "farina": (9.89, "sonda-24", "Farinha de mandioca Da Terrinha 1000 g, R$ 9,89"),
+    "farina-tostada": (9.89, "sonda-24", "Farinha de mandioca torrada Kicaldo 1000 g, R$ 9,89"),
+    "farofa": (13.73, "sonda-24", "Farofa pronta Da Terrinha 400 g, R$ 5,49"),
+    "dulce-guayaba": (28.36, "sonda-24", "Goiabada cascão Anhembi 500 g, R$ 14,18"),
+    "requeijao": (34.95, "sonda-24", "Requeijão Vigor 200 g, R$ 6,99"),
+    "queso-minas": (47.9, "sonda-24", "Queijo minas frescal Tirolez 500 g, R$ 23,95 (novembro de 2026)"),
+    "queso-minas-curado": (107, "sonda-24", "Queijo minas meia cura Cruzília 460 g, R$ 49,03 (novembro de 2026)"),
+    "bebida-guarana": (4.75, "sonda-24", "Guaraná Antarctica 2000 ml, R$ 9,49"),
+    "pacoca": (58.95, "sonda-24", "Paçoca rolha Guimarães 220 g, R$ 12,97 (outubro de 2026)"),
+    "leche-fermentada": (31.38, "sonda-24", "Leite fermentado Yakult 480 ml, R$ 15,06"),
+    "petit-suisse": (41.22, "sonda-24", "Danoninho morango 320 g, R$ 13,19"),
+    "cachaca": (57.99, "sonda-24", "Cachaça prata Cabaré 700 ml, R$ 40,59 (novembro de 2026)"),
+    "biscoito-polvilho": (72.5, "sonda-24", "Biscoito de polvilho Cassini 100 g, R$ 7,25 (outubro de 2026)"),
+    "chorizo-pollo": (32.62, "sonda-24", "Linguiça de frango Seara 600 g, R$ 19,57"),
+    "bebida-avena": (18.98, "sonda-24", "Bebida de aveia Nude 1000 ml, R$ 18,98 (outubro de 2026)"),
+    "coxinha": (85.44, "sonda-24", "Coxinha de frango com requeijão 90 g, R$ 7,69"),
+    "harina-lacteada": (48.57, "sonda-24", "Farinha láctea Nestlé 600 g, R$ 29,14 (novembro de 2026)"),
+}
+
+
 def redondear(v, moneda):
     if moneda == "BRL":
         return round(v, 2) if v < 100 else round(v, 1)
@@ -635,6 +671,25 @@ BR_SUPUESTOS = {
     "maracuya": (14, "Supuesto: fruta común en Brasil, como el limón (R$ 14,44/kg)"),
     "leche-coco": (25, "Supuesto: mucho más común que en Uruguay"),
     "agua-coco": (12, "Supuesto: mucho más común que en Uruguay"),
+    "caju": (15, "Supuesto: alimento común en Brasil"),
+    "cupuacu": (20, "Supuesto: alimento común en Brasil"),
+    "jabuticaba": (18, "Supuesto: alimento común en Brasil"),
+    "umbu": (12, "Supuesto: alimento común en Brasil"),
+    "atemoya": (18, "Supuesto: alimento común en Brasil"),
+    "pequi": (20, "Supuesto: alimento común en Brasil"),
+    "jilo": (9, "Supuesto: alimento común en Brasil"),
+    "maxixe": (9, "Supuesto: alimento común en Brasil"),
+    "taioba": (10, "Supuesto: alimento común en Brasil"),
+    "arracacha": (12, "Supuesto: alimento común en Brasil"),
+    "chontaduro": (18, "Supuesto: alimento común en Brasil"),
+    "rapadura": (16, "Supuesto: alimento común en Brasil"),
+    "surubi": (45, "Supuesto: alimento común en Brasil"),
+    "sabalo": (22, "Supuesto: alimento común en Brasil"),
+    "mojarra": (22, "Supuesto: alimento común en Brasil"),
+    "giba": (42, "Supuesto: alimento común en Brasil"),
+    "fruta-pan": (10, "Supuesto: alimento común en Brasil"),
+    "caja-pulpa": (25, "Supuesto: alimento común en Brasil"),
+    "pinon-araucaria": (20, "Supuesto: alimento común en Brasil"),
 }
 
 # Lo que ya está cocido cuesta lo mismo que en crudo, repartido en lo que rinde:
@@ -694,6 +749,31 @@ COCIDOS = {
     "trucha-cocida": ("trucha", 0.8),
     "camarones-cocidos": ("camarones", 0.8),
     "higado-cocido": ("higado-vacuno", 0.7),
+    "mandioca-cocida": ("mandioca", 1.0),
+    "arracacha-cocida": ("arracacha", 1.0),
+    "surubi-cocido": ("surubi", 0.75),
+    "sabalo-cocido": ("sabalo", 0.75),
+    "sardina-cocida": ("sardina-fresca", 0.75),
+    "giba-cocida": ("giba", 0.65),
+    "pollo-asado": ("pollo-entero", 0.45),
+    "chorizo-pollo-cocido": ("chorizo-pollo", 0.75),
+    "chorizo-cerdo-cocido": ("chorizo-fresco", 0.75),
+    "charque-cocido": ("charque", 1.0),
+    "asado-cocido": ("asado-de-tira", 0.5),
+    "picana-cocida": ("picana", 0.75),
+    "nalga-cocida": ("nalga", 0.65),
+    "peceto-cocido": ("peceto", 0.65),
+    "falda-cocida": ("falda", 0.65),
+    "paleta-cocida-vacuna": ("paleta-vacuna", 0.65),
+    "osobuco-cocido": ("osobuco", 0.45),
+    "lengua-cocida": ("lengua-vacuna", 0.65),
+    "mondongo-cocido": ("mondongo", 0.7),
+    "corazones-pollo-cocidos": ("corazones-pollo", 0.7),
+    "pierna-cerdo-asada": ("pierna-cerdo", 0.65),
+    "costilla-cerdo-asada": ("costilla-cerdo", 0.6),
+    "hamburguesa-cocida": ("carne-picada-comun", 0.75),
+    "porotos-carioca-cocidos": ("porotos-pinto", 2.4),
+    "porotos-caupi-cocidos": ("porotos-caupi", 2.4),
 }
 
 # Grupos parecidos en precio se juntan para estimar.
@@ -719,6 +799,16 @@ def precio_cocido(crudo, nombre, rinde, moneda):
     }
 
 
+def precio_casero(ingredientes, rinde, precios, moneda):
+    """El precio de una comida casera: lo que cuestan sus ingredientes."""
+    total = sum(c * precios[i]["porKg"] for i, c in ingredientes.items())
+    return {
+        "porKg": redondear(total / rinde, moneda),
+        "fuente": "estimado",
+        "detalle": "Suma de lo que cuestan los ingredientes de una receta común",
+    }
+
+
 def relaciones(reales, uy, grupo, minimo=1):
     """La relación con Uruguay de cada familia con [minimo] precios, y la general."""
     ratios = {}
@@ -729,15 +819,16 @@ def relaciones(reales, uy, grupo, minimo=1):
     return {g: statistics.median(rs) for g, rs in ratios.items() if len(rs) >= minimo}, general
 
 
-def armar(reales, ampliacion, fuentes, moneda, supuestos):
+def armar(reales, ampliacion, otros, fuentes, moneda, supuestos):
     alimentos = json.loads((RAIZ / "assets/alimentos.json").read_text())
     uy = json.loads((RAIZ / "assets/precios.json").read_text())["precios"]
     nombre = {a["id"]: a["nombre"] for a in alimentos}
     grupo = {a["id"]: FAMILIA.get(a["grupo"], a["grupo"]) for a in alimentos}
-    nuevos = {fila[0] for fila in AMPLIACION}
+    nuevos = {fila[0] for fila in AMPLIACION + TABLAS}
+    caseras = {fila[0]: fila[5:] for fila in CASERAS}
     originales, general = relaciones(reales, uy, grupo)
     todas, _ = relaciones({**reales, **ampliacion}, uy, grupo, minimo=3)
-    con_fuente = {**reales, **ampliacion}
+    con_fuente = {**reales, **ampliacion, **otros}
     precios = {}
     for a in alimentos:
         i = a["id"]
@@ -747,6 +838,8 @@ def armar(reales, ampliacion, fuentes, moneda, supuestos):
         elif i in COCIDOS:
             crudo, rinde = COCIDOS[i]
             precios[i] = precio_cocido(precios[crudo], nombre[crudo], rinde, moneda)
+        elif i in caseras:
+            precios[i] = precio_casero(*caseras[i], precios, moneda)
         elif i in supuestos:
             p, d = supuestos[i]
             precios[i] = {"porKg": p, "fuente": "estimado", "detalle": d}
@@ -768,24 +861,29 @@ def armar(reales, ampliacion, fuentes, moneda, supuestos):
     }, general
 
 
-def cocidos_uruguay():
-    """Pone al día en precios.json los cocidos, que dependen del precio en crudo."""
+def calculados_uruguay():
+    """Pone al día en precios.json los cocidos y las comidas caseras, que
+    dependen de otros precios."""
     archivo = RAIZ / "assets/precios.json"
     texto = archivo.read_text()
     precios = json.loads(texto)["precios"]
     nombre = {a["id"]: a["nombre"] for a in json.loads((RAIZ / "assets/alimentos.json").read_text())}
-    for i, (crudo, rinde) in COCIDOS.items():
-        nuevo = json.dumps(precio_cocido(precios[crudo], nombre[crudo], rinde, "UYU"), ensure_ascii=False)
+    calculados = {i: precio_cocido(precios[c], nombre[c], rinde, "UYU") for i, (c, rinde) in COCIDOS.items()}
+    for id_, *_, ingredientes, rinde in CASERAS:
+        if precios[id_]["fuente"] == "estimado":
+            precios[id_] = calculados[id_] = precio_casero(ingredientes, rinde, precios, "UYU")
+    for i, precio in calculados.items():
+        nuevo = json.dumps(precio, ensure_ascii=False)
         texto = re.sub(rf'(?m)^(    "{i}": )\{{.*?\}}(,?)$', lambda m: m[1] + nuevo + m[2], texto)
     archivo.write_text(texto)
 
 
-cocidos_uruguay()
-for nombre, reales, ampliacion, fuentes, moneda, supuestos in [
-    ("ar", AR, AR_AMPLIACION, AR_FUENTES, "ARS", AR_SUPUESTOS),
-    ("br", BR, BR_AMPLIACION, BR_FUENTES, "BRL", BR_SUPUESTOS),
+calculados_uruguay()
+for nombre, reales, ampliacion, otros, fuentes, moneda, supuestos in [
+    ("ar", AR, AR_AMPLIACION, AR_OTROS, AR_FUENTES, "ARS", AR_SUPUESTOS),
+    ("br", BR, BR_AMPLIACION, BR_OTROS, BR_FUENTES, "BRL", BR_SUPUESTOS),
 ]:
-    datos, general = armar(reales, ampliacion, fuentes, moneda, supuestos)
+    datos, general = armar(reales, ampliacion, otros, fuentes, moneda, supuestos)
     (RAIZ / f"assets/precios_{nombre}.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n")
-    print(nombre, "relación general", round(general, 4), "con fuente", len({**reales, **ampliacion}), "estimados",
+    print(nombre, "relación general", round(general, 4), "con fuente", len({**reales, **ampliacion, **otros}), "estimados",
           sum(1 for p in datos["precios"].values() if p["fuente"] == "estimado"))

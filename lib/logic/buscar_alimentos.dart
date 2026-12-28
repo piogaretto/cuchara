@@ -1,5 +1,6 @@
 import '../l10n/traducir.dart';
 import '../models/alimento.dart';
+import 'palabras.dart';
 import 'texto.dart';
 
 /// Para recorrer el catálogo por tipo de alimento.
@@ -119,7 +120,7 @@ const _sinonimos = {
   'papas-chips': 'fritas',
   'pochoclo': 'pop palomitas pochoclo',
   'maiz-pisingallo': 'pop pochoclo palomitas',
-  'bebida-cola': 'coca gaseosa refresco',
+  'bebida-cola': 'coca cocacola pepsi gaseosa refresco',
   'bebida-lima-limon': 'sprite gaseosa refresco',
   'bebida-isotonica': 'gatorade powerade',
   'bebida-energizante': 'red bull',
@@ -158,7 +159,7 @@ const _sinonimos = {
   'porotos-blancos-lata': 'frijoles judias alubia',
   'queso-blanco': 'coalho halloumi',
   'salchicha-ahumada': 'calabresa linguica',
-  'bebida-cola-zero': 'coca light diet zero gaseosa refresco',
+  'bebida-cola-zero': 'coca cocacola pepsi light diet zero gaseosa refresco',
   'bebida-naranja': 'fanta gaseosa refresco',
   'bebida-uva': 'gaseosa refresco',
   'soda': 'sifon mineral gasificada',
@@ -207,11 +208,15 @@ const _sinonimos = {
   'vainillas': 'plantillas vainillas bizcochos soletilla',
   'tapas-tarta': 'tapas masa pascualina',
   'torrijas': 'torrijas',
-  'atun-al-agua': 'agua',
+  'atun-al-agua': 'agua lata',
+  'atun-en-aceite': 'lata',
+  'leche-sin-lactosa': 'deslactosada',
+  'queso-crema': 'philadelphia',
+  'queso-crema-light': 'philadelphia',
   'mazapan': 'almendra marzipan',
   'pan-pita': 'pita arabe sirio',
   'pan-pita-integral': 'pita arabe sirio',
-  'pan-blanco': 'flauta frances',
+  'pan-blanco': 'flauta frances lactal molde',
   'picana': 'picanha tapa cuadril',
   'costilla-cerdo': 'costeleta chuleta carre',
   'chuleta-cerdo': 'costeleta chuleta',
@@ -226,49 +231,153 @@ const _sinonimos = {
   'malanga': 'taro cara',
   'pez-espada': 'peixe',
   'porotos-pallares': 'manteca lima',
+  'acai-pulpa': 'asai',
+  'acai-guarana': 'asai bowl',
+  'caju': 'maranon anacardo',
+  'jabuticaba': 'guapuru',
+  'fruta-pan': 'breadfruit',
+  'chontaduro': 'pejibaye palmito',
+  'pinon-araucaria': 'pinhao pehuen',
+  'dulce-guayaba': 'goiabada bocadillo ate guayabate',
+  'dulce-membrillo': 'membrillo carne ate marmelada',
+  'rapadura': 'panela piloncillo chancaca',
+  'mazamorra-leche': 'canjica mungunza mote',
+  'pamonha': 'humita tamal',
+  'torta-chocolate': 'bizcochuelo pastel bolo',
+  'farina': 'farinha harina yuca',
+  'farina-tostada': 'farinha harina yuca',
+  'mandioca-cocida': 'yuca aipim macaxeira',
+  'mandioca-frita': 'yuca aipim macaxeira',
+  'biscoito-polvilho': 'chipa biscoito rosca',
+  'tapioca-manteca': 'beiju',
+  'jilo': 'berenjena',
+  'arracacha': 'apio criollo batata baroa',
+  'surubi': 'pintado bagre',
+  'cornalitos-fritos': 'pejerrey manjuba',
+  'giba': 'cupim joroba',
+  'muslo-pollo-piel': 'contramuslo sobrecoxa',
+  'pollo-asado': 'spiedo brasas parrilla rotiseria',
+  'chorizo-pollo': 'linguica',
+  'chorizo-cerdo-cocido': 'parrillero linguica asado',
+  'asado-cocido': 'costilla parrillada',
+  'picana-cocida': 'picanha tapa cuadril',
+  'nalga-cocida': 'pulpa',
+  'falda-cocida': 'vacio',
+  'mondongo-cocido': 'callos panza guatitas',
+  'hamburguesa-cocida': 'hamburguesa paty churrasquito',
+  'porotos-carioca-cocidos': 'frijoles pinto',
+  'porotos-caupi-cocidos': 'frijoles cabecita negra',
+  'requeijao': 'queso crema untable catupiry',
+  'petit-suisse': 'danonino vigor postrecito',
+  'leche-fermentada': 'actimel',
+  'mate-cocido': 'yerba chimarrao cimarron terere amargo',
+  'jugo-cana': 'guarapo',
+  'bebida-guarana': 'antarctica gaseosa refresco',
+  'cachaca': 'cana caipirinha pinga',
+  'capuchino-polvo': 'cafe instantaneo',
+  'noquis-papa': 'gnocchi',
+  'kibe-frito': 'quibbe kipe quipe',
+  'kibe-horno': 'quibbe kipe quipe',
+  'arroz-carrero': 'carreteiro charque',
+  'ninos-envueltos': 'sarma dolma',
+  'guiso-mondongo': 'callos dobradinha',
+  'estrogonof-carne': 'strogonoff stroganoff lomo',
+  'estrogonof-pollo': 'strogonoff stroganoff',
+  'fideos-bolonesa': 'espagueti tallarines tuco pasta',
+  'ensalada-rusa': 'olivier mayonesa',
+  'bebida-avena': 'leche vegetal oat',
+  'levadura-nutricional': 'vegano',
+  'milanesa-carne': 'escalopa nalga',
+  'milanesa-carne-horno': 'escalopa nalga',
+  'milanesa-pollo': 'suprema escalopa',
+  'milanesa-pollo-horno': 'suprema escalopa',
+  'milanesa-napolitana': 'parmegiana',
+  'faina': 'farinata garbanzo',
+  'torta-frita': 'sopaipilla',
+  'choripan': 'chorizo parrilla',
+  'chivito': 'canadiense lomito',
+  'pancho-muzzarella': 'hungara frankfurter salchicha',
+  'empanada-verdura': 'espinaca',
+  'empanada-humita': 'humita',
+  'tortilla-papa': 'espanola patatas',
+  'arroz-con-pollo': 'paella guiso',
+  'puchero': 'cocido hervido sancocho',
+  'tarta-jamon-queso': 'quiche',
+  'pastel-carne': 'shepherd',
+  'noquis-tuco': 'gnocchi bolognesa',
+  'sorrentinos': 'ravioles pasta rellena',
+  'sandwich-miga': 'triple',
+  'sandwich-caliente': 'tostado',
+  'salsa-blanca': 'bechamel',
+  'tuco-carne': 'bolognesa ragu salsa',
+  'matambre-relleno': 'arrollado',
+  'alfajor-chocolate': 'triple portezuelo',
+  'panqueque-dulce-leche': 'crepe',
+  'postre-chaja': 'durazno merengue',
+  'bizcochos-grasa': 'cuernitos pan con grasa galleta',
+  'scon-queso': 'scon',
+  'cafe-con-leche': 'latte',
+  'cafe-cortado': 'macchiato',
+  'capuchino': 'cappuccino latte',
+  'submarino': 'chocolatada caliente',
+  'licuado-banana': 'batido',
+  'licuado-frutilla': 'batido fresas',
+  'clerico': 'sangria',
 };
 
+/// Los otros nombres del alimento [id], separados por espacios.
+String sinonimosDe(String id) => _sinonimos[id] ?? '';
+
 /// Alimentos de [alimentos] que coinciden con [busqueda], los más parecidos
-/// primero: con "sal", la sal antes que el salame y la ensalada. Sin
-/// importar tildes ni el orden de las palabras, y también por los nombres
-/// de otros países ("batata", "aguacate"). Sin búsqueda, todos por nombre.
+/// primero: con "sal", la sal antes que el salame; con "huevo", los huevos
+/// antes que los platos que lo llevan. También por los nombres de otros
+/// países ("batata", "aguacate"). Sin búsqueda, todos por nombre.
 List<Alimento> buscarAlimentos(Iterable<Alimento> alimentos, String busqueda, {CategoriaAlimento? categoria}) {
-  final palabras = normalizar(busqueda).split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
-  final hallados = <(Alimento, int, String)>[];
-  for (final a in alimentos) {
-    if (categoria != null && CategoriaAlimento.de(a.grupo) != categoria) continue;
-    final nombre = normalizar(a.nombre);
-    final puntaje = _puntaje(nombre, _sinonimos[a.id] ?? '', palabras);
-    if (puntaje != null) hallados.add((a, puntaje, nombre));
-  }
-  hallados.sort((x, y) => x.$2 != y.$2 ? x.$2.compareTo(y.$2) : x.$3.compareTo(y.$3));
-  return [for (final h in hallados) h.$1];
+  final palabras = palabrasBuscadas(busqueda);
+  final lista = [
+    for (final a in alimentos)
+      if (categoria == null || CategoriaAlimento.de(a.grupo) == categoria) (a, normalizar(a.nombre)),
+  ]..sort((x, y) => x.$2.compareTo(y.$2));
+  if (palabras.isEmpty) return [for (final (a, _) in lista) a];
+  final buscables = [
+    for (final (a, nombre) in lista)
+      (
+        alimento: a,
+        nombre: TextoBuscable(nombre),
+        sinonimos: TextoBuscable(sinonimosDe(a.id)),
+        // Lo que está entre paréntesis aclara, no es parte del nombre.
+        largo: TextoBuscable(nombre.replaceAll(RegExp(r'\(.*?\)'), '')).palabras.length,
+      ),
+  ];
+  final hallados = ordenarHallados(buscables, (b, laxo) {
+    final puntos = _puntaje(b.nombre, b.sinonimos, palabras, laxo);
+    // A igual puntaje, el nombre más corto.
+    return puntos == null ? null : puntos * 100 + b.largo;
+  });
+  return [for (final b in hallados) b.alimento];
 }
 
 /// Cuánto se aleja de lo buscado (0 es lo más cercano), o null si no es.
-int? _puntaje(String nombre, String sinonimos, List<String> palabras) {
-  if (palabras.isEmpty) return 0;
-  final delNombre = nombre.split(RegExp(r'[^a-z0-9]+'));
-  final deSinonimos = sinonimos.split(' ');
+int? _puntaje(TextoBuscable nombre, TextoBuscable sinonimos, List<String> palabras, bool laxo) {
   var total = 0;
   for (final p in palabras) {
-    if (delNombre.first == p) {
-      total += 0;
-    } else if (delNombre.first.startsWith(p)) {
-      total += 1;
-    } else if (delNombre.contains(p)) {
-      total += 2;
-    } else if (deSinonimos.contains(p)) {
-      total += 3;
-    } else if (delNombre.any((n) => n.startsWith(p))) {
-      total += 4;
-    } else if (deSinonimos.any((n) => n.startsWith(p))) {
-      total += 5;
-    } else if (nombre.contains(p)) {
-      total += 6;
-    } else {
-      return null;
-    }
+    final puntos = switch (nombre.calce(p, laxo: laxo)) {
+      (Calce.igual, 0) => 0,
+      (Calce.empieza, 0) => 1,
+      (Calce.igual, _) => 2,
+      final enNombre => switch (sinonimos.calce(p, laxo: laxo)) {
+          (Calce.igual, _) => 3,
+          final enSinonimos => switch ((enNombre?.$1, enSinonimos?.$1)) {
+              (Calce.empieza, _) => 4,
+              (_, Calce.empieza) => 5,
+              (Calce.parecida, _) => 6,
+              (_, Calce.parecida) => 7,
+              _ => null,
+            },
+        },
+    };
+    if (puntos == null) return null;
+    total += puntos;
   }
   return total;
 }

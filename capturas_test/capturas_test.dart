@@ -10,7 +10,7 @@ import 'package:recetas/models/peso.dart';
 import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/diario.dart';
 import 'package:recetas/models/preferencias.dart';
-import 'package:material_ui/material_ui.dart' show CustomScrollView, Image, Key, precacheImage, SearchBar, Scrollable, TextFormField, TextInputAction, Tooltip;
+import 'package:material_ui/material_ui.dart' show CustomScrollView, Image, Key, precacheImage, SearchBar, Scrollable, TextField, TextFormField, TextInputAction, Tooltip;
 
 import 'package:recetas/main.dart';
 import 'package:recetas/data/comunidad.dart';
@@ -284,6 +284,16 @@ void main() {
       await t.testTextInput.receiveAction(TextInputAction.done);
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/15_nueva_receta_$n.png'));
+      await _ir(t, find.text('Agregar ingrediente'));
+      await t.tap(find.text('Agregar ingrediente'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(SearchBar), 'huevos');
+      await t.pumpAndSettle();
+      await t.tap(find.text('Huevos'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byWidgetPredicate((w) => w is TextField && w.textAlign == TextAlign.end).last, '2');
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/15b_ingrediente_por_unidad_$n.png'));
     });
     testWidgets('entrar con google $n', (t) async {
       await _app(t, _perfil, b, null, null, _comunidad(conGoogle: true));
@@ -327,6 +337,20 @@ void main() {
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/28b_sugerencias_barato_$n.png'));
     });
+    testWidgets('buscar en sugerencias $n', (t) async {
+      await _app(t, _perfil, b, null, _guardadas, null, {'2026-12-17': _dia});
+      await t.tap(find.text('Mi día'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Fibra'));
+      await t.tap(find.text('Fibra'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(SearchBar), 'soja');
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/28c_sugerencias_buscar_$n.png'));
+      await t.tap(find.byKey(const Key('sugerencia-soja-texturizada')));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/28d_sugerencias_aporte_$n.png'));
+    });
     testWidgets('buscar receta para mi dia $n', (t) async {
       await _app(t, _perfil, b, null, _guardadas, null, {'2026-12-17': _dia});
       await t.tap(find.text('Mi día'));
@@ -337,6 +361,49 @@ void main() {
       await t.enterText(find.byType(SearchBar), 'lentejas');
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/27_buscar_receta_mi_dia_$n.png'));
+      await t.tap(find.text('Guiso de lentejas'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/27b_receta_para_agregar_$n.png'));
+    });
+    testWidgets('alimento para mi dia $n', (t) async {
+      await _app(t, _perfil, b, null, _guardadas, null, {'2026-12-17': _dia});
+      await t.tap(find.text('Mi día'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Agregar alimento'));
+      await t.tap(find.text('Agregar alimento'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(SearchBar), 'salmon');
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/37_agregar_alimento_$n.png'));
+      await t.tap(find.textContaining('almón').first);
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/37b_alimento_para_agregar_$n.png'));
+    });
+    testWidgets('huevos por unidad $n', (t) async {
+      await _app(t, _perfil, b, null, _guardadas, null, {
+        '2026-12-17': const [
+          EntradaAlimento(alimentoId: 'banana', cantidad: 118, medida: 'mediano', unidades: 1),
+          EntradaAlimento(alimentoId: 'pan-integral', cantidad: 64, medida: 'rebanada', unidades: 2),
+        ],
+      });
+      await t.tap(find.text('Mi día'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Agregar alimento'));
+      await t.tap(find.text('Agregar alimento'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(SearchBar), 'huevos');
+      await t.pumpAndSettle();
+      await t.tap(find.text('Huevos'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byKey(const Key('cantidad-alimento')), '2');
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/38_huevos_por_unidad_$n.png'));
+      await t.tap(find.text('Agregar al día'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/38b_mi_dia_por_unidad_$n.png'));
+      await t.tap(find.text('2 medianos (88 g)'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/38c_cambiar_medida_$n.png'));
     });
     testWidgets('buscar alimento $n', (t) async {
       await _app(t, _perfil, b);

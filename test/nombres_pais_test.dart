@@ -40,7 +40,8 @@ const _ajenas = {
   Pais.brasil: {
     'feijão-de-lima': 'feijão-fava',
     'queijo magro': 'queijo minas light',
-    'requeijão': 'cottage',
+    // El requesón es cottage; el requeijão cremoso de verdad sí va.
+    'requeijão(?! cremoso)': 'cottage',
     'ricota fresca com': 'cottage',
   },
 };

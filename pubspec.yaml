@@ -72,6 +72,7 @@ flutter:
   assets:
     - assets/recetas.json
     - assets/alimentos.json
+    - assets/medidas.json
     - assets/precios.json
     - assets/precios_ar.json
     - assets/precios_br.json
