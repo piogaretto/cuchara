@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6,7 +5,6 @@ import '../../l10n/traducir.dart';
 import '../../logic/analisis_dia.dart';
 import '../../logic/nutrientes.dart';
 import '../../logic/presupuesto.dart';
-import '../../logic/texto.dart';
 import '../../models/alimento.dart';
 import '../../models/dia.dart';
 import '../../state/entrenamientos.dart';
@@ -17,25 +15,23 @@ import '../widgets/comunes.dart';
 import '../widgets/franja_nutrientes.dart';
 import '../widgets/hoja.dart';
 import '../widgets/mi_precio.dart';
+import '../widgets/selector_cantidad.dart';
 import 'mi_dia_page.dart';
 
 /// Un alimento antes de sumarlo a un día: macros, precio y todos los
 /// nutrientes de la cantidad elegida. "Agregar al día" cierra la página y
 /// devuelve la [EntradaAlimento].
 class DetalleAlimentoPage extends ConsumerStatefulWidget {
-  const DetalleAlimentoPage({super.key, required this.alimento, this.cantidad = 100});
+  const DetalleAlimentoPage({super.key, required this.alimento});
 
   final Alimento alimento;
-
-  /// Con la que arranca, en la unidad del alimento.
-  final double cantidad;
 
   @override
   ConsumerState<DetalleAlimentoPage> createState() => _DetalleAlimentoPageState();
 }
 
 class _DetalleAlimentoPageState extends ConsumerState<DetalleAlimentoPage> {
-  late final _control = TextEditingController(text: cantidadLegible(widget.cantidad));
+  late final _control = ControlCantidad(widget.alimento)..addListener(() => setState(() {}));
 
   @override
   void dispose() {
@@ -43,15 +39,12 @@ class _DetalleAlimentoPageState extends ConsumerState<DetalleAlimentoPage> {
     super.dispose();
   }
 
-  /// 0 mientras lo escrito no es una cantidad.
-  double get _cantidad {
-    final v = double.tryParse(_control.text.replaceAll(',', '.'));
-    return v == null || v <= 0 ? 0 : v;
-  }
+  /// En g o ml; 0 mientras lo escrito no es una cantidad.
+  double get _cantidad => _control.cantidad;
 
   void _agregar() {
     if (_cantidad == 0) return;
-    Navigator.of(context).pop(EntradaAlimento(alimentoId: widget.alimento.id, cantidad: _cantidad));
+    Navigator.of(context).pop(_control.entrada);
   }
 
   @override
@@ -64,20 +57,13 @@ class _DetalleAlimentoPageState extends ConsumerState<DetalleAlimentoPage> {
     final conMetas = perfil != null && perfil.tieneDatosCorporales;
     final resultados = analizarDia([Consumo(a, _cantidad)], conMetas ? perfil : null);
     double por(double por100) => por100 * _cantidad / 100;
-    final cantidad = '${cantidadLegible(_cantidad)} ${a.unidad}';
+    final cantidad = _control.legible;
 
     return Scaffold(
       bottomNavigationBar: BarraAgregar(
         alAgregar: _cantidad == 0 ? null : _agregar,
-        campo: TextField(
-          key: const Key('cantidad-alimento'),
-          controller: _control,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
-          decoration: InputDecoration(labelText: 'Cantidad'.tr, suffixText: a.unidad),
-          onChanged: (_) => setState(() {}),
-          onSubmitted: (_) => _agregar(),
-        ),
+        arriba: FilaMedidas(control: _control, margen: const EdgeInsets.fromLTRB(20, 8, 20, 0)),
+        campo: CampoCantidad(control: _control, alEnviar: _agregar),
       ),
       body: CustomScrollView(
         slivers: [

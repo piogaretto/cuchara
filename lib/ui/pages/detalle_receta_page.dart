@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/compartir.dart';
+import '../../logic/medidas.dart';
 import '../../logic/ajustador_receta.dart';
 import '../../logic/analisis_dia.dart';
 import '../../logic/pasos.dart';
@@ -485,7 +486,10 @@ class _FilaIngrediente extends StatelessWidget {
     final destacado = paraVos && (cambio != null || fila.cambioCantidad);
     final notaEstilo = tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant, fontFeatures: cifras);
 
+    final cantidad = fila.cantidad * porciones;
+    final medidas = fila.mostrado == null ? null : enMedidas(ing.alimento, cantidad);
     final notas = <String>[
+      if (medidas case final m?) '${unidadesDe(ing.alimento, m.medida, m.unidades)} aprox.',
       if (paraVos && cambio != null && cambio.quitado)
         'La sacamos: ${cambio.motivo!.etiqueta.toLowerCase()}'.tr,
       if (paraVos && cambio != null && !cambio.quitado && !cambio.porPrecio)
