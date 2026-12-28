@@ -2,12 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/comunidad.dart';
+import '../../logic/busqueda.dart';
 import '../../logic/texto.dart';
 import '../../models/receta.dart';
 import '../../state/comunidad.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import '../widgets/animaciones.dart';
+import '../widgets/campo_busqueda.dart';
 import '../widgets/comunes.dart';
 import '../widgets/estrellas.dart';
 import 'comunidad/cuenta_page.dart';
@@ -59,12 +61,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
     if (_tipo != null && r.tipoComida != _tipo) return false;
     if (_origen == Origen.gente && !r.esDeComunidad) return false;
     if (_origen == Origen.cuchara && r.esDeComunidad) return false;
-    if (_busqueda.isEmpty) return true;
-    final q = normalizar(_busqueda);
-    return normalizar(r.titulo).contains(q) ||
-        normalizar(r.autorNombre ?? '').contains(q) ||
-        r.etiquetas.any((e) => normalizar(e).contains(q)) ||
-        r.ingredientes.any((i) => normalizar(i.nombre).contains(q));
+    return true;
   }
 
   /// Ordena sin perder el orden original en los empates (List.sort no es estable).
@@ -106,7 +103,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
     final Widget cuerpo;
     if (oficiales case AsyncData(value: final ofi)) {
       final todas = [...comunidad.value ?? const <Receta>[], ...ofi];
-      final lista = _ordenar(todas.where(_coincide).toList(), puntajes);
+      final lista = _ordenar(buscarRecetas(todas.where(_coincide), _busqueda), puntajes);
       final destacadas = hayComunidad && !_filtrando
           ? (_ordenar(todas, puntajes)..retainWhere((r) => (puntajes[r.ref]?.cantidad ?? 0) > 0)).take(3).toList()
           : const <Receta>[];
@@ -208,11 +205,9 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: SearchBar(
-                hintText: hayComunidad ? 'Receta, ingrediente o persona'.tr : 'Buscar receta o ingrediente'.tr,
-                leading: const Icon(Icons.search),
-                elevation: const WidgetStatePropertyAll(0),
-                onChanged: (v) => setState(() => _busqueda = v.trim()),
+              child: CampoBusqueda(
+                pregunta: hayComunidad ? 'Receta, ingrediente o persona'.tr : 'Buscar receta o ingrediente'.tr,
+                alCambiar: (v) => setState(() => _busqueda = v),
               ),
             ),
           ),

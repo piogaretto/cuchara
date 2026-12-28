@@ -80,7 +80,7 @@ class _DiarioPageState extends ConsumerState<DiarioPage> {
             entradas: entradas,
             consumos: ref.watch(consumosDelDiarioProvider(clave)).value,
             analisis: ref.watch(analisisDiarioProvider(clave)),
-            editor: EditorDiario(notifier, clave),
+            editor: EditorDiario(notifier, clave, esHoy: _fecha == hoy),
             alIrAPerfil: widget.alIrAPerfil,
             textoVacio: 'Anotá lo que comiste este día. Con varios días anotados, el informe '
                 'semanal te muestra el promedio de cada nutriente.'.tr,

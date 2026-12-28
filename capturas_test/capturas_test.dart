@@ -328,6 +328,20 @@ void main() {
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/28b_sugerencias_barato_$n.png'));
     });
+    testWidgets('buscar en sugerencias $n', (t) async {
+      await _app(t, _perfil, b, null, _guardadas, null, {'2026-12-17': _dia});
+      await t.tap(find.text('Mi día'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Fibra'));
+      await t.tap(find.text('Fibra'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(SearchBar), 'soja');
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/28c_sugerencias_buscar_$n.png'));
+      await t.tap(find.byKey(const Key('sugerencia-soja-texturizada')));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/28d_sugerencias_aporte_$n.png'));
+    });
     testWidgets('buscar receta para mi dia $n', (t) async {
       await _app(t, _perfil, b, null, _guardadas, null, {'2026-12-17': _dia});
       await t.tap(find.text('Mi día'));
@@ -338,6 +352,23 @@ void main() {
       await t.enterText(find.byType(SearchBar), 'lentejas');
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/27_buscar_receta_mi_dia_$n.png'));
+      await t.tap(find.text('Guiso de lentejas'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/27b_receta_para_agregar_$n.png'));
+    });
+    testWidgets('alimento para mi dia $n', (t) async {
+      await _app(t, _perfil, b, null, _guardadas, null, {'2026-12-17': _dia});
+      await t.tap(find.text('Mi día'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Agregar alimento'));
+      await t.tap(find.text('Agregar alimento'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(SearchBar), 'salmon');
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/37_agregar_alimento_$n.png'));
+      await t.tap(find.textContaining('almón').first);
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/37b_alimento_para_agregar_$n.png'));
     });
     testWidgets('buscar alimento $n', (t) async {
       await _app(t, _perfil, b);

@@ -6,6 +6,8 @@ import 'package:recetas/main.dart';
 import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/preferencias.dart';
+import 'package:recetas/ui/widgets/barra_agregar.dart';
+import 'package:recetas/ui/widgets/franja_nutrientes.dart';
 
 import 'ayuda.dart';
 
@@ -203,6 +205,43 @@ void main() {
     expect(find.textContaining('Te faltan'), findsOneWidget);
   });
 
+  testWidgets('Mi día: se busca un alimento en un nutriente y se ve en cuánto queda el día', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    await tester.tap(find.text('Mi día'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Calcio'), 200);
+    await tester.tap(find.text('Calcio'));
+    await tester.pumpAndSettle();
+    Future<void> elegirLeche() async {
+      await tester.enterText(find.byType(SearchBar), 'leche descremada');
+      await tester.pumpAndSettle();
+      expect(find.text('Más barato'), findsNothing);
+      await tester.tap(find.byKey(const Key('sugerencia-leche-descremada')));
+      await tester.pumpAndSettle();
+    }
+
+    final por100 = catalogoDelArchivo().obtener('leche-descremada').nutrientes['calcio']!;
+    int pct(double ml) => (por100 * ml / 100 / 1000 * 100).round();
+    await elegirLeche();
+    await tester.enterText(find.byType(TextField).last, '100');
+    await tester.pumpAndSettle();
+    expect(find.text('Aporta ${por100.round()} mg de calcio'), findsOneWidget);
+    expect(find.text('Pasás de 0 % a ${pct(100)} %'), findsOneWidget);
+    // Se actualiza al escribir, sin aceptar nada.
+    await tester.enterText(find.byType(TextField).last, '200');
+    await tester.pumpAndSettle();
+    expect(find.text('${pct(200)} % de lo que necesitás en el día'), findsOneWidget);
+    await tester.tap(find.text('Listo'));
+    await tester.pumpAndSettle();
+    // La segunda vez parte de lo ya anotado.
+    await tester.tap(find.text('Calcio'));
+    await tester.pumpAndSettle();
+    await elegirLeche();
+    await tester.enterText(find.byType(TextField).last, '100');
+    await tester.pumpAndSettle();
+    expect(find.text('Pasás de ${pct(200)} % a ${pct(300)} %'), findsOneWidget);
+  });
+
   testWidgets('Mi día: un nutriente a limitar muestra dónde está, sin ofrecer anotarlo', (tester) async {
     await _iniciar(tester, perfilEjemplo);
     await tester.tap(find.text('Mi día'));
@@ -233,10 +272,84 @@ void main() {
     expect(find.text('Nada con eso todavía.'), findsOneWidget);
     await tester.enterText(find.byType(SearchBar), 'merluza al horno');
     await tester.pumpAndSettle();
+    // Tocarla abre todo lo que se ve en Para vos; volver deja la búsqueda.
     await tester.tap(merluza);
     await tester.pumpAndSettle();
+    expect(find.text('Cuánto de tu día cubre'), findsOneWidget);
+    expect(find.textContaining('en el súper'), findsOneWidget);
+    expect(find.byTooltip('Guardar en Mi día'), findsNothing);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(SearchBar), findsOneWidget);
+    await tester.tap(merluza);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Una porción más'));
+    await tester.pumpAndSettle();
+    final kcal = tester.widget<FranjaNutrientes>(find.byType(FranjaNutrientes)).valores.first.$2;
+    await tester.tap(find.text('Agregar al día'));
+    await tester.pumpAndSettle();
     expect(find.byType(SearchBar), findsNothing);
-    expect(find.text('Merluza al horno con arroz integral, chauchas y zanahoria'), findsWidgets);
+    expect(merluza, findsOneWidget);
+    expect(find.textContaining('2 porciones · versión para vos'), findsOneWidget);
+    // Se anota lo mismo que se veía.
+    expect(find.textContaining('${kcal.round()} kcal', findRichText: true), findsWidgets);
+  });
+
+  testWidgets('Mi día: el "+" agrega una receta sin abrirla', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    await tester.tap(find.text('Mi día'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Agregar receta'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(SearchBar), 'merluza al horno');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Agregar sin abrir').first);
+    await tester.pumpAndSettle();
+    expect(find.byType(SearchBar), findsNothing);
+    expect(find.textContaining('1 porción · versión para vos'), findsOneWidget);
+  });
+
+  testWidgets('Mi día: un alimento muestra macros, precio y nutrientes antes de agregarlo', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    await tester.tap(find.text('Mi día'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Agregar alimento'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(SearchBar), 'pechuga de pollo');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pechuga de pollo'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('el kilo'), findsOneWidget);
+    expect(find.textContaining('En 100 g, unos'), findsOneWidget);
+    double kcal() => tester.widget<FranjaNutrientes>(find.byType(FranjaNutrientes)).valores.first.$2;
+    final cada100 = kcal();
+    await tester.enterText(find.byKey(const Key('cantidad-alimento')), '');
+    await tester.pumpAndSettle();
+    expect(tester.widget<BarraAgregar>(find.byType(BarraAgregar)).alAgregar, isNull);
+    await tester.enterText(find.byKey(const Key('cantidad-alimento')), '250');
+    await tester.pumpAndSettle();
+    expect(kcal(), closeTo(cada100 * 2.5, 0.001));
+    await tester.scrollUntilVisible(find.text('Magnesio'), 300,
+        scrollable: find.descendant(of: find.byType(CustomScrollView).last, matching: find.byType(Scrollable)).first);
+    await tester.tap(find.text('Agregar al día'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SearchBar), findsNothing);
+    expect(find.text('250 g'), findsOneWidget);
+  });
+
+  testWidgets('Mi día: sin perfil, el alimento muestra igual todos los nutrientes', (tester) async {
+    await _iniciar(tester, null);
+    await tester.tap(find.text('Mi día'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Agregar alimento'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(SearchBar), 'pechuga de pollo');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pechuga de pollo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Todos los nutrientes'), findsOneWidget);
+    expect(find.text('Azúcares'), findsOneWidget);
+    expect(find.textContaining('por ciento'), findsNothing);
   });
 
   testWidgets('Mi día sin datos del cuerpo pide completar el perfil', (tester) async {
