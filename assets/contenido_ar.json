@@ -38,7 +38,10 @@
   "queso-magro": "Queso cremoso light",
   "queso-dambo": "Queso danbo (de máquina)",
   "requeson": "Queso cottage",
-  "porotos-frutilla": "Porotos cranberry (secos)"
+  "porotos-frutilla": "Porotos cranberry (secos)",
+  "bebida-guarana": "Gaseosa de guaraná",
+  "chivito": "Chivito uruguayo al pan",
+  "bizcochos-grasa": "Bizcochitos de grasa"
  },
  "generos": {
   "boniato": "f",
@@ -57,7 +60,8 @@
   "tapas-tarta": "fp",
   "cocoa-azucarada": "m",
   "feijoa": "f",
-  "pomelo-chino": "m"
+  "pomelo-chino": "m",
+  "bebida-guarana": "f"
  },
  "recetas": {
   "avena-banana": {

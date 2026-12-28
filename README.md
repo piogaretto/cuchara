@@ -42,7 +42,7 @@ Hay tres archivos:
 
 - `assets/alimentos.json`: el catálogo. Cada alimento tiene sus valores
   **cada 100 g/ml** y un `grupo` que dice qué papel cumple en una receta
-  (`leche`, `cereal`, `proteina-principal`, `fruta`, `aceite`…). Son 1016. Los
+  (`leche`, `cereal`, `proteina-principal`, `fruta`, `aceite`…). Son 1208. Los
   que no se cocinan igual que el resto de su grupo llevan una `forma` (`bife`,
   `hierba`, `con-sabor`…): solo se reemplazan entre los de la misma forma.
 - `assets/recetas.json`: las recetas, que nombran alimentos del catálogo.
@@ -130,7 +130,10 @@ aminoácidos esenciales.
 - **La composición de los alimentos** viene de USDA SR28, de dominio público.
   `assets/alimentos.json` se genera con `tool/generar_alimentos.py`, que dice
   qué alimento de USDA corresponde a cada uno. Si falta un dato, el nutriente
-  aparece con un asterisco.
+  aparece con un asterisco. Lo que USDA no tiene está en `tool/otros_alimentos.py`:
+  alimentos y platos brasileños de la tabla TACO (NEPA/UNICAMP, 4ª ed., 2011), cuatro
+  de BLS 4.0 (Max Rubner-Institut, 2025, CC BY 4.0; solo macros y sodio) y comidas
+  rioplatenses (milanesa, fainá, torta frita) calculadas con una receta común.
 - **Las medidas caseras** (un huevo mediano, una taza) están en `assets/medidas.json` y las genera
   `tool/generar_medidas.py` con los pesos de USDA SR28 y las correcciones de `A_MANO`.
 - Las tablas son para mayores de 14 años, sin embarazo ni lactancia.

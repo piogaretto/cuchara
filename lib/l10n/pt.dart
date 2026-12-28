@@ -130,7 +130,8 @@ const traduccionesPt = <String, String>{
   'Falta tu sexo, edad o peso en el perfil. Con eso calculamos lo que necesitás de cada nutriente.': 'Falta seu sexo, idade ou peso no perfil. Com isso calculamos de quanto você precisa de cada nutriente.',
   'Completar perfil': 'Completar perfil',
   'Requerimientos: Ingestas Dietéticas de Referencia (DRI) de las Academias Nacionales de EE. UU. Proteína y aminoácidos según tu peso; carbohidratos y grasas según tu meta de calorías (50 % y 30 %).': 'Necessidades: Ingestões Dietéticas de Referência (DRI) das Academias Nacionais dos EUA. Proteína e aminoácidos conforme seu peso; carboidratos e gorduras conforme sua meta de calorias (50 % e 30 %).',
-  'Composición de los alimentos: USDA SR28.': 'Composição dos alimentos: USDA SR28.',
+  'Composición de los alimentos: USDA SR28, TACO (NEPA/UNICAMP) y BLS (Max Rubner-Institut); las comidas caseras se calculan con una receta común.':
+      'Composição dos alimentos: USDA SR28, TACO (NEPA/UNICAMP) e BLS (Max Rubner-Institut); as comidas caseiras são calculadas com uma receita comum.',
   'El asterisco marca nutrientes sin dato para algún alimento: el total real puede ser algo mayor.': 'O asterisco marca nutrientes sem dado para algum alimento: o total real pode ser um pouco maior.',
   'Receta que ya no existe': 'Receita que não existe mais',
   'Alimento que ya no existe': 'Alimento que não existe mais',

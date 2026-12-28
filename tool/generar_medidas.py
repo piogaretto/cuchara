@@ -13,6 +13,8 @@ tiene que estar en lib/models/medida.dart, que le pone el nombre.
 import json, re, sys
 from collections import defaultdict
 
+from otros_alimentos import MEDIDAS
+
 # Los líquidos se miden en ml: la medida es su volumen.
 LIQUIDOS = {
     'aceite': (['cucharada', 'cucharadita'], 'cucharada'),
@@ -280,6 +282,9 @@ PORCION_28 = {
     'queso-fresco', 'queso-blanco', 'queso-tilsit', 'queso-cabra-duro', 'queso-cabra-semi', 'mazapan', 'halva',
 }
 
+# Lo que no es de USDA trae sus medidas.
+A_MANO |= MEDIDAS
+
 def redondear(g):
     return round(g, 1) if g < 10 else float(round(g))
 
@@ -295,8 +300,11 @@ def main(ruta):
         if a['unidad'] == 'ml':
             claves, inicial = POR_LIQUIDO.get(id_) or LIQUIDOS[grupo]
             m = {c: VOLUMEN[c] for c in claves}
+            propias = {c: g for c, g in MEDIDAS.get(id_, {}).items() if c != 'inicial'}
+            if propias:
+                m, inicial = propias, next(iter(propias))
         else:
-            m = de_usda(a, pesos[a['usda']])
+            m = de_usda(a, pesos[a['usda']]) if 'usda' in a else {}
             for c, g in A_MANO.get(id_, {}).items():
                 if g is None:
                     m.pop(c, None)
