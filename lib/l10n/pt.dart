@@ -591,6 +591,8 @@ const traduccionesPt = <String, String>{
   'Paraguay': 'Paraguai',
   'Bolivia': 'Bolívia',
   'Perú': 'Peru',
+  'México': 'México',
+  'súper de Ciudad de México': 'supermercado da Cidade do México',
   'bolivianos': 'bolivianos',
   'soles': 'soles',
   'súper de Bolivia': 'supermercado da Bolívia',

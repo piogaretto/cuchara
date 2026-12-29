@@ -116,6 +116,23 @@ enum Pais {
     montosSugeridos: [270, 400, 600, 850, 1300],
     presupuestoMinimo: 100,
     presupuestoMaximo: 13000,
+  ),
+  mexico(
+    codigo: 'MX',
+    nombre: 'México',
+    idioma: 'es',
+    tuteo: true,
+    palabras: {'soja': 'soya', 'acá': 'aquí'},
+    simbolo: r'$',
+    moneda: 'MXN',
+    nombreMoneda: 'pesos',
+    archivoPrecios: 'assets/precios_mx.json',
+    archivoContenido: 'assets/contenido_mx.json',
+    dondePrecios: 'súper de Ciudad de México',
+    factor: 0.41,
+    montosSugeridos: [1700, 2500, 3700, 5300, 8200],
+    presupuestoMinimo: 600,
+    presupuestoMaximo: 82000,
   );
 
   const Pais({
@@ -136,7 +153,7 @@ enum Pais {
     required this.presupuestoMaximo,
   });
 
-  /// Código ISO 3166 (UY, AR, BR, CL, PY, BO, PE).
+  /// Código ISO 3166 (UY, AR, BR, CL, PY, BO, PE, MX).
   final String codigo;
   final String nombre;
 
@@ -186,9 +203,10 @@ enum Pais {
   /// plato sale R$ 4,50; en pesos los centavos no se usan).
   bool get conCentavos => factor < 1;
 
-  /// Cómo se escriben los números: "1.250,50", y en Perú "1,250.50".
-  String get decimal => this == Pais.peru ? '.' : ',';
-  String get miles => this == Pais.peru ? ',' : '.';
+  /// Cómo se escriben los números: "1.250,50", y en Perú y México "1,250.50".
+  String get decimal => _conPunto ? '.' : ',';
+  String get miles => _conPunto ? ',' : '.';
+  bool get _conPunto => this == Pais.peru || this == Pais.mexico;
 
   static Pais? porCodigo(String? codigo) {
     for (final p in values) {

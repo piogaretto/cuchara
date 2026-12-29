@@ -28,6 +28,7 @@ void main() {
     expect(Pais.detectar(const [Locale('es', 'PY')]), Pais.paraguay);
     expect(Pais.detectar(const [Locale('es', 'BO')]), Pais.bolivia);
     expect(Pais.detectar(const [Locale('es', 'PE')]), Pais.peru);
+    expect(Pais.detectar(const [Locale('es', 'MX')]), Pais.mexico);
     expect(Pais.detectar(const [Locale('en', 'US'), Locale('es', 'AR')]), Pais.argentina);
     expect(Pais.detectar(const [Locale('pt', 'PT')]), Pais.brasil);
     expect(Pais.detectar(const [Locale('en', 'US')]), Pais.uruguay);
@@ -93,6 +94,9 @@ void main() {
     expect(pesos(7.9), 'S/\u00A07.90');
     expect(cantidadLegible(2.5), '2.5');
     expect(cifraNutriente(0.3), '0.3');
+    paisActual = Pais.mexico;
+    expect(pesos(1250), '\$\u00A01,250');
+    expect(pesos(24.5), '\$\u00A024.50');
   });
 
   test('al cambiar de país el presupuesto pasa a la otra moneda', () {
@@ -104,7 +108,7 @@ void main() {
     expect(Pais.brasil.convertir(1500, Pais.uruguay), Pais.brasil.presupuestoMinimo);
   });
 
-  for (final pais in [Pais.argentina, Pais.brasil, Pais.chile, Pais.paraguay, Pais.bolivia, Pais.peru]) {
+  for (final pais in [Pais.argentina, Pais.brasil, Pais.chile, Pais.paraguay, Pais.bolivia, Pais.peru, Pais.mexico]) {
     test('${pais.nombre}: con el presupuesto más bajo sugerido, hay receta para cada comida', () async {
       paisActual = pais;
       final repo = RecetasDelArchivo();

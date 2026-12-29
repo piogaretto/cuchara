@@ -85,6 +85,8 @@ flutter:
     - assets/precios_pe.json
     - assets/contenido_bo.json
     - assets/contenido_pe.json
+    - assets/precios_mx.json
+    - assets/contenido_mx.json
     - assets/contenido_pt.json
     - assets/apps/
 
