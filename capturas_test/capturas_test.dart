@@ -571,6 +571,17 @@ void main() {
       });
     }
 
+    testWidgets('espana $n', (t) async {
+      eleccionesDePrueba['cena'] = 'merluza-pure-brocoli';
+      await _app(t, _presupuesto(200), b, null, null, null, null, null, Pais.espana);
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/47_espana_para_vos_$n.png'));
+      await _ir(t, find.text('Merluza al limón con puré de boniato y brócoli'));
+      await t.tap(find.text('Merluza al limón con puré de boniato y brócoli'));
+      await t.pumpAndSettle();
+      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -500));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/48_espana_receta_$n.png'));
+    });
     testWidgets('para vos presupuesto $n', (t) async {
       await _app(t, _conPresupuesto, b);
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/10_para_vos_presupuesto_$n.png'));

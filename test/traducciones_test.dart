@@ -204,6 +204,9 @@ void main() {
     paisActual = Pais.colombia;
     expect('Para vos'.tr, 'Para ti');
     expect(TipoComida.merienda.etiqueta, 'Merienda');
+    paisActual = Pais.espana;
+    expect('Por porción'.tr, 'Por ración');
+    expect('Agregar receta'.tr, 'Añadir receta');
     // En Paraguay se vosea.
     paisActual = Pais.paraguay;
     expect('Para vos'.tr, 'Para vos');

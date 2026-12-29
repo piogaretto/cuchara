@@ -6,6 +6,8 @@ dice cada palabra; el script la cambia en nombres, títulos, descripciones y
 pasos, hace concordar el artículo y el adjetivo si cambia el género, y guarda
 solo lo que quedó distinto. Lo que no sale de una palabra (un corte de carne)
 va en `alimentos`; un texto que haya que escribir entero, en `recetas`.
+España, que cambia mucho más, está en palabras_es.py: además lleva regex que se
+aplican antes (`antes`) y después (`despues`), y más `adjetivos` que concuerdan.
 
 Uso: python3 tool/generar_contenido_paises.py
 (correrlo después de sumar alimentos o recetas)
@@ -17,6 +19,7 @@ from pathlib import Path
 from paises_ec_co import PAISES_EC_CO
 from nombres_ve_pa_cr import CR, PA, VE
 from palabras_centroamerica import CENTROAMERICA
+from palabras_es import ESPANA
 from tuteo import a_tu
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -313,6 +316,7 @@ PAISES = {
     },
     **CENTROAMERICA,
     **{codigo: {**p, "palabras": {**_COMUNES, **p["palabras"]}} for codigo, p in (("ve", VE), ("pa", PA), ("cr", CR))},
+    "es": ESPANA,
 }
 
 PAISES.update(PAISES_EC_CO)
@@ -357,13 +361,16 @@ class Traductor:
     def __init__(self, pais):
         self.tuteo = pais["tuteo"]
         self.punto = pais.get("punto", False)  # 1.5 litros y no 1,5
+        self.punto = pais.get("punto", False)  # 1.5 litros y no 1,5
+        self.antes, self.despues = ([(re.compile(a), b) for a, b in pais.get(k, [])] for k in ("antes", "despues"))
+        adjetivos = "|".join(filter(None, [_ADJETIVOS, pais.get("adjetivos")]))
         self.tabla = _tabla(pais["palabras"])
         # Lo que no concuerda solo: (expresión, reemplazo), sobre el texto ya cambiado.
         self.arreglos = [(re.compile(a), b) for a, b in pais.get("arreglos", ())]
         palabras = "|".join(sorted(map(re.escape, self.tabla), key=len, reverse=True))
         dets = "|".join(sorted({d for fila in _DETERMINANTES for d in fila}, key=len, reverse=True))
         self.patron = re.compile(
-            rf"(?<![\w-])(?:(?P<det>{dets}) )?(?P<pal>{palabras})(?P<adj>(?: (?:más )?(?:{_ADJETIVOS})[oa]s?)*)(?![\w-])", re.I
+            rf"(?<![\w-])(?:(?P<det>{dets}) )?(?P<pal>{palabras})(?P<adj>(?: (?:más )?(?:{adjetivos})[oa]s?)*)(?![\w-])", re.I
         )
 
     def _cambiar(self, m):
@@ -378,21 +385,35 @@ class Traductor:
             adj = re.sub(r"(?<!m)[oa]s?(?= |$)", final, adj)
         return (det + " " if det else "") + _como(m["pal"], nueva) + adj
 
+    def _palabras(self, t):
+        for patron, nuevo in self.antes:
+            t = patron.sub(nuevo, t)
+        return self.patron.sub(self._cambiar, t)
+
     def texto(self, t):
         # Las referencias de los pasos ({el boniato picado}) concuerdan solas:
         # adentro solo se toca el nombre escrito a mano ({x=soja}).
         partes = re.split(r"(\{[^{}]*\})", t)
         for i, p in enumerate(partes):
             if not p.startswith("{"):
-                partes[i] = self.patron.sub(self._cambiar, p)
+                partes[i] = self._palabras(p)
             elif "=" in p and not p.startswith("{tiempo"):
                 antes, alias = p[:-1].split("=", 1)
-                partes[i] = antes + "=" + self.patron.sub(self._cambiar, alias) + "}"
+                partes[i] = antes + "=" + self._palabras(alias) + "}"
+            elif not p.startswith(("{tiempo", "{si")):  # {boniato:pisarlo}, {el pan tibio}
+                m = re.match(r"(\{(?:(?:el|del) )?[\w-]+)(.*)", p)
+                resto = m[2]
+                for patron, nuevo in self.antes:
+                    resto = patron.sub(nuevo, resto)
+                partes[i] = m[1] + resto
         if self.punto:
             partes = [re.sub(r"(?<=\d),(?=\d)", ".", p) for p in partes]
         if self.tuteo:
             partes = [p if p.startswith("{") else a_tu(p) for p in partes]
-        return self._arreglar("".join(partes))
+        t = "".join(partes)
+        for patron, nuevo in self.despues:
+            t = patron.sub(nuevo, t)
+        return self._arreglar(t)
 
     def _arreglar(self, t):
         for patron, nuevo in self.arreglos:
@@ -401,13 +422,16 @@ class Traductor:
 
     def nombre(self, a):
         """El nombre de un alimento y su género, si cambió."""
-        nuevo = self._arreglar(self.patron.sub(self._cambiar, a["nombre"]))
+        nuevo = self._arreglar(self._palabras(a["nombre"]))
         m = self.patron.match(a["nombre"])
         genero = None
         if m:
             antes, _, despues = self.tabla[m["pal"].lower()]
             if antes[0] != despues[0] or ("p" in despues) != ("p" in antes):
                 genero = despues
+        if genero:  # "Porotos negros (secos)" → "Alubias negras (secas)"
+            final = ("o", "a", "os", "as")[_GENEROS.index(genero)]
+            nuevo = re.sub(r"\((crud|sec|escurrid)[oa]s?\)", rf"(\1{final})", nuevo)
         return nuevo, genero
 
 

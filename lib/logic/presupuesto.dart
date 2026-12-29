@@ -25,7 +25,7 @@ double? presupuestoPorComida(Perfil? perfil, TipoComida tipo) {
 String pesos(double valor) {
   if (paisActual.conCentavos && valor < 99.995) return _conDecimales(valor, 2);
   final entero = valor.round().toString();
-  return '${paisActual.simbolo}\u00A0${_miles(entero)}';
+  return paisActual.conSimbolo(_miles(entero));
 }
 
 /// Como [pesos], pero con un decimal debajo de $ 10, para que el precio de
@@ -44,5 +44,5 @@ String _miles(String entero) => entero.replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?
 
 String _conDecimales(double valor, int decimales) {
   final partes = valor.toStringAsFixed(decimales).split('.');
-  return '${paisActual.simbolo}\u00A0${_miles(partes[0])}${paisActual.decimal}${partes[1]}';
+  return paisActual.conSimbolo('${_miles(partes[0])}${paisActual.decimal}${partes[1]}');
 }

@@ -37,8 +37,12 @@ const _gruposAGusto = {'agua', 'condimento', 'aromatico', 'leudante'};
 const _aGusto = {'limon', 'jugo-limon', 'azucar', 'azucar-mascabo', 'cebolla-verdeo'};
 
 /// Alimentos que se llaman como un plato o como otra palabra: "servir el
-/// hummus", "un molde de budín", "hasta que quede lisa".
-const _seConfunden = {'hummus', 'budin', 'lisa'};
+/// hummus", "un molde de budín" (en España, de bizcocho), "hasta que quede lisa".
+const _seConfunden = {'hummus', 'budin', 'bizcochuelo', 'lisa'};
+
+/// Cortes que en España se llaman como otra cosa: "un molde redondo" (el
+/// peceto), "la tapa" de la tarta o de la olla (la nalga).
+const _otrosSentidos = {'redondo', 'tapa'};
 
 /// Palabras que, sueltas en un paso, nombran un alimento del catálogo. De los
 /// que usa alguna receta, la primera de su nombre (o el nombre entero si es
@@ -48,7 +52,7 @@ const _seConfunden = {'hummus', 'budin', 'lisa'};
 Set<String> _palabrasDeAlimentos(Catalogo catalogo, List<Receta> recetas, String idioma) {
   // 'punta trasera', 'pulpa negra', 'chile dulce'… en Venezuela, Panamá y Costa Rica.
   const genericas = {
-    'punta', 'pulpa', 'vuelta', 'mano', 'chile', 'centro', //
+    'punta', 'pulpa', 'vuelta', 'mano', 'chile', 'centro', 'tortitas', 'crema', //
     'galletas', 'bebida', 'copos', 'semillas', 'pasta', 'biscoitos', 'flocos', 'sementes', //
   };
   final usados = {for (final r in recetas) for (final i in r.ingredientes) i.alimento.id};
@@ -63,7 +67,7 @@ Set<String> _palabrasDeAlimentos(Catalogo catalogo, List<Receta> recetas, String
     ...(idioma == 'pt'
         ? const ['frango', 'seitan', 'ovo', 'leite', 'queijo', 'soja', 'amendoim']
         : const ['pollo', 'seitán', 'huevo', 'leche', 'queso', 'soja']),
-  };
+  }.difference(_otrosSentidos);
 }
 
 /// Palabras que solo valen para el alimento original: un paso que las usa

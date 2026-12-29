@@ -37,6 +37,7 @@ void main() {
     expect(Pais.detectar(const [Locale('es', 'VE')]), Pais.venezuela);
     expect(Pais.detectar(const [Locale('es', 'PA')]), Pais.panama);
     expect(Pais.detectar(const [Locale('es', 'CR')]), Pais.costaRica);
+    expect(Pais.detectar(const [Locale('es', 'ES')]), Pais.espana);
     expect(Pais.detectar(const [Locale('en', 'US'), Locale('es', 'AR')]), Pais.argentina);
     expect(Pais.detectar(const [Locale('pt', 'PT')]), Pais.brasil);
     expect(Pais.detectar(const [Locale('en', 'US')]), Pais.uruguay);
@@ -115,6 +116,9 @@ void main() {
     paisActual = Pais.nicaragua;
     expect(pesosDetalle(4.46), 'C\$\u00A04.5');
     expect(cifraNutriente(0.3), '0.3');
+    paisActual = Pais.espana;
+    expect(pesos(4.5), '4,50\u00A0€');
+    expect(pesos(1250), '1.250\u00A0€');
   });
 
   test('al cambiar de país el presupuesto pasa a la otra moneda', () {
@@ -127,6 +131,7 @@ void main() {
     expect(Pais.elSalvador.convertir(6000, Pais.uruguay), 120);
     expect(Pais.venezuela.convertir(6000, Pais.uruguay), 120);
     expect(Pais.panama.convertir(6000, Pais.uruguay), 130);
+    expect(Pais.espana.convertir(9000, Pais.uruguay), 140);
     // Nunca queda fuera del rango que acepta el país.
     expect(Pais.brasil.convertir(1500, Pais.uruguay), Pais.brasil.presupuestoMinimo);
   });

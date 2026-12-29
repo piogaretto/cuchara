@@ -377,7 +377,8 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       decoration: InputDecoration(
                         labelText: 'Para comida, por mes (opcional)'.tr,
-                        prefixText: '${paisActual.simbolo} ',
+                        prefixText: paisActual.simboloDespues ? null : '${paisActual.simbolo} ',
+                        suffixText: paisActual.simboloDespues ? paisActual.simbolo : null,
                         helperText: 'Lo que querés gastar vos, en ${paisActual.nombreMoneda.tr}. Se aplica al instante: si es poco, '
                             'cambiamos lo caro por soja, gluten, arroz, avena o legumbres.'.tr,
                         helperMaxLines: 3,

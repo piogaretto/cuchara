@@ -275,6 +275,30 @@ enum Pais {
     montosSugeridos: [48000, 72000, 110000, 160000, 240000],
     presupuestoMinimo: 18000,
     presupuestoMaximo: 2400000,
+  ),
+  espana(
+    codigo: 'ES',
+    nombre: 'España',
+    idioma: 'es',
+    tuteo: true,
+    palabras: {
+      'acá': 'aquí', 'recién arranca': 'acaba de empezar', 'a la mañana': 'por la mañana', //
+      'almacén': 'despensa', 'verdulería': 'frutería', 'básquetbol': 'baloncesto', //
+      'porción': 'ración', 'porciones': 'raciones', //
+      'agregar': 'añadir', 'agrega': 'añade', 'destildar': 'desmarcar', 'tilda': 'marca', //
+      'desanotarla': 'quitarla', 'sacar': 'quitar', 'sacarla': 'quitarla', 'sacarlo': 'quitarlo', //
+      'sacando': 'quitando', 'saca': 'quita', 'sacamos': 'quitamos', 'sacaste': 'quitaste', //
+    },
+    simbolo: '€',
+    moneda: 'EUR',
+    nombreMoneda: 'euros',
+    archivoPrecios: 'assets/precios_es.json',
+    archivoContenido: 'assets/contenido_es.json',
+    dondePrecios: 'súper de España',
+    factor: 0.0155,
+    montosSugeridos: [80, 120, 170, 240, 350],
+    presupuestoMinimo: 30,
+    presupuestoMaximo: 3000,
   );
 
   const Pais({
@@ -351,6 +375,12 @@ enum Pais {
   String get decimal => _conPunto ? '.' : ',';
   String get miles => _conPunto ? ',' : '.';
   bool get _conPunto => const {peru, nicaragua, honduras, elSalvador, guatemala, panama}.contains(this);
+
+  /// Si el signo va después del número: "4,50 €".
+  bool get simboloDespues => this == Pais.espana;
+
+  /// [numero] con el signo de la moneda, sin que el renglón corte entre los dos.
+  String conSimbolo(String numero) => simboloDespues ? '$numero\u00A0$simbolo' : '$simbolo\u00A0$numero';
 
   static Pais? porCodigo(String? codigo) {
     for (final p in values) {

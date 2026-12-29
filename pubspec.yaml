@@ -89,6 +89,7 @@ flutter:
     - assets/contenido_py.json
     - assets/precios_bo.json
     - assets/precios_pe.json
+    - assets/precios_es.json
     - assets/contenido_bo.json
     - assets/contenido_pe.json
     - assets/contenido_ec.json
@@ -103,6 +104,7 @@ flutter:
     - assets/contenido_ve.json
     - assets/contenido_pa.json
     - assets/contenido_cr.json
+    - assets/contenido_es.json
     - assets/contenido_pt.json
     - assets/apps/
 

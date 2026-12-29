@@ -305,6 +305,38 @@ const _ajenas = {
     'bananas?(?! split)': 'banano',
     'zapallos?': 'ayote',
   },
+  Pais.espana: {
+    'acá': 'aquí',
+    'batatas?|camotes?': 'boniato',
+    'bananas?(?! split)': 'plátano',
+    'porotos?|frijoles|chauchas?': 'alubias, judías verdes',
+    'arvejas?': 'guisantes',
+    'papas?(?! fritas de)': 'patata',
+    'paltas?': 'aguacate',
+    'choclos?': 'maíz',
+    'frutillas?': 'fresa',
+    'duraznos?|damascos?|pel[oó]n': 'melocotón, albaricoque, nectarina',
+    'anan[aá]s?': 'piña',
+    'maní': 'cacahuete',
+    'morr[oó]n(es)?': 'pimiento',
+    'zapallos?|zapallitos?|zucchini': 'calabaza, calabacín',
+    'mandioca': 'yuca',
+    'descremad[oa]s?': 'desnatado',
+    'crema de leche': 'nata',
+    'galletitas?': 'galletas',
+    'frankfurters?|panchos?': 'salchichas, perrito',
+    'muzzarella': 'mozzarella',
+    'panceta': 'beicon',
+    'heladera|freezer': 'nevera, congelador',
+    'asadera|repasador': 'bandeja, paño',
+    'panqueques?|milanesas?|budín': 'tortitas, escalope, bizcocho',
+    'cuadril|nalga|peceto|mondongo|vac[ií]o|bondiola': 'cadera, tapa, redondo, callos, falda, cabecero',
+    'porci[oó]n(es)?': 'ración',
+    'jugos? de (naranja|limón|manzana|uva|tomate|pomelo)': 'zumo',
+    'pop|pochoclo': 'palomitas',
+    'livian[oa]s?|tibi[oa]s?': 'ligero, templado',
+    'vos|tenés|querés|podés|usás|hacés': 'tú',
+  },
   Pais.brasil: {
     'feijão-de-lima': 'feijão-fava',
     'queijo magro': 'queijo minas light',
@@ -375,6 +407,12 @@ void main() {
     expect(pasos(receta(Pais.chile, 'merluza-pure-brocoli')), contains('Hervir el camote 15 minutos y pisarlo'));
     expect(pasos(receta(Pais.paraguay, 'merluza-pure-brocoli')), contains('Hervir la batata 15 minutos y pisarla'));
     expect(receta(Pais.bolivia, 'quinoa-cremosa-manzana-nueces').titulo, startsWith('Quinua'));
+    // En España las alubias son femeninas y el plátano, masculino.
+    final porotos = pasos(receta(Pais.espana, 'hamburguesas-porotos-negros-avena'));
+    expect(porotos, contains('remojadas la noche anterior y hervidas'));
+    expect(porotos, contains('dejando algunas enteras'));
+    expect(pasos(receta(Pais.espana, 'arroz-cubana')), contains('cortarlo a lo largo en dos. Dorarlo'));
+    expect(pasos(receta(Pais.espana, 'noquis-zapallo-soja')), contains('hornearla'));
   });
 
   test('en Ecuador y Colombia los textos concuerdan con el nombre de allá', () {
@@ -431,6 +469,13 @@ void main() {
       (Pais.costaRica, 'chile dulce', 'morron-rojo'),
       (Pais.costaRica, 'palta', 'palta'),
       (Pais.costaRica, 'natilla', 'crema-acida'),
+      (Pais.espana, 'patata', 'papa'),
+      (Pais.espana, 'zumo', 'jugo-naranja'),
+      (Pais.espana, 'solomillo', 'lomo-vacuno'),
+      (Pais.espana, 'palta', 'palta'),
+      (Pais.espana, 'poroto', 'porotos-negros'),
+      (Pais.uruguay, 'cacahuete', 'mani'),
+      (Pais.uruguay, 'patata', 'papa'),
       (Pais.uruguay, 'aguacate', 'palta'),
       (Pais.ecuador, 'verde', 'platano-macho'),
       (Pais.ecuador, 'guineo', 'banana'),
