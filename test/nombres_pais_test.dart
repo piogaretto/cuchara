@@ -82,6 +82,54 @@ const _ajenas = {
     'frankfurters?': 'salchichas',
     'nalga': 'carnaza negra',
   },
+  Pais.ecuador: {
+    'boniatos?|batatas?': 'camote',
+    'bananas?(?! split)|bananos?': 'guineo',
+    'refrescos?': 'gaseosa',
+    'chauchas?|habichuelas?': 'vainitas',
+    'morr[oó]n(es)?|pimentón': 'pimiento, paprika',
+    'anan[aá]s?': 'piña',
+    'paltas?': 'aguacate',
+    'zapallitos?': 'zucchini',
+    'calabac[ií]n(es)?': 'zapallo butternut',
+    'porotos?|frijoles': 'fréjoles',
+    'repollos?': 'col',
+    'soja': 'soya',
+    'manteca(?! de (cerdo|cacao))': 'mantequilla',
+    'carne picada': 'carne molida',
+    'mandioca': 'yuca',
+    'galletitas?': 'galletas',
+    'frankfurters?|panchos?': 'salchichas, hot dog',
+    'heladera|freezer|asadera': 'refrigeradora, congelador, bandeja',
+    // En Ecuador la merienda es la cena.
+    'meriendas?': 'refrigerio',
+    'mondongo|cuadril|peceto|nalga': 'guatita, cadera, salón, pulpa negra',
+    'requesón|dulce de leche|pop|pochoclo': 'queso cottage, manjar de leche, canguil',
+    'vos|tenés|querés|podés|usás|hacés': 'tú',
+  },
+  Pais.colombia: {
+    'boniatos?|camotes?': 'batata',
+    'bananas?(?! split)|guineos?': 'banano',
+    'refrescos?': 'gaseosa',
+    'chauchas?|vainitas?': 'habichuelas',
+    'morr[oó]n(es)?': 'pimentón',
+    'anan[aá]s?': 'piña',
+    'paltas?': 'aguacate',
+    'frutillas?': 'fresas',
+    'choclos?': 'maíz tierno',
+    'zapall(ito|o)s?|zucchini': 'calabacín, ahuyama',
+    'porotos?': 'fríjoles',
+    'soja': 'soya',
+    'manteca(?! de (cerdo|cacao))': 'mantequilla',
+    'carne picada': 'carne molida',
+    'mandioca': 'yuca',
+    'galletitas?': 'galletas',
+    'frankfurters?|panchos?': 'salchichas, perro caliente',
+    'heladera|freezer|asadera': 'nevera, congelador, bandeja',
+    'cuadril|peceto|nalga': 'cadera, muchacho, centro de pierna',
+    'requesón|dulce de leche|pop|pochoclo': 'queso cottage, arequipe, crispetas',
+    'vos|tenés|querés|podés|usás|hacés': 'tú',
+  },
   Pais.brasil: {
     'feijão-de-lima': 'feijão-fava',
     'queijo magro': 'queijo minas light',
@@ -122,7 +170,7 @@ void main() {
     });
   }
 
-  for (final pais in [Pais.argentina, Pais.chile, Pais.paraguay]) {
+  for (final pais in [Pais.argentina, Pais.chile, Pais.paraguay, Pais.ecuador, Pais.colombia]) {
   test('${pais.nombre}: el contenido solo trae lo que cambia, y de cosas que existen', () {
     final ar = jsonDecode(contenidoDelArchivo(pais)!) as Map<String, dynamic>;
     final uy = catalogoDelArchivo();
@@ -153,6 +201,16 @@ void main() {
     expect(pasos(receta(Pais.paraguay, 'merluza-pure-brocoli')), contains('Hervir la batata 15 minutos y pisarla'));
   });
 
+  test('en Ecuador y Colombia los textos concuerdan con el nombre de allá', () {
+    Receta receta(Pais p, String id) => recetas(p, catalogoDelArchivo(p)).firstWhere((r) => r.id == id);
+    String pasos(Receta r) => resolverPasos(r.pasos, r.ingredientes, idioma: 'es').map(textoDePaso).join(' ');
+    expect(receta(Pais.ecuador, 'budin-banana-avena').descripcion,
+        'Budín húmedo sin azúcar: lo endulzan los guineos maduros. Diez porciones.');
+    expect(receta(Pais.colombia, 'chili-carne-boniato').titulo, 'Chili de carne con batata asada');
+    expect(pasos(receta(Pais.ecuador, 'merluza-pure-brocoli')), contains('Hervir el camote 15 minutos y pisarlo'));
+    expect(pasos(receta(Pais.colombia, 'merluza-pure-brocoli')), contains('Hervir la batata 15 minutos y pisarla'));
+  });
+
   test('en Argentina los pasos concuerdan con el nombre de allá', () {
     final ar = catalogoDelArchivo(Pais.argentina);
     final r = recetas(Pais.argentina, ar).firstWhere((r) => r.id == 'merluza-pure-brocoli');
@@ -178,6 +236,15 @@ void main() {
       (Pais.paraguay, 'palta', 'palta'),
       (Pais.paraguay, 'locote', 'morron-rojo'),
       (Pais.uruguay, 'aguacate', 'palta'),
+      (Pais.ecuador, 'verde', 'platano-macho'),
+      (Pais.ecuador, 'guineo', 'banana'),
+      (Pais.ecuador, 'frejol', 'porotos-negros'),
+      (Pais.ecuador, 'canguil', 'pochoclo'),
+      (Pais.colombia, 'habichuela', 'chauchas'),
+      (Pais.colombia, 'banano', 'banana'),
+      (Pais.colombia, 'mazorca', 'choclo'),
+      (Pais.colombia, 'frijol', 'porotos-negros'),
+      (Pais.colombia, 'sobrebarriga', 'falda'),
       (Pais.brasil, 'aipim', 'mandioca'),
       (Pais.brasil, 'mexerica', 'mandarina'),
     ]) {

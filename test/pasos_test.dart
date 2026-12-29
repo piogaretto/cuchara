@@ -46,7 +46,7 @@ const _seConfunden = {'hummus', 'budin', 'lisa'};
 /// solas no son la crema de avellanas ni la masa filo. Y algunas más que se
 /// usan solas.
 Set<String> _palabrasDeAlimentos(Catalogo catalogo, List<Receta> recetas, String idioma) {
-  const genericas = {'galletas', 'bebida', 'copos', 'semillas', 'pasta', 'biscoitos', 'flocos', 'sementes'};
+  const genericas = {'pulpa', 'centro', 'galletas', 'bebida', 'copos', 'semillas', 'pasta', 'biscoitos', 'flocos', 'sementes'};
   final usados = {for (final r in recetas) for (final i in r.ingredientes) i.alimento.id};
   return {
     for (final a in catalogo.todos)
@@ -205,7 +205,9 @@ void main() {
                 final viejo = minuscula(i.alimento.nombre);
                 final otros = [for (final o in ings) minuscula(o.alimento.nombre)];
                 if (otros.any((o) => o.contains(viejo))) continue;
-                expect(texto, isNot(contains(viejo)), reason: '${r.id}: con ${alt.id} sigue diciendo $viejo');
+                // Palabra entera, o en plural: "col" (Ecuador) no es "colado".
+                final entero = RegExp('(?<!\\p{L})${RegExp.escape(viejo)}(e?s)?(?!\\p{L})', unicode: true);
+                expect(texto, isNot(matches(entero)), reason: '${r.id}: con ${alt.id} sigue diciendo $viejo');
               }
             }
           }

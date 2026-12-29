@@ -78,9 +78,13 @@ flutter:
     - assets/precios_br.json
     - assets/precios_cl.json
     - assets/precios_py.json
+    - assets/precios_ec.json
+    - assets/precios_co.json
     - assets/contenido_ar.json
     - assets/contenido_cl.json
     - assets/contenido_py.json
+    - assets/contenido_ec.json
+    - assets/contenido_co.json
     - assets/contenido_pt.json
     - assets/apps/
 

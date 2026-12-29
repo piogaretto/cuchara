@@ -1,5 +1,5 @@
-"""Arma assets/contenido_cl.json y assets/contenido_py.json: los nombres de
-alimentos y los textos de recetas que en Chile y Paraguay se dicen distinto.
+"""Arma assets/contenido_XX.json: los nombres de alimentos y los textos de
+recetas que en Chile, Paraguay, Ecuador y Colombia se dicen distinto.
 
 El catálogo y las recetas se escriben en uruguayo. Acá va, por país, cómo se
 dice cada palabra; el script la cambia en nombres, títulos, descripciones y
@@ -14,6 +14,7 @@ import json
 import re
 from pathlib import Path
 
+from paises_ec_co import PAISES_EC_CO
 from tuteo import a_tu
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -169,6 +170,8 @@ PAISES = {
     },
 }
 
+PAISES.update(PAISES_EC_CO)
+
 _DETERMINANTES = [  # m, f, mp, fp
     ("el", "la", "los", "las"),
     ("del", "de la", "de los", "de las"),
@@ -180,7 +183,7 @@ _DETERMINANTES = [  # m, f, mp, fp
 _GENEROS = ("m", "f", "mp", "fp")
 _ADJETIVOS = (
     "ahumad|asad|congelad|licuad|pisad|fresc|madur|dorad|rellen|cortad|crud|tiern|sol|enter|cocid|hervid|rallad|picad|saltead|"
-    "sec|amarill|roj|blanc|pelad|frit|triturad|aceitad|untad|negr"
+    "sec|amarill|roj|blanc|pelad|frit|triturad|aceitad|untad|negr|livian|complet"
 )
 
 

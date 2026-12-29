@@ -79,6 +79,46 @@ enum Pais {
     montosSugeridos: [600000, 900000, 1350000, 2000000, 3000000],
     presupuestoMinimo: 220000,
     presupuestoMaximo: 30000000,
+  ),
+  ecuador(
+    codigo: 'EC',
+    nombre: 'Ecuador',
+    idioma: 'es',
+    tuteo: true,
+    // En Ecuador la merienda es la cena.
+    palabras: {
+      'soja': 'soya',
+      'merienda': 'media tarde',
+      'meriendas': 'comes a media tarde',
+      'merendar': 'comer a media tarde',
+    },
+    simbolo: r'$',
+    moneda: 'USD',
+    nombreMoneda: 'dólares',
+    archivoPrecios: 'assets/precios_ec.json',
+    archivoContenido: 'assets/contenido_ec.json',
+    dondePrecios: 'tiendas online de Ecuador',
+    factor: 0.0194,
+    montosSugeridos: [80, 120, 175, 250, 400],
+    presupuestoMinimo: 30,
+    presupuestoMaximo: 4000,
+  ),
+  colombia(
+    codigo: 'CO',
+    nombre: 'Colombia',
+    idioma: 'es',
+    tuteo: true,
+    palabras: {'soja': 'soya'},
+    simbolo: r'$',
+    moneda: 'COP',
+    nombreMoneda: 'pesos',
+    archivoPrecios: 'assets/precios_co.json',
+    archivoContenido: 'assets/contenido_co.json',
+    dondePrecios: 'súper de Bogotá',
+    factor: 74,
+    montosSugeridos: [300000, 450000, 650000, 950000, 1500000],
+    presupuestoMinimo: 110000,
+    presupuestoMaximo: 15000000,
   );
 
   const Pais({
@@ -99,7 +139,7 @@ enum Pais {
     required this.presupuestoMaximo,
   });
 
-  /// Código ISO 3166 (UY, AR, BR, CL, PY).
+  /// Código ISO 3166 (UY, AR, BR, CL…).
   final String codigo;
   final String nombre;
 
@@ -174,7 +214,7 @@ enum Pais {
   double convertir(double monto, Pais desde) {
     if (desde == this) return monto;
     final crudo = monto / desde.factor * factor;
-    final paso = crudo >= 100000 ? 10000.0 : crudo >= 10000 ? 1000.0 : crudo >= 1000 ? 100.0 : 50.0;
+    final paso = crudo >= 100000 ? 10000.0 : crudo >= 10000 ? 1000.0 : crudo >= 1000 ? 100.0 : crudo >= 300 ? 50.0 : 10.0;
     final redondo = (crudo / paso).round() * paso;
     return redondo.clamp(presupuestoMinimo, presupuestoMaximo);
   }

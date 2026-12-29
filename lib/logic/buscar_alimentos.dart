@@ -2,6 +2,7 @@ import '../l10n/traducir.dart';
 import '../models/alimento.dart';
 import 'palabras.dart';
 import 'texto.dart';
+import 'sinonimos_ec_co.dart';
 
 /// Para recorrer el catálogo por tipo de alimento.
 enum CategoriaAlimento {
@@ -346,7 +347,7 @@ const _sinonimos = {
 };
 
 /// Los otros nombres del alimento [id], separados por espacios.
-String sinonimosDe(String id) => _sinonimos[id] ?? '';
+String sinonimosDe(String id) => [?_sinonimos[id], ?sinonimosEcCo[id]].join(' ');
 
 /// Alimentos de [alimentos] que coinciden con [busqueda], los más parecidos
 /// primero: con "sal", la sal antes que el salame; con "huevo", los huevos
