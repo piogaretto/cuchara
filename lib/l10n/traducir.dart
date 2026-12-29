@@ -21,15 +21,21 @@ String traducir(String texto, [String? idioma]) {
   final pais = paisActual;
   final dicho = pais.tuteo ? _buscar(texto, textosDeTu, _moldesDeTu) : texto;
   if (pais.palabras.isEmpty) return dicho;
-  return dicho.replaceAllMapped(_palabra, (m) {
+  return dicho.replaceAllMapped(_patrones[pais] ??= _patronDe(pais.palabras.keys), (m) {
     final original = m[0]!;
-    final nueva = pais.palabras[original.toLowerCase()];
-    if (nueva == null) return original;
+    final nueva = pais.palabras[original.toLowerCase()]!;
     return original[0] == original[0].toLowerCase() ? nueva : nueva[0].toUpperCase() + nueva.substring(1);
   });
 }
 
-final _palabra = RegExp(r'\p{L}+', unicode: true);
+/// Las palabras (o frases) de cada país, primero las más largas: "la merienda"
+/// tiene que ganarle a "merienda".
+final _patrones = <Pais, RegExp>{};
+
+RegExp _patronDe(Iterable<String> palabras) {
+  final largas = palabras.toList()..sort((a, b) => b.length.compareTo(a.length));
+  return RegExp('(?<!\\p{L})(${largas.map(RegExp.escape).join('|')})(?!\\p{L})', caseSensitive: false, unicode: true);
+}
 
 String _buscar(String texto, Map<String, String> textos, List<_Molde> moldes) {
   final exacto = textos[texto];

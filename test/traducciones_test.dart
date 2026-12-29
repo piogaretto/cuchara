@@ -199,8 +199,8 @@ void main() {
     expect('Pasás de ${10} % a ${20} %'.tr, 'Pasas de 10 % a 20 %');
     // En Ecuador la merienda es la cena.
     paisActual = Pais.ecuador;
-    expect(TipoComida.merienda.etiqueta, 'Media tarde');
-    expect('¿Qué merendás hoy?'.tr, '¿Qué comes a media tarde hoy?');
+    expect(TipoComida.merienda.etiqueta, 'Refrigerio');
+    expect('¿Qué merendás hoy?'.tr, '¿Qué comes de refrigerio hoy?');
     paisActual = Pais.colombia;
     expect('Para vos'.tr, 'Para ti');
     expect(TipoComida.merienda.etiqueta, 'Merienda');

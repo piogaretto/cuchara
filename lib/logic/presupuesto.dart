@@ -34,15 +34,15 @@ String pesosDetalle(double valor) {
   if (paisActual.conCentavos) return pesos(valor);
   if (valor >= 9.95) return pesos(valor);
   final texto = _conDecimales(valor, 1);
-  return texto.endsWith(',0') ? texto.substring(0, texto.length - 2) : texto;
+  return texto.endsWith('${paisActual.decimal}0') ? texto.substring(0, texto.length - 2) : texto;
 }
 
 /// Un número con punto de miles: "3.412".
 String conMiles(int n) => _miles('$n');
 
-String _miles(String entero) => entero.replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '.');
+String _miles(String entero) => entero.replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => paisActual.miles);
 
 String _conDecimales(double valor, int decimales) {
   final partes = valor.toStringAsFixed(decimales).split('.');
-  return '${paisActual.simbolo}\u00A0${_miles(partes[0])},${partes[1]}';
+  return '${paisActual.simbolo}\u00A0${_miles(partes[0])}${paisActual.decimal}${partes[1]}';
 }

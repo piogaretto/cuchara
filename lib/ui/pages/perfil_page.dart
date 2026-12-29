@@ -596,7 +596,7 @@ class _Proteina extends StatelessWidget {
   /// null vuelve a la sugerida.
   final ValueChanged<double?> onCambio;
 
-  String _g(double v) => v.toStringAsFixed(1).replaceAll('.', ',');
+  String _g(double v) => v.toStringAsFixed(1).replaceAll('.', paisActual.decimal);
 
   @override
   Widget build(BuildContext context) {

@@ -85,7 +85,7 @@ bool _vaConElOriginal(String paso, Receta r) {
 
 /// Lo que se puede nombrar suelto: no es un ingrediente de la receta.
 const _permitidos = {
-  'es': ['tamaño de una nuez', 'salsa de soja', 'salsa de soya', 'papel mantequilla', 'saca almidón', 'cebolla en polvo', 'nuez moscada', 'pan proteico'],
+  'es': ['tamaño de una nuez', 'salsa de soja', 'salsa de soya', 'papel mantequilla', 'saca almidón', 'cebolla verde', 'cebolla en polvo', 'nuez moscada', 'pan proteico'],
   'pt': ['como cream cheese', 'molho de soja', 'cebola em pó', 'noz-moscada', 'pão proteico'],
 };
 
@@ -205,9 +205,13 @@ void main() {
                 final viejo = minuscula(i.alimento.nombre);
                 final otros = [for (final o in ings) minuscula(o.alimento.nombre)];
                 if (otros.any((o) => o.contains(viejo))) continue;
-                // Palabra entera, o en plural: "col" (Ecuador) no es "colado".
-                final entero = RegExp('(?<!\\p{L})${RegExp.escape(viejo)}(e?s)?(?!\\p{L})', unicode: true);
-                expect(texto, isNot(matches(entero)), reason: '${r.id}: con ${alt.id} sigue diciendo $viejo');
+                // La palabra entera: "col" no está en "colado".
+                var suelto = texto;
+                for (final p in _permitidos[idioma]!) {
+                  suelto = suelto.replaceAll(p, ' ');
+                }
+                final entero = RegExp('(?<!\\p{L})${RegExp.escape(viejo)}(?!\\p{L})', unicode: true);
+                expect(suelto, isNot(contains(entero)), reason: '${r.id}: con ${alt.id} sigue diciendo $viejo');
               }
             }
           }

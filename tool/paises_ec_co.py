@@ -84,7 +84,6 @@ PAISES_EC_CO = {
             "maíz para pop m": "maíz canguil m",
             # En Ecuador la merienda es la cena.
             "merienda/meriendas f": "refrigerio/refrigerios m",
-            "está en meriendas f": "está en media tarde f",
             "mondongo m": "guatita f",
             "morrón/morrones m": "pimiento/pimientos m",
             "nalga f": "pulpa negra f",

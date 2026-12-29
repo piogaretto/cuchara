@@ -15,6 +15,7 @@ from pathlib import Path
 
 from generar_alimentos import AMPLIACION
 from otros_alimentos import CASERAS, TABLAS
+from precios_bo_pe import BO, BO_FUENTES, PE, PE_FUENTES
 from precios_cl_py import CL, CL_FUENTES, PY, PY_FUENTES
 from precios_ec_co import CO, CO_FUENTES, CO_SUPUESTOS, EC, EC_FUENTES, EC_SUPUESTOS
 
@@ -642,7 +643,7 @@ BR_OTROS = {
 
 
 def redondear(v, moneda):
-    if moneda in ("BRL", "USD"):
+    if moneda in ("BRL", "BOB", "PEN", "USD"):
         return round(v, 2) if v < 100 else round(v, 1)
     return int(round(v / 10) * 10) if v > 1000 else int(round(v))
 
@@ -693,6 +694,16 @@ BR_SUPUESTOS = {
     "caja-pulpa": (25, "Supuesto: alimento común en Brasil"),
     "pinon-araucaria": (20, "Supuesto: alimento común en Brasil"),
 }
+# En Bolivia y Perú el aceite común es vegetal, casi siempre de soja.
+BO_SUPUESTOS = {
+    "aceite-girasol": (25.78, "Supuesto: como el aceite vegetal Fino 900 ml, Bs 23,20"),
+}
+PE_SUPUESTOS = {
+    "aceite-girasol": (12.22, "Supuesto: como el aceite vegetal Primor 900 ml, S/ 11,00"),
+    "azucar": (4.58, "Supuesto: apenas más que la rubia Manuelita 5 kg, S/ 22,90"),
+    "muslo-pollo": (18, "Supuesto: algo más que el encuentro con piel (S/ 16,50/kg)"),
+}
+
 CL_SUPUESTOS = {
     "aceite-soja": (2211, "Supuesto: como el aceite vegetal Cuisine & Co 900 ml, $1.990"),
 }
@@ -889,6 +900,8 @@ for nombre, reales, ampliacion, otros, fuentes, moneda, supuestos in [
     ("br", BR, BR_AMPLIACION, BR_OTROS, BR_FUENTES, "BRL", BR_SUPUESTOS),
     ("cl", CL, {}, {}, CL_FUENTES, "CLP", CL_SUPUESTOS),
     ("py", PY, {}, {}, PY_FUENTES, "PYG", {}),
+    ("bo", BO, {}, {}, BO_FUENTES, "BOB", BO_SUPUESTOS),
+    ("pe", PE, {}, {}, PE_FUENTES, "PEN", PE_SUPUESTOS),
     ("ec", EC, {}, {}, EC_FUENTES, "USD", EC_SUPUESTOS),
     ("co", CO, {}, {}, CO_FUENTES, "COP", CO_SUPUESTOS),
 ]:

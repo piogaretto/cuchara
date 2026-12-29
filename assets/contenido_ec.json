@@ -513,7 +513,7 @@
   },
   "tostadas-pan-proteico-huevo": {
    "pasos": [
-    "Usar dos rebanadas del pan proteico casero (la receta está en media tarde: {el harina-integral}, {el harina-trigo=harina de trigo}, {el gluten-trigo} y {el semillas-lino}) y tostarlas.",
+    "Usar dos rebanadas del pan proteico casero (la receta está en refrigerios: {el harina-integral}, {el harina-trigo=harina de trigo}, {el gluten-trigo} y {el semillas-lino}) y tostarlas.",
     "Revolver {el huevos=huevo/m} en una sartén con unas gotas de {aceite-girasol}, a fuego bajo.",
     "Servir sobre las tostadas con {el tomate} en rodajas, sal y orégano."
    ]
@@ -696,7 +696,7 @@
   "sandwich-seitan": {
    "descripcion": "Rebanadas de seitán a la plancha en pan proteico casero, con lechuga, tomate y zanahoria rallada.",
    "pasos": [
-    "Usar 3 rebanadas del pan proteico casero (la receta está en media tarde: {el harina-integral}, {el harina-trigo=harina de trigo}, parte {del gluten-trigo} y {el semillas-lino}).",
+    "Usar 3 rebanadas del pan proteico casero (la receta está en refrigerios: {el harina-integral}, {el harina-trigo=harina de trigo}, parte {del gluten-trigo} y {el semillas-lino}).",
     "{si gluten-trigo} Para {el gluten-trigo=seitán}, mezclar el resto {del gluten-trigo=gluten} (40 g por persona) con el mismo peso de caldo, amasar y hervir 30 minutos.",
     "Dorar {el gluten-trigo=seitán} en rebanadas finas en la plancha con {el aceite-girasol}.",
     "Armar el sándwich con {el lechuga}, {el tomate} y {el zanahoria rallado}, con mostaza a gusto."
