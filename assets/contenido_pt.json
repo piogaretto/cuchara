@@ -2432,7 +2432,10 @@
   "sin cocción": "sem cozimento",
   "rápido": "rápido",
   "postre": "sobremesa",
-  "air fryer": "air fryer"
+  "air fryer": "air fryer",
+  "típica de Uruguay": "típica do Uruguai",
+  "típica de Argentina": "típica da Argentina",
+  "típica de Brasil": "típica do Brasil"
  },
  "recetas": {
   "bowl-pollo-arroz": {
@@ -6812,6 +6815,495 @@
     "Asse ou cozinhe no vapor {o zapallo} em cubos por 20 minutos. Escorra muito bem. Preaqueça o forno a 180 °C.",
     "Amasse {o banana}, misture com {o avena} e {o semillas-lino}, prense numa forma e asse por 10 minutos.",
     "Bata {o zapallo} com {o huevos}, {o leche-polvo-descremada}, {o miel}, canela, gengibre e noz-moscada no liquidificador. Despeje e asse por 32 minutos. Coma fria."
+   ]
+  },
+  "chivito-al-plato-liviano": {
+   "titulo": "Chivito uruguaio no prato",
+   "descripcion": "O prato nacional do Uruguai com bife magro, ovo na chapa e salada de feijão no lugar das fritas. Duas porções.",
+   "pasos": [
+    "Use {o porotos-alubia} {porotos-alubia:cozido}: de uma leva do freezer, ou de molho desde a noite anterior e cozido por {tiempo porotos-alubia=50 minutos}.",
+    "Cozinhe {o zanahoria} em cubos pequenos por 8 minutos e escorra. Misture com {o porotos-alubia}, {o yogur-descremado}, mostarda, limão e sal.",
+    "Grelhe {o morron-rojo} em tiras numa chapa com metade {do aceite-girasol}, 6 minutos.",
+    "Salgue {o nalga} em bifes finos e grelhe na chapa bem quente por 2 minutos de cada lado. Cubra com {o muzzarella} para derreter.",
+    "Faça {o huevos} na chapa com o resto {do aceite-girasol}. Sirva tudo sobre {o lechuga} e {o tomate} em rodelas."
+   ]
+  },
+  "ensopado-criollo": {
+   "titulo": "Ensopado criollo",
+   "descripcion": "O do interior do Uruguai: carne macia, legumes da horta e um punhado de macarrão em caldo grosso. Quatro porções.",
+   "pasos": [
+    "Corte {o aguja} em cubos e doure numa panela grande com {o aceite-girasol}, 6 minutos. Junte {o cebolla} e {o zanahoria} picadas e cozinhe por 6 minutos.",
+    "Acrescente {o tomate-lata} {tomate-lata:triturado}, orégano, louro e 1,2 litro de água. Salgue e cozinhe tampado em fogo baixo por {tiempo aguja=60 minutos}.",
+    "Junte {o papa} e {o boniato} em cubos e {o choclo} em rodelas, e cozinhe por 12 minutos.",
+    "Acrescente {o zapallo} em cubos, {o arvejas-congeladas} e {o fideos-integrales}, e cozinhe por mais {tiempo fideos-integrales=10 minutos}."
+   ]
+  },
+  "pascualina-integral": {
+   "titulo": "Pascualina integral",
+   "descripcion": "Torta rio-platense de acelga com ovos inteiros dentro e uma massa rústica integral. Cinco porções.",
+   "pasos": [
+    "Misture {o harina-integral} com sal, dois terços {do aceite-oliva} e 100 ml de água. Deixe descansar 15 minutos. Preaqueça o forno a 190 °C.",
+    "Cozinhe {o acelga} por 3 minutos, escorra apertando muito bem e pique. Refogue {o cebolla} picada com o resto {do aceite-oliva} por 7 minutos e misture.",
+    "Junte {o ricota-magra}, {o claras}, noz-moscada, sal e pimenta.",
+    "Forre uma forma com a massa fina, despeje o recheio, abra 5 buracos e quebre ali {o huevos}. Asse por 40 minutos. Deixe amornar antes de cortar."
+   ]
+  },
+  "torta-frita-horno": {
+   "titulo": "Tortas fritas uruguaias de forno",
+   "descripcion": "Para as tardes de chuva, sem banha nem fritura. Com o furo no meio, como manda a tradição. Seis unidades.",
+   "pasos": [
+    "Misture {o harina-integral}, {o gluten-trigo}, sal e uma colher de chá de fermento em pó com {o yogur-descremado} e dois terços {do aceite-girasol}. Sove por 5 minutos e deixe descansar 10.",
+    "Preaqueça o forno a 220 °C com a assadeira dentro. Modele 6 discos finos e faça um furo no centro.",
+    "Pincele com o resto {do aceite-girasol} e asse na assadeira quente por 5 minutos de cada lado. Coma logo."
+   ]
+  },
+  "miniaturas-pescado-ensalada-mixta": {
+   "titulo": "Iscas de peixe com salada mista",
+   "descripcion": "As da orla de Montevidéu, empanadas com aveia e assadas. Duas porções.",
+   "pasos": [
+    "Preaqueça o forno a 220 °C com a assadeira dentro. Processe {o avena} com páprica, alho em pó e sal, até parecer areia.",
+    "Corte {o merluza} em pedaços de uma mordida, seque, passe {no huevos} {huevos:batido} e depois no que foi moído.",
+    "Pincele a assadeira quente com metade {do aceite-girasol} e asse por 12 minutos, virando na metade.",
+    "Misture {o lechuga}, {o tomate}, {o zanahoria} ralada e {o cebolla} com vinagre e o resto {do aceite-girasol}. Sirva com limão."
+   ]
+  },
+  "chaja-liviano": {
+   "titulo": "Chajá leve",
+   "descripcion": "A sobremesa de Paysandú, no Uruguai, com pão de ló integral, pêssego fresco e iogurte grego no lugar do creme e do merengue. Seis porções.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C. Bata {o huevos} com dois terços {do miel} por 8 minutos, até triplicar de volume.",
+    "Incorpore {o harina-integral} e {o semillas-lino} com movimentos suaves. Asse por 18 minutos numa forma com papel-manteiga e deixe esfriar.",
+    "Cozinhe um terço {do durazno} com 4 colheres de água por 5 minutos e amasse: é a calda. Bata {o yogur-griego} com baunilha e o resto {do miel}.",
+    "Corte a base em duas camadas, umedeça com a calda e recheie e cubra com o creme e o resto {do durazno} em cubos. Leve à geladeira por uma hora."
+   ]
+  },
+  "martin-fierro-membrillo-fresco": {
+   "titulo": "Martín Fierro com marmelo fresco",
+   "descripcion": "O Romeu e Julieta do Rio da Prata: marmelo cozido e ricota batida. Quatro porções.",
+   "pasos": [
+    "Descasque {o membrillo}, corte em gomos e cozinhe com {o miel}, uma casca de limão e uma xícara de água, com tampa, por 30 minutos, até ficar {membrillo:macio}.",
+    "Bata {o ricota-magra} com {o yogur-griego} até ficar liso.",
+    "Sirva a fruta fria sobre o creme, com a calda e {o semillas-lino} por cima."
+   ]
+  },
+  "bizcochos-integrales-semillas": {
+   "titulo": "Bizcochos integrais salgados",
+   "descripcion": "Os salgadinhos de padaria do Uruguai, folhados com óleo no lugar da banha. Dezesseis unidades, duas por porção.",
+   "pasos": [
+    "Misture {o harina-integral}, {o gluten-trigo}, sal e 5 g de fermento biológico seco com {o yogur-descremado} e 60 ml de água morna. Sove por 8 minutos e deixe crescer por 25 minutos.",
+    "Abra fino, pincele com metade {do aceite-girasol}, dobre em três e abra de novo. Repita com o resto {do aceite-girasol}.",
+    "Corte 16 retângulos, pincele com {o leche-descremada} e cubra com {o semillas-sesamo}. Asse a 200 °C por 15 minutos."
+   ]
+  },
+  "fideos-caruso-livianos": {
+   "titulo": "Macarrão à Caruso leve",
+   "descripcion": "O molho inventado em Montevidéu, com leite engrossado no lugar do creme e lombo magro no lugar do presunto. Duas porções.",
+   "pasos": [
+    "Doure {o champinones} em lâminas numa frigideira larga com {o aceite-girasol}, em fogo alto, 8 minutos. Retire.",
+    "{si lomo-cerdo:pieza} Doure {o lomo-cerdo} em cubos de 1 cm na mesma frigideira, 5 minutos.",
+    "{si lomo-cerdo:picada} Doure {o lomo-cerdo} na mesma frigideira, soltando com uma colher de pau, 6 minutos.",
+    "Dissolva {o maicena} {no leche-descremada}, despeje na frigideira com noz-moscada e mexa até engrossar. Misture {o queso-magro}, {o espinaca} e {o champinones}.",
+    "Cozinhe {o fideos-integrales} em água com sal por {tiempo fideos-integrales=10 minutos}. Reserve meia xícara da água antes de escorrer.",
+    "Misture {o fideos-integrales} com o molho e um pouco da água reservada."
+   ]
+  },
+  "pamplona-pollo-ensalada-porotos": {
+   "titulo": "Pamplona de frango com salada de feijão",
+   "descripcion": "O rolê recheado do churrasco uruguaio, no forno e com peito. Duas porções.",
+   "pasos": [
+    "Use {o porotos-colorados} {porotos-colorados:cozido}: de uma leva do freezer, ou de molho desde a noite anterior e cozido por {tiempo porotos-colorados=60 minutos}.",
+    "Preaqueça o forno a 210 °C. Abra {o pechuga-pollo} em filés finos e salgue. Recheie com {o morron-rojo} em tiras, {o muzzarella} e {o aceitunas-verdes} picada, enrole e amarre ou prenda com palitos.",
+    "Doure numa frigideira antiaderente por 4 minutos de todos os lados e asse por 20 minutos. Deixe descansar 5 e corte em fatias.",
+    "Misture {o porotos-colorados} com {o tomate}, {o lechuga}, {o cebolla} picada, {o aceite-oliva}, vinagre e orégano."
+   ]
+  },
+  "pulpeton-relleno-huevo": {
+   "titulo": "Bolo de carne recheado com ovo",
+   "descripcion": "O bolo de carne das avós do Rio da Prata, com lentilha na massa e ovo cozido no meio. Quatro porções.",
+   "pasos": [
+    "Cozinhe {o lentejas} em água sem sal por {tiempo lentejas=25 minutos}, sem desmanchar, e escorra.",
+    "Reserve um terço {do huevos}, sem cozinhar. Cozinhe o resto por 10 minutos, esfrie e descasque. Preaqueça o forno a 190 °C.",
+    "Amasse {o lentejas} e misture com {o carne-picada-magra}, {o avena}, a parte reservada, metade {do cebolla} ralada, alho, salsinha, sal e pimenta.",
+    "Estenda a mistura sobre papel, cubra com {o espinaca} e os cozidos no meio, enrole e passe para uma travessa. Rodeie com {o tomate-lata} {tomate-lata:triturado}, {o zanahoria} em rodelas, o resto {do cebolla} e {o aceite-girasol}.",
+    "Asse por 40 minutos, regando com o molho. Deixe descansar 10 antes de cortar."
+   ]
+  },
+  "olimpico-integral": {
+   "titulo": "Sanduíche olímpico integral",
+   "descripcion": "O sanduíche de três andares dos bares uruguaios, com frango caseiro e molho de iogurte no lugar de presunto e maionese. Duas porções.",
+   "pasos": [
+    "Cozinhe {o huevos} por 10 minutos, esfrie em água e descasque.",
+    "{si pechuga-pollo:pieza} Salgue {o pechuga-pollo} e doure numa frigideira antiaderente por 5 minutos de cada lado. Corte em lâminas finas.",
+    "{si pechuga-pollo:picada} Doure {o pechuga-pollo} numa frigideira antiaderente, soltando com uma colher de pau, 7 minutos. Salgue.",
+    "Misture {o yogur-griego} com mostarda, limão e sal. Toste levemente {o pan-integral}.",
+    "Monte em três andares com o molho, {o pechuga-pollo}, {o queso-magro}, {o lechuga}, {o tomate}, {o zanahoria} ralada e {o huevos} em rodelas. Corte em triângulos."
+   ]
+  },
+  "mejillones-provenzal-pallares": {
+   "titulo": "Mexilhões à provençal com feijão-fava",
+   "descripcion": "Da costa uruguaia: alho, salsinha e limão, com feijão cremoso para aproveitar o caldo. Duas porções.",
+   "pasos": [
+    "Use {o porotos-pallares} {porotos-pallares:cozido}: de uma leva do freezer, ou de molho desde a noite anterior e cozido por {tiempo porotos-pallares=60 minutos}.",
+    "Refogue {o cebolla} picada numa frigideira larga com {o aceite-oliva} por 6 minutos. Junte 5 dentes de alho picados e {o tomate} em cubos, e cozinhe por 5 minutos.",
+    "Acrescente {o porotos-pallares} e um pouco de água, e aqueça por 4 minutos.",
+    "Junte {o mejillones}, cozinhe por 4 minutos em fogo alto e finalize com {o perejil picado} e limão."
+   ]
+  },
+  "empanadas-tucumanas-integrales": {
+   "titulo": "Empanadas tucumanas de forno",
+   "descripcion": "Carne cortada na faca, muita cebola, cominho e massa integral. Doze empanadas, três por pessoa.",
+   "pasos": [
+    "Misture {o harina-integral} com sal, dois terços {do aceite-girasol} e 140 ml de água morna. Sove por 5 minutos e deixe descansar 30.",
+    "Refogue {o cebolla} e {o morron-rojo} picados com o resto {do aceite-girasol} por 12 minutos. Junte {o nalga} em cubinhos, páprica, cominho e pimenta calabresa, e cozinhe por 4 minutos. Salgue e deixe esfriar por completo.",
+    "Cozinhe {o huevos} por 10 minutos, esfrie em água e descasque.",
+    "Misture o recheio com {o huevos} {huevos:picado} e {o cebolla-verdeo}. Abra 12 discos, recheie e feche fazendo dobrinhas.",
+    "Asse a 230 °C por 15 minutos, até dourar. Sirva com limão."
+   ]
+  },
+  "humita-olla-ensalada-porotos": {
+   "titulo": "Humita de panela com salada de feijão",
+   "descripcion": "A do noroeste argentino, um creme de milho apenas doce, com feijão e tomate para completar. Três porções.",
+   "pasos": [
+    "Use {o porotos-negros} {porotos-negros:cozido}: de uma leva do freezer, ou de molho desde a noite anterior e cozido por {tiempo porotos-negros=60 minutos}.",
+    "Rale ou processe {o choclo} debulhado. Refogue {o cebolla} e {o morron-rojo} picados numa panela com metade {do aceite-oliva} por 8 minutos, com páprica e pimenta calabresa.",
+    "Junte {o choclo} e {o leche-descremada}, e cozinhe em fogo baixo por 15 minutos, mexendo. Misture {o claras} e {o queso-magro}, e mexa por 3 minutos. Finalize com manjericão.",
+    "Tempere {o porotos-negros} e {o tomate} em cubos com o resto {do aceite-oliva}, vinagre e sal. Sirva ao lado."
+   ]
+  },
+  "tomatican-cuyano": {
+   "titulo": "Tomaticán de Cuyo",
+   "descripcion": "Os ovos mexidos com tomate e milho de Mendoza e San Juan. O melhor do verão numa frigideira. Duas porções.",
+   "pasos": [
+    "Refogue {o cebolla} em meia-lua numa frigideira larga com {o aceite-oliva} por 8 minutos. Junte alho, orégano e {o tomate} em cubos, e cozinhe por 10 minutos.",
+    "Acrescente {o choclo} debulhado e cozinhe por mais 5 minutos, até evaporar quase todo o caldo.",
+    "Despeje {o huevos} {huevos:batido} com {o claras} e mexa devagar até firmar. Sirva com {o pan-integral} {pan-integral:tostado}."
+   ]
+  },
+  "vitel-tone-liviano": {
+   "titulo": "Vitel toné leve com salada",
+   "descripcion": "O clássico das festas argentinas: o molho leva atum, iogurte grego e mostarda, sem maionese nem creme. Quatro porções.",
+   "pasos": [
+    "Use {o porotos-alubia} {porotos-alubia:cozido}: de uma leva do freezer, ou de molho desde a noite anterior e cozido por {tiempo porotos-alubia=50 minutos}.",
+    "Cozinhe {o peceto} inteiro com {o zanahoria}, louro, pimenta e sal, em fogo baixo, por 50 minutos. Deixe esfriar no líquido e corte em fatias bem finas.",
+    "Bata {o atun-al-agua} {atun-al-agua:escorrido} com {o yogur-griego}, mostarda, limão, metade {do aceite-oliva} e 3 colheres do líquido do cozimento. Cubra as fatias e leve à geladeira por 2 horas.",
+    "Cozinhe {o chauchas} por 7 minutos e deixe esfriar. Misture com {o porotos-alubia}, {o tomate}, {o zanahoria} em rodelas, o resto {do aceite-oliva} e vinagre."
+   ]
+  },
+  "milanesa-napolitana-pure-zapallo": {
+   "titulo": "Milanesa napolitana de forno com purê de abóbora",
+   "descripcion": "Empanada com aveia, com molho, orégano e muçarela gratinada. Duas porções.",
+   "pasos": [
+    "Preaqueça o forno a 220 °C. Processe {o avena} com alho em pó, salsinha e sal. Passe {o nalga} em bifes finos {no huevos} {huevos:batido} e depois no que foi moído.",
+    "Pincele uma assadeira com {o aceite-girasol} e asse por 6 minutos de cada lado.",
+    "Cubra com {o tomate-lata} {tomate-lata:triturado}, orégano e {o muzzarella}, e asse por mais 6 minutos.",
+    "Cozinhe {o papa} e {o zapallo} em cubos por 15 minutos, escorra muito bem e amasse com {o leche-descremada}, noz-moscada e sal."
+   ]
+  },
+  "guiso-trigo-garbanzos": {
+   "titulo": "Ensopado de trigo do norte argentino",
+   "descripcion": "Trigo em grão, grão-de-bico e abóbora que desmancha. Barato, de panela grande e melhor no dia seguinte. Quatro porções.",
+   "pasos": [
+    "Deixe {o trigo-grano} e {o garbanzos} de molho a noite toda. Escorra.",
+    "Corte {o aguja} em cubos e doure numa panela grande com {o aceite-girasol}, 6 minutos. Junte {o cebolla} e {o morron-rojo} picados, alho, cominho e páprica, e cozinhe por 8 minutos.",
+    "Acrescente {o tomate-lata} {tomate-lata:triturado}, {o trigo-grano}, {o garbanzos} e 1,8 litro de água. Cozinhe tampado em fogo baixo por 70 minutos e salgue no fim.",
+    "Junte {o zapallo} em cubos e cozinhe por mais 15 minutos, até engrossar o ensopado."
+   ]
+  },
+  "malfatti-espinaca-ricota": {
+   "titulo": "Malfatti de espinafre e ricota",
+   "descripcion": "Os «malfeitos»: nhoques de verdura modelados com colher, com molho caseiro. Três porções.",
+   "pasos": [
+    "Cozinhe {o espinaca} por 3 minutos numa panela com tampa, deixe esfriar, escorra apertando muito bem e pique.",
+    "Misture com {o ricota-magra}, {o claras}, {o harina-integral}, noz-moscada e sal. Leve à geladeira por 15 minutos.",
+    "Refogue {o cebolla} e {o zanahoria} raladas com {o aceite-oliva} por 7 minutos. Junte alho, {o tomate-lata} {tomate-lata:triturado} e louro, e cozinhe por 15 minutos.",
+    "Coloque a mistura às colheradas em água fervente com sal, aos poucos, e retire 2 minutos depois de boiarem. Sirva com o molho."
+   ]
+  },
+  "cerdo-riojana-arroz": {
+   "titulo": "Porco à riojana com arroz integral",
+   "descripcion": "Pimentão, ervilha e ovo na chapa sobre o porco dourado, sem as batatas fritas. Duas porções.",
+   "pasos": [
+    "Cozinhe {o arroz-integral} no dobro de água com sal, tampado e em fogo baixo, por {tiempo arroz-integral=30 minutos}.",
+    "Refogue {o cebolla} e {o morron-rojo} em tiras numa frigideira com metade {do aceite-girasol}, 10 minutos. Junte alho, páprica, {o arvejas-congeladas} e meia xícara de água, e cozinhe por 5 minutos.",
+    "{si lomo-cerdo:pieza} Corte {o lomo-cerdo} em medalhões de 2 cm, salgue e doure em outra frigideira com o resto {do aceite-girasol}, 4 minutos de cada lado.",
+    "{si lomo-cerdo:picada} Doure {o lomo-cerdo} numa panela larga com o resto {do aceite-girasol}, soltando com uma colher de pau, 6 minutos. Salgue.",
+    "Faça {o huevos} na chapa e pique. Sirva {o lomo-cerdo} com os legumes por cima, {o huevos} e {o arroz-integral}."
+   ]
+  },
+  "cazuela-cordero-lentejas": {
+   "titulo": "Cordeiro de panela com lentilha",
+   "descripcion": "Da Patagônia, com alecrim e pernil magro. Para um domingo de frio. Quatro porções.",
+   "pasos": [
+    "Corte {o cordero} em cubos de 3 cm, tirando a gordura visível, e doure numa panela com {o aceite-oliva}, 7 minutos.",
+    "Junte {o puerro} e {o zanahoria} em rodelas, alho e alecrim, e cozinhe por 6 minutos. Acrescente {o tomate-lata} {tomate-lata:triturado} e 1,2 litro de água, salgue e cozinhe tampado em fogo baixo por 60 minutos.",
+    "Acrescente {o lentejas} e {o papa} em cubos, e cozinhe por mais 25 minutos, até tudo ficar macio."
+   ]
+  },
+  "fugazzeta-integral": {
+   "titulo": "Fugazzeta integral",
+   "descripcion": "A pizza portenha de cebola, com massa integral e uma camada de cottage que faz o queijo render. Quatro porções.",
+   "pasos": [
+    "Misture {o harina-integral}, {o gluten-trigo}, sal e 4 g de fermento biológico seco com 230 ml de água morna. Sove por 8 minutos e deixe crescer por 40 minutos.",
+    "Corte {o cebolla} em meia-lua bem fina, salgue, deixe 15 minutos e escorra. Misture com {o aceite-oliva} e orégano.",
+    "Abra a massa numa assadeira e asse a 230 °C por 8 minutos.",
+    "Cubra com {o requeson}, {o muzzarella} e {o cebolla}, e asse por 14 minutos, até dourar."
+   ]
+  },
+  "chipa-guazu-liviano": {
+   "titulo": "Chipá guazú leve",
+   "descripcion": "A torta salgada de milho do litoral argentino e do Paraguai, macia e dourada. Oito porções.",
+   "pasos": [
+    "Preaqueça o forno a 190 °C. Refogue {o cebolla} picada com {o aceite-girasol} por 7 minutos.",
+    "Bata {o choclo} debulhado com {o leche-descremada}, {o huevos} e {o claras}, deixando alguns pedaços. Misture com {o harina-maiz}, {o queso-magro}, {o cebolla} e sal.",
+    "Asse numa forma antiaderente por 38 minutos, até firmar. Deixe descansar antes de cortar."
+   ]
+  },
+  "torta-galesa-integral": {
+   "titulo": "Torta galesa integral",
+   "descripcion": "O bolo escuro da Patagônia, cheio de frutas secas e especiarias. Embrulhado, melhora com os dias. Doze porções.",
+   "pasos": [
+    "Preaqueça o forno a 165 °C. Hidrate {o pasas-uva} {no leche-descremada} {leche-descremada:morno} por 10 minutos.",
+    "Bata {o huevos} com {o miel} e {o aceite-girasol}. Junte {o pasas-uva} com o líquido.",
+    "Misture com {o harina-integral}, {o proteina-soja}, {o cacao-amargo}, {o nueces} em pedaços, canela, cravo, noz-moscada e 2 colheres de chá de fermento em pó.",
+    "Asse por 45 minutos numa forma com papel-manteiga. Deixe esfriar, embrulhe e espere pelo menos um dia."
+   ]
+  },
+  "chocotorta-avena": {
+   "titulo": "Chocotorta de aveia",
+   "descripcion": "O bolo de aniversário argentino: camadas de biscoito de cacau e creme de tâmara, sem pacote nem doce de leite. Oito porções.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C. Amasse {o banana} e misture com {o avena} {avena:moído}, {o cacao-amargo}, {o proteina-soja}, {o claras} e 3 colheres de água. Espalhe fino numa assadeira e asse por 14 minutos. Corte em três retângulos.",
+    "Deixe {o datiles} de molho em água quente por 15 minutos, escorra e bata com {o ricota-magra} e {o yogur-griego}, até ficar liso.",
+    "Monte três camadas de cada, terminando com creme, e leve à geladeira por 4 horas para amaciar."
+   ]
+  },
+  "locro-porotos-calabaza": {
+   "titulo": "Locro vegetariano de feijão e abóbora",
+   "descripcion": "O prato das festas pátrias argentinas, sem carne: a abóbora desmancha e engrossa tudo. Cinco porções.",
+   "pasos": [
+    "Use {o porotos-pallares} {porotos-pallares:cozido}: de uma leva do freezer, ou de molho desde a noite anterior e cozido por {tiempo porotos-pallares=60 minutos}.",
+    "Use {o porotos-alubia} {porotos-alubia:cozido}: de uma leva do freezer, ou de molho desde a noite anterior e cozido por {tiempo porotos-alubia=50 minutos}.",
+    "Hidrate {o soja-texturizada=soja/f} por 10 minutos em água quente e escorra apertando bem.",
+    "Refogue {o cebolla} e {o puerro} picados numa panela grande com metade {do aceite-girasol} por 8 minutos. Junte {o soja-texturizada}, cominho e páprica, e doure por 5 minutos.",
+    "Acrescente {o calabaza} em cubos, {o choclo} debulhado, {o porotos-pallares}, {o porotos-alubia} e 1,5 litro de água. Salgue e cozinhe por 40 minutos, amassando os cubos contra a panela.",
+    "Amorne o resto {do aceite-girasol} com páprica, pimenta calabresa e cebolinha, e sirva como molho."
+   ]
+  },
+  "medialunas-integrales-yogur": {
+   "titulo": "Medialunas integrais de iogurte",
+   "descripcion": "Não são as de manteiga da padaria argentina, mas saem macias, com forma e cheiro de medialuna. Oito unidades.",
+   "pasos": [
+    "Misture {o harina-integral}, {o gluten-trigo}, sal e 5 g de fermento biológico seco com {o yogur-descremado}, {o huevos}, dois terços {do miel}, baunilha e 40 ml de água morna. Sove por 10 minutos e deixe crescer por 40 minutos.",
+    "Abra num círculo, pincele com {o aceite-girasol} e corte em 8 triângulos. Enrole a partir da base, curve as pontas e deixe crescer por 20 minutos.",
+    "Asse a 190 °C por 15 minutos e pincele ainda quentes com o resto {do miel} dissolvido em água."
+   ]
+  },
+  "estrogonof-pollo-liviano": {
+   "titulo": "Estrogonofe de frango leve",
+   "descripcion": "O prato de domingo de meio Brasil, com iogurte grego no lugar do creme de leite. Duas porções.",
+   "pasos": [
+    "Cozinhe {o arroz-integral} no dobro de água com sal, tampado e em fogo baixo, por {tiempo arroz-integral=30 minutos}.",
+    "{si pechuga-pollo:pieza} Corte {o pechuga-pollo} em pedaços de 3 cm e doure numa panela larga com {o aceite-girasol}, 5 minutos. Retire.",
+    "{si pechuga-pollo:picada} Doure {o pechuga-pollo} numa panela larga com {o aceite-girasol}, soltando com uma colher de pau, 6 minutos. Retire.",
+    "Na mesma panela, doure {o champinones} em lâminas por 6 minutos. Junte {o cebolla} picada e alho, e cozinhe por 5 minutos.",
+    "Acrescente {o tomate-lata} {tomate-lata:triturado}, mostarda, páprica e {o pechuga-pollo}, e cozinhe por 8 minutos.",
+    "Desligue, espere 2 minutos e misture {o yogur-griego}, para não talhar. Sirva com {o arroz-integral} e {o brocoli} no vapor."
+   ]
+  },
+  "galinhada-integral": {
+   "titulo": "Galinhada integral",
+   "descripcion": "De Goiás e Minas, amarela de açafrão-da-terra e toda numa panela só. Três porções.",
+   "pasos": [
+    "{si muslo-pollo:pieza} Corte {o muslo-pollo} em pedaços de 3 cm e doure numa panela larga com {o aceite-girasol}, 5 minutos. Retire.",
+    "{si muslo-pollo:picada} Doure {o muslo-pollo} numa panela larga com {o aceite-girasol}, soltando com uma colher de pau, 6 minutos. Retire.",
+    "Na mesma panela, refogue {o cebolla}, {o morron-rojo} e {o zanahoria} picados por 8 minutos. Junte alho, cúrcuma e {o tomate} em cubos.",
+    "Acrescente {o arroz-integral} e {o muslo-pollo}, cubra com 750 ml de água quente, salgue e cozinhe tampado em fogo baixo por {tiempo arroz-integral=30 minutos}.",
+    "Junte {o arvejas-congeladas} e {o choclo} debulhado, cozinhe por mais 6 minutos e finalize com cheiro-verde."
+   ]
+  },
+  "vaca-atolada-berza": {
+   "titulo": "Vaca atolada com couve",
+   "descripcion": "Ensopado caipira: a mandioca desmancha e a carne fica atolada. Com feijão e couve. Quatro porções.",
+   "pasos": [
+    "Use {o porotos-pinto} {porotos-pinto:cozido}: de uma leva do freezer, ou de molho desde a noite anterior e cozido por {tiempo porotos-pinto=60 minutos}.",
+    "Corte {o aguja} em cubos e doure numa panela grande com metade {do aceite-girasol}, 7 minutos. Junte {o cebolla} picada, alho, cominho e louro, e cozinhe por 5 minutos.",
+    "Acrescente {o tomate} em cubos e 1,2 litro de água, salgue e cozinhe tampado por {tiempo aguja=60 minutos}.",
+    "Junte {o mandioca} em pedaços e cozinhe por 30 minutos, até desmanchar nas bordas. Misture {o porotos-pinto}.",
+    "Salteie {o berza} em tiras bem finas com alho e o resto {do aceite-girasol}, 3 minutos, e sirva ao lado."
+   ]
+  },
+  "bobo-camarones-arroz": {
+   "titulo": "Bobó de camarão",
+   "descripcion": "Creme de mandioca e camarão da Bahia, com um toque de coco no lugar da lata inteira. Três porções.",
+   "pasos": [
+    "Cozinhe {o arroz-integral} no dobro de água com sal, tampado e em fogo baixo, por {tiempo arroz-integral=30 minutos}.",
+    "Cozinhe {o mandioca} em pedaços por 25 minutos, até ficar bem macia, e bata com {o leche-coco} e uma xícara da água do cozimento.",
+    "Refogue {o cebolla} e {o morron-rojo} picados numa panela com {o aceite-girasol} por 8 minutos. Junte alho, páprica e {o tomate} em cubos, e cozinhe por 6 minutos.",
+    "Acrescente o purê, aqueça e junte {o camarones} com limão e sal, 3 minutos. Finalize com coentro.",
+    "Sirva com {o arroz-integral} e {o berza} em tiras finas e levemente {berza:salteado}."
+   ]
+  },
+  "escondidinho-carne-mandioca": {
+   "titulo": "Escondidinho de carne com mandioca",
+   "descripcion": "O clássico nordestino: recheio suculento escondido sob um purê de mandioca com couve-flor. Quatro porções.",
+   "pasos": [
+    "Use {o porotos-caupi} {porotos-caupi:cozido}: de uma leva do freezer, ou de molho desde a noite anterior e cozido por {tiempo porotos-caupi=40 minutos}.",
+    "Cozinhe {o mandioca} em pedaços por 20 minutos, junte {o coliflor} em buquês e cozinhe por mais 12 minutos. Escorra bem e amasse com {o leche-descremada} e sal.",
+    "Doure {o carne-picada-magra} com {o aceite-girasol} por 6 minutos. Junte {o cebolla} picada, alho e cominho por 5 minutos, e {o tomate} em cubos por mais 8 minutos. Misture {o porotos-caupi}.",
+    "Passe para uma travessa, cubra com o purê e {o queso-magro}, e asse a 220 °C por 15 minutos."
+   ]
+  },
+  "acaraje-horno-camarones": {
+   "titulo": "Acarajé de forno com camarão",
+   "descripcion": "O bolinho de feijão-fradinho de Salvador, sem fritar no dendê, com vinagrete de tomate. Três porções.",
+   "pasos": [
+    "Deixe {o porotos-caupi} de molho a noite toda. Escorra, esfregue para soltar parte da casca e escorra de novo. Não cozinhe antes.",
+    "Preaqueça o forno a 210 °C. Processe {o porotos-caupi} com dois terços {do cebolla} e sal, e bata por 5 minutos para ficar aerado.",
+    "Pincele uma assadeira com metade {do aceite-girasol}, modele 12 bolinhos com colher, pincele com o resto {do aceite-girasol} e asse por 28 minutos, virando na metade.",
+    "Misture {o tomate}, {o morron-verde} e o resto {do cebolla} picados com vinagre e coentro. Cozinhe {o camarones} com alho por 3 minutos numa frigideira antiaderente.",
+    "Abra os bolinhos e recheie com {o camarones} e o vinagrete."
+   ]
+  },
+  "cuscuz-nordestino-huevo": {
+   "titulo": "Cuscuz nordestino com ovo",
+   "descripcion": "O café da manhã do Nordeste: milho no vapor, soltinho e úmido, com ovo mexido.",
+   "pasos": [
+    "Misture {o polenta} com sal e 5 colheres de água, e deixe 10 minutos para hidratar.",
+    "Cozinhe no vapor numa cuscuzeira ou numa peneira forrada com um pano, com tampa, por 8 minutos.",
+    "Salteie {o berza} em tiras finas numa frigideira antiaderente por 2 minutos. Junte {o huevos} {huevos:batido} com {o claras} e mexa até firmar.",
+    "Desenforme no prato, cubra com o refogado e finalize com {o tomate} em cubos e {o queso-magro}."
+   ]
+  },
+  "pan-queso-boniato-avena": {
+   "titulo": "Pão de queijo de batata-doce",
+   "descripcion": "O pão de queijo mineiro com batata-doce e aveia: macio, com queijo e com fibra. Dezesseis bolinhas, duas por porção.",
+   "pasos": [
+    "Fure {o boniato}, cozinhe no micro-ondas por 8 minutos, descasque e amasse. Preaqueça o forno a 200 °C.",
+    "Misture com {o fecula-mandioca}, {o proteina-soja}, {o avena} {avena:moído}, {o semillas-lino} {semillas-lino:moído}, {o queso-magro} ralado, {o claras} e sal, até dar para modelar.",
+    "Faça 16 bolinhas com as mãos úmidas e asse por 22 minutos, até dourar."
+   ]
+  },
+  "canja-gallina-integral": {
+   "titulo": "Canja com arroz integral",
+   "descripcion": "A sopa de quando a gente está doente, e de quando não está. Três porções.",
+   "pasos": [
+    "{si muslo-pollo:pieza} Corte {o muslo-pollo} em pedaços de 3 cm e doure numa panela larga com {o aceite-girasol}, 5 minutos. Retire.",
+    "{si muslo-pollo:picada} Doure {o muslo-pollo} numa panela larga com {o aceite-girasol}, soltando com uma colher de pau, 6 minutos. Retire.",
+    "Na mesma panela, refogue {o cebolla}, {o apio} e {o zanahoria} em cubos pequenos por 8 minutos. Junte alho e {o tomate} picado.",
+    "Acrescente {o muslo-pollo}, {o arroz-integral} e 1,5 litro de água. Salgue e cozinhe tampado por {tiempo arroz-integral=35 minutos}.",
+    "Junte {o arvejas-congeladas} por 5 minutos e finalize com hortelã e salsinha."
+   ]
+  },
+  "tutu-porotos-berza-huevo": {
+   "titulo": "Tutu de feijão com couve e ovo",
+   "descripcion": "De Minas Gerais: feijão batido e engrossado com farinha, sem bacon. Barato e sustenta muito. Três porções.",
+   "pasos": [
+    "Use {o porotos-negros} {porotos-negros:cozido}: de uma leva do freezer, ou de molho desde a noite anterior e cozido por {tiempo porotos-negros=60 minutos}.",
+    "Refogue {o cebolla} picada e alho com metade {do aceite-girasol} por 7 minutos. Junte {o porotos-negros} com 2 xícaras de água, louro e sal, e amasse ou bata.",
+    "Acrescente {o farina} aos poucos e mexa em fogo baixo por 5 minutos, até engrossar.",
+    "Salteie {o berza} em tiras bem finas com o resto {do aceite-girasol} por 3 minutos. Mexa {o claras} numa frigideira até firmar e misture.",
+    "Faça {o huevos} na chapa, numa frigideira antiaderente. Sirva com {o tomate} em cubos e vinagre."
+   ]
+  },
+  "barreado-banana-berza": {
+   "titulo": "Barreado com banana e couve",
+   "descripcion": "A carne do Paraná cozida por três horas até desfiar, com banana fresca ao lado. Quatro porções.",
+   "pasos": [
+    "Use {o porotos-negros} {porotos-negros:cozido}: de uma leva do freezer, ou de molho desde a noite anterior e cozido por {tiempo porotos-negros=60 minutos}.",
+    "Numa panela pesada faça camadas com {o aguja} em pedaços grandes, {o cebolla} e {o tomate} em rodelas, alho, cominho, louro e sal. Junte uma xícara de água.",
+    "Tampe muito bem e cozinhe em fogo mínimo por 2 horas e meia, sem destampar a não ser para juntar água. Desfie.",
+    "Misture {o porotos-negros} com o caldo. Salteie {o berza} em tiras finas com {o aceite-girasol} por 3 minutos.",
+    "Sirva sobre {o farina} umedecida com o caldo quente, com {o banana} em rodelas e {o berza}."
+   ]
+  },
+  "peixada-repollo-huevo": {
+   "titulo": "Peixada cearense",
+   "descripcion": "Peixe ensopado do Ceará, com legumes em pedaços grandes, ovo cozido e só um pouco de leite de coco. Três porções.",
+   "pasos": [
+    "Tempere {o pescadilla} em pedaços grandes com limão, alho e sal. Cozinhe {o huevos} por 10 minutos, esfrie e descasque.",
+    "Refogue {o cebolla} e {o morron-verde} em rodelas numa panela larga com {o aceite-girasol} por 6 minutos. Junte {o tomate} em cubos, {o papa} em rodelas grossas e 3 xícaras de água, e cozinhe por 12 minutos.",
+    "Acrescente {o repollo} em gomos e cozinhe tampado por 6 minutos. Coloque {o pescadilla} por cima com {o leche-coco} e cozinhe por 8 minutos sem mexer.",
+    "Sirva com {o huevos} em metades e coentro."
+   ]
+  },
+  "xinxim-pollo-mani": {
+   "titulo": "Xinxim de galinha",
+   "descripcion": "Da cozinha baiana: frango em molho de amendoim e camarão, com gengibre e limão. Três porções.",
+   "pasos": [
+    "Cozinhe {o arroz-integral} no dobro de água com sal, tampado e em fogo baixo, por {tiempo arroz-integral=30 minutos}.",
+    "Processe {o mani} com {o camarones}, metade {do cebolla}, alho e gengibre, até virar uma pasta.",
+    "{si muslo-pollo:pieza} Corte {o muslo-pollo} em pedaços de 3 cm e doure numa panela larga com {o aceite-girasol}, 5 minutos. Retire.",
+    "{si muslo-pollo:picada} Doure {o muslo-pollo} numa panela larga com {o aceite-girasol}, soltando com uma colher de pau, 6 minutos. Retire.",
+    "Na mesma panela, refogue o resto {do cebolla} e {o morron-rojo} picados por 7 minutos. Junte a pasta e mexa por 3 minutos.",
+    "Acrescente {o tomate} em cubos, {o muslo-pollo} e uma xícara de água, e cozinhe tampado por 15 minutos. Misture {o berza} em tiras finas nos últimos 4. Sirva com {o arroz-integral} e limão."
+   ]
+  },
+  "kibe-horno-ensalada": {
+   "titulo": "Quibe de forno com salada",
+   "descripcion": "A herança árabe de São Paulo: carne, trigo e muita hortelã, em travessa e sem fritar. Quatro porções.",
+   "pasos": [
+    "Deixe {o burgol} de molho em água fria por 20 minutos e escorra apertando. Preaqueça o forno a 200 °C.",
+    "Processe {o carne-picada-magra} com {o burgol}, dois terços {do cebolla}, hortelã, cominho, canela, sal e pimenta.",
+    "Espalhe numa travessa, risque losangos, pincele com metade {do aceite-oliva} e asse por 28 minutos.",
+    "Sirva com {o lechuga}, {o tomate}, {o pepino} e o resto {do cebolla}, com limão e o resto {do aceite-oliva}, e {o yogur-descremado} com alho."
+   ]
+  },
+  "salpicon-navideno-pollo": {
+   "titulo": "Salpicão de frango",
+   "descripcion": "A salada fria das festas, com iogurte grego e grão-de-bico no lugar da maionese e da batata palha. Três porções.",
+   "pasos": [
+    "Use {o garbanzos} {garbanzos:cozido}: de uma leva do freezer, ou de molho desde a noite anterior e cozido por {tiempo garbanzos=60 minutos}.",
+    "{si pechuga-pollo:pieza} Cozinhe {o pechuga-pollo} em água com sal e louro por 15 minutos, deixe esfriar e desfie.",
+    "{si pechuga-pollo:picada} Doure {o pechuga-pollo} numa frigideira antiaderente, soltando com uma colher de pau, 7 minutos. Salgue e deixe esfriar.",
+    "Cozinhe {o arvejas-congeladas} por 4 minutos e deixe esfriar. Rale {o zanahoria}, e corte {o apio}, {o manzana} e {o repollo} em tiras finas.",
+    "Misture tudo com {o garbanzos}, {o pechuga-pollo}, {o pasas-uva} e um molho de {yogur-griego}, {aceite-oliva}, mostarda e limão. Leve à geladeira por uma hora."
+   ]
+  },
+  "torta-licuadora-pollo": {
+   "titulo": "Torta de liquidificador de frango",
+   "descripcion": "A torta salgada de toda casa: a massa se bate e não se sova nada. Quatro porções.",
+   "pasos": [
+    "{si pechuga-pollo:pieza} Cozinhe {o pechuga-pollo} em água com sal por 15 minutos e desfie.",
+    "{si pechuga-pollo:picada} Doure {o pechuga-pollo} numa frigideira antiaderente, soltando com uma colher de pau, 7 minutos. Salgue.",
+    "Refogue {o cebolla} picada com metade {do aceite-oliva} por 6 minutos. Junte alho, {o tomate} em cubos, {o choclo} debulhado, {o arvejas-congeladas}, {o pechuga-pollo} e orégano, e cozinhe por 6 minutos.",
+    "Bata {o avena} com {o huevos}, {o claras}, {o leche-descremada}, {o semillas-lino}, o resto {do aceite-oliva}, sal e uma colher de sopa de fermento em pó.",
+    "Despeje metade da massa numa forma antiaderente, distribua o recheio, cubra com o resto e asse a 190 °C por 35 minutos."
+   ]
+  },
+  "brigadeiros-datiles-cacao": {
+   "titulo": "Brigadeiros de tâmara e cacau",
+   "descripcion": "O docinho de aniversário sem leite condensado. Dezesseis unidades, duas por porção.",
+   "pasos": [
+    "Deixe {o datiles} de molho em água quente por 15 minutos. Escorra e processe até virar uma pasta.",
+    "Moa {o avena} e {o semillas-lino}. Misture com a pasta, {o leche-polvo-descremada} e dois terços {do cacao-amargo}. Se ficar seco, junte água às colheradas.",
+    "Leve à geladeira por 15 minutos, modele 16 bolinhas e passe no resto {do cacao-amargo}."
+   ]
+  },
+  "bolo-fuba-integral": {
+   "titulo": "Bolo de fubá integral",
+   "descripcion": "O bolo das tardes, com fubá, farinha integral e erva-doce. Oito porções para o café da manhã.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C. Bata {o huevos} com {o yogur-descremado}, {o banana}, {o miel} e {o aceite-girasol} no liquidificador.",
+    "Misture com {o harina-maiz}, {o harina-integral}, {o proteina-soja}, {o semillas-lino}, uma colher de chá de sementes de anis e 2 colheres de chá de fermento em pó.",
+    "Asse por 35 minutos numa forma com papel-manteiga."
+   ]
+  },
+  "curau-choclo-canela": {
+   "titulo": "Curau de milho com canela",
+   "descripcion": "Creme doce de milho das festas juninas. O próprio milho basta para engrossar. Quatro porções.",
+   "pasos": [
+    "Bata {o choclo} debulhado com {o leche-descremada} e {o leche-polvo-descremada} por 3 minutos. Coe só se quiser bem liso: na casca está a fibra.",
+    "Cozinhe em fogo baixo com {o miel} e uma pitada de sal por 15 minutos, mexendo sempre, até engrossar.",
+    "Distribua em 4 potinhos, leve à geladeira e polvilhe canela e {o semillas-lino} {semillas-lino:moído}."
+   ]
+  },
+  "pacoca-mani-avena": {
+   "titulo": "Paçoca de amendoim e aveia",
+   "descripcion": "O doce de amendoim das festas juninas, prensado e sem açúcar. Dez unidades.",
+   "pasos": [
+    "Processe {o mani} com {o avena} até parecer areia, sem chegar a virar pasta.",
+    "Junte {o datiles}, {o proteina-soja}, uma pitada de sal e 2 colheres de água, e processe até dar liga ao apertar.",
+    "Prense em 10 forminhas, ou numa assadeira e corte. Dura duas semanas na geladeira."
    ]
   }
  }

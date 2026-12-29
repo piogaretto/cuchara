@@ -186,6 +186,13 @@
   "brownies-boniato-cacao": {
    "titulo": "Brownies de batata",
    "descripcion": "Húmedos y bien oscuros. La batata hace de manteca y de azúcar. Nueve cuadrados."
+  },
+  "fugazzeta-integral": {
+   "descripcion": "La pizza porteña de cebolla, con masa integral y una capa de queso cottage que hace rendir el queso. Cuatro porciones."
+  },
+  "pan-queso-boniato-avena": {
+   "titulo": "Pan de queso de batata",
+   "descripcion": "El pão de queijo de Minas con batata y avena: tierno, con queso y con fibra. Dieciséis bolitas, dos por porción."
   }
  }
 }

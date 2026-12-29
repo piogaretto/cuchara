@@ -67,4 +67,9 @@ Las 40 de 2026-12-29 (417 en total) son dulces: 15 desayunos y 25 meriendas y po
 endulzados con fruta, dátiles o poca miel; la proteína de soja y la harina integral las
 llevan a la vara.
 
+Las 48 también de 2026-12-29 (465 en total) son platos típicos de Uruguay, Argentina y
+Brasil. Las etiquetas `típica de Uruguay`, `típica de Argentina` y `típica de Brasil`
+van en ellas y en las típicas que ya estaban; un plato rioplatense lleva las dos primeras.
+El trigo en grano cuenta como integral.
+
 `sin gluten` no va si los pasos piden salsa de soja, que casi siempre lleva trigo.
