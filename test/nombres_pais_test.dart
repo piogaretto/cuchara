@@ -82,6 +82,64 @@ const _ajenas = {
     'frankfurters?': 'salchichas',
     'nalga': 'carnaza negra',
   },
+  Pais.bolivia: {
+    'boniatos?|batatas?': 'camote',
+    'refrescos?': 'gaseosa',
+    'chauchas?': 'vainitas',
+    'porotos?': 'frijoles',
+    'quinoa': 'quinua',
+    'anan[aá]s?': 'piña',
+    'calabac[ií]n(es)?|zucchini': 'zapallo butternut, zapallito italiano',
+    'soja': 'soya',
+    'manteca(?! de (cerdo|cacao))': 'mantequilla',
+    'carne picada': 'carne molida',
+    'mandioca': 'yuca',
+    'galletitas?': 'galletas',
+    'frankfurters?|panchos?': 'salchichas, hot dog',
+    'muzzarella': 'mozzarella',
+    'panceta': 'tocino',
+    'heladera': 'refrigerador',
+    'asadera': 'bandeja',
+    'requesón': 'queso cottage',
+    'vos|tenés|querés|podés|usás|hacés': 'tú',
+    'morr[oó]n(es)?': 'pimentón o pimiento',
+    'mondongo': 'panza',
+    'pop|pochoclo': 'pipoca',
+  },
+  Pais.peru: {
+    'boniatos?|batatas?': 'camote',
+    'refrescos?': 'gaseosa',
+    'chauchas?': 'vainitas',
+    'porotos?': 'frijoles',
+    'quinoa': 'quinua',
+    'anan[aá]s?': 'piña',
+    'calabac[ií]n(es)?|zucchini': 'zapallo butternut, zapallito italiano',
+    'soja': 'soya',
+    'manteca(?! de (cerdo|cacao))': 'mantequilla',
+    'carne picada': 'carne molida',
+    'mandioca': 'yuca',
+    'galletitas?': 'galletas',
+    'frankfurters?|panchos?': 'salchichas, hot dog',
+    'muzzarella': 'mozzarella',
+    'panceta': 'tocino',
+    'heladera': 'refrigerador',
+    'asadera': 'bandeja',
+    'requesón': 'queso cottage',
+    'vos|tenés|querés|podés|usás|hacés': 'tú',
+    'morr[oó]n(es)?': 'pimentón o pimiento',
+    'bananas?(?! split)': 'plátano',
+    'frutillas?': 'fresa',
+    'remolachas?': 'beterraga',
+    'repollos?': 'col',
+    'puerros?': 'poro',
+    'jengibre': 'kion',
+    'cilantro': 'culantro',
+    'camar[oó]n(es)?': 'langostinos',
+    'mejillones': 'choros',
+    'dulce de leche': 'manjar blanco',
+    'meriendas?': 'lonche',
+    'pop|pochoclo': 'canchita',
+  },
   Pais.brasil: {
     'feijão-de-lima': 'feijão-fava',
     'queijo magro': 'queijo minas light',
@@ -122,7 +180,7 @@ void main() {
     });
   }
 
-  for (final pais in [Pais.argentina, Pais.chile, Pais.paraguay]) {
+  for (final pais in [Pais.argentina, Pais.chile, Pais.paraguay, Pais.bolivia, Pais.peru]) {
   test('${pais.nombre}: el contenido solo trae lo que cambia, y de cosas que existen', () {
     final ar = jsonDecode(contenidoDelArchivo(pais)!) as Map<String, dynamic>;
     final uy = catalogoDelArchivo();
@@ -151,6 +209,7 @@ void main() {
     expect(receta(Pais.paraguay, 'chili-carne-boniato').titulo, 'Chili de carne con batata asada');
     expect(pasos(receta(Pais.chile, 'merluza-pure-brocoli')), contains('Hervir el camote 15 minutos y pisarlo'));
     expect(pasos(receta(Pais.paraguay, 'merluza-pure-brocoli')), contains('Hervir la batata 15 minutos y pisarla'));
+    expect(receta(Pais.bolivia, 'quinoa-cremosa-manzana-nueces').titulo, startsWith('Quinua'));
   });
 
   test('en Argentina los pasos concuerdan con el nombre de allá', () {
@@ -177,6 +236,13 @@ void main() {
       (Pais.chile, 'trutro', 'pollo-garron'),
       (Pais.paraguay, 'palta', 'palta'),
       (Pais.paraguay, 'locote', 'morron-rojo'),
+      (Pais.bolivia, 'locoto', 'aji-picante'),
+      (Pais.bolivia, 'papa', 'papa'),
+      (Pais.bolivia, 'sillao', 'salsa-soja'),
+      (Pais.peru, 'fresa', 'frutillas'),
+      (Pais.peru, 'jengibre', 'jengibre'),
+      (Pais.peru, 'cilantro', 'cilantro'),
+      (Pais.peru, 'arverjita', 'arvejas-frescas'),
       (Pais.uruguay, 'aguacate', 'palta'),
       (Pais.brasil, 'aipim', 'mandioca'),
       (Pais.brasil, 'mexerica', 'mandarina'),

@@ -7,6 +7,7 @@ import '../../logic/texto.dart';
 import '../../models/alimento.dart';
 import '../../models/dia.dart';
 import '../../models/medida.dart';
+import '../../models/pais.dart';
 
 /// Lo que se escribe para decir cuánto de un alimento: un número y en qué se
 /// mide (unidades medianas, tazas… o g/ml, con [medida] en null).
@@ -45,7 +46,7 @@ class ControlCantidad extends ChangeNotifier {
   void _iniciar(String inicial) => texto = TextEditingController(text: inicial)..addListener(notifyListeners);
 
   static String _numero(double n) =>
-      n.toStringAsFixed(2).replaceAll(RegExp(r'\.?0+$'), '').replaceAll('.', ',');
+      n.toStringAsFixed(2).replaceAll(RegExp(r'\.?0+$'), '').replaceAll('.', paisActual.decimal);
 
   /// El número escrito; 0 mientras no sea una cantidad.
   double get numero {

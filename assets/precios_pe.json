@@ -1,0 +1,6061 @@
+{
+ "moneda": "PEN",
+ "unidad": "precio por kg, o por litro si el alimento se mide en ml",
+ "relacionConUruguay": 0.068,
+ "fuentes": {
+  "tottus": {
+   "nombre": "Tottus",
+   "url": "https://www.tottus.com.pe",
+   "fecha": "2026-12-29",
+   "nota": "Precio regular de la tienda online de Lima, de diciembre de 2026, sin ofertas."
+  },
+  "estimado": {
+   "nombre": "Estimado",
+   "url": null,
+   "fecha": "2026-12-29",
+   "nota": "Sin precio a la vista: el precio uruguayo por la relación de precios del grupo."
+  }
+ },
+ "precios": {
+  "pechuga-pollo": {
+   "porKg": 24.9,
+   "fuente": "tottus",
+   "detalle": "Filete de pechuga San Fernando por kilo, S/ 24,90"
+  },
+  "pechuga-pavo": {
+   "porKg": 57.34,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 750) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "merluza": {
+   "porKg": 29.8,
+   "fuente": "tottus",
+   "detalle": "Filete de merluza sin piel 500 g, S/ 14,90"
+  },
+  "bacalao": {
+   "porKg": 84.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1100) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "salmon": {
+   "porKg": 71.9,
+   "fuente": "tottus",
+   "detalle": "Filete de salmón fresco por kilo, S/ 71,90"
+  },
+  "atun-al-agua": {
+   "porKg": 67.0,
+   "fuente": "tottus",
+   "detalle": "Filete de atún en agua Primor 140 g, unos 100 g escurridos, S/ 6,70"
+  },
+  "carne-picada-magra": {
+   "porKg": 39.8,
+   "fuente": "tottus",
+   "detalle": "Bisteck molido de res 500 g, S/ 19,90"
+  },
+  "tofu-firme": {
+   "porKg": 62.62,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 819) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "tempeh": {
+   "porKg": 122.3,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1600) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "arroz-integral": {
+   "porKg": 5.0,
+   "fuente": "tottus",
+   "detalle": "Arroz integral Tottus 750 g, S/ 3,75"
+  },
+  "arroz-blanco": {
+   "porKg": 4.8,
+   "fuente": "tottus",
+   "detalle": "Arroz extra Paisana 1 kg, S/ 4,80"
+  },
+  "quinoa": {
+   "porKg": 15.2,
+   "fuente": "tottus",
+   "detalle": "Quinua Tottus 1 kg, S/ 15,20"
+  },
+  "fideos-integrales": {
+   "porKg": 9.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 180) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "cuscus": {
+   "porKg": 14.06,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 268) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "lentejas": {
+   "porKg": 8.6,
+   "fuente": "tottus",
+   "detalle": "Lenteja Tottus 1 kg, S/ 8,60"
+  },
+  "garbanzos": {
+   "porKg": 9.0,
+   "fuente": "tottus",
+   "detalle": "Garbanzo Tottus 500 g, S/ 4,50"
+  },
+  "porotos-negros": {
+   "porKg": 11.0,
+   "fuente": "tottus",
+   "detalle": "Frijol negro Tottus 500 g, S/ 5,50"
+  },
+  "porotos-soja": {
+   "porKg": 8.55,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 163) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "papa": {
+   "porKg": 6.49,
+   "fuente": "tottus",
+   "detalle": "Papa blanca Yungay por kilo, S/ 6,49"
+  },
+  "boniato": {
+   "porKg": 4.49,
+   "fuente": "tottus",
+   "detalle": "Camote amarillo por kilo, S/ 4,49"
+  },
+  "zapallo": {
+   "porKg": 5.99,
+   "fuente": "tottus",
+   "detalle": "Zapallo macre por kilo, S/ 5,99"
+  },
+  "brocoli": {
+   "porKg": 8.16,
+   "fuente": "tottus",
+   "detalle": "Brócoli por kilo, S/ 8,16"
+  },
+  "coliflor": {
+   "porKg": 11.51,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 179) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "zapallito": {
+   "porKg": 5.08,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 79) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "chauchas": {
+   "porKg": 16.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "zanahoria": {
+   "porKg": 9.79,
+   "fuente": "tottus",
+   "detalle": "Zanahoria por kilo, S/ 9,79"
+  },
+  "morron-rojo": {
+   "porKg": 16.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "champinones": {
+   "porKg": 34.95,
+   "fuente": "tottus",
+   "detalle": "Champiñones frescos 200 g, S/ 6,99"
+  },
+  "tomate": {
+   "porKg": 7.79,
+   "fuente": "tottus",
+   "detalle": "Tomate italiano por kilo, S/ 7,79"
+  },
+  "cebolla": {
+   "porKg": 5.79,
+   "fuente": "tottus",
+   "detalle": "Cebolla roja por kilo, S/ 5,79"
+  },
+  "espinaca": {
+   "porKg": 12.89,
+   "fuente": "tottus",
+   "detalle": "Espinaca por kilo, S/ 12,89"
+  },
+  "acelga": {
+   "porKg": 5.14,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 80) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "rucula": {
+   "porKg": 68.57,
+   "fuente": "tottus",
+   "detalle": "Arúgula hidropónica 70 g, S/ 4,80"
+  },
+  "lechuga": {
+   "porKg": 19.16,
+   "fuente": "tottus",
+   "detalle": "Lechuga crespa Manantiales 250 g, S/ 4,79"
+  },
+  "aceite-oliva": {
+   "porKg": 105.0,
+   "fuente": "tottus",
+   "detalle": "Aceite de oliva extra virgen Olivos del Sur 200 ml, S/ 21,00"
+  },
+  "aceite-girasol": {
+   "porKg": 12.22,
+   "fuente": "estimado",
+   "detalle": "Supuesto: como el aceite vegetal Primor 900 ml, S/ 11,00"
+  },
+  "aceite-canola": {
+   "porKg": 16.94,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 160) × 0.106, la relación de precios de alimentos parecidos"
+  },
+  "avena": {
+   "porKg": 16.11,
+   "fuente": "tottus",
+   "detalle": "Avena tradicional Quaker 900 g, S/ 14,50"
+  },
+  "salvado-avena": {
+   "porKg": 20.04,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 382) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "leche-descremada": {
+   "porKg": 6.66,
+   "fuente": "tottus",
+   "detalle": "Leche Slim Gloria, 3 cajas de 946 ml, S/ 18,90"
+  },
+  "leche-sin-lactosa": {
+   "porKg": 6.66,
+   "fuente": "tottus",
+   "detalle": "Leche Zero Lacto Gloria, 3 cajas de 946 ml, S/ 18,90"
+  },
+  "leche-semidescremada": {
+   "porKg": 3.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 47) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "leche-entera": {
+   "porKg": 6.66,
+   "fuente": "tottus",
+   "detalle": "Leche entera Gloria, 3 cajas de 946 ml, S/ 18,90"
+  },
+  "bebida-soja": {
+   "porKg": 18.66,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 227) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "bebida-almendras": {
+   "porKg": 15.38,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 187) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "banana": {
+   "porKg": 3.99,
+   "fuente": "tottus",
+   "detalle": "Plátano de seda por kilo, S/ 3,99"
+  },
+  "manzana": {
+   "porKg": 5.9,
+   "fuente": "tottus",
+   "detalle": "Manzana delicia por kilo, S/ 5,90"
+  },
+  "pera": {
+   "porKg": 8.69,
+   "fuente": "tottus",
+   "detalle": "Pera Packham's por kilo, S/ 8,69"
+  },
+  "naranja": {
+   "porKg": 3.89,
+   "fuente": "tottus",
+   "detalle": "Naranja de jugo por kilo, S/ 3,89"
+  },
+  "frutillas": {
+   "porKg": 10.83,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 239) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "arandanos": {
+   "porKg": 39.98,
+   "fuente": "tottus",
+   "detalle": "Arándanos 500 g, S/ 19,99"
+  },
+  "durazno": {
+   "porKg": 5.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 119) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "palta": {
+   "porKg": 10.49,
+   "fuente": "tottus",
+   "detalle": "Palta Hass por kilo, S/ 10,49"
+  },
+  "mantequilla-mani": {
+   "porKg": 150.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1326) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "mantequilla-almendras": {
+   "porKg": 298.8,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2632) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "tahini": {
+   "porKg": 136.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1200) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "almendras": {
+   "porKg": 82.78,
+   "fuente": "tottus",
+   "detalle": "Almendras Tottus 180 g, S/ 14,90"
+  },
+  "nueces": {
+   "porKg": 123.75,
+   "fuente": "tottus",
+   "detalle": "Nueces peladas Villa Natura 80 g, S/ 9,90"
+  },
+  "semillas-chia": {
+   "porKg": 72.43,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 638) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "semillas-lino": {
+   "porKg": 17.94,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 158) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "huevos": {
+   "porKg": 9.94,
+   "fuente": "tottus",
+   "detalle": "30 huevos pardos, unos 60 g cada uno, S/ 17,90"
+  },
+  "claras": {
+   "porKg": 11.76,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 330) × 0.0356, la relación de precios de alimentos parecidos"
+  },
+  "queso-magro": {
+   "porKg": 55.91,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 680) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "ricota-magra": {
+   "porKg": 32.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 390) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-cabra": {
+   "porKg": 285.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 3467) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "pan-integral": {
+   "porKg": 24.51,
+   "fuente": "tottus",
+   "detalle": "Pan de molde integral Tottus 510 g, S/ 12,50"
+  },
+  "pan-centeno": {
+   "porKg": 19.71,
+   "fuente": "tottus",
+   "detalle": "Pan de centeno Tottus 350 g, S/ 6,90"
+  },
+  "galletas-arroz": {
+   "porKg": 25.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 557) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "yogur-descremado": {
+   "porKg": 22.21,
+   "fuente": "tottus",
+   "detalle": "Yogurt descremado Danlac 900 g, S/ 19,99"
+  },
+  "yogur-griego": {
+   "porKg": 18.02,
+   "fuente": "tottus",
+   "detalle": "Yogurt griego Vakimu 960 g, S/ 17,30"
+  },
+  "yogur-soja": {
+   "porKg": 49.33,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "granola": {
+   "porKg": 20.46,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 390) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "copos-maiz": {
+   "porKg": 14.17,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 270) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "muesli": {
+   "porKg": 36.73,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "miel": {
+   "porKg": 13.46,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 631) × 0.0213, la relación de precios de alimentos parecidos"
+  },
+  "jarabe-arce": {
+   "porKg": 53.91,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2528) × 0.0213, la relación de precios de alimentos parecidos"
+  },
+  "mermelada-light": {
+   "porKg": 13.03,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 611) × 0.0213, la relación de precios de alimentos parecidos"
+  },
+  "proteina-whey": {
+   "porKg": 156.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2305) × 0.068, la relación general"
+  },
+  "proteina-soja": {
+   "porKg": 35.76,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 526) × 0.068, la relación general"
+  },
+  "harina-soja": {
+   "porKg": 15.64,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 230) × 0.068, la relación general"
+  },
+  "proteina-soja-50": {
+   "porKg": 13.6,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.068, la relación general"
+  },
+  "leche-polvo-descremada": {
+   "porKg": 57.56,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "leche-polvo-entera": {
+   "porKg": 53.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 650) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "maicena": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "gelatina-sin-sabor": {
+   "porKg": 103.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1518) × 0.068, la relación general"
+  },
+  "esencia-vainilla": {
+   "porKg": 54.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 800) × 0.068, la relación general"
+  },
+  "agua": {
+   "porKg": 0.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 0) × 0.068, la relación general"
+  },
+  "cacao-amargo": {
+   "porKg": 32.22,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 474) × 0.068, la relación general"
+  },
+  "soja-texturizada": {
+   "porKg": 7.65,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 100) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "gluten-trigo": {
+   "porKg": 27.37,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 358) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "muslo-pollo": {
+   "porKg": 18,
+   "fuente": "estimado",
+   "detalle": "Supuesto: algo más que el encuentro con piel (S/ 16,50/kg)"
+  },
+  "pollo-entero": {
+   "porKg": 11.5,
+   "fuente": "tottus",
+   "detalle": "Pollo entero sin menudencia por kilo, S/ 11,50"
+  },
+  "carne-picada-comun": {
+   "porKg": 25.8,
+   "fuente": "tottus",
+   "detalle": "Carne molida de res 500 g, S/ 12,90"
+  },
+  "lomo-cerdo": {
+   "porKg": 31.9,
+   "fuente": "tottus",
+   "detalle": "Bife de lomo de cerdo por kilo, S/ 31,90"
+  },
+  "arroz-parboiled": {
+   "porKg": 4.41,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 84) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "fideos-secos": {
+   "porKg": 6.32,
+   "fuente": "tottus",
+   "detalle": "Spaghetti Don Vittorio 950 g, S/ 6,00"
+  },
+  "polenta": {
+   "porKg": 4.62,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 88) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "porotos-colorados": {
+   "porKg": 11.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 223) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "porotos-alubia": {
+   "porKg": 10.6,
+   "fuente": "tottus",
+   "detalle": "Frijol panamito Tottus 500 g, S/ 5,30"
+  },
+  "arvejas-partidas": {
+   "porKg": 6.1,
+   "fuente": "tottus",
+   "detalle": "Arveja seca Tottus 1 kg, S/ 6,10"
+  },
+  "harina-trigo": {
+   "porKg": 3.04,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 58) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "harina-integral": {
+   "porKg": 5.46,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 104) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "repollo": {
+   "porKg": 2.25,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 35) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "choclo": {
+   "porKg": 9.64,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "remolacha": {
+   "porKg": 5.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 90) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "mandarina": {
+   "porKg": 4.99,
+   "fuente": "tottus",
+   "detalle": "Mandarina sin pepa por kilo, S/ 4,99"
+  },
+  "mani": {
+   "porKg": 40.64,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 358) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "pan-blanco": {
+   "porKg": 12.5,
+   "fuente": "tottus",
+   "detalle": "Pan petipán Tottus 600 g, S/ 7,50"
+  },
+  "requeson": {
+   "porKg": 53.28,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 648) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "pan-rallado": {
+   "porKg": 8.82,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 190) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "lomo-vacuno": {
+   "porKg": 104.9,
+   "fuente": "tottus",
+   "detalle": "Lomo fino nacional por kilo, S/ 104,90"
+  },
+  "cuadril": {
+   "porKg": 38.15,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 499) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "nalga": {
+   "porKg": 30.51,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 399) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "bife-angosto": {
+   "porKg": 58.9,
+   "fuente": "tottus",
+   "detalle": "Bife angosto por kilo, S/ 58,90"
+  },
+  "vacio": {
+   "porKg": 44.27,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 579) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "aguja": {
+   "porKg": 30.9,
+   "fuente": "tottus",
+   "detalle": "Churrasco de aguja por kilo, S/ 30,90"
+  },
+  "osobuco": {
+   "porKg": 28.9,
+   "fuente": "tottus",
+   "detalle": "Osobuco por kilo, S/ 28,90"
+  },
+  "asado-de-tira": {
+   "porKg": 41.9,
+   "fuente": "tottus",
+   "detalle": "Asado de tira con hueso por kilo, S/ 41,90"
+  },
+  "bondiola": {
+   "porKg": 29.9,
+   "fuente": "tottus",
+   "detalle": "Bondiola nacional por kilo, S/ 29,90"
+  },
+  "costilla-cerdo": {
+   "porKg": 34.9,
+   "fuente": "tottus",
+   "detalle": "Baby back ribs por kilo, S/ 34,90"
+  },
+  "carne-picada-cerdo": {
+   "porKg": 19.04,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 249) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "carne-picada-pollo": {
+   "porKg": 25.23,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 330) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "pata-pollo": {
+   "porKg": 15.9,
+   "fuente": "tottus",
+   "detalle": "Pierna San Fernando por kilo, S/ 15,90"
+  },
+  "alitas-pollo": {
+   "porKg": 12.9,
+   "fuente": "tottus",
+   "detalle": "Alitas por kilo, S/ 12,90"
+  },
+  "cordero": {
+   "porKg": 51.15,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 669) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "tilapia": {
+   "porKg": 22.9,
+   "fuente": "tottus",
+   "detalle": "Filete de tilapia 1 kg, S/ 22,90"
+  },
+  "trucha": {
+   "porKg": 57.8,
+   "fuente": "tottus",
+   "detalle": "Porciones de trucha 500 g, S/ 28,90"
+  },
+  "lenguado": {
+   "porKg": 74.16,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 970) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "corvina": {
+   "porKg": 45.9,
+   "fuente": "tottus",
+   "detalle": "Corvina entera por kilo, S/ 45,90"
+  },
+  "atun-fresco": {
+   "porKg": 64.83,
+   "fuente": "tottus",
+   "detalle": "Medallones de atún 600 g, S/ 38,90"
+  },
+  "cazon": {
+   "porKg": 37.85,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 495) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "sardinas-lata": {
+   "porKg": 45.88,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "caballa-lata": {
+   "porKg": 34.41,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "atun-en-aceite": {
+   "porKg": 46.0,
+   "fuente": "tottus",
+   "detalle": "Atún en aceite Tottus 140 g, unos 100 g escurridos, S/ 4,60"
+  },
+  "anchoas": {
+   "porKg": 296.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 3878) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "tofu-blando": {
+   "porKg": 61.17,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 800) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "hamburguesa-vegetal": {
+   "porKg": 61.17,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 800) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "camarones": {
+   "porKg": 86.0,
+   "fuente": "tottus",
+   "detalle": "Langostinos pelados 250 g, S/ 21,50"
+  },
+  "calamar": {
+   "porKg": 26.38,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 345) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "mejillones": {
+   "porKg": 36.33,
+   "fuente": "tottus",
+   "detalle": "Choritos cocidos 300 g, S/ 10,90"
+  },
+  "pulpo": {
+   "porKg": 49.9,
+   "fuente": "tottus",
+   "detalle": "Pulpo fresco por kilo, S/ 49,90"
+  },
+  "higado-vacuno": {
+   "porKg": 14.9,
+   "fuente": "tottus",
+   "detalle": "Hígado de res por kilo, S/ 14,90"
+  },
+  "higado-pollo": {
+   "porKg": 9.94,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 130) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "corazon-vacuno": {
+   "porKg": 11.47,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "mondongo": {
+   "porKg": 19.8,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 259) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "lengua-vacuna": {
+   "porKg": 19.04,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 249) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "jamon-cocido": {
+   "porKg": 27.0,
+   "fuente": "tottus",
+   "detalle": "Jamón americano Suiza 500 g, S/ 13,50"
+  },
+  "pechuga-pavo-fiambre": {
+   "porKg": 59.5,
+   "fuente": "tottus",
+   "detalle": "Jamón de pavita Braedt 200 g, S/ 11,90"
+  },
+  "salame": {
+   "porKg": 76.46,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1000) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "mortadela": {
+   "porKg": 34.41,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "panceta": {
+   "porKg": 79.33,
+   "fuente": "tottus",
+   "detalle": "Tocino ahumado Tottus 150 g, S/ 11,90"
+  },
+  "chorizo-seco": {
+   "porKg": 190.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2486) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "frankfurter": {
+   "porKg": 22.5,
+   "fuente": "tottus",
+   "detalle": "Hot dog Braedt familiar 600 g, S/ 13,50"
+  },
+  "morcilla": {
+   "porKg": 28.98,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 379) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "huevos-codorniz": {
+   "porKg": 60.91,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 896) × 0.068, la relación general"
+  },
+  "porotos-pallares": {
+   "porKg": 17.84,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 340) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "porotos-mung": {
+   "porKg": 14.48,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 276) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "porotos-azuki": {
+   "porKg": 21.41,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 408) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "porotos-caupi": {
+   "porKg": 10.0,
+   "fuente": "tottus",
+   "detalle": "Frijol castilla Tottus 500 g, S/ 5,00"
+  },
+  "porotos-pinto": {
+   "porKg": 12.49,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 238) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "lentejas-rojas": {
+   "porKg": 19.57,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 373) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "habas": {
+   "porKg": 13.64,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 260) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "arvejas-congeladas": {
+   "porKg": 30.56,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "arvejas-lata": {
+   "porKg": 22.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 180) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "garbanzos-lata": {
+   "porKg": 26.89,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 220) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "porotos-lata": {
+   "porKg": 23.22,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 190) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "edamame": {
+   "porKg": 73.33,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "hummus": {
+   "porKg": 102.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "burgol": {
+   "porKg": 8.66,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 165) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "cebada-perlada": {
+   "porKg": 9.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 179) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "mijo": {
+   "porKg": 10.76,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 205) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "trigo-sarraceno": {
+   "porKg": 20.41,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 389) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "amaranto": {
+   "porKg": 18.26,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 348) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "arroz-salvaje": {
+   "porKg": 62.96,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1200) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "fideos-arroz": {
+   "porKg": 25.45,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 485) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "fideos-huevo": {
+   "porKg": 10.49,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "maiz-pisingallo": {
+   "porKg": 6.4,
+   "fuente": "tottus",
+   "detalle": "Maíz pop corn Tottus 500 g, S/ 3,20"
+  },
+  "harina-maiz": {
+   "porKg": 4.67,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 89) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "harina-arroz": {
+   "porKg": 5.04,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 96) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "harina-garbanzo": {
+   "porKg": 8.81,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 168) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "harina-avena": {
+   "porKg": 6.03,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 115) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "harina-sarraceno": {
+   "porKg": 16.95,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 323) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "harina-centeno": {
+   "porKg": 5.88,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 112) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "semola-trigo": {
+   "porKg": 6.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 118) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "fecula-mandioca": {
+   "porKg": 7.14,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 105) × 0.068, la relación general"
+  },
+  "salvado-trigo": {
+   "porKg": 3.62,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 69) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "germen-trigo": {
+   "porKg": 22.67,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 432) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "mandioca": {
+   "porKg": 8.81,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 137) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "calabaza": {
+   "porKg": 5.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 90) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "name": {
+   "porKg": 9.64,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "berenjena": {
+   "porKg": 5.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 84) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "esparragos": {
+   "porKg": 60.05,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 934) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "alcaucil": {
+   "porKg": 15.43,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 240) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "repollitos-bruselas": {
+   "porKg": 22.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "repollo-colorado": {
+   "porKg": 7.01,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 109) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "repollo-chino": {
+   "porKg": 8.36,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 130) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "morron-verde": {
+   "porKg": 8.29,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 129) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "morron-amarillo": {
+   "porKg": 18.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 280) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "nabo": {
+   "porKg": 7.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 110) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "hinojo": {
+   "porKg": 9.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 140) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "quiabo": {
+   "porKg": 25.72,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "chayote": {
+   "porKg": 9.64,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "portobello": {
+   "porKg": 41.8,
+   "fuente": "tottus",
+   "detalle": "Champiñones portobello 500 g, S/ 20,90"
+  },
+  "girgolas": {
+   "porKg": 51.82,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 806) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "shiitake": {
+   "porKg": 96.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1500) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "brotes-soja": {
+   "porKg": 15.0,
+   "fuente": "tottus",
+   "detalle": "Frijol chino 300 g, S/ 4,50"
+  },
+  "pepino": {
+   "porKg": 3.49,
+   "fuente": "tottus",
+   "detalle": "Pepino por kilo, S/ 3,49"
+  },
+  "apio": {
+   "porKg": 10.93,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 170) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "rabanito": {
+   "porKg": 13.18,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 205) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "puerro": {
+   "porKg": 11.06,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 172) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "cebolla-verdeo": {
+   "porKg": 15.17,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 236) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "kale": {
+   "porKg": 15.11,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 235) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "berro": {
+   "porKg": 19.29,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "radicheta": {
+   "porKg": 14.15,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 220) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "endibia": {
+   "porKg": 45.01,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "tomate-lata": {
+   "porKg": 13.69,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 112) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "pure-tomate": {
+   "porKg": 12.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 99) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "extracto-tomate": {
+   "porKg": 16.36,
+   "fuente": "tottus",
+   "detalle": "Pomarola concentrada Molitalia 110 g, S/ 1,80"
+  },
+  "choclo-lata": {
+   "porKg": 23.22,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 190) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "palmitos": {
+   "porKg": 55.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "pepinillos": {
+   "porKg": 52.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 426) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "chucrut": {
+   "porKg": 31.41,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 257) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "aceitunas-verdes": {
+   "porKg": 60.87,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 498) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "aceitunas-negras": {
+   "porKg": 104.3,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 853) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "anana": {
+   "porKg": 5.29,
+   "fuente": "tottus",
+   "detalle": "Piña golden por kilo, S/ 5,29"
+  },
+  "mango": {
+   "porKg": 6.59,
+   "fuente": "tottus",
+   "detalle": "Mango Kent por kilo, S/ 6,59"
+  },
+  "papaya": {
+   "porKg": 5.89,
+   "fuente": "tottus",
+   "detalle": "Papaya por kilo, S/ 5,89"
+  },
+  "melon": {
+   "porKg": 4.8,
+   "fuente": "tottus",
+   "detalle": "Melón coquito por kilo, S/ 4,80"
+  },
+  "sandia": {
+   "porKg": 2.29,
+   "fuente": "tottus",
+   "detalle": "Sandía por kilo, S/ 2,29"
+  },
+  "kiwi": {
+   "porKg": 12.37,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 273) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "uva": {
+   "porKg": 18.99,
+   "fuente": "tottus",
+   "detalle": "Uva verde sin pepa por kilo, S/ 18,99"
+  },
+  "ciruela": {
+   "porKg": 7.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 156) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "damasco": {
+   "porKg": 9.06,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "pelon": {
+   "porKg": 9.74,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 215) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "cerezas": {
+   "porKg": 22.65,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "frambuesas": {
+   "porKg": 67.94,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1500) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "moras": {
+   "porKg": 58.88,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1300) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "pomelo": {
+   "porKg": 2.08,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 46) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "guayaba": {
+   "porKg": 11.32,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "higo": {
+   "porKg": 15.85,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "granada": {
+   "porKg": 15.85,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "caqui": {
+   "porKg": 5.89,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 130) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "membrillo": {
+   "porKg": 3.85,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 85) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "acerola": {
+   "porKg": 27.18,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "limon": {
+   "porKg": 4.37,
+   "fuente": "tottus",
+   "detalle": "Limón sutil por kilo, S/ 4,37"
+  },
+  "lima": {
+   "porKg": 3.49,
+   "fuente": "tottus",
+   "detalle": "Limón Tahití por kilo, S/ 3,49"
+  },
+  "maracuya": {
+   "porKg": 18.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "pasas-uva": {
+   "porKg": 39.96,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 352) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "ciruelas-secas": {
+   "porKg": 54.5,
+   "fuente": "tottus",
+   "detalle": "Guindón sin pepa Tottus 200 g, S/ 10,90"
+  },
+  "datiles": {
+   "porKg": 44.85,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 395) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "damascos-secos": {
+   "porKg": 119.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1054) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "higos-secos": {
+   "porKg": 120.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1059) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "arandanos-secos": {
+   "porKg": 50.98,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 449) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "castanas-caju": {
+   "porKg": 96.73,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 852) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "castanas-para": {
+   "porKg": 154.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1360) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "avellanas": {
+   "porKg": 135.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1195) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "pistachos": {
+   "porKg": 354.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 3120) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "macadamia": {
+   "porKg": 198.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1750) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "nuez-pecan": {
+   "porKg": 139.0,
+   "fuente": "tottus",
+   "detalle": "Pecana pelada Villa Natura 100 g, S/ 13,90"
+  },
+  "pinones": {
+   "porKg": 371.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 3268) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "coco-rallado": {
+   "porKg": 54.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 480) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "coco-fresco": {
+   "porKg": 28.38,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "semillas-girasol": {
+   "porKg": 20.78,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 183) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "semillas-zapallo": {
+   "porKg": 71.53,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 630) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "semillas-sesamo": {
+   "porKg": 24.98,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 220) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "muzzarella": {
+   "porKg": 41.11,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-dambo": {
+   "porKg": 49.33,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-cheddar": {
+   "porKg": 67.42,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 820) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-provolone": {
+   "porKg": 61.67,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 750) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-gruyere": {
+   "porKg": 74.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-parmesano": {
+   "porKg": 108.9,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1325) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-azul": {
+   "porKg": 74.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-brie": {
+   "porKg": 177.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2159) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-feta": {
+   "porKg": 234.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2847) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-crema": {
+   "porKg": 77.22,
+   "fuente": "tottus",
+   "detalle": "Queso crema Philadelphia 180 g, S/ 13,90"
+  },
+  "queso-crema-light": {
+   "porKg": 42.02,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 511) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "ricota-entera": {
+   "porKg": 32.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 390) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "yogur-entero": {
+   "porKg": 13.22,
+   "fuente": "tottus",
+   "detalle": "Yogurt natural Danlac 900 g, S/ 11,90"
+  },
+  "kefir": {
+   "porKg": 43.91,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 534) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "bebida-arroz": {
+   "porKg": 18.91,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 230) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "crema-leche": {
+   "porKg": 24.67,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "leche-coco": {
+   "porKg": 28.37,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 345) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "manteca": {
+   "porKg": 43.99,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 535) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "margarina": {
+   "porKg": 20.56,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "aceite-maiz": {
+   "porKg": 19.06,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 180) × 0.106, la relación de precios de alimentos parecidos"
+  },
+  "aceite-soja": {
+   "porKg": 6.67,
+   "fuente": "tottus",
+   "detalle": "Aceite de soya Precio Uno 900 ml, S/ 6,00"
+  },
+  "aceite-uva": {
+   "porKg": 126.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1190) × 0.106, la relación de precios de alimentos parecidos"
+  },
+  "aceite-coco": {
+   "porKg": 105.69,
+   "fuente": "tottus",
+   "detalle": "Aceite de coco Olivos del Sur 350 ml, S/ 36,99"
+  },
+  "aceite-sesamo": {
+   "porKg": 105.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 996) × 0.106, la relación de precios de alimentos parecidos"
+  },
+  "aceite-lino": {
+   "porKg": 224.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2120) × 0.106, la relación de precios de alimentos parecidos"
+  },
+  "tortilla-trigo": {
+   "porKg": 20.89,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "tortilla-maiz": {
+   "porKg": 23.21,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "pan-pita": {
+   "porKg": 16.25,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "pan-hamburguesa": {
+   "porKg": 13.0,
+   "fuente": "tottus",
+   "detalle": "Pan de hamburguesa 400 g, S/ 5,20"
+  },
+  "medialuna": {
+   "porKg": 19.35,
+   "fuente": "tottus",
+   "detalle": "Croissant congelado Tottus 460 g, S/ 8,90"
+  },
+  "galletitas-agua": {
+   "porKg": 19.45,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 419) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "tostadas": {
+   "porKg": 62.73,
+   "fuente": "tottus",
+   "detalle": "Mini tostadas clásicas 110 g, S/ 6,90"
+  },
+  "azucar": {
+   "porKg": 4.58,
+   "fuente": "estimado",
+   "detalle": "Supuesto: apenas más que la rubia Manuelita 5 kg, S/ 22,90"
+  },
+  "azucar-mascabo": {
+   "porKg": 18.9,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 278) × 0.068, la relación general"
+  },
+  "melaza": {
+   "porKg": 39.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 584) × 0.068, la relación general"
+  },
+  "mermelada": {
+   "porKg": 14.96,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 220) × 0.068, la relación general"
+  },
+  "dulce-leche": {
+   "porKg": 13.8,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 203) × 0.068, la relación general"
+  },
+  "chocolate-amargo": {
+   "porKg": 196.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2889) × 0.068, la relación general"
+  },
+  "ajo": {
+   "porKg": 51.96,
+   "fuente": "tottus",
+   "detalle": "Ajos pelados 250 g, S/ 12,99"
+  },
+  "jengibre": {
+   "porKg": 9.99,
+   "fuente": "tottus",
+   "detalle": "Kion por kilo, S/ 9,99"
+  },
+  "aji-picante": {
+   "porKg": 16.5,
+   "fuente": "tottus",
+   "detalle": "Ají amarillo por kilo, S/ 16,50"
+  },
+  "perejil": {
+   "porKg": 45.01,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "cilantro": {
+   "porKg": 46.94,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 730) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "albahaca": {
+   "porKg": 66.23,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1030) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "menta": {
+   "porKg": 57.87,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "oregano": {
+   "porKg": 22.22,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 370) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "pimenton": {
+   "porKg": 97.58,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1625) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "comino": {
+   "porKg": 138.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2300) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "curcuma": {
+   "porKg": 109.6,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1825) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "curry": {
+   "porKg": 100.6,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1675) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "canela": {
+   "porKg": 118.6,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1975) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "pimienta-negra": {
+   "porKg": 146.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2433) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "sal": {
+   "porKg": 2.2,
+   "fuente": "tottus",
+   "detalle": "Sal de mesa Tottus 1 kg, S/ 2,20"
+  },
+  "mostaza": {
+   "porKg": 18.01,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "ketchup": {
+   "porKg": 23.54,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 392) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "mayonesa": {
+   "porKg": 29.47,
+   "fuente": "tottus",
+   "detalle": "Mayonesa Alacena 475 g, S/ 14,00"
+  },
+  "salsa-soja": {
+   "porKg": 9.6,
+   "fuente": "tottus",
+   "detalle": "Sillao Kikko 500 ml, S/ 4,80"
+  },
+  "vinagre-manzana": {
+   "porKg": 23.24,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 387) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "vinagre-vino": {
+   "porKg": 4.6,
+   "fuente": "tottus",
+   "detalle": "Vinagre de vino blanco Florida 1 l, S/ 4,60"
+  },
+  "aceto-balsamico": {
+   "porKg": 31.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 518) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "levadura-seca": {
+   "porKg": 265.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 3900) × 0.068, la relación general"
+  },
+  "polvo-hornear": {
+   "porKg": 47.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.068, la relación general"
+  },
+  "jugo-naranja": {
+   "porKg": 7.41,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 109) × 0.068, la relación general"
+  },
+  "agua-coco": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "cafe": {
+   "porKg": 2.72,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 40) × 0.068, la relación general"
+  },
+  "te-verde": {
+   "porKg": 1.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 25) × 0.068, la relación general"
+  },
+  "vino-tinto": {
+   "porKg": 26.99,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 397) × 0.068, la relación general"
+  },
+  "ajo-polvo": {
+   "porKg": 82.57,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1375) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "cebolla-polvo": {
+   "porKg": 108.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1800) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "cebolla-deshidratada": {
+   "porKg": 138.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2300) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "aji-molido": {
+   "porKg": 93.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1550) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "pimienta-blanca": {
+   "porKg": 170.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2833) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "pimienta-jamaica": {
+   "porKg": 285.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 4750) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "nuez-moscada": {
+   "porKg": 130.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2167) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "clavo-olor": {
+   "porKg": 216.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 3600) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "laurel": {
+   "porKg": 112.6,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1875) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "tomillo": {
+   "porKg": 126.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2100) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "romero": {
+   "porKg": 87.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1450) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "albahaca-seca": {
+   "porKg": 110.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1833) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "perejil-seco": {
+   "porKg": 110.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1833) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "cilantro-seco": {
+   "porKg": 82.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1372) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "eneldo-seco": {
+   "porKg": 234.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 3900) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "estragon": {
+   "porKg": 576.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 9600) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "salvia": {
+   "porKg": 178.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2967) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "mejorana": {
+   "porKg": 114.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1900) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "menta-seca": {
+   "porKg": 156.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2600) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "cardamomo": {
+   "porKg": 620.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 10333) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "coriandro": {
+   "porKg": 78.06,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1300) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "jengibre-polvo": {
+   "porKg": 116.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1933) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "mostaza-polvo": {
+   "porKg": 88.57,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1475) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "anis": {
+   "porKg": 115.6,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1925) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "hinojo-semilla": {
+   "porKg": 22.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 378) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "fenogreco": {
+   "porKg": 104.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1733) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "alcaravea": {
+   "porKg": 114.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1900) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "azafran": {
+   "porKg": 4275.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 71200) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "semillas-amapola": {
+   "porKg": 59.45,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 990) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "condimento-aves": {
+   "porKg": 130.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2167) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "condimento-taco": {
+   "porKg": 150.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2500) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "alcaparras": {
+   "porKg": 126.36,
+   "fuente": "tottus",
+   "detalle": "Alcaparras Olivos del Sur 110 g, S/ 13,90"
+  },
+  "rabano-picante": {
+   "porKg": 90.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1500) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "salsa-barbacoa": {
+   "porKg": 57.41,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 956) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "salsa-inglesa": {
+   "porKg": 92.67,
+   "fuente": "tottus",
+   "detalle": "Salsa inglesa Kikkoman 150 ml, S/ 13,90"
+  },
+  "salsa-picante": {
+   "porKg": 234.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 3900) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "sriracha": {
+   "porKg": 89.17,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1485) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "salsa-teriyaki": {
+   "porKg": 62.09,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1034) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "salsa-ostras": {
+   "porKg": 38.57,
+   "fuente": "tottus",
+   "detalle": "Salsa de ostión Barcidda 280 g, S/ 10,80"
+  },
+  "salsa-pescado": {
+   "porKg": 51.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 856) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "salsa-hoisin": {
+   "porKg": 48.04,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 800) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "pesto": {
+   "porKg": 127.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2116) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "salsa-tartara": {
+   "porKg": 30.02,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "salsa-mexicana": {
+   "porKg": 30.02,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "aderezo-ranch": {
+   "porKg": 30.02,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "aderezo-mostaza-miel": {
+   "porKg": 30.02,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "aderezo-roquefort": {
+   "porKg": 30.02,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "miso": {
+   "porKg": 38.43,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 640) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "vinagre-alcohol": {
+   "porKg": 3.9,
+   "fuente": "tottus",
+   "detalle": "Vinagre blanco Tottus 1 l, S/ 3,90"
+  },
+  "caldo-verdura-ave": {
+   "porKg": 42.03,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "caldo-carne": {
+   "porKg": 42.03,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "espirulina": {
+   "porKg": 150.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2500) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "romero-fresco": {
+   "porKg": 64.3,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1000) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "tomillo-fresco": {
+   "porKg": 64.3,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1000) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "eneldo-fresco": {
+   "porKg": 64.3,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1000) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "ciboulette": {
+   "porKg": 64.3,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1000) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "chalota": {
+   "porKg": 19.29,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "bicarbonato": {
+   "porKg": 32.63,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 480) × 0.068, la relación general"
+  },
+  "cremor-tartaro": {
+   "porKg": 102.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1500) × 0.068, la relación general"
+  },
+  "levadura-fresca": {
+   "porKg": 27.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.068, la relación general"
+  },
+  "agar-agar": {
+   "porKg": 271.9,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 4000) × 0.068, la relación general"
+  },
+  "azucar-impalpable": {
+   "porKg": 9.38,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 138) × 0.068, la relación general"
+  },
+  "jarabe-agave": {
+   "porKg": 93.27,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1372) × 0.068, la relación general"
+  },
+  "glucosa": {
+   "porKg": 17.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.068, la relación general"
+  },
+  "sucralosa": {
+   "porKg": 150.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2216) × 0.068, la relación general"
+  },
+  "salsa-chocolate": {
+   "porKg": 27.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.068, la relación general"
+  },
+  "chocolate-leche": {
+   "porKg": 87.02,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1280) × 0.068, la relación general"
+  },
+  "chocolate-blanco": {
+   "porKg": 90.42,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1330) × 0.068, la relación general"
+  },
+  "chocolate-semiamargo": {
+   "porKg": 46.09,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 678) × 0.068, la relación general"
+  },
+  "mermelada-naranja": {
+   "porKg": 47.32,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 696) × 0.068, la relación general"
+  },
+  "malvaviscos": {
+   "porKg": 47.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.068, la relación general"
+  },
+  "caramelos-leche": {
+   "porKg": 27.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.068, la relación general"
+  },
+  "halva": {
+   "porKg": 61.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.068, la relación general"
+  },
+  "crema-avellanas": {
+   "porKg": 67.3,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 990) × 0.068, la relación general"
+  },
+  "helado-vainilla": {
+   "porKg": 36.64,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 539) × 0.068, la relación general"
+  },
+  "helado-chocolate": {
+   "porKg": 17.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.068, la relación general"
+  },
+  "gelatina-sabor": {
+   "porKg": 54.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 800) × 0.068, la relación general"
+  },
+  "flan-polvo": {
+   "porKg": 33.99,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.068, la relación general"
+  },
+  "leche-condensada": {
+   "porKg": 31.48,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 463) × 0.068, la relación general"
+  },
+  "cafe-instantaneo": {
+   "porKg": 193.53,
+   "fuente": "tottus",
+   "detalle": "Café Altomayo gourmet 170 g, S/ 32,90"
+  },
+  "cocoa-azucarada": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "te-negro": {
+   "porKg": 1.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 25) × 0.068, la relación general"
+  },
+  "te-manzanilla": {
+   "porKg": 1.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 25) × 0.068, la relación general"
+  },
+  "jugo-manzana": {
+   "porKg": 7.41,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 109) × 0.068, la relación general"
+  },
+  "jugo-uva": {
+   "porKg": 10.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.068, la relación general"
+  },
+  "jugo-pomelo": {
+   "porKg": 10.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.068, la relación general"
+  },
+  "jugo-anana": {
+   "porKg": 18.42,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 271) × 0.068, la relación general"
+  },
+  "jugo-tomate": {
+   "porKg": 10.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.068, la relación general"
+  },
+  "jugo-limon": {
+   "porKg": 17.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.068, la relación general"
+  },
+  "bebida-cola": {
+   "porKg": 5.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 80) × 0.068, la relación general"
+  },
+  "bebida-lima-limon": {
+   "porKg": 5.89,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 86.67) × 0.068, la relación general"
+  },
+  "agua-tonica": {
+   "porKg": 5.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 80) × 0.068, la relación general"
+  },
+  "bebida-isotonica": {
+   "porKg": 9.52,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 140) × 0.068, la relación general"
+  },
+  "bebida-energizante": {
+   "porKg": 21.75,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 320) × 0.068, la relación general"
+  },
+  "cerveza": {
+   "porKg": 13.94,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 205) × 0.068, la relación general"
+  },
+  "vino-blanco": {
+   "porKg": 28.89,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 425) × 0.068, la relación general"
+  },
+  "vino-rosado": {
+   "porKg": 52.82,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 777) × 0.068, la relación general"
+  },
+  "ron": {
+   "porKg": 40.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.068, la relación general"
+  },
+  "vodka": {
+   "porKg": 37.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 550) × 0.068, la relación general"
+  },
+  "whisky": {
+   "porKg": 61.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.068, la relación general"
+  },
+  "leche-chocolatada": {
+   "porKg": 6.87,
+   "fuente": "tottus",
+   "detalle": "Leche chocolate Gloria 946 ml, S/ 6,50"
+  },
+  "leche-evaporada": {
+   "porKg": 10.51,
+   "fuente": "tottus",
+   "detalle": "Leche evaporada Gloria, 6 latas de 390 g, S/ 24,60"
+  },
+  "leche-cabra": {
+   "porKg": 14.8,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 180) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "crema-acida": {
+   "porKg": 41.11,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "crema-light": {
+   "porKg": 26.31,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 320) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-edam": {
+   "porKg": 53.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 650) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-fontina": {
+   "porKg": 57.56,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-emmental": {
+   "porKg": 90.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1100) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-port-salut": {
+   "porKg": 45.22,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 550) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-camembert": {
+   "porKg": 151.2,
+   "fuente": "tottus",
+   "detalle": "Queso camembert St. Clemens 125 g, S/ 18,90"
+  },
+  "queso-roquefort": {
+   "porKg": 106.9,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1300) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-romano": {
+   "porKg": 308.6,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 3753) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-fundido": {
+   "porKg": 53.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 650) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-fresco": {
+   "porKg": 39.47,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 480) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "yogur-vainilla": {
+   "porKg": 6.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 74.17) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "yogur-frutas": {
+   "porKg": 6.38,
+   "fuente": "tottus",
+   "detalle": "Yogurt fresa Gloria 1,6 kg, S/ 10,20"
+  },
+  "manteca-salada": {
+   "porKg": 61.43,
+   "fuente": "tottus",
+   "detalle": "Mantequilla Gloria 350 g, S/ 21,50"
+  },
+  "ghee": {
+   "porKg": 161.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1963) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "grasa-cerdo": {
+   "porKg": 16.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "grasa-vacuna": {
+   "porKg": 9.87,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 120) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "yemas": {
+   "porKg": 27.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.068, la relación general"
+  },
+  "aceite-palma": {
+   "porKg": 52.95,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.106, la relación de precios de alimentos parecidos"
+  },
+  "aceite-mani": {
+   "porKg": 63.54,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.106, la relación de precios de alimentos parecidos"
+  },
+  "aceite-palta": {
+   "porKg": 190.6,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1800) × 0.106, la relación de precios de alimentos parecidos"
+  },
+  "aceite-nuez": {
+   "porKg": 264.8,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2500) × 0.106, la relación de precios de alimentos parecidos"
+  },
+  "peceto": {
+   "porKg": 42.82,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 560) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "bola-de-lomo": {
+   "porKg": 36.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 480) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "bife-ancho": {
+   "porKg": 58.9,
+   "fuente": "tottus",
+   "detalle": "Bife ancho por kilo, S/ 58,90"
+  },
+  "colita-cuadril": {
+   "porKg": 65.9,
+   "fuente": "tottus",
+   "detalle": "Colita de cuadril por kilo, S/ 65,90"
+  },
+  "picana": {
+   "porKg": 79.9,
+   "fuente": "tottus",
+   "detalle": "Picaña por kilo, S/ 79,90"
+  },
+  "entrana": {
+   "porKg": 89.9,
+   "fuente": "tottus",
+   "detalle": "Entraña fina por kilo, S/ 89,90"
+  },
+  "paleta-vacuna": {
+   "porKg": 30.58,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "roast-beef": {
+   "porKg": 30.58,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "falda": {
+   "porKg": 25.23,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 330) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "solomillo-cerdo": {
+   "porKg": 36.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 480) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "paleta-cerdo": {
+   "porKg": 21.41,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 280) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "pierna-cerdo": {
+   "porKg": 21.9,
+   "fuente": "tottus",
+   "detalle": "Pierna de cerdo sin hueso por kilo, S/ 21,90"
+  },
+  "pato": {
+   "porKg": 53.52,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "pavo-entero": {
+   "porKg": 26.76,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "conejo": {
+   "porKg": 38.23,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "cordero-picado": {
+   "porKg": 34.41,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "chorizo-fresco": {
+   "porKg": 31.8,
+   "fuente": "tottus",
+   "detalle": "Chorizo parrillero Braedt 500 g, S/ 15,90"
+  },
+  "mollejas-pollo": {
+   "porKg": 13.9,
+   "fuente": "tottus",
+   "detalle": "Mollejitas por kilo, S/ 13,90"
+  },
+  "corazones-pollo": {
+   "porKg": 15.29,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "rinon-vacuno": {
+   "porKg": 11.47,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "molleja-vacuna": {
+   "porKg": 45.88,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "sesos": {
+   "porKg": 15.29,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "bofe": {
+   "porKg": 4.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 60) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "nuggets-pollo": {
+   "porKg": 25.44,
+   "fuente": "tottus",
+   "detalle": "Nuggets Redondos 900 g, S/ 22,90"
+  },
+  "medallon-pollo": {
+   "porKg": 30.58,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "pastron": {
+   "porKg": 68.81,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "leberwurst": {
+   "porKg": 30.58,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "pate": {
+   "porKg": 45.88,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "pepperoni": {
+   "porKg": 68.81,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "caballa-fresca": {
+   "porKg": 19.11,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "pez-espada": {
+   "porKg": 65.98,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 863) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "lisa": {
+   "porKg": 19.11,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "mero": {
+   "porKg": 53.52,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "bagre": {
+   "porKg": 22.94,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "pejerrey": {
+   "porKg": 39.8,
+   "fuente": "tottus",
+   "detalle": "Pejerrey corte mariposa 500 g, S/ 19,90"
+  },
+  "salmon-ahumado": {
+   "porKg": 191.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2500) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "salmon-lata": {
+   "porKg": 61.17,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 800) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "sardinas-tomate": {
+   "porKg": 30.58,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "bacalao-salado": {
+   "porKg": 99.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1300) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "almejas": {
+   "porKg": 34.41,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "ostras": {
+   "porKg": 91.75,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1200) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "vieiras": {
+   "porKg": 114.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1500) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "langosta": {
+   "porKg": 191.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2500) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "cangrejo": {
+   "porKg": 68.81,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "kanikama": {
+   "porKg": 38.23,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "lechuga-repollada": {
+   "porKg": 9.52,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 148) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "lechuga-morada": {
+   "porKg": 11.32,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 176) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "berza": {
+   "porKg": 9.64,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "hojas-remolacha": {
+   "porKg": 6.43,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 100) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "nabiza": {
+   "porKg": 7.72,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 120) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "verdolaga": {
+   "porKg": 12.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "diente-leon": {
+   "porKg": 16.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "espinaca-congelada": {
+   "porKg": 10.87,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 169) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "arvejas-frescas": {
+   "porKg": 59.5,
+   "fuente": "tottus",
+   "detalle": "Arverjita 200 g, S/ 11,90"
+  },
+  "arveja-china": {
+   "porKg": 32.15,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "apio-nabo": {
+   "porKg": 11.57,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 180) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "chirivia": {
+   "porKg": 16.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "colinabo": {
+   "porKg": 12.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "cardo": {
+   "porKg": 11.57,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 180) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "malanga": {
+   "porKg": 12.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "brotes-alfalfa": {
+   "porKg": 166.0,
+   "fuente": "tottus",
+   "detalle": "Germinado de alfalfa 100 g, S/ 16,60"
+  },
+  "brotes-bambu": {
+   "porKg": 48.89,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "tomate-seco": {
+   "porKg": 110.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "salsa-tomate": {
+   "porKg": 22.0,
+   "fuente": "tottus",
+   "detalle": "Salsa roja Don Vittorio 200 g, S/ 4,40"
+  },
+  "brocoli-congelado": {
+   "porKg": 11.89,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 185) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "choclo-congelado": {
+   "porKg": 14.15,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 220) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "verduras-congeladas": {
+   "porKg": 17.55,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 273) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "papas-fritas-congeladas": {
+   "porKg": 14.15,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 220) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "pure-instantaneo": {
+   "porKg": 32.15,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "champinones-lata": {
+   "porKg": 42.78,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "esparragos-lata": {
+   "porKg": 61.11,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "remolacha-lata": {
+   "porKg": 24.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "morron-lata": {
+   "porKg": 48.89,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "jalapenos": {
+   "porKg": 30.02,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "kimchi": {
+   "porKg": 85.56,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "hongos-secos": {
+   "porKg": 160.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2500) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "litchi": {
+   "porKg": 27.18,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "nispero": {
+   "porKg": 13.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "quinoto": {
+   "porKg": 11.32,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "tamarindo": {
+   "porKg": 27.18,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "chirimoya": {
+   "porKg": 22.65,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "guanabana": {
+   "porKg": 22.65,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "grosellas": {
+   "porKg": 40.76,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "arandano-rojo": {
+   "porKg": 54.35,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1200) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "guindas": {
+   "porKg": 27.18,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "carambola": {
+   "porKg": 22.65,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "jaca": {
+   "porKg": 18.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "pitanga": {
+   "porKg": 18.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "platano-macho": {
+   "porKg": 8.15,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 180) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "manzana-verde": {
+   "porKg": 9.89,
+   "fuente": "tottus",
+   "detalle": "Manzana Granny Smith por kilo, S/ 9,89"
+  },
+  "ruibarbo": {
+   "porKg": 18.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "durazno-lata": {
+   "porKg": 18.54,
+   "fuente": "tottus",
+   "detalle": "Duraznos Tottus 820 g, unos 480 g escurridos, S/ 8,90"
+  },
+  "anana-lata": {
+   "porKg": 8.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 192) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "coctel-frutas": {
+   "porKg": 9.96,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 220) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "pure-manzana": {
+   "porKg": 11.32,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "manzana-seca": {
+   "porKg": 102.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "pera-seca": {
+   "porKg": 94.8,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 835) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "durazno-seco": {
+   "porKg": 114.9,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1012) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "banana-seca": {
+   "porKg": 93.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 820) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "arroz-inflado": {
+   "porKg": 18.36,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "trigo-inflado": {
+   "porKg": 18.36,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "arroz-sushi": {
+   "porKg": 10.49,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "fideos-soba": {
+   "porKg": 36.73,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "fideos-somen": {
+   "porKg": 31.48,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "fideos-celofan": {
+   "porKg": 31.48,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "fideos-maiz": {
+   "porKg": 18.36,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "pasta-fresca": {
+   "porKg": 13.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "teff": {
+   "porKg": 21.93,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 418) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "sorgo": {
+   "porKg": 7.24,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 138) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "espelta": {
+   "porKg": 20.78,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 396) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "trigo-grano": {
+   "porKg": 7.2,
+   "fuente": "tottus",
+   "detalle": "Trigo mote Tottus 500 g, S/ 3,60"
+  },
+  "centeno-grano": {
+   "porKg": 6.3,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 120) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "mote-lata": {
+   "porKg": 30.56,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "harina-leudante": {
+   "porKg": 3.67,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 70) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "harina-algarroba": {
+   "porKg": 27.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 522) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "harina-masa": {
+   "porKg": 13.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "harina-papa": {
+   "porKg": 20.99,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "harina-mani": {
+   "porKg": 27.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.068, la relación general"
+  },
+  "pan-frances": {
+   "porKg": 6.96,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "pan-avena": {
+   "porKg": 13.93,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "pan-salvado": {
+   "porKg": 11.61,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "pan-pasas": {
+   "porKg": 16.25,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "pan-pita-integral": {
+   "porKg": 16.25,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "bagel": {
+   "porKg": 20.89,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "masa-hojaldre": {
+   "porKg": 11.61,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "masa-filo": {
+   "porKg": 27.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "tapas-tarta": {
+   "porKg": 11.61,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "vainillas": {
+   "porKg": 18.57,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "galletitas-manteca": {
+   "porKg": 18.57,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "galletitas-avena": {
+   "porKg": 41.27,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 889) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "galletitas-rellenas": {
+   "porKg": 37.38,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 805) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "galletitas-chips": {
+   "porKg": 30.83,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 664) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "galletas-integrales": {
+   "porKg": 27.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 583) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "bizcochuelo": {
+   "porKg": 18.57,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "budin": {
+   "porKg": 27.67,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 596) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "papas-chips": {
+   "porKg": 47.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1021) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "nachos": {
+   "porKg": 47.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1021) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "pretzels": {
+   "porKg": 33.06,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 712) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "pochoclo": {
+   "porKg": 6.96,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "barra-cereal": {
+   "porKg": 37.14,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 800) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "mix-frutos-secos": {
+   "porKg": 45.8,
+   "fuente": "tottus",
+   "detalle": "Cocktail con nueces Tottus 500 g, S/ 22,90"
+  },
+  "castanas-europeas": {
+   "porKg": 79.47,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "mani-tostado-salado": {
+   "porKg": 42.0,
+   "fuente": "tottus",
+   "detalle": "Maní con sal Karinto 100 g, S/ 4,20"
+  },
+  "mazapan": {
+   "porKg": 81.58,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1200) × 0.068, la relación general"
+  },
+  "mantequilla-caju": {
+   "porKg": 170.3,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1500) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "semillas-canamo": {
+   "porKg": 227.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2000) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "altramuces": {
+   "porKg": 13.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "guandu": {
+   "porKg": 13.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "natto": {
+   "porKg": 114.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1500) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "falafel": {
+   "porKg": 45.88,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "tofu-frito": {
+   "porKg": 38.23,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "brotes-lentejas": {
+   "porKg": 38.58,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "chuleta-cerdo": {
+   "porKg": 22.9,
+   "fuente": "tottus",
+   "detalle": "Chuleta de lomo de cerdo por kilo, S/ 22,90"
+  },
+  "carne-picada-especial": {
+   "porKg": 32.04,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 419) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "ternera-pulpa": {
+   "porKg": 42.82,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 560) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "pavo-picado": {
+   "porKg": 32.11,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 420) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "pata-pavo": {
+   "porKg": 24.47,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 320) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "pollo-garron": {
+   "porKg": 12.9,
+   "fuente": "tottus",
+   "detalle": "Pierna con encuentro San Fernando por kilo, S/ 12,90"
+  },
+  "menudos-pollo": {
+   "porKg": 9.18,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 120) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "higado-cerdo": {
+   "porKg": 9.94,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 130) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "patitas-cerdo": {
+   "porKg": 11.47,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "codorniz": {
+   "porKg": 53.52,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "ganso": {
+   "porKg": 61.17,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 800) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "cabrito": {
+   "porKg": 42.05,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 550) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "bufalo": {
+   "porKg": 45.88,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "charque": {
+   "porKg": 68.81,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "corned-beef": {
+   "porKg": 34.41,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "queso-de-cerdo": {
+   "porKg": 30.58,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "paleta-cocida": {
+   "porKg": 32.11,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 420) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "salchicha-viena-lata": {
+   "porKg": 21.87,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 286) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "frankfurter-pollo": {
+   "porKg": 19.6,
+   "fuente": "tottus",
+   "detalle": "Salchicha de pollo San Fernando 500 g, S/ 9,80"
+  },
+  "frankfurter-pavo": {
+   "porKg": 32.11,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 420) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "salchicha-ahumada": {
+   "porKg": 36.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 480) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "bratwurst": {
+   "porKg": 68.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 892) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "salame-italiano": {
+   "porKg": 99.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1300) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "foie-gras": {
+   "porKg": 458.8,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 6000) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "grasa-pato": {
+   "porKg": 74.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "beef-jerky": {
+   "porKg": 185.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 4000) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "chicharron": {
+   "porKg": 69.64,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1500) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "anchoita-fresca": {
+   "porKg": 19.11,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "dorado-mar": {
+   "porKg": 59.8,
+   "fuente": "tottus",
+   "detalle": "Porciones de perico 500 g, S/ 29,90"
+  },
+  "fletan": {
+   "porKg": 91.75,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1200) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "arenque": {
+   "porKg": 38.23,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "arenque-escabeche": {
+   "porKg": 91.75,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1200) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "anguila": {
+   "porKg": 91.75,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1200) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "carpa": {
+   "porKg": 19.11,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "rape": {
+   "porKg": 53.52,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "abadejo": {
+   "porKg": 38.23,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "lubina": {
+   "porKg": 68.81,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "pescadilla": {
+   "porKg": 35.09,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 459) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "pargo": {
+   "porKg": 53.52,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "besugo": {
+   "porKg": 34.41,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "salmon-rosado": {
+   "porKg": 84.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1100) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "bonito": {
+   "porKg": 29.8,
+   "fuente": "tottus",
+   "detalle": "Porciones de bonito 500 g, S/ 14,90"
+  },
+  "pez-limon": {
+   "porKg": 53.52,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "anchoa-banco": {
+   "porKg": 26.76,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "huevas": {
+   "porKg": 114.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1500) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "caviar": {
+   "porKg": 877.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 11480) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "sepia": {
+   "porKg": 53.52,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "cangrejo-rio": {
+   "porKg": 91.75,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1200) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "almejas-lata": {
+   "porKg": 137.6,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1800) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "cangrejo-lata": {
+   "porKg": 191.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2500) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "caracoles": {
+   "porKg": 137.6,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1800) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "huevo-pato": {
+   "porKg": 27.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.068, la relación general"
+  },
+  "huevo-polvo": {
+   "porKg": 122.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1800) × 0.068, la relación general"
+  },
+  "clara-polvo": {
+   "porKg": 149.6,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2200) × 0.068, la relación general"
+  },
+  "queso-colby": {
+   "porKg": 74.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-monterey": {
+   "porKg": 78.11,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 950) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-muenster": {
+   "porKg": 74.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-tilsit": {
+   "porKg": 69.89,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 850) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-cottage-entero": {
+   "porKg": 53.28,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 648) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-parmesano-rallado": {
+   "porKg": 72.36,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 880) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-cabra-duro": {
+   "porKg": 279.6,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 3400) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-cabra-semi": {
+   "porKg": 205.6,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2500) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-asadero": {
+   "porKg": 57.56,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-blanco": {
+   "porKg": 74.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-untable-cheddar": {
+   "porKg": 53.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 650) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "crema-batida": {
+   "porKg": 61.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.068, la relación general"
+  },
+  "leche-oveja": {
+   "porKg": 20.56,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "leche-bufala": {
+   "porKg": 20.56,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "suero-polvo": {
+   "porKg": 41.11,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "ponche-huevo": {
+   "porKg": 20.56,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "yogur-griego-entero": {
+   "porKg": 28.53,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 347) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "yogur-griego-frutas": {
+   "porKg": 34.53,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 420) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "helado-frutilla": {
+   "porKg": 36.64,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 539) × 0.068, la relación general"
+  },
+  "sorbete-naranja": {
+   "porKg": 29.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 433) × 0.068, la relación general"
+  },
+  "palito-helado": {
+   "porKg": 33.99,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.068, la relación general"
+  },
+  "sandwich-helado": {
+   "porKg": 30.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.068, la relación general"
+  },
+  "cono-helado": {
+   "porKg": 41.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "grosella-negra": {
+   "porKg": 40.76,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "pasas-corinto": {
+   "porKg": 51.09,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "pasas-rubias": {
+   "porKg": 63.35,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 558) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "bayas-goji": {
+   "porKg": 104.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 916) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "longan": {
+   "porKg": 31.71,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "rambutan": {
+   "porKg": 27.18,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "mangostan": {
+   "porKg": 31.71,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "melon-casaba": {
+   "porKg": 5.62,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 124) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "mora-morera": {
+   "porKg": 31.71,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "feijoa": {
+   "porKg": 13.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "tuna": {
+   "porKg": 13.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "pomelo-chino": {
+   "porKg": 6.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "sapodilla": {
+   "porKg": 27.18,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "fruta-del-conde": {
+   "porKg": 27.18,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "pera-asiatica": {
+   "porKg": 11.32,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "clementina": {
+   "porKg": 4.08,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 90) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "manzana-gala": {
+   "porKg": 9.49,
+   "fuente": "tottus",
+   "detalle": "Manzana Royal Gala por kilo, S/ 9,49"
+  },
+  "manzana-fuji": {
+   "porKg": 5.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 119) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "uva-americana": {
+   "porKg": 11.32,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "damasco-lata": {
+   "porKg": 12.68,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 280) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "peras-lata": {
+   "porKg": 9.33,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 206) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "ciruelas-lata": {
+   "porKg": 12.68,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 280) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "cerezas-lata": {
+   "porKg": 27.18,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "cerezas-marrasquino": {
+   "porKg": 43.17,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 635) × 0.068, la relación general"
+  },
+  "fruta-abrillantada": {
+   "porKg": 19.72,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 290) × 0.068, la relación general"
+  },
+  "datil-medjool": {
+   "porKg": 86.6,
+   "fuente": "tottus",
+   "detalle": "Dátiles Medjool 150 g, S/ 12,99"
+  },
+  "ralladura-limon": {
+   "porKg": 19.29,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "ralladura-naranja": {
+   "porKg": 12.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "nectar-durazno": {
+   "porKg": 5.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 80) × 0.068, la relación general"
+  },
+  "nectar-damasco": {
+   "porKg": 6.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 90) × 0.068, la relación general"
+  },
+  "nectar-pera": {
+   "porKg": 5.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 80) × 0.068, la relación general"
+  },
+  "nectar-mango": {
+   "porKg": 15.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 228) × 0.068, la relación general"
+  },
+  "nectar-papaya": {
+   "porKg": 6.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 90) × 0.068, la relación general"
+  },
+  "nectar-guayaba": {
+   "porKg": 6.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 90) × 0.068, la relación general"
+  },
+  "jugo-mandarina": {
+   "porKg": 12.24,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 180) × 0.068, la relación general"
+  },
+  "jugo-maracuya": {
+   "porKg": 16.52,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 243) × 0.068, la relación general"
+  },
+  "jugo-granada": {
+   "porKg": 40.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.068, la relación general"
+  },
+  "jugo-ciruela": {
+   "porKg": 20.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.068, la relación general"
+  },
+  "jugo-zanahoria": {
+   "porKg": 13.6,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.068, la relación general"
+  },
+  "jugo-verduras": {
+   "porKg": 17.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.068, la relación general"
+  },
+  "jugo-arandano": {
+   "porKg": 20.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.068, la relación general"
+  },
+  "chauchas-amarillas": {
+   "porKg": 17.36,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 270) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "chauchas-lata": {
+   "porKg": 26.89,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 220) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "habas-frescas": {
+   "porKg": 39.5,
+   "fuente": "tottus",
+   "detalle": "Habas peladas 200 g, S/ 7,90"
+  },
+  "brocoli-rabe": {
+   "porKg": 16.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "repollo-crespo": {
+   "porKg": 5.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 90) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "pak-choi": {
+   "porKg": 12.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "romanesco": {
+   "porKg": 16.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "escarola": {
+   "porKg": 11.57,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 180) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "canonigos": {
+   "porKg": 45.01,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "radicchio": {
+   "porKg": 28.93,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "lechuga-manteca": {
+   "porKg": 14.15,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 220) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "mostaza-hojas": {
+   "porKg": 12.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "espinaca-lata": {
+   "porKg": 19.29,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "topinambur": {
+   "porKg": 16.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "raiz-loto": {
+   "porKg": 38.58,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "daikon": {
+   "porKg": 9.64,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "castanas-agua": {
+   "porKg": 45.01,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "brotes-soja-grano": {
+   "porKg": 28.93,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "pepino-pelado": {
+   "porKg": 5.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 90) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "cebolla-dulce": {
+   "porKg": 5.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 90) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "zanahoria-baby": {
+   "porKg": 27.33,
+   "fuente": "tottus",
+   "detalle": "Zanahoria baby 300 g, S/ 8,20"
+  },
+  "zanahoria-lata": {
+   "porKg": 30.56,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "jardinera-lata": {
+   "porKg": 24.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "papa-lata": {
+   "porKg": 16.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "papa-colorada": {
+   "porKg": 5.08,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 79) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "papa-blanca": {
+   "porKg": 3.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 60) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "zapallo-espagueti": {
+   "porKg": 7.72,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 120) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "zapallito-amarillo": {
+   "porKg": 9.64,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "flores-zapallo": {
+   "porKg": 57.87,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "nopales": {
+   "porKg": 32.15,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "melon-amargo": {
+   "porKg": 25.72,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "tomate-verde": {
+   "porKg": 7.72,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 120) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "tomate-amarillo": {
+   "porKg": 19.29,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "tomatillo": {
+   "porKg": 32.15,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "tomate-triturado": {
+   "porKg": 27.99,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 229) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "tomate-seco-aceite": {
+   "porKg": 52.28,
+   "fuente": "tottus",
+   "detalle": "Tomates secos Polli 285 g, S/ 14,90"
+  },
+  "hongos-enoki": {
+   "porKg": 115.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1800) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "hongos-crimini": {
+   "porKg": 42.45,
+   "fuente": "tottus",
+   "detalle": "Champiñones crimini 200 g, S/ 8,49"
+  },
+  "alga-kelp": {
+   "porKg": 150.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2500) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "alga-nori": {
+   "porKg": 180.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 3000) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "alga-wakame": {
+   "porKg": 150.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2500) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "chile-jalapeno": {
+   "porKg": 32.15,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "chile-serrano": {
+   "porKg": 38.58,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "citronela": {
+   "porKg": 45.01,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "apio-semilla": {
+   "porKg": 108.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1800) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "eneldo-semilla": {
+   "porKg": 97.58,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1625) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "macis": {
+   "porKg": 300.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 5000) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "wasabi": {
+   "porKg": 210.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 3500) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "jengibre-encurtido": {
+   "porKg": 72.06,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1200) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "pepinillos-dulces": {
+   "porKg": 52.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 426) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "relish-pepinillo": {
+   "porKg": 30.02,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "mayonesa-light": {
+   "porKg": 13.21,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 220) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "aderezo-cesar": {
+   "porKg": 48.52,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 808) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "salsa-golf": {
+   "porKg": 18.01,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "aderezo-italiano": {
+   "porKg": 30.02,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "aderezo-frances": {
+   "porKg": 30.02,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "salsa-agridulce": {
+   "porKg": 36.03,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "salsa-ciruela": {
+   "porKg": 48.04,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 800) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "salsa-pizza": {
+   "porKg": 18.33,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "salsa-filetto": {
+   "porKg": 14.18,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 116) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "salsa-cheddar": {
+   "porKg": 39.03,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 650) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "salsa-cocktail": {
+   "porKg": 30.02,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "salsa-mani": {
+   "porKg": 54.04,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "tamari": {
+   "porKg": 105.9,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1764) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "sopa-cebolla": {
+   "porKg": 72.06,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1200) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "sopa-pollo-fideos": {
+   "porKg": 91.81,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1529) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "fideos-ramen": {
+   "porKg": 77.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1476) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "aceite-almendras": {
+   "porKg": 264.8,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2500) × 0.106, la relación de precios de alimentos parecidos"
+  },
+  "aceite-cartamo": {
+   "porKg": 95.31,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.106, la relación de precios de alimentos parecidos"
+  },
+  "aceite-girasol-alto-oleico": {
+   "porKg": 14.83,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 140) × 0.106, la relación de precios de alimentos parecidos"
+  },
+  "manteca-cacao": {
+   "porKg": 266.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 3236) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "grasa-vegetal": {
+   "porKg": 20.56,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "avena-grano": {
+   "porKg": 6.3,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 120) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "cebada-integral": {
+   "porKg": 9.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 179) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "arroz-integral-mediano": {
+   "porKg": 6.82,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 130) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "salvado-arroz": {
+   "porKg": 6.3,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 120) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "salvado-maiz": {
+   "porKg": 6.3,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 120) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "harina-arroz-integral": {
+   "porKg": 5.46,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 104) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "harina-cebada": {
+   "porKg": 7.87,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "harina-mijo": {
+   "porKg": 15.11,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 288) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "harina-maiz-blanco": {
+   "porKg": 8.55,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 163) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "fecula-arrurruz": {
+   "porKg": 47.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.068, la relación general"
+  },
+  "fideos-espinaca": {
+   "porKg": 13.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "pasta-fresca-espinaca": {
+   "porKg": 14.69,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 280) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "tapas-gyoza": {
+   "porKg": 11.98,
+   "fuente": "tottus",
+   "detalle": "Masa de wantán La Pasta 500 g, S/ 5,99"
+  },
+  "pan-trenza": {
+   "porKg": 16.25,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "pan-italiano": {
+   "porKg": 11.61,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "pan-negro": {
+   "porKg": 20.89,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "pan-queso": {
+   "porKg": 18.57,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "pan-papa": {
+   "porKg": 16.25,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "focaccia": {
+   "porKg": 18.57,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "pan-naan": {
+   "porKg": 27.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "chapati": {
+   "porKg": 23.21,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "pan-pancho": {
+   "porKg": 14.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 320) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "pancitos": {
+   "porKg": 11.61,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "muffin-ingles": {
+   "porKg": 20.89,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "grisines": {
+   "porKg": 20.89,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "crutones": {
+   "porKg": 32.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "galletas-centeno": {
+   "porKg": 48.66,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1048) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "tortilla-integral": {
+   "porKg": 23.21,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "medialuna-queso": {
+   "porKg": 27.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "galletitas-queso": {
+   "porKg": 32.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "magdalenas-arandanos": {
+   "porKg": 27.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "donas": {
+   "porKg": 27.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "berlinesas": {
+   "porKg": 23.21,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "brownie": {
+   "porKg": 32.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "cheesecake": {
+   "porKg": 41.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "tarta-manzana": {
+   "porKg": 27.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "tarta-limon": {
+   "porKg": 32.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "strudel": {
+   "porKg": 32.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "pan-dulce": {
+   "porKg": 13.22,
+   "fuente": "tottus",
+   "detalle": "Panetón Tottus 900 g, S/ 11,90"
+  },
+  "roll-canela": {
+   "porKg": 27.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "galletitas-jengibre": {
+   "porKg": 18.57,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "galletitas-higo": {
+   "porKg": 23.21,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "galletitas-mani": {
+   "porKg": 20.89,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "galletitas-coco": {
+   "porKg": 18.57,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "obleas": {
+   "porKg": 70.29,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1514) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "galletitas-maria": {
+   "porKg": 23.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 497) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "galletitas-chocolate": {
+   "porKg": 18.57,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "snack-queso": {
+   "porKg": 32.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "snack-maiz": {
+   "porKg": 27.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "maiz-crocante": {
+   "porKg": 39.6,
+   "fuente": "tottus",
+   "detalle": "Cancha chulpi Tottus 250 g, S/ 9,90"
+  },
+  "chips-batata": {
+   "porKg": 97.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2100) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "chips-platano": {
+   "porKg": 77.77,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1675) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "chips-mandioca": {
+   "porKg": 55.71,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1200) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "chips-banana": {
+   "porKg": 18.48,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 398) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "papas-pay": {
+   "porKg": 32.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "pochoclo-caramelo": {
+   "porKg": 27.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "galletas-maiz": {
+   "porKg": 27.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "palitos-sesamo": {
+   "porKg": 37.14,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 800) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "arroz-crackers": {
+   "porKg": 41.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "barra-cereal-chocolate": {
+   "porKg": 41.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "almendras-peladas": {
+   "porKg": 93.66,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 825) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "castanas-secas": {
+   "porKg": 136.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1200) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "sesamo-pelado": {
+   "porKg": 35.08,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 309) × 0.114, la relación de precios de alimentos parecidos"
+  },
+  "crema-coco": {
+   "porKg": 57.56,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "porotos-frutilla": {
+   "porKg": 12.49,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 238) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "porotos-amarillos": {
+   "porKg": 13.8,
+   "fuente": "tottus",
+   "detalle": "Frijol canario Tottus 500 g, S/ 6,90"
+  },
+  "porotos-rosados": {
+   "porKg": 13.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "lentejas-negras": {
+   "porKg": 18.36,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "porotos-negros-lata": {
+   "porKg": 24.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "porotos-blancos-lata": {
+   "porKg": 24.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "habas-lata": {
+   "porKg": 26.89,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 220) × 0.122, la relación de precios de alimentos parecidos"
+  },
+  "bacon-vegetal": {
+   "porKg": 99.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1300) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "salchicha-vegetal": {
+   "porKg": 68.81,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "albondigas-vegetales": {
+   "porKg": 61.17,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 800) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "mousse-chocolate": {
+   "porKg": 33.99,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.068, la relación general"
+  },
+  "postre-chocolate": {
+   "porKg": 19.78,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 291) × 0.068, la relación general"
+  },
+  "postre-vainilla": {
+   "porKg": 19.78,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 291) × 0.068, la relación general"
+  },
+  "arroz-con-leche": {
+   "porKg": 19.04,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 280) × 0.068, la relación general"
+  },
+  "flan": {
+   "porKg": 20.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.068, la relación general"
+  },
+  "postre-tapioca": {
+   "porKg": 19.04,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 280) × 0.068, la relación general"
+  },
+  "gomitas": {
+   "porKg": 27.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.068, la relación general"
+  },
+  "caramelos-duros": {
+   "porKg": 25.77,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 379) × 0.068, la relación general"
+  },
+  "chicle": {
+   "porKg": 102.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1500) × 0.068, la relación general"
+  },
+  "turron-mani": {
+   "porKg": 67.51,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 993) × 0.068, la relación general"
+  },
+  "turron-almendras": {
+   "porKg": 99.26,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1460) × 0.068, la relación general"
+  },
+  "garrapinada": {
+   "porKg": 32.09,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 472) × 0.068, la relación general"
+  },
+  "almendras-confitadas": {
+   "porKg": 73.76,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1085) × 0.068, la relación general"
+  },
+  "mani-chocolate": {
+   "porKg": 79.47,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1169) × 0.068, la relación general"
+  },
+  "pasas-chocolate": {
+   "porKg": 94.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1390) × 0.068, la relación general"
+  },
+  "chocolate-almendras": {
+   "porKg": 141.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2080) × 0.068, la relación general"
+  },
+  "trufas-chocolate": {
+   "porKg": 176.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2590) × 0.068, la relación general"
+  },
+  "chocolate-taza": {
+   "porKg": 35.56,
+   "fuente": "tottus",
+   "detalle": "Chocolate para taza Sol del Cusco 90 g, S/ 3,20"
+  },
+  "salsa-caramelo": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "salsa-frutilla": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "jalea": {
+   "porKg": 47.32,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 696) × 0.068, la relación general"
+  },
+  "mermelada-damasco": {
+   "porKg": 27.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.068, la relación general"
+  },
+  "sirope-panqueques": {
+   "porKg": 40.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.068, la relación general"
+  },
+  "miel-cana": {
+   "porKg": 56.02,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 824) × 0.068, la relación general"
+  },
+  "azucar-rubia": {
+   "porKg": 4.18,
+   "fuente": "tottus",
+   "detalle": "Azúcar rubia Tottus 5 kg, S/ 20,90"
+  },
+  "sacarina": {
+   "porKg": 102.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1500) × 0.068, la relación general"
+  },
+  "granadina": {
+   "porKg": 33.99,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.068, la relación general"
+  },
+  "soda": {
+   "porKg": 3.58,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 52.67) × 0.068, la relación general"
+  },
+  "ginger-ale": {
+   "porKg": 5.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 80) × 0.068, la relación general"
+  },
+  "bebida-naranja": {
+   "porKg": 4.76,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 70) × 0.068, la relación general"
+  },
+  "bebida-uva": {
+   "porKg": 5.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 75) × 0.068, la relación general"
+  },
+  "bebida-cola-zero": {
+   "porKg": 5.89,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 86.67) × 0.068, la relación general"
+  },
+  "te-helado": {
+   "porKg": 6.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 90) × 0.068, la relación general"
+  },
+  "cafe-expreso": {
+   "porKg": 6.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 90) × 0.068, la relación general"
+  },
+  "te-hierbas": {
+   "porKg": 1.7,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 25) × 0.068, la relación general"
+  },
+  "te-hibisco": {
+   "porKg": 2.72,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 40) × 0.068, la relación general"
+  },
+  "horchata": {
+   "porKg": 17.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.068, la relación general"
+  },
+  "malta": {
+   "porKg": 22.77,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 335) × 0.068, la relación general"
+  },
+  "cerveza-light": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "vino-dulce": {
+   "porKg": 35.69,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 525) × 0.068, la relación general"
+  },
+  "sake": {
+   "porKg": 56.22,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 827) × 0.068, la relación general"
+  },
+  "ginebra": {
+   "porKg": 61.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.068, la relación general"
+  },
+  "licor-cafe": {
+   "porKg": 81.31,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1196) × 0.068, la relación general"
+  },
+  "licor-crema": {
+   "porKg": 81.31,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1196) × 0.068, la relación general"
+  },
+  "bebida-almendras-chocolate": {
+   "porKg": 21.38,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 260) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "arroz-blanco-cocido": {
+   "porKg": 1.71,
+   "fuente": "estimado",
+   "detalle": "Arroz blanco (crudo) (4.8 por kg) ÷ 2.8, lo que rinde al cocinarlo"
+  },
+  "arroz-integral-cocido": {
+   "porKg": 1.92,
+   "fuente": "estimado",
+   "detalle": "Arroz integral (crudo) (5 por kg) ÷ 2.6, lo que rinde al cocinarlo"
+  },
+  "fideos-cocidos": {
+   "porKg": 2.75,
+   "fuente": "estimado",
+   "detalle": "Fideos secos comunes (crudos) (6.32 por kg) ÷ 2.3, lo que rinde al cocinarlo"
+  },
+  "fideos-integrales-cocidos": {
+   "porKg": 4.1,
+   "fuente": "estimado",
+   "detalle": "Fideos integrales (crudos) (9.44 por kg) ÷ 2.3, lo que rinde al cocinarlo"
+  },
+  "quinoa-cocida": {
+   "porKg": 5.43,
+   "fuente": "estimado",
+   "detalle": "Quinoa (cruda) (15.2 por kg) ÷ 2.8, lo que rinde al cocinarlo"
+  },
+  "cuscus-cocido": {
+   "porKg": 5.62,
+   "fuente": "estimado",
+   "detalle": "Cuscús (crudo) (14.06 por kg) ÷ 2.5, lo que rinde al cocinarlo"
+  },
+  "burgol-cocido": {
+   "porKg": 3.09,
+   "fuente": "estimado",
+   "detalle": "Burgol (crudo) (8.66 por kg) ÷ 2.8, lo que rinde al cocinarlo"
+  },
+  "cebada-cocida": {
+   "porKg": 3.24,
+   "fuente": "estimado",
+   "detalle": "Cebada perlada (cruda) (9.39 por kg) ÷ 2.9, lo que rinde al cocinarlo"
+  },
+  "avena-cocida": {
+   "porKg": 2.69,
+   "fuente": "estimado",
+   "detalle": "Avena arrollada (16.11 por kg) ÷ 6, lo que rinde al cocinarlo"
+  },
+  "polenta-cocida": {
+   "porKg": 0.92,
+   "fuente": "estimado",
+   "detalle": "Polenta (harina de maíz) (4.62 por kg) ÷ 5, lo que rinde al cocinarlo"
+  },
+  "lentejas-cocidas": {
+   "porKg": 3.44,
+   "fuente": "estimado",
+   "detalle": "Lentejas (secas) (8.6 por kg) ÷ 2.5, lo que rinde al cocinarlo"
+  },
+  "garbanzos-cocidos": {
+   "porKg": 3.91,
+   "fuente": "estimado",
+   "detalle": "Garbanzos (secos) (9 por kg) ÷ 2.3, lo que rinde al cocinarlo"
+  },
+  "porotos-negros-cocidos": {
+   "porKg": 4.58,
+   "fuente": "estimado",
+   "detalle": "Porotos negros (secos) (11 por kg) ÷ 2.4, lo que rinde al cocinarlo"
+  },
+  "porotos-colorados-cocidos": {
+   "porKg": 4.88,
+   "fuente": "estimado",
+   "detalle": "Porotos colorados (secos) (11.7 por kg) ÷ 2.4, lo que rinde al cocinarlo"
+  },
+  "porotos-blancos-cocidos": {
+   "porKg": 4.42,
+   "fuente": "estimado",
+   "detalle": "Porotos alubia (secos) (10.6 por kg) ÷ 2.4, lo que rinde al cocinarlo"
+  },
+  "arvejas-partidas-cocidas": {
+   "porKg": 2.35,
+   "fuente": "estimado",
+   "detalle": "Arvejas partidas (secas) (6.1 por kg) ÷ 2.6, lo que rinde al cocinarlo"
+  },
+  "porotos-soja-cocidos": {
+   "porKg": 3.72,
+   "fuente": "estimado",
+   "detalle": "Porotos de soja (secos) (8.55 por kg) ÷ 2.3, lo que rinde al cocinarlo"
+  },
+  "huevo-duro": {
+   "porKg": 9.94,
+   "fuente": "estimado",
+   "detalle": "Huevos (9.94 por kg) ÷ 1, lo que rinde al cocinarlo"
+  },
+  "huevo-frito": {
+   "porKg": 11.04,
+   "fuente": "estimado",
+   "detalle": "Huevos (9.94 por kg) ÷ 0.9, lo que rinde al cocinarlo"
+  },
+  "huevo-revuelto": {
+   "porKg": 9.94,
+   "fuente": "estimado",
+   "detalle": "Huevos (9.94 por kg) ÷ 1, lo que rinde al cocinarlo"
+  },
+  "huevo-poche": {
+   "porKg": 9.94,
+   "fuente": "estimado",
+   "detalle": "Huevos (9.94 por kg) ÷ 1, lo que rinde al cocinarlo"
+  },
+  "omelette": {
+   "porKg": 10.46,
+   "fuente": "estimado",
+   "detalle": "Huevos (9.94 por kg) ÷ 0.95, lo que rinde al cocinarlo"
+  },
+  "papa-hervida": {
+   "porKg": 6.49,
+   "fuente": "estimado",
+   "detalle": "Papa (6.49 por kg) ÷ 1, lo que rinde al cocinarlo"
+  },
+  "papa-asada": {
+   "porKg": 8.11,
+   "fuente": "estimado",
+   "detalle": "Papa (6.49 por kg) ÷ 0.8, lo que rinde al cocinarlo"
+  },
+  "pure-papas": {
+   "porKg": 6.49,
+   "fuente": "estimado",
+   "detalle": "Papa (6.49 por kg) ÷ 1, lo que rinde al cocinarlo"
+  },
+  "boniato-asado": {
+   "porKg": 5.61,
+   "fuente": "estimado",
+   "detalle": "Boniato (4.49 por kg) ÷ 0.8, lo que rinde al cocinarlo"
+  },
+  "calabaza-asada": {
+   "porKg": 7.24,
+   "fuente": "estimado",
+   "detalle": "Calabacín (5.79 por kg) ÷ 0.8, lo que rinde al cocinarlo"
+  },
+  "brocoli-cocido": {
+   "porKg": 8.59,
+   "fuente": "estimado",
+   "detalle": "Brócoli (8.16 por kg) ÷ 0.95, lo que rinde al cocinarlo"
+  },
+  "zanahoria-cocida": {
+   "porKg": 10.64,
+   "fuente": "estimado",
+   "detalle": "Zanahoria (9.79 por kg) ÷ 0.92, lo que rinde al cocinarlo"
+  },
+  "espinaca-cocida": {
+   "porKg": 17.19,
+   "fuente": "estimado",
+   "detalle": "Espinaca (12.89 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "acelga-cocida": {
+   "porKg": 6.85,
+   "fuente": "estimado",
+   "detalle": "Acelga (5.14 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "remolacha-cocida": {
+   "porKg": 6.09,
+   "fuente": "estimado",
+   "detalle": "Remolacha (5.79 por kg) ÷ 0.95, lo que rinde al cocinarlo"
+  },
+  "coliflor-cocida": {
+   "porKg": 12.12,
+   "fuente": "estimado",
+   "detalle": "Coliflor (11.51 por kg) ÷ 0.95, lo que rinde al cocinarlo"
+  },
+  "choclo-cocido": {
+   "porKg": 23.76,
+   "fuente": "tottus",
+   "detalle": "Mazorca al vapor Huercasa 450 g, S/ 10,69"
+  },
+  "chauchas-cocidas": {
+   "porKg": 16.92,
+   "fuente": "estimado",
+   "detalle": "Chauchas (16.07 por kg) ÷ 0.95, lo que rinde al cocinarlo"
+  },
+  "repollo-cocido": {
+   "porKg": 2.37,
+   "fuente": "estimado",
+   "detalle": "Repollo (2.25 por kg) ÷ 0.95, lo que rinde al cocinarlo"
+  },
+  "zapallito-cocido": {
+   "porKg": 5.64,
+   "fuente": "estimado",
+   "detalle": "Zapallito (5.08 por kg) ÷ 0.9, lo que rinde al cocinarlo"
+  },
+  "berenjena-cocida": {
+   "porKg": 6.0,
+   "fuente": "estimado",
+   "detalle": "Berenjena (5.4 por kg) ÷ 0.9, lo que rinde al cocinarlo"
+  },
+  "champinones-cocidos": {
+   "porKg": 49.93,
+   "fuente": "estimado",
+   "detalle": "Champiñones (34.95 por kg) ÷ 0.7, lo que rinde al cocinarlo"
+  },
+  "esparragos-cocidos": {
+   "porKg": 63.21,
+   "fuente": "estimado",
+   "detalle": "Espárragos (60.05 por kg) ÷ 0.95, lo que rinde al cocinarlo"
+  },
+  "cebolla-cocida": {
+   "porKg": 6.43,
+   "fuente": "estimado",
+   "detalle": "Cebolla (5.79 por kg) ÷ 0.9, lo que rinde al cocinarlo"
+  },
+  "pechuga-cocida": {
+   "porKg": 33.2,
+   "fuente": "estimado",
+   "detalle": "Pechuga de pollo (24.9 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "muslo-asado": {
+   "porKg": 25.71,
+   "fuente": "estimado",
+   "detalle": "Muslo de pollo sin piel (18 por kg) ÷ 0.7, lo que rinde al cocinarlo"
+  },
+  "pavo-asado": {
+   "porKg": 76.45,
+   "fuente": "estimado",
+   "detalle": "Pechuga de pavo (57.34 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "picada-cocida": {
+   "porKg": 35.83,
+   "fuente": "estimado",
+   "detalle": "Carne picada común (80/20) (25.8 por kg) ÷ 0.72, lo que rinde al cocinarlo"
+  },
+  "lomo-cocido": {
+   "porKg": 139.9,
+   "fuente": "estimado",
+   "detalle": "Lomo vacuno (104.9 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "cuadril-cocido": {
+   "porKg": 50.87,
+   "fuente": "estimado",
+   "detalle": "Cuadril (38.15 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "cerdo-asado": {
+   "porKg": 42.53,
+   "fuente": "estimado",
+   "detalle": "Lomo de cerdo (31.9 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "salmon-cocido": {
+   "porKg": 89.88,
+   "fuente": "estimado",
+   "detalle": "Salmón (71.9 por kg) ÷ 0.8, lo que rinde al cocinarlo"
+  },
+  "merluza-cocida": {
+   "porKg": 37.25,
+   "fuente": "estimado",
+   "detalle": "Merluza (29.8 por kg) ÷ 0.8, lo que rinde al cocinarlo"
+  },
+  "tilapia-cocida": {
+   "porKg": 28.62,
+   "fuente": "estimado",
+   "detalle": "Tilapia (22.9 por kg) ÷ 0.8, lo que rinde al cocinarlo"
+  },
+  "trucha-cocida": {
+   "porKg": 72.25,
+   "fuente": "estimado",
+   "detalle": "Trucha (57.8 por kg) ÷ 0.8, lo que rinde al cocinarlo"
+  },
+  "camarones-cocidos": {
+   "porKg": 107.5,
+   "fuente": "estimado",
+   "detalle": "Camarones pelados (86 por kg) ÷ 0.8, lo que rinde al cocinarlo"
+  },
+  "higado-cocido": {
+   "porKg": 21.29,
+   "fuente": "estimado",
+   "detalle": "Hígado vacuno (14.9 por kg) ÷ 0.7, lo que rinde al cocinarlo"
+  },
+  "pizza-muzzarella": {
+   "porKg": 52.35,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 770) × 0.068, la relación general"
+  },
+  "pizza-pepperoni": {
+   "porKg": 59.55,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 876) × 0.068, la relación general"
+  },
+  "lasana-carne": {
+   "porKg": 30.93,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 455) × 0.068, la relación general"
+  },
+  "lasana-verdura": {
+   "porKg": 42.97,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 632) × 0.068, la relación general"
+  },
+  "ravioles-queso": {
+   "porKg": 59.55,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 876) × 0.068, la relación general"
+  },
+  "tortellini-queso": {
+   "porKg": 47.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.068, la relación general"
+  },
+  "fideos-con-queso": {
+   "porKg": 27.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.068, la relación general"
+  },
+  "espagueti-albondigas": {
+   "porKg": 40.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.068, la relación general"
+  },
+  "hamburguesa-completa": {
+   "porKg": 88.38,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1300) × 0.068, la relación general"
+  },
+  "hamburguesa-con-queso": {
+   "porKg": 95.18,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1400) × 0.068, la relación general"
+  },
+  "pancho": {
+   "porKg": 61.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.068, la relación general"
+  },
+  "empanada-carne": {
+   "porKg": 85.8,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1262) × 0.068, la relación general"
+  },
+  "sandwich-fiambre": {
+   "porKg": 61.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.068, la relación general"
+  },
+  "sandwich-atun": {
+   "porKg": 61.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 900) × 0.068, la relación general"
+  },
+  "burrito-carne": {
+   "porKg": 67.98,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1000) × 0.068, la relación general"
+  },
+  "taco-carne": {
+   "porKg": 74.78,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1100) × 0.068, la relación general"
+  },
+  "quesadilla": {
+   "porKg": 67.98,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1000) × 0.068, la relación general"
+  },
+  "arepa": {
+   "porKg": 27.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.068, la relación general"
+  },
+  "chili-carne": {
+   "porKg": 40.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.068, la relación general"
+  },
+  "guiso-carne": {
+   "porKg": 37.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 550) × 0.068, la relación general"
+  },
+  "pollo-frito": {
+   "porKg": 54.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 800) × 0.068, la relación general"
+  },
+  "bastones-pescado": {
+   "porKg": 40.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.068, la relación general"
+  },
+  "camarones-rebozados": {
+   "porKg": 102.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1500) × 0.068, la relación general"
+  },
+  "rabas": {
+   "porKg": 81.58,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 1200) × 0.068, la relación general"
+  },
+  "albondigas-carne": {
+   "porKg": 44.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 650) × 0.068, la relación general"
+  },
+  "ensalada-papa": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "ensalada-repollo": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "papas-fritas": {
+   "porKg": 40.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.068, la relación general"
+  },
+  "aros-cebolla": {
+   "porKg": 54.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 800) × 0.068, la relación general"
+  },
+  "arroz-frito": {
+   "porKg": 33.99,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.068, la relación general"
+  },
+  "arrollados-verdura": {
+   "porKg": 54.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 800) × 0.068, la relación general"
+  },
+  "minestron": {
+   "porKg": 17.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.068, la relación general"
+  },
+  "sopa-pollo-verduras": {
+   "porKg": 17.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.068, la relación general"
+  },
+  "sopa-lentejas": {
+   "porKg": 17.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.068, la relación general"
+  },
+  "sopa-tomate": {
+   "porKg": 13.6,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.068, la relación general"
+  },
+  "panqueques": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "waffles": {
+   "porKg": 33.99,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.068, la relación general"
+  },
+  "torrijas": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "platano-frito": {
+   "porKg": 20.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.068, la relación general"
+  },
+  "batido-chocolate": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "batido-vainilla": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "porotos-refritos": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "sufle-espinaca": {
+   "porKg": 33.99,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.068, la relación general"
+  },
+  "pastel-pollo": {
+   "porKg": 40.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.068, la relación general"
+  },
+  "acai-pulpa": {
+   "porKg": 27.18,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "acai-guarana": {
+   "porKg": 37.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 550) × 0.068, la relación general"
+  },
+  "caju": {
+   "porKg": 18.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "cupuacu": {
+   "porKg": 22.65,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "jabuticaba": {
+   "porKg": 18.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "caja-pulpa": {
+   "porKg": 20.38,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "umbu": {
+   "porKg": 18.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "fruta-pan": {
+   "porKg": 13.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "atemoya": {
+   "porKg": 18.12,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "pequi": {
+   "porKg": 22.65,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0453, la relación de precios de alimentos parecidos"
+  },
+  "chontaduro": {
+   "porKg": 27.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.068, la relación general"
+  },
+  "pinon-araucaria": {
+   "porKg": 27.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.068, la relación general"
+  },
+  "dulce-guayaba": {
+   "porKg": 17.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.068, la relación general"
+  },
+  "dulce-membrillo": {
+   "porKg": 10.74,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 158) × 0.068, la relación general"
+  },
+  "dulce-zapallo": {
+   "porKg": 17.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.068, la relación general"
+  },
+  "rapadura": {
+   "porKg": 17.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.068, la relación general"
+  },
+  "pacoca": {
+   "porKg": 40.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.068, la relación general"
+  },
+  "cocada": {
+   "porKg": 40.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.068, la relación general"
+  },
+  "quindim": {
+   "porKg": 47.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.068, la relación general"
+  },
+  "dulce-banana": {
+   "porKg": 33.99,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.068, la relación general"
+  },
+  "curau": {
+   "porKg": 13.6,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.068, la relación general"
+  },
+  "mazamorra-leche": {
+   "porKg": 10.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.068, la relación general"
+  },
+  "pamonha": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "torta-chocolate": {
+   "porKg": 27.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "torta-coco": {
+   "porKg": 27.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "torta-maiz": {
+   "porKg": 23.21,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "torta-mandioca": {
+   "porKg": 23.21,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "harina-lacteada": {
+   "porKg": 23.61,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "farina": {
+   "porKg": 14.17,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 270) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "farina-tostada": {
+   "porKg": 14.69,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 280) × 0.0525, la relación de precios de alimentos parecidos"
+  },
+  "farofa": {
+   "porKg": 28.69,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 422) × 0.068, la relación general"
+  },
+  "mandioca-cocida": {
+   "porKg": 8.81,
+   "fuente": "estimado",
+   "detalle": "Mandioca (8.81 por kg) ÷ 1, lo que rinde al cocinarlo"
+  },
+  "mandioca-frita": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "biscoito-polvilho": {
+   "porKg": 32.5,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.0464, la relación de precios de alimentos parecidos"
+  },
+  "tapioca-manteca": {
+   "porKg": 27.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.068, la relación general"
+  },
+  "cuscuz-maiz": {
+   "porKg": 6.8,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 100) × 0.068, la relación general"
+  },
+  "jilo": {
+   "porKg": 12.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "maxixe": {
+   "porKg": 12.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "taioba": {
+   "porKg": 12.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "yuyo-colorado": {
+   "porKg": 12.86,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "arracacha": {
+   "porKg": 16.07,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0643, la relación de precios de alimentos parecidos"
+  },
+  "arracacha-cocida": {
+   "porKg": 16.07,
+   "fuente": "estimado",
+   "detalle": "Arracacha (mandioquinha) (16.07 por kg) ÷ 1, lo que rinde al cocinarlo"
+  },
+  "surubi": {
+   "porKg": 38.23,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "surubi-cocido": {
+   "porKg": 50.97,
+   "fuente": "estimado",
+   "detalle": "Surubí (38.23 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "sabalo": {
+   "porKg": 19.11,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "sabalo-cocido": {
+   "porKg": 25.48,
+   "fuente": "estimado",
+   "detalle": "Sábalo (19.11 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "mojarra": {
+   "porKg": 19.11,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "sardina-fresca": {
+   "porKg": 19.11,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "sardina-cocida": {
+   "porKg": 25.48,
+   "fuente": "estimado",
+   "detalle": "Sardina fresca (19.11 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "cornalitos-fritos": {
+   "porKg": 37.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 550) × 0.068, la relación general"
+  },
+  "merluza-frita": {
+   "porKg": 47.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.068, la relación general"
+  },
+  "giba": {
+   "porKg": 34.41,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "giba-cocida": {
+   "porKg": 52.94,
+   "fuente": "estimado",
+   "detalle": "Giba de cebú (cupim) (34.41 por kg) ÷ 0.65, lo que rinde al cocinarlo"
+  },
+  "muslo-pollo-piel": {
+   "porKg": 16.5,
+   "fuente": "tottus",
+   "detalle": "Encuentro San Fernando por kilo, S/ 16,50"
+  },
+  "pechuga-pollo-piel": {
+   "porKg": 18.9,
+   "fuente": "tottus",
+   "detalle": "Pechuga especial por kilo, S/ 18,90"
+  },
+  "pollo-asado": {
+   "porKg": 25.56,
+   "fuente": "estimado",
+   "detalle": "Pollo entero con piel (11.5 por kg) ÷ 0.45, lo que rinde al cocinarlo"
+  },
+  "chorizo-pollo": {
+   "porKg": 29.05,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 380) × 0.0765, la relación de precios de alimentos parecidos"
+  },
+  "chorizo-pollo-cocido": {
+   "porKg": 38.73,
+   "fuente": "estimado",
+   "detalle": "Chorizo de pollo (29.05 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "chorizo-cerdo-cocido": {
+   "porKg": 42.4,
+   "fuente": "estimado",
+   "detalle": "Chorizo fresco de cerdo (31.8 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "charque-cocido": {
+   "porKg": 68.81,
+   "fuente": "estimado",
+   "detalle": "Charque (carne seca) (68.81 por kg) ÷ 1, lo que rinde al cocinarlo"
+  },
+  "asado-cocido": {
+   "porKg": 83.8,
+   "fuente": "estimado",
+   "detalle": "Asado de tira (41.9 por kg) ÷ 0.5, lo que rinde al cocinarlo"
+  },
+  "picana-cocida": {
+   "porKg": 106.5,
+   "fuente": "estimado",
+   "detalle": "Picaña (79.9 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "nalga-cocida": {
+   "porKg": 46.94,
+   "fuente": "estimado",
+   "detalle": "Nalga (30.51 por kg) ÷ 0.65, lo que rinde al cocinarlo"
+  },
+  "peceto-cocido": {
+   "porKg": 65.88,
+   "fuente": "estimado",
+   "detalle": "Peceto (42.82 por kg) ÷ 0.65, lo que rinde al cocinarlo"
+  },
+  "falda-cocida": {
+   "porKg": 38.82,
+   "fuente": "estimado",
+   "detalle": "Falda vacuna (25.23 por kg) ÷ 0.65, lo que rinde al cocinarlo"
+  },
+  "paleta-cocida-vacuna": {
+   "porKg": 47.05,
+   "fuente": "estimado",
+   "detalle": "Paleta vacuna (30.58 por kg) ÷ 0.65, lo que rinde al cocinarlo"
+  },
+  "osobuco-cocido": {
+   "porKg": 64.22,
+   "fuente": "estimado",
+   "detalle": "Osobuco (28.9 por kg) ÷ 0.45, lo que rinde al cocinarlo"
+  },
+  "lengua-cocida": {
+   "porKg": 29.29,
+   "fuente": "estimado",
+   "detalle": "Lengua vacuna (19.04 por kg) ÷ 0.65, lo que rinde al cocinarlo"
+  },
+  "mondongo-cocido": {
+   "porKg": 28.29,
+   "fuente": "estimado",
+   "detalle": "Mondongo (19.8 por kg) ÷ 0.7, lo que rinde al cocinarlo"
+  },
+  "corazones-pollo-cocidos": {
+   "porKg": 21.84,
+   "fuente": "estimado",
+   "detalle": "Corazones de pollo (15.29 por kg) ÷ 0.7, lo que rinde al cocinarlo"
+  },
+  "pierna-cerdo-asada": {
+   "porKg": 33.69,
+   "fuente": "estimado",
+   "detalle": "Pierna de cerdo (21.9 por kg) ÷ 0.65, lo que rinde al cocinarlo"
+  },
+  "costilla-cerdo-asada": {
+   "porKg": 58.17,
+   "fuente": "estimado",
+   "detalle": "Costilla de cerdo (34.9 por kg) ÷ 0.6, lo que rinde al cocinarlo"
+  },
+  "hamburguesa-cocida": {
+   "porKg": 34.4,
+   "fuente": "estimado",
+   "detalle": "Carne picada común (80/20) (25.8 por kg) ÷ 0.75, lo que rinde al cocinarlo"
+  },
+  "albondigas-fritas": {
+   "porKg": 37.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 550) × 0.068, la relación general"
+  },
+  "porotos-carioca-cocidos": {
+   "porKg": 5.2,
+   "fuente": "estimado",
+   "detalle": "Porotos pinto (secos) (12.49 por kg) ÷ 2.4, lo que rinde al cocinarlo"
+  },
+  "porotos-caupi-cocidos": {
+   "porKg": 4.17,
+   "fuente": "estimado",
+   "detalle": "Porotos caupí (secos) (10 por kg) ÷ 2.4, lo que rinde al cocinarlo"
+  },
+  "queso-minas": {
+   "porKg": 42.76,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 520) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "queso-minas-curado": {
+   "porKg": 61.67,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 750) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "requeijao": {
+   "porKg": 45.22,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 550) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "petit-suisse": {
+   "porKg": 28.78,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "bebida-lactea": {
+   "porKg": 6.8,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 100) × 0.068, la relación general"
+  },
+  "leche-fermentada": {
+   "porKg": 20.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.068, la relación general"
+  },
+  "mate-cocido": {
+   "porKg": 0.68,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 10) × 0.068, la relación general"
+  },
+  "jugo-cana": {
+   "porKg": 13.6,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 200) × 0.068, la relación general"
+  },
+  "bebida-guarana": {
+   "porKg": 5.44,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 80) × 0.068, la relación general"
+  },
+  "cachaca": {
+   "porKg": 47.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.068, la relación general"
+  },
+  "jugo-caju": {
+   "porKg": 17.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.068, la relación general"
+  },
+  "capuchino-polvo": {
+   "porKg": 54.39,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 800) × 0.068, la relación general"
+  },
+  "noquis-papa": {
+   "porKg": 15.57,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 229) × 0.068, la relación general"
+  },
+  "coxinha": {
+   "porKg": 40.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.068, la relación general"
+  },
+  "croqueta-carne": {
+   "porKg": 40.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.068, la relación general"
+  },
+  "empada-pollo": {
+   "porKg": 47.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.068, la relación general"
+  },
+  "kibe-frito": {
+   "porKg": 44.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 650) × 0.068, la relación general"
+  },
+  "kibe-horno": {
+   "porKg": 40.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.068, la relación general"
+  },
+  "pastel-carne-frito": {
+   "porKg": 47.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.068, la relación general"
+  },
+  "pastel-queso-frito": {
+   "porKg": 47.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.068, la relación general"
+  },
+  "acaraje": {
+   "porKg": 40.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.068, la relación general"
+  },
+  "arroz-carrero": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "baiao-de-dois": {
+   "porKg": 17.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.068, la relación general"
+  },
+  "bife-caballo": {
+   "porKg": 40.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 600) × 0.068, la relación general"
+  },
+  "croquetas-arroz": {
+   "porKg": 20.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.068, la relación general"
+  },
+  "camarones-bahiana": {
+   "porKg": 47.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 700) × 0.068, la relación general"
+  },
+  "ninos-envueltos": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "cuscuz-paulista": {
+   "porKg": 20.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.068, la relación general"
+  },
+  "guiso-mondongo": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "estrogonof-carne": {
+   "porKg": 33.99,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 500) × 0.068, la relación general"
+  },
+  "estrogonof-pollo": {
+   "porKg": 27.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.068, la relación general"
+  },
+  "porotos-tropeiro": {
+   "porKg": 20.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.068, la relación general"
+  },
+  "feijoada": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "fideos-bolonesa": {
+   "porKg": 20.4,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 300) × 0.068, la relación general"
+  },
+  "pure-zapallo": {
+   "porKg": 10.2,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 150) × 0.068, la relación general"
+  },
+  "ensalada-rusa": {
+   "porKg": 17.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.068, la relación general"
+  },
+  "salpicon-pollo": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "tabule": {
+   "porKg": 17.0,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 250) × 0.068, la relación general"
+  },
+  "vaca-atolada": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "vatapa": {
+   "porKg": 27.19,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 400) × 0.068, la relación general"
+  },
+  "yakisoba": {
+   "porKg": 23.79,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 350) × 0.068, la relación general"
+  },
+  "bebida-avena": {
+   "porKg": 22.28,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 271) × 0.0822, la relación de precios de alimentos parecidos"
+  },
+  "skyr": {
+   "porKg": 35.4,
+   "fuente": "tottus",
+   "detalle": "Skyr natural Plusa 500 g, S/ 17,70"
+  },
+  "levadura-nutricional": {
+   "porKg": 150.1,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 2500) × 0.06, la relación de precios de alimentos parecidos"
+  },
+  "seitan-cocido": {
+   "porKg": 30.59,
+   "fuente": "estimado",
+   "detalle": "Precio uruguayo ($ 450) × 0.068, la relación general"
+  },
+  "milanesa-carne": {
+   "porKg": 26.94,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "milanesa-carne-horno": {
+   "porKg": 28.99,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "milanesa-pollo": {
+   "porKg": 22.73,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "milanesa-pollo-horno": {
+   "porKg": 24.32,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "milanesa-napolitana": {
+   "porKg": 29.93,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "milanesa-soja": {
+   "porKg": 5.25,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "faina": {
+   "porKg": 3.47,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "torta-frita": {
+   "porKg": 3.82,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "choripan": {
+   "porKg": 25.15,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "chivito": {
+   "porKg": 52.22,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "pancho-muzzarella": {
+   "porKg": 25.37,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "empanada-jamon-queso": {
+   "porKg": 21.46,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "empanada-pollo": {
+   "porKg": 15.28,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "empanada-verdura": {
+   "porKg": 10.31,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "empanada-humita": {
+   "porKg": 11.1,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "tortilla-papa": {
+   "porKg": 9.33,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "revuelto-gramajo": {
+   "porKg": 14.47,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "polenta-tuco": {
+   "porKg": 11.58,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "guiso-lentejas-chorizo": {
+   "porKg": 8.2,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "arroz-con-pollo": {
+   "porKg": 11.9,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "puchero": {
+   "porKg": 12.91,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "humita": {
+   "porKg": 11.96,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "locro": {
+   "porKg": 17.72,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "pascualina": {
+   "porKg": 13.08,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "tarta-jamon-queso": {
+   "porKg": 23.4,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "tarta-zapallitos-queso": {
+   "porKg": 9.24,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "pastel-carne": {
+   "porKg": 14.07,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "canelones-verdura": {
+   "porKg": 16.98,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "noquis-tuco": {
+   "porKg": 12.11,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "sorrentinos": {
+   "porKg": 16.23,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "pizza-casera": {
+   "porKg": 19.43,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "fugazzeta": {
+   "porKg": 17.09,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "sandwich-miga": {
+   "porKg": 25.75,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "sandwich-caliente": {
+   "porKg": 30.03,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "sandwich-milanesa": {
+   "porKg": 17.41,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "ensalada-mixta": {
+   "porKg": 11.78,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "ensalada-zanahoria-huevo": {
+   "porKg": 10.15,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "ensalada-cesar": {
+   "porKg": 34.28,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "ensalada-tomate-muzzarella": {
+   "porKg": 22.39,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "huevos-rellenos": {
+   "porKg": 23.25,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "bunuelos-acelga": {
+   "porKg": 7.31,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "vitel-tone": {
+   "porKg": 58.06,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "matambre-relleno": {
+   "porKg": 27.39,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "pure-mixto": {
+   "porKg": 7.3,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "salsa-blanca": {
+   "porKg": 9.78,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "tuco-carne": {
+   "porKg": 19.37,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "chimichurri": {
+   "porKg": 16.32,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "salsa-criolla": {
+   "porKg": 9.04,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "pasta-frola": {
+   "porKg": 13.45,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "alfajor-maicena": {
+   "porKg": 21.67,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "alfajor-chocolate": {
+   "porKg": 22.19,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "panqueque-dulce-leche": {
+   "porKg": 11.2,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "budin-pan": {
+   "porKg": 8.95,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "arroz-con-leche-casero": {
+   "porKg": 8.38,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "isla-flotante": {
+   "porKg": 10.61,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "ensalada-frutas": {
+   "porKg": 5.97,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "postre-chaja": {
+   "porKg": 27.35,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "torta-ricota": {
+   "porKg": 20.97,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "bizcochos-grasa": {
+   "porKg": 6.8,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "pan-casero": {
+   "porKg": 4.34,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "scon-queso": {
+   "porKg": 19.44,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "cafe-con-leche": {
+   "porKg": 4.69,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "cafe-con-leche-descremada": {
+   "porKg": 4.69,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "cafe-cortado": {
+   "porKg": 6.31,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "capuchino": {
+   "porKg": 6.55,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "submarino": {
+   "porKg": 11.14,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "te-con-leche": {
+   "porKg": 2.94,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "limonada": {
+   "porKg": 2.51,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "licuado-banana": {
+   "porKg": 5.8,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "licuado-frutilla": {
+   "porKg": 8.58,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  },
+  "clerico": {
+   "porKg": 18.9,
+   "fuente": "estimado",
+   "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
+  }
+ }
+}

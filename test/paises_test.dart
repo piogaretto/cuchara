@@ -9,6 +9,7 @@ import 'package:recetas/logic/calculo_calorico.dart';
 import 'package:recetas/logic/pasos.dart';
 import 'package:recetas/logic/personalizador.dart';
 import 'package:recetas/logic/presupuesto.dart';
+import 'package:recetas/logic/texto.dart';
 import 'package:recetas/models/pais.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/receta.dart';
@@ -25,6 +26,8 @@ void main() {
     expect(Pais.detectar(const [Locale('es', 'UY')]), Pais.uruguay);
     expect(Pais.detectar(const [Locale('es', 'CL')]), Pais.chile);
     expect(Pais.detectar(const [Locale('es', 'PY')]), Pais.paraguay);
+    expect(Pais.detectar(const [Locale('es', 'BO')]), Pais.bolivia);
+    expect(Pais.detectar(const [Locale('es', 'PE')]), Pais.peru);
     expect(Pais.detectar(const [Locale('en', 'US'), Locale('es', 'AR')]), Pais.argentina);
     expect(Pais.detectar(const [Locale('pt', 'PT')]), Pais.brasil);
     expect(Pais.detectar(const [Locale('en', 'US')]), Pais.uruguay);
@@ -85,6 +88,11 @@ void main() {
     paisActual = Pais.argentina;
     expect(pesos(125000), '\$ 125.000');
     expect(pesosDetalle(4.46), '\$ 4,5');
+    paisActual = Pais.peru;
+    expect(pesos(1300), 'S/\u00A01,300');
+    expect(pesos(7.9), 'S/\u00A07.90');
+    expect(cantidadLegible(2.5), '2.5');
+    expect(cifraNutriente(0.3), '0.3');
   });
 
   test('al cambiar de país el presupuesto pasa a la otra moneda', () {
@@ -96,7 +104,7 @@ void main() {
     expect(Pais.brasil.convertir(1500, Pais.uruguay), Pais.brasil.presupuestoMinimo);
   });
 
-  for (final pais in [Pais.argentina, Pais.brasil, Pais.chile, Pais.paraguay]) {
+  for (final pais in [Pais.argentina, Pais.brasil, Pais.chile, Pais.paraguay, Pais.bolivia, Pais.peru]) {
     test('${pais.nombre}: con el presupuesto más bajo sugerido, hay receta para cada comida', () async {
       paisActual = pais;
       final repo = RecetasDelArchivo();

@@ -79,6 +79,43 @@ enum Pais {
     montosSugeridos: [600000, 900000, 1350000, 2000000, 3000000],
     presupuestoMinimo: 220000,
     presupuestoMaximo: 30000000,
+  ),
+  bolivia(
+    codigo: 'BO',
+    nombre: 'Bolivia',
+    idioma: 'es',
+    tuteo: true,
+    palabras: {'soja': 'soya'},
+    simbolo: 'Bs',
+    moneda: 'BOB',
+    nombreMoneda: 'bolivianos',
+    archivoPrecios: 'assets/precios_bo.json',
+    archivoContenido: 'assets/contenido_bo.json',
+    dondePrecios: 'súper de Bolivia',
+    factor: 0.18,
+    montosSugeridos: [750, 1100, 1600, 2400, 3600],
+    presupuestoMinimo: 250,
+    presupuestoMaximo: 36000,
+  ),
+  peru(
+    codigo: 'PE',
+    nombre: 'Perú',
+    idioma: 'es',
+    tuteo: true,
+    palabras: {
+      'soja': 'soya', 'la merienda': 'el lonche', 'merienda': 'lonche', //
+      'meriendas': 'tomas de lonche', 'merendar': 'tomar de lonche', //
+    },
+    simbolo: 'S/',
+    moneda: 'PEN',
+    nombreMoneda: 'soles',
+    archivoPrecios: 'assets/precios_pe.json',
+    archivoContenido: 'assets/contenido_pe.json',
+    dondePrecios: 'súper de Lima',
+    factor: 0.068,
+    montosSugeridos: [270, 400, 600, 850, 1300],
+    presupuestoMinimo: 100,
+    presupuestoMaximo: 13000,
   );
 
   const Pais({
@@ -99,7 +136,7 @@ enum Pais {
     required this.presupuestoMaximo,
   });
 
-  /// Código ISO 3166 (UY, AR, BR, CL, PY).
+  /// Código ISO 3166 (UY, AR, BR, CL, PY, BO, PE).
   final String codigo;
   final String nombre;
 
@@ -109,11 +146,11 @@ enum Pais {
   /// Si a la persona se le habla de tú y no de vos (ver `l10n/es_tu.dart`).
   final bool tuteo;
 
-  /// Palabras sueltas de la interfaz que acá se dicen distinto, en minúscula.
+  /// Palabras o frases cortas de la interfaz que acá se dicen distinto, en minúscula.
   /// Las de alimentos y recetas van en [archivoContenido].
   final Map<String, String> palabras;
 
-  /// Signo de la moneda: "$", "R$" o "Gs.".
+  /// Signo de la moneda: "$", "R$", "Gs.", "Bs" o "S/".
   final String simbolo;
 
   /// Código ISO 4217 de la moneda.
@@ -148,6 +185,10 @@ enum Pais {
   /// Si la moneda se escribe con centavos en precios chicos (en Brasil un
   /// plato sale R$ 4,50; en pesos los centavos no se usan).
   bool get conCentavos => factor < 1;
+
+  /// Cómo se escriben los números: "1.250,50", y en Perú "1,250.50".
+  String get decimal => this == Pais.peru ? '.' : ',';
+  String get miles => this == Pais.peru ? ',' : '.';
 
   static Pais? porCodigo(String? codigo) {
     for (final p in values) {
