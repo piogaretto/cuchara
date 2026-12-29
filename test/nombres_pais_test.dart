@@ -11,6 +11,39 @@ import 'package:recetas/models/receta.dart';
 
 import 'ayuda.dart';
 
+/// Lo que no se dice en Nicaragua, Honduras, El Salvador ni Guatemala.
+const _ajenasCentroamerica = {
+  'boniatos?|batatas?': 'camote',
+  'bananas?(?! split)': 'banano',
+  'refrescos?': 'gaseosa',
+  'chauchas?': 'ejotes',
+  'morr[oó]n(es)?|locotes?': 'chile dulce',
+  'pimentón': 'paprika',
+  'anan[aá]s?': 'piña',
+  'paltas?': 'aguacate',
+  'porotos?|alubias?': 'frijoles',
+  'choclos?': 'elote',
+  'frutillas?': 'fresas',
+  'duraznos?|damascos?': 'melocotón, albaricoque',
+  'zapall(it)?os?|calabac[ií]n(es)?': 'ayote, zucchini',
+  'pomelos?': 'toronja',
+  'soja': 'soya',
+  'manteca(?! de (cerdo|cacao))': 'mantequilla',
+  'carne picada': 'carne molida',
+  'mandioca': 'yuca',
+  'galletitas?': 'galletas',
+  'frankfurters?|panchos?': 'salchichas, hot dog',
+  'muzzarella': 'mozzarella',
+  'panceta': 'tocino',
+  'heladera|freezer': 'refrigeradora, congelador',
+  'asadera|placa|repasador|mesada': 'bandeja, paño, mesa',
+  'verdeo': 'cebollín',
+  'requesón': 'queso cottage',
+  'pop|pochoclo': 'palomitas',
+  'tuco': 'salsa de tomate',
+  r'\d,\d': 'punto decimal',
+};
+
 /// Palabras que en ese país no se usan para ese alimento, y cómo se dice.
 /// Una receta o un alimento nuevo que las traiga necesita su versión en
 /// `assets/contenido_ar.json` (Argentina), `assets/contenido_pt.json`
@@ -188,6 +221,10 @@ const _ajenas = {
     'requesón|dulce de leche|pop|pochoclo': 'queso cottage, arequipe, crispetas',
     'vos|tenés|querés|podés|usás|hacés': 'tú',
   },
+  Pais.nicaragua: {..._ajenasCentroamerica, 'cuadril|nalga|peceto': 'cabeza de lomo, posta de pierna, mano de piedra'},
+  Pais.honduras: {..._ajenasCentroamerica, 'ejotes?': 'habichuelas', 'cuadril|nalga|peceto': 'cabeza de lomo, tajo negro, mano de piedra'},
+  Pais.elSalvador: {..._ajenasCentroamerica, 'cuadril|nalga|peceto': 'solomo, posta negra, salón'},
+  Pais.guatemala: {..._ajenasCentroamerica, 'meriendas?': 'refacción', 'palomitas': 'poporopos', 'cuadril|nalga|peceto': 'rochoy, posta, bolovique'},
   Pais.brasil: {
     'feijão-de-lima': 'feijão-fava',
     'queijo magro': 'queijo minas light',
@@ -228,7 +265,7 @@ void main() {
     });
   }
 
-  for (final pais in [Pais.argentina, Pais.chile, Pais.paraguay, Pais.bolivia, Pais.peru, Pais.ecuador, Pais.colombia]) {
+  for (final pais in Pais.values.where((p) => p.idioma == 'es' && p != Pais.uruguay)) {
   test('${pais.nombre}: el contenido solo trae lo que cambia, y de cosas que existen', () {
     final ar = jsonDecode(contenidoDelArchivo(pais)!) as Map<String, dynamic>;
     final uy = catalogoDelArchivo();
@@ -311,6 +348,12 @@ void main() {
       (Pais.colombia, 'mazorca', 'choclo'),
       (Pais.colombia, 'frijol', 'porotos-negros'),
       (Pais.colombia, 'sobrebarriga', 'falda'),
+      (Pais.nicaragua, 'chiltoma', 'morron-rojo'),
+      (Pais.honduras, 'pataste', 'chayote'),
+      (Pais.elSalvador, 'güisquil', 'chayote'),
+      (Pais.elSalvador, 'chile verde', 'morron-verde'),
+      (Pais.guatemala, 'banana', 'banana'),
+      (Pais.guatemala, 'güicoy', 'zapallo'),
       (Pais.brasil, 'aipim', 'mandioca'),
       (Pais.brasil, 'mexerica', 'mandarina'),
     ]) {

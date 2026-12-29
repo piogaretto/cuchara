@@ -543,6 +543,25 @@ void main() {
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/50_colombia_receta_$n.png'));
     });
+    for (final (i, pais, monto) in const [
+      (47, Pais.nicaragua, 14000.0),
+      (49, Pais.honduras, 5700.0),
+      (51, Pais.elSalvador, 260.0),
+      (53, Pais.guatemala, 2200.0),
+    ]) {
+      testWidgets('${pais.name} $n', (t) async {
+        eleccionesDePrueba['cena'] = 'merluza-pure-brocoli';
+        await _app(t, _presupuesto(monto), b, null, null, null, null, null, pais);
+        await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/${i}_${pais.name}_para_vos_$n.png'));
+        await _ir(t, find.text('Merluza al limón con puré de camote y brócoli'));
+        await t.tap(find.text('Merluza al limón con puré de camote y brócoli'));
+        await t.pumpAndSettle();
+        await t.drag(find.byType(CustomScrollView).last, const Offset(0, -500));
+        await t.pumpAndSettle();
+        await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/${i + 1}_${pais.name}_receta_$n.png'));
+      });
+    }
+
     testWidgets('para vos presupuesto $n', (t) async {
       await _app(t, _conPresupuesto, b);
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/10_para_vos_presupuesto_$n.png'));

@@ -16,6 +16,7 @@ from pathlib import Path
 from generar_alimentos import AMPLIACION
 from otros_alimentos import CASERAS, TABLAS
 from precios_bo_pe import BO, BO_FUENTES, PE, PE_FUENTES
+from precios_centroamerica import GT, GT_FUENTES, GT_SUPUESTOS, HN, HN_FUENTES, HN_SUPUESTOS, NI, NI_FUENTES, SV, SV_FUENTES, SV_SUPUESTOS
 from precios_cl_py import CL, CL_FUENTES, PY, PY_FUENTES
 from precios_ec_co import CO, CO_FUENTES, CO_SUPUESTOS, EC, EC_FUENTES, EC_SUPUESTOS
 
@@ -643,7 +644,7 @@ BR_OTROS = {
 
 
 def redondear(v, moneda):
-    if moneda in ("BRL", "BOB", "PEN", "USD"):
+    if moneda in ("BRL", "BOB", "PEN", "USD", "HNL", "GTQ"):
         return round(v, 2) if v < 100 else round(v, 1)
     return int(round(v / 10) * 10) if v > 1000 else int(round(v))
 
@@ -904,6 +905,10 @@ for nombre, reales, ampliacion, otros, fuentes, moneda, supuestos in [
     ("pe", PE, {}, {}, PE_FUENTES, "PEN", PE_SUPUESTOS),
     ("ec", EC, {}, {}, EC_FUENTES, "USD", EC_SUPUESTOS),
     ("co", CO, {}, {}, CO_FUENTES, "COP", CO_SUPUESTOS),
+    ("ni", NI, {}, {}, NI_FUENTES, "NIO", {}),
+    ("hn", HN, {}, {}, HN_FUENTES, "HNL", HN_SUPUESTOS),
+    ("sv", SV, {}, {}, SV_FUENTES, "USD", SV_SUPUESTOS),
+    ("gt", GT, {}, {}, GT_FUENTES, "GTQ", GT_SUPUESTOS),
 ]:
     datos, general = armar(reales, ampliacion, otros, fuentes, moneda, supuestos)
     (RAIZ / f"assets/precios_{nombre}.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n")
