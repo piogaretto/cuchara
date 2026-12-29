@@ -13,6 +13,8 @@ ES_FUENTES = {
             "nota": "Precio de la tienda online de fines de diciembre de 2026, leído en finditapp.es."},
     "ahorramas": {"nombre": "Ahorramas", "url": "https://www.ahorramas.com", "fecha": "2026-12-28",
                   "nota": "Precio de la tienda online de fines de diciembre de 2026, leído en finditapp.es."},
+    "alcampo": {"nombre": "Alcampo", "url": "https://www.compraonline.alcampo.es", "fecha": "2026-12-29",
+                "nota": "Precio de la tienda online de fines de diciembre de 2026, leído en finditapp.es."},
     "eci": {"nombre": "El Corte Inglés", "url": "https://www.elcorteingles.es/supermercado", "fecha": "2026-10-15",
             "nota": "Precio de la tienda online en octubre de 2026. Es más caro que la media, sobre todo en carnes."},
     "estimado": {"nombre": "Estimado", "url": None, "fecha": "2026-12-29",
@@ -54,7 +56,7 @@ _POR_FUENTE = {
         # Carnes, pescados y fiambres
         "pollo-entero": (3.50, "Pollo entero"), "muslo-pollo": (4.20, "Contramuslo sin piel"),
         "lomo-cerdo": (4.50, "Lomo de cerdo"), "solomillo-cerdo": (7.50, "Solomillo de cerdo"), "costilla-cerdo": (5.30, "Costilla de cerdo"),
-        "lubina": (12.50, "Lubina"), "mejillones": (11.80, "Mejillón con concha a 2,95 €/kg; supuesto que rinde la cuarta parte"),
+        "tofu-firme": (6.36, "Tofu firme 275 g, 1,75 €"), "lubina": (12.50, "Lubina"), "mejillones": (11.80, "Mejillón con concha a 2,95 €/kg; supuesto que rinde la cuarta parte"),
         "salmon-ahumado": (35.00, "Salmón ahumado 300 g, 10,50 €"),
         "jamon-cocido": (7.78, "Jamón cocido"), "pechuga-pavo-fiambre": (10.22, "Pechuga de pavo en lonchas"),
         "chorizo-seco": (6.91, "Chorizo oreado 359 g, 2,48 €"),
@@ -82,6 +84,7 @@ _POR_FUENTE = {
         "ajo": (6.36, "Ajo"), "carne-picada-magra": (15.97, "Carne picada de vacuno baja en grasa"),
         "frankfurter": (2.56, "Salchichas Frankfurt 640 g, 1,64 €"), "chocolate-amargo": (11.50, "Chocolate negro 100 g, 1,15 €"),
     },
+    "alcampo": {"soja-texturizada": (8.36, "Soja texturizada 250 g, 2,09 €")},
     "ahorramas": {"leche-polvo-descremada": (9.15, "Leche desnatada en polvo")},
     "eci": {
         "carne-picada-comun": (13.00, "Carne picada de vacuno"), "lomo-vacuno": (55.95, "Solomillo de ternera"),
@@ -109,10 +112,10 @@ ES = {
     for i, (v, detalle) in precios.items()
 }
 
-# En Uruguay la soja texturizada suelta sale la quinta parte que el pollo, y
-# el rubro no la estima bien.
+# Donde la relación del rubro engaña.
 ES_SUPUESTOS = {
-    "soja-texturizada": (8, "Supuesto: soja texturizada de marca blanca, unos 2 € los 250 g"),
-    "proteina-soja-50": (8, "Supuesto: como la soja texturizada"),
+    "proteina-soja-50": (8.36, "Supuesto: como la soja texturizada"),
     "gluten-trigo": (9, "Supuesto: gluten de trigo en bolsa de 1 kg"),
+    "champinones": (5, "Supuesto: algo menos que el portobello"),
+    "tempeh": (13, "Supuesto: el doble que el tofu"),
 }

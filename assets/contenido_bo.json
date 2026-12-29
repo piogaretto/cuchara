@@ -1,0 +1,2343 @@
+{
+ "_nota": "Lo que se llama distinto que en Uruguay, por id. Lo genera tool/generar_contenido_paises.py: no editar a mano.",
+ "alimentos": {
+  "carne-picada-magra": "Carne molida magra (90/10)",
+  "quinoa": "Quinua (cruda)",
+  "porotos-negros": "Frijoles negros (secos)",
+  "porotos-soja": "Frijoles de soya (secos)",
+  "boniato": "Camote",
+  "chauchas": "Vainitas",
+  "morron-rojo": "Pimentón rojo",
+  "bebida-soja": "Bebida de soya sin azúcar",
+  "queso-magro": "Queso light",
+  "yogur-soja": "Yogur de soya natural",
+  "proteina-soja": "Proteína aislada de soya en polvo",
+  "harina-soja": "Harina de soya",
+  "proteina-soja-50": "Proteína de soya (50 %)",
+  "soja-texturizada": "Soya texturizada (seca)",
+  "carne-picada-comun": "Carne molida común (80/20)",
+  "porotos-colorados": "Frijoles colorados (secos)",
+  "porotos-alubia": "Frijoles blancos (secos)",
+  "requeson": "Queso cottage",
+  "lomo-vacuno": "Lomito de res",
+  "bife-angosto": "Bife chorizo",
+  "carne-picada-cerdo": "Carne molida de cerdo",
+  "carne-picada-pollo": "Carne molida de pollo",
+  "pata-pollo": "Pierna de pollo con piel",
+  "mondongo": "Panza",
+  "panceta": "Tocino ahumado",
+  "frankfurter": "Salchichas",
+  "porotos-pallares": "Frijoles pallares (secos)",
+  "porotos-mung": "Frijoles mung (secos)",
+  "porotos-azuki": "Frijoles azuki (secos)",
+  "porotos-caupi": "Frijoles caupí (secos)",
+  "porotos-pinto": "Frijoles pinto (secos)",
+  "porotos-lata": "Frijoles colorados en lata (escurridos)",
+  "maiz-pisingallo": "Maíz para pipoca (pisingallo)",
+  "fecula-mandioca": "Almidón de yuca",
+  "mandioca": "Yuca",
+  "calabaza": "Zapallo butternut",
+  "morron-verde": "Pimentón verde",
+  "morron-amarillo": "Pimentón amarillo",
+  "brotes-soja": "Brotes de soya",
+  "cebolla-verdeo": "Cebolla verde",
+  "pure-tomate": "Puré de tomate",
+  "anana": "Piña",
+  "muzzarella": "Mozzarella",
+  "manteca": "Mantequilla sin sal",
+  "aceite-soja": "Aceite de soya",
+  "galletitas-agua": "Galletas de agua",
+  "aji-picante": "Locoto o ají picante",
+  "pimenton": "Páprika",
+  "salsa-soja": "Salsa de soya",
+  "cocoa-azucarada": "Cacao azucarado en polvo",
+  "jugo-anana": "Jugo de piña",
+  "bebida-cola": "Gaseosa cola",
+  "bebida-lima-limon": "Gaseosa de lima limón",
+  "crema-acida": "Crema agria",
+  "queso-fundido": "Queso fundido en rebanadas",
+  "manteca-salada": "Mantequilla salada",
+  "ghee": "Ghee (mantequilla clarificada)",
+  "grasa-cerdo": "Manteca de cerdo",
+  "bife-ancho": "Ojo de bife",
+  "morron-lata": "Pimentones en conserva",
+  "platano-macho": "Plátano de freír",
+  "anana-lata": "Piña en almíbar",
+  "galletitas-manteca": "Galletas de mantequilla",
+  "galletitas-avena": "Galletas de avena",
+  "galletitas-rellenas": "Galletas rellenas de chocolate",
+  "galletitas-chips": "Galletas con chips de chocolate",
+  "galletas-integrales": "Galletas de agua integrales",
+  "pochoclo": "Pipoca sin aceite",
+  "carne-picada-especial": "Carne molida especial",
+  "pavo-picado": "Carne molida de pavo",
+  "frankfurter-pollo": "Salchichas de pollo",
+  "frankfurter-pavo": "Salchichas de pavo",
+  "chauchas-amarillas": "Vainitas amarillas",
+  "chauchas-lata": "Vainitas en lata",
+  "brotes-soja-grano": "Brotes de frijol de soya",
+  "zapallito-amarillo": "Zapallito italiano amarillo",
+  "tamari": "Salsa de soya tamari",
+  "pan-pancho": "Pan de hot dog integral",
+  "galletitas-queso": "Galletas de queso",
+  "galletitas-jengibre": "Galletas de jengibre",
+  "galletitas-higo": "Galletas rellenas de higo",
+  "galletitas-mani": "Galletas de mantequilla de maní",
+  "galletitas-coco": "Galletas de coco",
+  "galletitas-maria": "Galletas María",
+  "galletitas-chocolate": "Galletas de chocolate",
+  "chips-batata": "Chips de camote",
+  "chips-mandioca": "Chips de yuca",
+  "pochoclo-caramelo": "Pipoca acaramelada",
+  "arroz-crackers": "Galletas de arroz japonesas",
+  "porotos-frutilla": "Frijoles cranberry (secos)",
+  "porotos-amarillos": "Frijoles amarillos (secos)",
+  "porotos-rosados": "Frijoles rosados (secos)",
+  "lentejas-negras": "Frijoles mungo negros (secos)",
+  "porotos-negros-lata": "Frijoles negros en lata",
+  "porotos-blancos-lata": "Frijoles blancos en lata",
+  "bacon-vegetal": "Tocino vegetal",
+  "azucar-rubia": "Azúcar morena",
+  "bebida-naranja": "Gaseosa de naranja",
+  "bebida-uva": "Gaseosa de uva",
+  "bebida-cola-zero": "Gaseosa cola sin azúcar",
+  "quinoa-cocida": "Quinua cocida",
+  "porotos-negros-cocidos": "Frijoles negros cocidos",
+  "porotos-colorados-cocidos": "Frijoles colorados cocidos",
+  "porotos-blancos-cocidos": "Frijoles blancos cocidos",
+  "porotos-soja-cocidos": "Frijoles de soya cocidos",
+  "boniato-asado": "Camote asado",
+  "calabaza-asada": "Zapallo butternut asado",
+  "chauchas-cocidas": "Vainitas cocidas",
+  "zapallito-cocido": "Zapallito italiano cocido",
+  "picada-cocida": "Carne molida cocida",
+  "lomo-cocido": "Lomito de res a la plancha",
+  "pizza-muzzarella": "Pizza de mozzarella",
+  "pancho": "Hot dog",
+  "burrito-carne": "Burrito de carne y frijoles",
+  "porotos-refritos": "Frijoles refritos en lata",
+  "torta-mandioca": "Torta dulce de yuca",
+  "farina": "Fariña (harina de yuca)",
+  "mandioca-cocida": "Yuca hervida",
+  "mandioca-frita": "Yuca frita",
+  "tapioca-manteca": "Tapioca con mantequilla",
+  "mondongo-cocido": "Panza hervida",
+  "porotos-carioca-cocidos": "Frijoles carioca cocidos",
+  "porotos-caupi-cocidos": "Frijoles caupí cocidos",
+  "bebida-guarana": "Gaseosa de guaraná",
+  "baiao-de-dois": "Baião de dois (arroz con frijoles)",
+  "guiso-mondongo": "Guiso de panza",
+  "porotos-tropeiro": "Frijoles tropeiro con fariña",
+  "vaca-atolada": "Guiso de costilla con yuca",
+  "milanesa-soja": "Milanesa de soya al horno",
+  "pancho-muzzarella": "Hot dog con mozzarella",
+  "pizza-casera": "Pizza casera de mozzarella"
+ },
+ "generos": {
+  "mondongo": "f",
+  "panceta": "m",
+  "frankfurter": "fp",
+  "fecula-mandioca": "m",
+  "pure-tomate": "m",
+  "anana": "f",
+  "pimenton": "f",
+  "cocoa-azucarada": "m",
+  "bebida-cola": "f",
+  "bebida-lima-limon": "f",
+  "anana-lata": "f",
+  "pochoclo": "f",
+  "frankfurter-pollo": "fp",
+  "frankfurter-pavo": "fp",
+  "pochoclo-caramelo": "f",
+  "bacon-vegetal": "m",
+  "bebida-naranja": "f",
+  "bebida-uva": "f",
+  "bebida-cola-zero": "f",
+  "mondongo-cocido": "f",
+  "bebida-guarana": "f"
+ },
+ "recetas": {
+  "pudding-chocolate": {
+   "descripcion": "Pudding cremoso de proteína de soya y leche en polvo, con cacao amargo.",
+   "pasos": [
+    "Licúa {el proteina-soja-50}, {el leche-polvo-descremada}, {el cacao-amargo}, {el maicena} y {el esencia-vainilla} con {el agua=agua/m} (completa hasta 600 g).",
+    "Lleva a una olla y revuelve a fuego medio-bajo hasta espesar.",
+    "Hidrata {el gelatina-sin-sabor} en un poco de agua fría y disuélvela a baño María o unos segundos en el microondas. Incorpórala a la mezcla.",
+    "Reparte en 4 recipientes, deja enfriar y lleva al refrigerador hasta que tome cuerpo."
+   ]
+  },
+  "mousse-chocolate": {
+   "pasos": [
+    "Licúa {el proteina-soja-50}, {el leche-polvo-descremada}, {el cacao-amargo} y {el agua=agua/m} (completa hasta 600 g).",
+    "Hidrata {el gelatina-sin-sabor} en un poco de agua fría y disuélvela a baño María o unos segundos en el microondas.",
+    "Incorpórala a la mezcla y licúa unos segundos más.",
+    "Reparte en 4 recipientes y lleva al refrigerador hasta que cuaje."
+   ]
+  },
+  "pudding-vainilla": {
+   "descripcion": "Pudding suave de vainilla, con proteína de soya y leche en polvo.",
+   "pasos": [
+    "Licúa {el proteina-soja-50}, {el leche-polvo-descremada}, {el maicena} y {el esencia-vainilla} con {el agua=agua/m} (completa hasta 600 g).",
+    "Cocina a fuego medio-bajo, revolviendo, hasta espesar.",
+    "Hidrata {el gelatina-sin-sabor} en un poco de agua fría y disuélvela a baño María o unos segundos en el microondas. Incorpórala a la mezcla.",
+    "Reparte en 4 recipientes, enfría y lleva al refrigerador."
+   ]
+  },
+  "helado-chocolate": {
+   "pasos": [
+    "Licúa {el proteina-soja-50}, {el leche-polvo-descremada} y {el cacao-amargo} con {el agua=agua/m} hasta conseguir una mezcla homogénea (completa con agua hasta 600 g). Si tienes goma xántica, suma 1 g: queda más cremoso.",
+    "Congela en recipientes.",
+    "Cuando esté congelado, corta en trozos y vuelve a licuar.",
+    "Sirve enseguida o guarda en el freezer."
+   ]
+  },
+  "picadillo-soja-arroz": {
+   "titulo": "Picadillo de soya con arroz",
+   "descripcion": "La soya texturizada hace de carne molida: rinde, llena y cuesta poco.",
+   "pasos": [
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente o caldo y escurrirla apretando bien.",
+    "Hervir {el arroz-blanco} unos {tiempo arroz-blanco=15 minutos}.",
+    "Rehogar en {el aceite-girasol} {el cebolla picado} y {el zanahoria rallado}, 5 minutos.",
+    "Sumar {el soja-texturizada=soya} y {el tomate picado}, condimentar con páprika y orégano y cocinar 8 minutos.",
+    "Servir el picadillo sobre {el arroz-blanco}."
+   ]
+  },
+  "guiso-lentejas": {
+   "pasos": [
+    "Dejar {el lentejas} en remojo la noche anterior (o al menos 2 horas) y {lentejas:escurrirlo}.",
+    "Rehogar en {el aceite-girasol} {el cebolla}, {el zanahoria} y {el tomate}, todo picado, 8 minutos.",
+    "Agregar {el lentejas}, {el zapallo} en cubos y 1,5 litros de agua o caldo. Cocinar 25 minutos.",
+    "Sumar {el arroz-blanco} y cocinar 15 minutos más, revolviendo de vez en cuando.",
+    "Condimentar con páprika, comino y laurel. Rinde 4 porciones y se congela bien."
+   ]
+  },
+  "seitan-pure": {
+   "pasos": [
+    "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con 100 ml de caldo, {el cebolla rallado} y un poco de salsa de soya. Amasar 2 minutos.",
+    "{si gluten-trigo} Formar un cilindro y hervirlo 30 minutos en caldo. Dejarlo enfriar y cortarlo en bifes.",
+    "Mientras, hervir {el papa} y {el zapallo} en cubos 20 minutos y pisar todo con un poco del agua de cocción.",
+    "{si gluten-trigo:pieza} Dorar {el gluten-trigo=seitán} en la plancha con {el aceite-girasol}, {tiempo gluten-trigo=3 minutos} por lado.",
+    "{si gluten-trigo:picada} Dorar {el gluten-trigo} en una sartén con {el aceite-girasol}, {gluten-trigo:desgranándolo} con una cuchara de madera, 6 minutos.",
+    "Servir con el puré."
+   ]
+  },
+  "nuggets-caseros": {
+   "descripcion": "Pollo procesado con un rebozado crocante de soya texturizada, en air fryer.",
+   "pasos": [
+    "{si pechuga-pollo:pieza,picada} Procesar {el pechuga-pollo} hasta hacer una pasta. Mezclar con {el claras}, la mitad del ajo y la cebolla en polvo, un poco de páprika, orégano, comino, sal y pimienta. Formar los nuggets.",
+    "Triturar bien {soja-texturizada:fino} {el soja-texturizada} y {soja-texturizada:mezclarlo} con {el pan-rallado}, el resto del ajo y la cebolla en polvo, páprika dulce y ahumado, sal y pimienta (y ají molido si quieres picante).",
+    "Pasar cada nugget por el rebozado, apretando para que se pegue, y rociar apenas con {el aceite-girasol} en spray.",
+    "Air fryer a 190 °C de 10 a 14 minutos, dándolos vuelta a la mitad (u horno a 200 °C de 15 a 20 minutos), hasta que el centro llegue a 74 °C."
+   ]
+  },
+  "fideos-bolognesa-soja": {
+   "titulo": "Fideos con boloñesa de soya",
+   "descripcion": "Tuco espeso de soya texturizada y verduras. Rinde como uno de carne por una fracción del precio.",
+   "pasos": [
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente o caldo y escurrirla apretando bien.",
+    "Rehogar en {el aceite-girasol} {el cebolla picado} y {el zanahoria rallado}, 5 minutos.",
+    "Sumar {el soja-texturizada=soya}, {el tomate picado} y medio vaso de agua. Condimentar con orégano, ajo y laurel y cocinar tapado 15 minutos.",
+    "Mientras, hervir {el fideos-secos} en agua con sal según el paquete.",
+    "Servir {el fideos-secos} con la boloñesa arriba."
+   ]
+  },
+  "arroz-jardinera-soja": {
+   "titulo": "Arroz a la jardinera con soya",
+   "descripcion": "Como un arroz con pollo, pero con soya texturizada: una olla, cuatro porciones.",
+   "pasos": [
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y escurrirla.",
+    "Rehogar en {el aceite-girasol} {el cebolla}, {el morron-rojo} y {el zanahoria} en cubitos, 6 minutos.",
+    "Sumar {el soja-texturizada=soya}, {el arroz-blanco}, {el choclo}, páprika y una pizca de azafrán o cúrcuma, y revolver 1 minuto.",
+    "Cubrir con caldo, el doble del volumen {del arroz-blanco}, y cocinar tapado 18 minutos a fuego bajo.",
+    "Dejar reposar 5 minutos antes de servir. Rinde 4 porciones."
+   ]
+  },
+  "empanadas-soja": {
+   "titulo": "Empanadas de soya al horno",
+   "descripcion": "Masa casera y relleno de soya con cebolla y huevo, como las de carne. Doce empanadas, tres por persona.",
+   "pasos": [
+    "Para la masa, mezclar {el harina-trigo=harina de trigo} con 40 ml de {aceite-girasol}, sal y unos 180 ml de agua tibia. Amasar 5 minutos y dejar descansar tapada 20 minutos.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} en caldo caliente 10 minutos y escurrirla.",
+    "Hervir la mitad {del huevos} 10 minutos.",
+    "Rehogar {el cebolla} y {el morron-rojo}, todo picado, en el resto {del aceite-girasol}. Sumar {el soja-texturizada=soya}, comino, páprika y sal, y cocinar 5 minutos. Dejar enfriar y agregar {el huevos duro picado=huevo/m}.",
+    "Estirar la masa fina, cortar 12 discos, rellenar y cerrar con repulgue. Pintar con el resto {del huevos} {huevos:batido}.",
+    "Hornear 20 minutos a 200 °C."
+   ]
+  },
+  "albondigas-soja-arroz": {
+   "titulo": "Albóndigas de soya con arroz",
+   "descripcion": "Albóndigas de soya y huevo en salsa de tomate, con arroz blanco.",
+   "pasos": [
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y escurrirla apretando bien.",
+    "Mezclar {el soja-texturizada=soya} con {el huevos=huevo/m}, {el avena}, la mitad {del cebolla rallado}, ajo, perejil y sal. Formar 10 albóndigas.",
+    "Rehogar el resto {del cebolla} en {el aceite-girasol}, sumar {el tomate picado} y medio vaso de agua y cocinar 5 minutos.",
+    "Agregar las albóndigas a la salsa y cocinar tapado 15 minutos, dándolas vuelta a la mitad.",
+    "Mientras, hervir {el arroz-blanco} {tiempo arroz-blanco=15 minutos} y servir todo junto."
+   ]
+  },
+  "polenta-tuco-soja": {
+   "titulo": "Polenta con tuco de soya",
+   "descripcion": "Polenta cremosa con un tuco rendidor de soya texturizada.",
+   "pasos": [
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente y escurrirla.",
+    "Rehogar en {el aceite-girasol} {el cebolla picado} y {el zanahoria rallado}, 5 minutos. Sumar {el soja-texturizada=soya} y {el tomate picado} con orégano y cocinar 12 minutos.",
+    "Hervir 600 ml de agua con sal, echar {el polenta} en lluvia batiendo y cocinar 5 minutos.",
+    "Servir {el polenta} con el tuco arriba."
+   ]
+  },
+  "milanesas-seitan": {
+   "pasos": [
+    "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} y {el harina-trigo=harina de trigo} con 180 ml de caldo, ajo y un chorrito de salsa de soya. Amasar 2 minutos.",
+    "{si gluten-trigo} Formar un cilindro, envolverlo en papel film y hervirlo 40 minutos. Dejarlo enfriar.",
+    "{si gluten-trigo:pieza} Cortar {el gluten-trigo=seitán} en 8 rebanadas finas y pasarlas por {el huevos batido} y por {el pan-rallado mezclado} con {el polenta}, que las deja más crocantes. Hornear en una placa aceitada 10 minutos por lado a 200 °C.",
+    "{si gluten-trigo:picada} Mezclar {el gluten-trigo} con un poco {del huevos batido}, sal y ajo, y formar 8 milanesas finas con las manos mojadas. Pasarlas por el resto {del huevos} y por {el pan-rallado mezclado} con {el polenta}. Hornear en una placa aceitada 10 minutos por lado a 200 °C.",
+    "Para la ensalada, rallar {el repollo} y {el zanahoria} y condimentar con limón, sal y un poco de {aceite-girasol}.",
+    "Servir 2 milanesas por persona con la ensalada."
+   ]
+  },
+  "guiso-seitan-porotos": {
+   "titulo": "Guiso de seitán y frijoles",
+   "descripcion": "Seitán en cubos con frijoles, papa y arroz. Los frijoles dan la lisina que al gluten le falta, así la proteína queda completa.",
+   "pasos": [
+    "Dejar {el porotos-alubia} en remojo la noche anterior y {porotos-alubia:hervirlo} {tiempo porotos-alubia=40 minutos}.",
+    "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con 180 ml de caldo y amasar. Formar un cilindro y hervirlo 15 minutos en caldo.",
+    "Rehogar en {el aceite-girasol} {el cebolla}, {el zanahoria} y {el tomate}, todo picado, 8 minutos.",
+    "{si gluten-trigo:pieza} Sumar {el papa} en cubos, {el arroz-blanco}, {el gluten-trigo=seitán} en cubitos, {el porotos-alubia} y 1,2 litros de caldo. Cocinar 25 minutos con páprika y laurel.",
+    "{si gluten-trigo:picada} Sumar {el papa} en cubos, {el arroz-blanco}, {el gluten-trigo=seitán}, {el porotos-alubia} y 1,2 litros de caldo. Cocinar 25 minutos con páprika y laurel.",
+    "Rinde 4 porciones y al día siguiente está mejor."
+   ]
+  },
+  "salteado-seitan-repollo": {
+   "pasos": [
+    "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con 90 ml de caldo, amasar y hervir en caldo 30 minutos.",
+    "Hervir {el arroz-blanco} {tiempo arroz-blanco=15 minutos}.",
+    "Saltear en {el aceite-girasol} bien caliente {el cebolla} en pluma y {el zanahoria} en bastones, 3 minutos.",
+    "{si gluten-trigo:pieza} Sumar {el repollo} en tiras y {el gluten-trigo=seitán} en tiras, con salsa de soya y jengibre, y saltear 5 minutos más.",
+    "{si gluten-trigo:picada} Sumar {el gluten-trigo} y saltear 5 minutos, {gluten-trigo:desgranándolo} con una cuchara de madera. Agregar {el repollo} en tiras, con salsa de soya y jengibre, y saltear 5 minutos más.",
+    "Servir con {el arroz-blanco}."
+   ]
+  },
+  "arroz-salteado-huevo": {
+   "pasos": [
+    "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma a las verduras al saltearlas.",
+    "{sino soja-texturizada:picada,pieza} Dorar {el soja-texturizada} en una sartén caliente, {soja-texturizada:desgranándolo} con una cuchara de madera, 6 minutos; se suma a las verduras al saltearlas.",
+    "Hervir {el arroz-blanco} {tiempo arroz-blanco=15 minutos} y {arroz-blanco:dejarlo} enfriar (o usar {arroz-blanco} de ayer).",
+    "Saltear en {el aceite-girasol} {el cebolla}, {el zanahoria} en bastones y {el repollo} en tiras, 4 minutos.",
+    "Correr las verduras a un costado, echar {el huevos batido} y revolver hasta que cuajen.",
+    "Sumar {el arroz-blanco} y saltear todo 3 minutos con salsa de soya."
+   ]
+  },
+  "galletas-avena-banana": {
+   "titulo": "Galletas de avena y banana",
+   "descripcion": "Galletas blandas de dos ingredientes y un poco de maní. Doce galletas, tres por merienda.",
+   "pasos": [
+    "Mezclar {el proteina-soja-50} con {el avena}.",
+    "Pisar {el banana} bien {banana:maduro} con un tenedor.",
+    "Mezclar con {el avena}, {el mani picado=maní} y canela.",
+    "Formar 12 galletas en una placa con papel mantequilla.",
+    "Hornear 15 minutos a 180 °C. Se guardan una semana en un frasco."
+   ]
+  },
+  "hamburguesas-lentejas": {
+   "descripcion": "Hamburguesas al horno de lentejas, avena y zanahoria, con ensalada de repollo. Ocho hamburguesas, dos por persona (o tres, si tienes más hambre)."
+  },
+  "sopa-verduras-soja": {
+   "titulo": "Sopa espesa de verduras, fideos y soya",
+   "descripcion": "Una sopa que es plato único: verduras de estación, fideos cortos y soya texturizada.",
+   "pasos": [
+    "Rehogar en {el aceite-girasol} {el cebolla} y {el zanahoria}, todo picado, 5 minutos.",
+    "Sumar {el zapallo} y {el repollo} en cubitos y 2 litros de agua o caldo. Hervir 15 minutos.",
+    "Agregar {el soja-texturizada} y {el fideos-secos} y cocinar 10 minutos más.",
+    "Condimentar con páprika, perejil y sal. Rinde 4 platos y se recalienta bien."
+   ]
+  },
+  "guiso-arvejas-soja": {
+   "titulo": "Guiso de arvejas partidas con soya",
+   "descripcion": "Arvejas partidas que se deshacen en un guiso cremoso, con soya, papa y zanahoria.",
+   "pasos": [
+    "Lavar {el arvejas-partidas} y {arvejas-partidas:hervirlo} en 1,5 litros de agua 30 minutos.",
+    "Rehogar {el cebolla} y {el zanahoria} en {el aceite-girasol} y sumar a la olla con {el papa} en cubos y {el arroz-blanco}.",
+    "Agregar {el soja-texturizada} y cocinar 20 minutos más, revolviendo, hasta que espese.",
+    "Condimentar con páprika, comino y laurel. Rinde 4 porciones."
+   ]
+  },
+  "pan-casero-mandarina": {
+   "descripcion": "Un pan de molde casero, mitad integral, que sale por monedas. Una rebanada gruesa con una mandarina.",
+   "pasos": [
+    "Mezclar {el harina-trigo=harina de trigo}, {el harina-integral} y {el gluten-trigo} con 10 g de levadura seca, sal y 340 ml de agua tibia (un chorrito más que sin {gluten-trigo}). Sumar {el aceite-girasol} y amasar 10 minutos.",
+    "Dejar levar tapado 1 hora, hasta que duplique.",
+    "Desgasificar, poner en un molde aceitado y dejar levar 20 minutos más.",
+    "Hornear 35 minutos a 200 °C. Dejar enfriar antes de cortar en 10 rebanadas.",
+    "Servir cada rebanada con {el mandarina}. Se congela en rebanadas."
+   ]
+  },
+  "salmon-boniato-brocoli": {
+   "titulo": "Salmón al horno con camote y brócoli",
+   "descripcion": "Salmón con omega-3 y vitamina D, camote con vitamina A y brócoli con vitamina C y K. De lo más completo que hay."
+  },
+  "bowl-quinoa-lentejas": {
+   "titulo": "Bowl de quinua, lentejas, huevo y palta",
+   "descripcion": "Quinua y lentejas con huevo, palta, espinaca y semillas: proteína completa, hierro, folato y magnesio en un plato."
+  },
+  "merluza-lentejas-acelga": {
+   "descripcion": "Pescado blanco sobre lentejas guisadas con acelga y pimentón: proteína magra, hierro, folato y potasio."
+  },
+  "ensalada-garbanzos-atun": {
+   "descripcion": "Garbanzos, atún, huevo, rúcula, pimentón y tomate. Rápida, saciante y con mucho de todo."
+  },
+  "tempeh-brocoli-arroz": {
+   "descripcion": "Tempeh dorado con brócoli, pimentón, champiñones y espinaca, sobre arroz integral y con semillas de lino.",
+   "pasos": [
+    "Hervir {el arroz-integral} {tiempo arroz-integral=30 minutos}.",
+    "{si tempeh:pieza} Cortar {el tempeh} en cubos y {tempeh:dorarlo} en {el aceite-oliva}, {tiempo tempeh=5 minutos}.",
+    "{si tempeh:picada} Dorar {el tempeh} en {el aceite-oliva}, {tempeh:desgranándolo} con una cuchara de madera, 6 minutos.",
+    "Sumar {el brocoli}, {el morron-rojo}, {el champinones} y {el espinaca} y saltear 5 minutos con salsa de soya y jengibre.",
+    "Servir sobre {el arroz-integral} con {el semillas-lino} {semillas-lino:molido}."
+   ]
+  },
+  "hummus-bastones": {
+   "descripcion": "Hummus casero de garbanzos y tahini con zanahoria y pimentón para mojar.",
+   "pasos": [
+    "Licuar {el garbanzos} {garbanzos:hervido} con {el tahini}, {el aceite-oliva}, jugo de limón, ajo, comino, sal y agua hasta que quede cremoso.",
+    "Cortar {el zanahoria} y {el morron-rojo} en bastones.",
+    "Servir el hummus con los bastones. Se guarda 4 días en el refrigerador."
+   ]
+  },
+  "pan-proteico-gluten": {
+   "descripcion": "Pan de molde con gluten de trigo y harina integral: el doble de proteína que un pan común. Una rebanada con una naranja es una merienda que llena.",
+   "pasos": [
+    "Mezclar {el harina-integral}, {el harina-trigo=harina de trigo}, {el gluten-trigo}, {el semillas-lino}, 10 g de levadura seca y sal.",
+    "Sumar 380 ml de agua tibia y {el aceite-girasol} y amasar 10 minutos: la masa queda elástica.",
+    "Dejar levar tapada 1 hora. Desgasificar, poner en un molde aceitado y levar 30 minutos más.",
+    "Hornear 35 minutos a 200 °C. Enfriar sobre una rejilla antes de cortar en 12 rebanadas.",
+    "Servir cada rebanada con {el naranja}. Se congela en rebanadas."
+   ]
+  },
+  "tostadas-pan-proteico-huevo": {
+   "pasos": [
+    "Usar dos rebanadas del pan proteico casero (la receta está en meriendas: {el harina-integral}, {el harina-trigo=harina de trigo}, {el gluten-trigo} y {el semillas-lino}) y tostarlas.",
+    "Revolver {el huevos=huevo/m} en una sartén con unas gotas de {aceite-girasol}, a fuego bajo.",
+    "Servir sobre las tostadas con {el tomate} en rodajas, sal y orégano."
+   ]
+  },
+  "brochetas-seitan": {
+   "descripcion": "Brochetas al horno o a la parrilla de seitán, pimentón, cebolla y zapallito, con arroz.",
+   "pasos": [
+    "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
+    "Cortar {el gluten-trigo=seitán}, {el morron-rojo}, {el cebolla} y {el zapallito} en cubos grandes y armar 6 brochetas.",
+    "Pintarlas con {el aceite-girasol}, páprika, ajo y salsa de soya.",
+    "Hornear 15 minutos a 220 °C (o a la parrilla), dándolas vuelta a la mitad.",
+    "Servir con {el arroz-blanco} {arroz-blanco:hervido}."
+   ]
+  },
+  "seitan-portuguesa": {
+   "descripcion": "Seitán en salsa de tomate, pimentón y cebolla, con puré de papa. Como el pollo a la portuguesa, sin pollo."
+  },
+  "fajitas-seitan": {
+   "descripcion": "Tortillas de harina hechas en casa con tiras de seitán, pimentón, cebolla y repollo.",
+   "pasos": [
+    "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
+    "Mezclar {el harina-trigo=harina de trigo} con 20 ml de {aceite-girasol}, sal y unos 130 ml de agua tibia. Amasar, dividir en 8 bollos y estirarlos finos.",
+    "Cocinar las tortillas en una sartén seca, 1 minuto por lado.",
+    "{si gluten-trigo:pieza} Saltear {el gluten-trigo=seitán} en tiras, {el morron-rojo} y {el cebolla} en el resto {del aceite-girasol} con comino y páprika.",
+    "{si gluten-trigo:picada} Saltear {el gluten-trigo}, {el morron-rojo} y {el cebolla} en el resto {del aceite-girasol} con comino y páprika, {gluten-trigo:desgranándolo} con una cuchara de madera, 6 minutos.",
+    "Rellenar las tortillas con el salteado, {el repollo} en tiras y {el tomate}."
+   ]
+  },
+  "guiso-liviano-seitan": {
+   "pasos": [
+    "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
+    "Rehogar {el cebolla} en {el aceite-girasol} y sumar {el zapallo}, {el zapallito}, {el zanahoria}, {el repollo} y {el papa} en cubos, {el arroz-blanco} y 1,2 litros de caldo.",
+    "{si gluten-trigo:pieza} Cocinar 20 minutos y agregar {el gluten-trigo=seitán} en cubos los últimos {tiempo gluten-trigo=5}.",
+    "{si gluten-trigo:picada} Cocinar 20 minutos y agregar {el gluten-trigo} los últimos 8, revolviendo para que no se apelmace.",
+    "Condimentar con páprika, laurel y perejil. Rinde 4 platos grandes."
+   ]
+  },
+  "chivito-seitan": {
+   "descripcion": "El chivito de siempre con bife de seitán: huevo, lechuga, tomate, pimentón y papas al horno."
+  },
+  "pizza-proteica": {
+   "descripcion": "Masa de pizza con harina y gluten, salsa de tomate y queso light. Una pizza, cuatro porciones."
+  },
+  "ensalada-seitan-papa": {
+   "titulo": "Ensalada tibia de seitán, papa y vainitas",
+   "descripcion": "Seitán dorado con papa, vainitas, tomate y cebolla morada. Se lleva bien en un táper."
+  },
+  "porotos-arroz-criollo": {
+   "titulo": "Frijoles negros con arroz",
+   "descripcion": "Frijoles negros guisados con pimentón y cebolla, con arroz blanco. Proteína completa y mucha fibra."
+  },
+  "fideos-lentejas-bolognesa": {
+   "descripcion": "Las lentejas hacen de carne molida en un tuco espeso, con fideos."
+  },
+  "garbanzos-tostados": {
+   "descripcion": "Garbanzos tostados con páprika: un snack crocante, salado y con proteína.",
+   "pasos": [
+    "Usar {el garbanzos} {garbanzos:hervido} y bien {garbanzos:seco}.",
+    "{garbanzos:Mezclarlo} con {el aceite-girasol}, páprika, comino y sal.",
+    "Hornear 30 minutos a 200 °C, moviendo la placa cada 10, hasta que estén {garbanzos:crocante}."
+   ]
+  },
+  "pollo-verduras-lentejas": {
+   "descripcion": "Pechuga al horno con camote, pimentón y brócoli asados sobre lentejas. Proteína magra, hierro, vitamina A y C."
+  },
+  "tofu-quinoa-brocoli": {
+   "titulo": "Tofu salteado con quinua, brócoli y champiñones",
+   "descripcion": "Tofu dorado con brócoli, champiñones y espinaca sobre quinua, con semillas de chía.",
+   "pasos": [
+    "Hervir {el quinoa lavado} {tiempo quinoa=12 minutos}.",
+    "{si tofu-firme:pieza} Cortar {el tofu-firme} en cubos, {tofu-firme:secarlo} y {tofu-firme:dorarlo} en {el aceite-oliva}.",
+    "{si tofu-firme:picada} Dorar {el tofu-firme} en {el aceite-oliva}, {tofu-firme:desgranándolo} con una cuchara de madera, 6 minutos.",
+    "Sumar {el brocoli}, {el champinones} y {el espinaca} y saltear 5 minutos con salsa de soya.",
+    "Servir sobre {el quinoa} con {el semillas-chia}."
+   ]
+  },
+  "tarta-soja-zapallo": {
+   "titulo": "Tarta de soya y zapallo",
+   "descripcion": "Masa casera rellena de soya texturizada, zapallo y cebolla. Una tarta, cuatro porciones.",
+   "pasos": [
+    "Para la masa, mezclar {el harina-trigo=harina de trigo} con 35 ml de {aceite-girasol}, sal y unos 140 ml de agua tibia. Amasar y dejar descansar 15 minutos.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y escurrirla apretando bien.",
+    "Hervir {el zapallo} en cubos {tiempo zapallo=10 minutos} y {zapallo:pisarlo}.",
+    "Rehogar {el cebolla} en el resto {del aceite-girasol} y mezclar con {el soja-texturizada=soya}, {el zapallo}, {el huevos=huevo/m}, nuez moscada y sal.",
+    "Forrar una tartera con la masa, rellenar, tapar con el resto de la masa y hornear 35 minutos a 200 °C."
+   ]
+  },
+  "chili-soja-porotos": {
+   "titulo": "Chili de soya y frijoles con arroz",
+   "descripcion": "Guiso picante de soya texturizada y frijoles colorados con tomate y pimentón, sobre arroz.",
+   "pasos": [
+    "Usar {el porotos-colorados} {porotos-colorados:hervido} (remojo la noche anterior y 50 minutos de hervor).",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y escurrirla apretando bien.",
+    "Rehogar {el cebolla} y {el morron-rojo} en {el aceite-girasol} con comino, páprika y ají molido.",
+    "Sumar {el soja-texturizada=soya}, {el porotos-colorados} y {el tomate picado} con medio vaso de agua y cocinar 15 minutos.",
+    "Servir sobre {el arroz-blanco} {arroz-blanco:hervido}."
+   ]
+  },
+  "hamburguesas-soja-arroz": {
+   "titulo": "Hamburguesas de soya y arroz",
+   "descripcion": "Hamburguesas al horno de soya texturizada, arroz y zanahoria, con puré de zapallo.",
+   "pasos": [
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y escurrirla apretando bien.",
+    "Hervir {el arroz-blanco} {tiempo arroz-blanco=15 minutos}.",
+    "Mezclar {el soja-texturizada=soya} con {el arroz-blanco}, {el avena}, {el huevos=huevo/m}, {el zanahoria rallado}, {el cebolla picado}, ajo y sal. Formar 8 hamburguesas.",
+    "Hornearlas en una placa untada con {el aceite-girasol} 12 minutos por lado a 200 °C.",
+    "Servir con {el zapallo} {zapallo:hervido} y {zapallo:pisado}."
+   ]
+  },
+  "estofado-soja-papas": {
+   "titulo": "Estofado de soya con papas",
+   "descripcion": "El estofado de la abuela con soya en vez de carne: papa, zanahoria, arvejas y laurel.",
+   "pasos": [
+    "Hervir {el arvejas-partidas} {tiempo arvejas-partidas=25 minutos}.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y escurrirla apretando bien.",
+    "Rehogar {el cebolla} y {el zanahoria} en {el aceite-girasol}, sumar {el tomate}, {el papa} en cubos, {el arroz-blanco} y 800 ml de caldo.",
+    "Agregar {el soja-texturizada=soya}, {el arvejas-partidas} y laurel y cocinar 20 minutos, hasta que {el papa} esté {papa:tierno}."
+   ]
+  },
+  "seitan-arroz-primavera": {
+   "pasos": [
+    "{si gluten-trigo} Mezclar {el gluten-trigo=gluten} con el mismo peso de caldo y amasar 2 minutos. Formar un cilindro y hervirlo 30 minutos en caldo; dejarlo enfriar.",
+    "Hervir {el arroz-blanco} {tiempo arroz-blanco=15 minutos}.",
+    "{si gluten-trigo:pieza} Saltear en {el aceite-girasol} {el gluten-trigo=seitán} en cubos, {el zanahoria} en bastones y {el repollo} en tiras, 5 minutos.",
+    "{si gluten-trigo:picada} Dorar {el gluten-trigo} en {el aceite-girasol}, {gluten-trigo:desgranándolo} con una cuchara de madera, 5 minutos. Sumar {el zanahoria} en bastones y {el repollo} en tiras y saltear 5 minutos más.",
+    "Sumar {el huevos=huevo/m} {huevos:batido/m} y revolver hasta que cuaje. Agregar {el arroz-blanco} y salsa de soya y saltear 2 minutos."
+   ]
+  },
+  "sandwich-seitan": {
+   "descripcion": "Rebanadas de seitán a la plancha en pan proteico casero, con lechuga, tomate y zanahoria rallada.",
+   "pasos": [
+    "Usar 3 rebanadas del pan proteico casero (la receta está en meriendas: {el harina-integral}, {el harina-trigo=harina de trigo}, parte {del gluten-trigo} y {el semillas-lino}).",
+    "{si gluten-trigo} Para {el gluten-trigo=seitán}, mezclar el resto {del gluten-trigo=gluten} (40 g por persona) con el mismo peso de caldo, amasar y hervir 30 minutos.",
+    "Dorar {el gluten-trigo=seitán} en rebanadas finas en la plancha con {el aceite-girasol}.",
+    "Armar el sándwich con {el lechuga}, {el tomate} y {el zanahoria rallado}, con mostaza a gusto."
+   ]
+  },
+  "avena-salada-huevo": {
+   "descripcion": "Avena cocida en caldo con huevo pochado, tomate y cebolla verde. Un desayuno salado distinto.",
+   "pasos": [
+    "Disolver {el proteina-soja-50} en el caldo antes de sumar {el avena}.",
+    "Cocinar {el avena} en 250 ml de caldo 5 minutos.",
+    "Hacer un hueco, poner {el huevos=huevo/m} adentro, tapar y cocinar 3 minutos más.",
+    "Servir con {el tomate picado}, {el aceite-girasol}, pimienta y cebolla verde."
+   ]
+  },
+  "lentejas-guisadas-arroz": {
+   "pasos": [
+    "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma con {el arroz-blanco}.",
+    "{sino soja-texturizada:picada,pieza} Dorar {el soja-texturizada} en una sartén caliente, {soja-texturizada:desgranándolo} con una cuchara de madera, 6 minutos; se suma con {el arroz-blanco}.",
+    "Rehogar {el cebolla} y {el zanahoria}, todo picado, en {el aceite-girasol}.",
+    "Sumar {el lentejas}, {el zapallo} en cubos y 1,5 litros de agua. Cocinar 25 minutos.",
+    "Agregar {el arroz-blanco} y cocinar 15 minutos más con páprika, comino y laurel."
+   ]
+  },
+  "salmon-quinoa-palta": {
+   "titulo": "Bowl de salmón, quinua y palta",
+   "descripcion": "Salmón a la plancha con quinua, palta, espinaca, zanahoria y semillas. Omega-3, vitamina D, potasio y magnesio."
+  },
+  "carne-magra-verduras": {
+   "titulo": "Carne magra salteada con brócoli y camote",
+   "descripcion": "Carne molida magra salteada con brócoli y pimentón, con camote al horno. Hierro, zinc, B12, vitamina A y C."
+  },
+  "merluza-pure-brocoli": {
+   "titulo": "Merluza al limón con puré de camote y brócoli",
+   "descripcion": "Merluza con puré de camote, brócoli y semillas de lino: liviano y muy completo."
+  },
+  "pudding-chia-yogur": {
+   "pasos": [
+    "Mezclar {el semillas-chia} con {el leche-descremada} y dejar en el refrigerador toda la noche (o 2 horas).",
+    "Servir con {el yogur-griego}, {el frutillas picado} y {el almendras}."
+   ]
+  },
+  "ensalada-pollo-quinoa": {
+   "titulo": "Ensalada de pollo, quinua y frutas",
+   "descripcion": "Pechuga a la plancha con quinua, rúcula, espinaca, frutillas, nueces y palta."
+  },
+  "garbanzos-espinaca-huevo": {
+   "pasos": [
+    "Usar {el garbanzos} {garbanzos:hervido}.",
+    "Rehogar {el cebolla} y {el morron-rojo} en {el aceite-oliva}, sumar {el tomate} y {el garbanzos} con comino y páprika.",
+    "Agregar {el espinaca}, hacer un hueco, poner {el huevos=huevo/m} y cocinar tapado 4 minutos."
+   ]
+  },
+  "avena-proteica-chocolate": {
+   "descripcion": "Avena cocida con proteína de soya, leche en polvo y cacao amargo. Sabe a postre y tiene más de 30 g de proteína."
+  },
+  "panqueques-proteicos-avena": {
+   "descripcion": "Panqueques de avena, claras y proteína de soya, con banana y canela. Esponjosos y sin harina."
+  },
+  "tostadas-requeson-huevo-tomate": {
+   "titulo": "Tostadas con queso cottage, huevo y tomate",
+   "descripcion": "Pan integral tostado con queso cottage, tomate y huevo a la plancha. Un desayuno salado que llena."
+  },
+  "avena-remojada-yogur-frutillas": {
+   "descripcion": "Avena, yogur, proteína y chía que se dejan en el refrigerador de noche. A la mañana está lista.",
+   "pasos": [
+    "Mezclar en un frasco {el avena}, {el proteina-soja-50}, {el semillas-chia}, {el yogur-descremado} y {el leche-descremada}.",
+    "Tapar y dejar en el refrigerador toda la noche (o al menos 2 horas).",
+    "A la mañana, sumar {el frutillas cortado}."
+   ]
+  },
+  "budin-proteico-cacao": {
+   "descripcion": "Budín de avena, banana y cacao con proteína de soya y huevo, sin azúcar agregada. Ocho porciones."
+  },
+  "flan-proteico-vainilla": {
+   "descripcion": "Flan casero de leche en polvo, huevo y proteína de soya, con vainilla. Cuatro porciones bien proteicas.",
+   "pasos": [
+    "Licuar {el leche-polvo-descremada}, {el proteina-soja-50}, {el huevos}, {el esencia-vainilla} y {el agua=agua/m}. Endulzar a gusto con edulcorante.",
+    "Volcar en 4 flaneras o un molde y cocinar a baño María en el horno a 170 °C, unos 40 minutos, hasta que esté firme.",
+    "Dejar enfriar y llevar al refrigerador 2 horas antes de desmoldar."
+   ]
+  },
+  "galletas-proteicas-mani": {
+   "titulo": "Galletas proteicas de avena y maní",
+   "descripcion": "Galletas blandas de avena, banana, mantequilla de maní y proteína de soya. Tres por porción.",
+   "pasos": [
+    "Precalentar el horno a 180 °C.",
+    "Pisar {el banana} y {banana:mezclarlo} con {el huevos=huevo/m} y {el mantequilla-mani}.",
+    "Sumar {el avena}, {el proteina-soja-50} y {el cacao-amargo} (si usas) con una pizca de sal y canela.",
+    "Formar 18 galletas en una placa con papel mantequilla y hornear 12 minutos.",
+    "Dejar enfriar: se ponen firmes al enfriarse."
+   ]
+  },
+  "licuado-proteico-frutillas": {
+   "descripcion": "Leche, frutillas, avena y proteína de soya licuados con hielo. Rápido para después de entrenar."
+  },
+  "requeson-banana-avena": {
+   "titulo": "Queso cottage con banana y avena tostada",
+   "descripcion": "Queso cottage cremoso con banana, avena tostada y canela. Proteína de la leche sin cocinar nada.",
+   "pasos": [
+    "Tostar {el avena} en una sartén seca 2 minutos, revolviendo.",
+    "Servir {el requeson} con {el banana} en rodajas, {el avena}, canela y {el miel} si quieres."
+   ]
+  },
+  "barritas-avena-mani-soja": {
+   "titulo": "Barritas de avena, maní y soya",
+   "descripcion": "Barritas sin horno de avena, mantequilla de maní, proteína de soya y miel. Diez unidades para llevar.",
+   "pasos": [
+    "Mezclar {el avena}, {el proteina-soja-50} y {el leche-polvo-descremada}.",
+    "Calentar apenas {el mantequilla-mani} con {el miel} y {el agua=agua/m} para que se aflojen.",
+    "Unir todo hasta tener una masa que se pegue al apretarla (si está seca, sumar agua de a cucharada).",
+    "Apretar bien en un molde con papel mantequilla y llevar al refrigerador 1 hora.",
+    "Cortar en 10 barritas. Duran una semana en el refrigerador."
+   ]
+  },
+  "galletas-arroz-queso-tomate": {
+   "descripcion": "Galletas de arroz con queso light y tomate. Un picoteo crocante y liviano.",
+   "pasos": [
+    "Cubrir {el galletas-arroz} con rebanadas {del queso-magro} y rodajas {del tomate}, con orégano y pimienta."
+   ]
+  },
+  "guiso-lentejas-soja-zapallo": {
+   "titulo": "Guiso de lentejas, soya y zapallo",
+   "descripcion": "Guiso bien casero de lentejas y soya texturizada con zapallo y zanahoria, con un poco de arroz. Rinde cuatro platos.",
+   "pasos": [
+    "Remojar {el lentejas} 1 hora (o {lentejas:usarlo} sin remojo y cocinar 10 minutos más).",
+    "Rehogar {el cebolla} y {el morron-rojo} en {el aceite-girasol} con páprika, comino y laurel.",
+    "Sumar {el zapallo} y {el zanahoria} en cubos, {el tomate}, {el lentejas}, {el soja-texturizada=soya} y {el arroz-blanco}, y cubrir con agua o caldo.",
+    "Cocinar tapado a fuego bajo 35 minutos, revolviendo de vez en cuando y sumando agua si hace falta."
+   ]
+  },
+  "ensalada-alubias-arroz-huevo": {
+   "descripcion": "Ensalada tibia de frijoles alubia, arroz, huevo duro, tomate y cebolla. Barata y para llevar al trabajo."
+  },
+  "wok-fideos-soja-verduras": {
+   "titulo": "Wok de fideos con soya y verduras",
+   "descripcion": "Fideos salteados con soya texturizada, repollo, zanahoria y pimentón, con salsa de soya y jengibre.",
+   "pasos": [
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Hervir {el fideos-secos} al dente.",
+    "Saltear {el cebolla}, {el zanahoria} en tiras y {el morron-rojo} en {el aceite-girasol} a fuego fuerte, 4 minutos.",
+    "Sumar {el repollo} en tiras finas y {el soja-texturizada=soya}, con salsa de soya, ajo y jengibre, y saltear 3 minutos más.",
+    "Agregar {el fideos-secos}, mezclar bien y servir."
+   ]
+  },
+  "porotos-negros-boniato-soja": {
+   "titulo": "Cazuela de frijoles negros, camote y soya",
+   "descripcion": "Frijoles negros con soya, camote y tomate, con comino y páprika. Sobre un poco de arroz.",
+   "pasos": [
+    "Usar {el porotos-negros} {porotos-negros:hervido} (remojo la noche anterior y 60 minutos de hervor).",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo}.",
+    "Rehogar {el cebolla} y {el morron-rojo} en {el aceite-girasol} con comino y páprika.",
+    "Sumar {el boniato} en cubos, {el tomate}, {el soja-texturizada=soya} y {el porotos-negros} con un vaso de agua y cocinar tapado 25 minutos.",
+    "Servir con {el arroz-blanco} {arroz-blanco:hervido}."
+   ]
+  },
+  "arroz-pollo-verduras": {
+   "descripcion": "El clásico de olla con muslos de pollo sin piel, arroz, pimentón, zanahoria y tomate.",
+   "pasos": [
+    "Dorar {el muslo-pollo} en {el aceite-girasol} y {muslo-pollo:retirarlo}.",
+    "Picar {el cebolla}, {el morron-rojo} y {el zanahoria} y rehogarlos en la misma olla. Sumar {el tomate} y condimentar con páprika, laurel y sal.",
+    "{si muslo-pollo:pieza,picada} Volver {el muslo-pollo} a la olla con {el arroz-parboiled} y el doble de agua caliente.",
+    "Cocinar tapado a fuego bajo 20 minutos, hasta que {el arroz-parboiled} absorba el líquido."
+   ]
+  },
+  "pastel-papa-soja": {
+   "titulo": "Pastel de papa con soya",
+   "descripcion": "Relleno de soya texturizada con cebolla y pimentón, cubierto con puré de papa y gratinado. Cuatro porciones.",
+   "pasos": [
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla} y {el morron-rojo} en {el aceite-girasol}, sumar {el tomate} y {el soja-texturizada=soya} con páprika, comino y orégano, y cocinar 10 minutos.",
+    "Hervir {el papa} y hacer un puré con {el leche-descremada} y nuez moscada.",
+    "Poner el relleno en una fuente, mezclar {el huevos=huevo/m} con el puré y cubrir.",
+    "Rallar {el queso-magro} por arriba y gratinar 15 minutos a 200 °C."
+   ]
+  },
+  "milanesas-soja-ensalada": {
+   "titulo": "Milanesas de soya al horno con ensalada",
+   "descripcion": "Milanesas de soya texturizada y avena, al horno, con ensalada de lechuga y tomate.",
+   "pasos": [
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Mezclar {el soja-texturizada=soya} con {el avena}, la mitad {del huevos}, {el cebolla} {cebolla:rallado}, ajo, perejil y sal.",
+    "Formar 8 milanesas y pasarlas por el resto {del huevos} {huevos:batido} y por {el pan-rallado}.",
+    "Ponerlas en una placa pincelada con {el aceite-girasol} y hornear 25 minutos a 200 °C, dándolas vuelta a la mitad.",
+    "Servir con {el lechuga} y {el tomate}, con sal y vinagre."
+   ]
+  },
+  "tortilla-papa-soja-horno": {
+   "titulo": "Tortilla de papa al horno con soya",
+   "descripcion": "Tortilla de papa y cebolla al horno, con claras y un poco de soya para sumar proteína sin cambiar el gusto.",
+   "pasos": [
+    "Cortar {el papa} en láminas finas y {el cebolla} en pluma. Hervir {el papa} {tiempo papa=6 minutos}.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} triturada fina 10 minutos en agua caliente y {soja-texturizada:escurrirlo}.",
+    "Rehogar {el cebolla} en {el aceite-oliva} hasta que esté transparente.",
+    "Batir {el huevos} y {el claras} con sal y pimienta y mezclar con {el papa}, {el cebolla} y {el soja-texturizada=soya}.",
+    "Volcar en una fuente aceitada y hornear 25 minutos a 190 °C, hasta que esté firme."
+   ]
+  },
+  "pollo-horno-zapallo-lentejas": {
+   "pasos": [
+    "Condimentar {el muslo-pollo} con ajo, páprika, romero y sal.",
+    "{si muslo-pollo:pieza} Acomodar {el muslo-pollo} en una fuente con {el zapallo} en cubos y {el cebolla} en gajos, rociar con {el aceite-oliva} y hornear 45 minutos a 200 °C.",
+    "{si muslo-pollo:picada} Acomodar {el zapallo} en cubos y {el cebolla} en gajos en una fuente, rociar con {el aceite-oliva} y hornear 45 minutos a 200 °C. Los últimos minutos, dorar {el muslo-pollo} en una sartén, {muslo-pollo:desgranándolo} con una cuchara de madera, 6 minutos.",
+    "Mientras, hervir {el lentejas} {tiempo lentejas=25 minutos} y {lentejas:escurrirlo}.",
+    "Servir {el muslo-pollo} con {el zapallo} y {el lentejas} {lentejas:mezclado} con {el cebolla} {cebolla:asado}."
+   ]
+  },
+  "hamburguesas-seitan-porotos": {
+   "titulo": "Hamburguesas de seitán y frijoles",
+   "descripcion": "Hamburguesas de gluten y frijoles negros a la plancha, en pan con lechuga y tomate.",
+   "pasos": [
+    "Usar {el porotos-negros} {porotos-negros:hervido} y {porotos-negros:pisarlo} con {el cebolla} {cebolla:rehogado}, ajo, comino, páprika y sal.",
+    "Sumar {el avena} y {el gluten-trigo} y amasar 2 minutos con un chorrito de agua, hasta que la masa esté elástica.",
+    "Formar 4 hamburguesas finas y cocinarlas en la plancha con {el aceite-girasol}, 5 minutos por lado.",
+    "Servir en {el pan-blanco} con {el lechuga} y {el tomate}."
+   ]
+  },
+  "polenta-dulce-banana": {
+   "descripcion": "Polenta cocida en leche con canela y un poco de proteína de soya, con banana pisada. Llena y cuesta poco."
+  },
+  "chocolatada-proteica": {
+   "descripcion": "Leche con cacao amargo y proteína de soya, fría o caliente. Más proteína que un yogur y mucho más barata."
+  },
+  "muffins-zanahoria-avena": {
+   "descripcion": "Muffins de avena, harina integral y zanahoria rallada, con proteína de soya y canela. Doce unidades, dos por porción."
+  },
+  "pollo-horno-papas-boniato": {
+   "titulo": "Pollo al horno con papas y camote",
+   "descripcion": "Pollo entero trozado al horno con papa, camote y cebolla. El corte más barato del súper para cuatro.",
+   "pasos": [
+    "{si pollo-entero:con-hueso} Trozar {el pollo-entero} y condimentarlo con ajo, páprika, orégano y sal. Sacarle la piel si quieres menos grasa.",
+    "{si pollo-entero:pieza} Cortar {el pollo-entero} en trozos grandes y {pollo-entero:condimentarlo} con ajo, páprika, orégano y sal.",
+    "{si pollo-entero:picada} Condimentar {el pollo-entero} con ajo, páprika, orégano y sal.",
+    "Cortar {el papa}, {el boniato} y {el cebolla} en gajos y mezclarlos con {el aceite-girasol}.",
+    "{si pollo-entero:con-hueso} Poner todo en una bandeja y hornear 1 hora a 200 °C, dando vuelta a la mitad.",
+    "{si pollo-entero:pieza} Poner {el papa}, {el boniato} y {el cebolla} en una bandeja y hornear 1 hora a 200 °C, dando vuelta a la mitad. Sumar {el pollo-entero} los últimos 20 minutos.",
+    "{si pollo-entero:picada} Poner {el papa}, {el boniato} y {el cebolla} en una bandeja y hornear 1 hora a 200 °C, dando vuelta a la mitad. Los últimos minutos, dorar {el pollo-entero} en una sartén, {pollo-entero:desgranándolo} con una cuchara de madera, 6 minutos, y servir todo junto."
+   ]
+  },
+  "repollo-relleno-soja-arroz": {
+   "titulo": "Repollo relleno de soya y arroz",
+   "descripcion": "Hojas de repollo rellenas de soya texturizada, arroz y cebolla, cocidas en salsa de tomate. Cuatro porciones bien baratas.",
+   "pasos": [
+    "Separar 12 hojas {del repollo} y hervirlas 3 minutos para que se ablanden.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla} en {el aceite-girasol}, y mezclar la mitad con {el soja-texturizada=soya}, {el arroz-blanco} crudo, {el huevos=huevo/m}, páprika y sal.",
+    "Rellenar cada hoja con una cucharada, enrollarla y acomodarlas en una olla.",
+    "Licuar {el tomate} con el resto {del cebolla} {cebolla:rehogado}, volcar sobre los rollos con medio vaso de agua y cocinar tapado 35 minutos a fuego bajo."
+   ]
+  },
+  "pastel-polenta-acelga-soja": {
+   "titulo": "Pastel de polenta con acelga y soya",
+   "descripcion": "Capas de polenta con un relleno de soya, acelga y tomate, gratinado al horno. Cuatro porciones.",
+   "pasos": [
+    "Cocinar {el polenta} en 900 ml de agua con sal, revolviendo, 5 minutos. Volcar la mitad en una fuente aceitada.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Hervir {el acelga} 3 minutos, {acelga:escurrirlo} y {acelga:picarlo}.",
+    "Rehogar {el cebolla} en {el aceite-girasol}, sumar {el tomate} {tomate:picado}, {el soja-texturizada=soya} y {el acelga}, con orégano y sal, y cocinar 10 minutos.",
+    "Cubrir con el relleno, tapar con el resto {del polenta} y hornear 15 minutos a 200 °C."
+   ]
+  },
+  "guiso-porotos-zapallo-choclo": {
+   "titulo": "Guiso de frijoles, zapallo y choclo",
+   "descripcion": "Guiso espeso estilo locro, con frijoles, soya, zapallo, choclo y papa. Rinde cuatro platos.",
+   "pasos": [
+    "Usar {el porotos-alubia} {porotos-alubia:hervido} (remojo la noche anterior y 50 minutos de hervor).",
+    "Rehogar {el cebolla} y {el morron-rojo} en {el aceite-girasol} con páprika, comino y orégano.",
+    "Sumar {el zapallo} y {el papa} en cubos, {el choclo}, {el soja-texturizada=soya} y {el porotos-alubia}, y cubrir con agua o caldo.",
+    "Cocinar tapado 35 minutos, hasta que {el zapallo} se deshaga y espese el guiso."
+   ]
+  },
+  "torrejas-proteicas-banana": {
+   "descripcion": "Pan del día anterior empapado en una mezcla de huevo, leche y proteína de soya, dorado en la sartén. Aprovecha el pan duro y llena hasta el mediodía."
+  },
+  "avena-horneada-manzana": {
+   "pasos": [
+    "Precalentar el horno a 180 °C y pincelar una fuente de unos 20 x 25 cm con {el aceite-girasol}.",
+    "Pelar {el manzana}, sacarle el centro y {manzana:cortarlo} en cubos chicos. Separar un puñado para la superficie.",
+    "En un bol, batir {el huevos} con {el leche-descremada}, canela, una pizca de sal y, si quieres, edulcorante a gusto.",
+    "Sumar {el avena} y {el proteina-soja-50} y mezclar bien para que no queden grumos. Agregar los cubos y volcar en la fuente.",
+    "Repartir por arriba los cubos que separaste y hornear 30 a 35 minutos, hasta que el centro esté firme y los bordes dorados.",
+    "Dejar entibiar 10 minutos y cortar en 4 porciones. En el refrigerador dura 4 días: se come fría o 40 segundos en el microondas."
+   ]
+  },
+  "bizcochuelo-naranja-avena": {
+   "descripcion": "Bizcochuelo esponjoso con jugo y ralladura de naranja, avena y proteína de soya. Ocho porciones con poca azúcar."
+  },
+  "yogur-casero-banana": {
+   "pasos": [
+    "Calentar {el leche-descremada} con {el leche-polvo-descremada} hasta que hierva y apagar el fuego. Hervirla hace que el resultado quede más firme.",
+    "Dejarla enfriar hasta 43–45 °C: tiene que estar tibia pero poder mantener un dedo adentro 10 segundos.",
+    "En un bol, disolver {el yogur-descremado} con un poco de la mezcla tibia y después sumar el resto revolviendo.",
+    "Pasar a un frasco o tupper, tapar, envolver con un paño de cocina y dejar en un lugar tibio (el horno apagado con la luz prendida) entre 6 y 8 horas, sin moverlo.",
+    "Cuando esté firme, llevarlo al refrigerador al menos 2 horas. Guarda 4 cucharadas para la próxima tanda.",
+    "Servir cada porción con {el banana} en rodajas y {el avena} {avena:tostado} 2 minutos en una sartén seca."
+   ]
+  },
+  "pastel-choclo-soja": {
+   "titulo": "Pastel de choclo con soya",
+   "descripcion": "Relleno de soya texturizada con cebolla y pimentón, tapado con una crema de choclo y polenta gratinada. Cuatro porciones.",
+   "pasos": [
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien con las manos: si queda agua, el relleno sale aguado.",
+    "Picar {el cebolla} y {el morron-rojo} y rehogarlos en {el aceite-girasol} a fuego medio 8 minutos, hasta que estén tiernos.",
+    "Sumar {el soja-texturizada=soya} con páprika, comino, orégano y sal, y cocinar 5 minutos más. Volcar en una fuente para horno.",
+    "Licuar {el choclo} con {el leche-descremada} hasta tener una crema. Pasarla a una olla con {el polenta} y cocinar 5 minutos revolviendo, hasta que espese.",
+    "Fuera del fuego, sumar {el huevos batido} rápido para que no se cocinen, con sal y nuez moscada.",
+    "Cubrir el relleno con la crema, alisar y hornear 25 minutos a 200 °C, hasta que la superficie esté dorada. Dejar reposar 5 minutos antes de cortar."
+   ]
+  },
+  "pollo-guisado-papas-zanahoria": {
+   "pasos": [
+    "{si pollo-entero:con-hueso} Trozar {el pollo-entero} en 8 presas y sacarle la piel y la grasa visible: así el guiso queda más liviano. Salar.",
+    "{si pollo-entero:con-hueso} Calentar {el aceite-girasol} en una olla grande a fuego fuerte y dorar las presas 3 minutos por lado. Retirarlas.",
+    "{si pollo-entero:pieza} Cortar {el pollo-entero} en trozos grandes y salar. Calentar {el aceite-girasol} en una olla grande a fuego fuerte, dorar los trozos 3 minutos por lado y retirarlos.",
+    "{si pollo-entero:picada} Calentar {el aceite-girasol} en una olla grande a fuego fuerte, dorar {el pollo-entero} con sal, {pollo-entero:desgranándolo} con una cuchara de madera, 5 minutos, y {pollo-entero:retirarlo}.",
+    "En la misma olla, bajar el fuego y rehogar {el cebolla} y {el morron-rojo} picados 6 minutos, raspando el fondo con una cuchara de madera.",
+    "Sumar {el tomate} picado, una hoja de laurel, páprika y orégano, y cocinar 5 minutos hasta que se forme una salsa.",
+    "{si pollo-entero:con-hueso} Volver las presas a la olla con {el papa} y {el zanahoria} en trozos grandes, y agregar agua hasta cubrir apenas.",
+    "{si pollo-entero:pieza,picada} Sumar {el papa} y {el zanahoria} en trozos grandes y agregar agua hasta cubrir apenas.",
+    "{si pollo-entero:con-hueso} Tapar y cocinar a fuego bajo 40 minutos, revolviendo cada tanto. Está listo cuando {el papa} se deja pinchar fácil y las presas se desprenden del hueso.",
+    "{si pollo-entero:pieza,picada} Tapar y cocinar a fuego bajo 30 minutos, revolviendo cada tanto, hasta que {el papa} se deje pinchar fácil. Volver {el pollo-entero} a la olla los últimos 10 minutos."
+   ]
+  },
+  "zapallitos-rellenos-soja": {
+   "titulo": "Zapallitos rellenos de soya y arroz",
+   "descripcion": "Zapallitos ahuecados y rellenos con soya, arroz, su propia pulpa y huevo, gratinados al horno. Cuatro porciones.",
+   "pasos": [
+    "Hervir {el arroz-blanco} {tiempo arroz-blanco=12 minutos} en agua con sal y escurrir: queda apenas al dente y termina de cocinarse en el horno.",
+    "Cortar {el zapallito} por la mitad y vaciar con una cucharita, dejando 1 cm de pared. Picar la pulpa que sacaste.",
+    "Hervir las mitades ahuecadas 4 minutos en agua con sal y ponerlas boca abajo sobre un paño de cocina para que escurran.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla picado} en {el aceite-girasol} 5 minutos, sumar la pulpa picada y {el tomate} en cubos, y cocinar 5 minutos más hasta que se seque el líquido.",
+    "Fuera del fuego, mezclar con {el soja-texturizada=soya}, {el arroz-blanco}, {el huevos=huevo/m}, orégano, sal y pimienta.",
+    "Rellenar las mitades formando una montañita, poner {el queso-magro} {queso-magro:rallado} arriba y hornear 20 minutos a 200 °C, hasta que gratine."
+   ]
+  },
+  "polenta-estofado-pollo": {
+   "descripcion": "Polenta blanda con un estofado de pollo, cebolla, pimentón y tomate cocido despacio. Plato de invierno para cuatro."
+  },
+  "tortitas-polenta-huevo": {
+   "pasos": [
+    "Hervir 200 ml de agua con sal y una pizca de orégano. Echar {el polenta} en lluvia mientras revuelves con un tenedor, y cocinar 2 minutos a fuego bajo hasta que se despegue de la olla.",
+    "Dejar entibiar 5 minutos, mojarse las manos y formar 3 tortitas de 1 cm de alto.",
+    "Calentar una sartén a fuego medio con la mitad {del aceite-girasol} y dorar las tortitas 4 minutos por lado sin moverlas, así se forma la costra.",
+    "En la misma sartén, con el resto {del aceite-girasol}, cocinar {el huevos} a la plancha 3 minutos, tapado si te gusta la yema firme.",
+    "Servir las tortitas con {el huevos} arriba y {el tomate} en rodajas con sal y orégano."
+   ]
+  },
+  "avena-mandarina-soja": {
+   "descripcion": "Avena cocida en leche con proteína de soya y canela, con gajos de mandarina y su ralladura. Fresca y barata en temporada."
+  },
+  "pudin-pan-banana": {
+   "descripcion": "El clásico budín de pan, hecho con pan duro, leche, huevo y banana madura, con proteína de soya y sin caramelo. Seis porciones.",
+   "pasos": [
+    "Cortar {el pan-blanco} en cubos y remojarlo en {el leche-descremada} tibia 15 minutos, hasta que esté bien blando.",
+    "Precalentar el horno a 170 °C y poner a calentar una bandeja con 2 cm de agua para el baño María.",
+    "Pisar {el banana} con un tenedor; mientras más madura, más dulce queda sin agregar azúcar.",
+    "Licuar o pisar lo remojado con {el huevos}, {el proteina-soja-50}, {el esencia-vainilla}, canela y la mitad {del banana} {banana:pisado}, hasta tener una mezcla pareja.",
+    "Mezclar con el resto {del banana}, volcar en un molde de budín aceitado y ponerlo dentro de la bandeja con agua.",
+    "Hornear 45 minutos, hasta que el centro esté firme al tocarlo y un cuchillo salga limpio.",
+    "Dejar enfriar y llevar al refrigerador 2 horas antes de desmoldar: frío se corta mucho mejor. Cortar en 6 porciones."
+   ]
+  },
+  "budin-zapallo-dulce": {
+   "descripcion": "Budín húmedo de zapallo, avena y canela, con proteína de soya. Sabe a postre de otoño y tiene ocho porciones."
+  },
+  "fideos-guisados-soja": {
+   "titulo": "Fideos guisados con soya",
+   "descripcion": "Fideos cocidos dentro de un guiso de soya, papa y zanahoria, como en casa de la abuela. Una olla, cuatro platos.",
+   "pasos": [
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "En una olla grande, rehogar {el cebolla} y {el morron-rojo} picados en {el aceite-girasol} 6 minutos a fuego medio.",
+    "Sumar {el soja-texturizada=soya} y dorarla 3 minutos, revolviendo, con páprika, ajo, orégano y laurel.",
+    "Agregar {el tomate} picado, {el papa} y {el zanahoria} en cubos chicos, y 1,2 litros de agua o caldo. Cocinar tapado 15 minutos.",
+    "Sumar {el fideos-secos} directamente al guiso y cocinar destapado el tiempo que diga el paquete (unos 10 minutos), revolviendo cada tanto para que no se peguen.",
+    "Apagar cuando estén al dente y el caldo se haya espesado. Dejar reposar 3 minutos antes de servir: siguen absorbiendo."
+   ]
+  },
+  "croquetas-papa-soja": {
+   "titulo": "Croquetas de papa y soya al horno",
+   "descripcion": "Croquetas de puré de papa con soya texturizada y cebolla, rebozadas y horneadas. Con ensalada de lechuga y tomate.",
+   "pasos": [
+    "Hervir {el papa} con cáscara {tiempo papa=25 minutos}, pelarla en caliente y pisarla. Dejarla enfriar: el puré frío se forma mucho más fácil.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla picado} en la mitad {del aceite-girasol} 5 minutos, sumar {el soja-texturizada=soya} con páprika, comino y sal, y cocinar 5 minutos más hasta que esté seca.",
+    "Mezclar el puré con {el soja-texturizada=soya} y la mitad {del huevos}. Probar y ajustar de sal. Formar 12 croquetas con las manos húmedas.",
+    "Precalentar el horno a 210 °C. Pasar cada croqueta por el resto {del huevos} {huevos:batido} y después por {el pan-rallado}, apretando para que se pegue.",
+    "Ponerlas en una placa pincelada con el resto {del aceite-girasol} y hornear 25 minutos, dándolas vuelta a los 15, hasta que estén doradas y crocantes.",
+    "Servir 3 por plato con {el lechuga} y {el tomate} con sal y vinagre."
+   ]
+  },
+  "fideos-salsa-coliflor-soja": {
+   "titulo": "Fideos con salsa blanca de coliflor y soya",
+   "descripcion": "Fideos con una salsa blanca liviana hecha con coliflor licuada y leche, y soya dorada. Cremosa sin mantequilla ni crema.",
+   "pasos": [
+    "Separar {el coliflor} en ramitos y hervirlos 10 minutos en agua con sal, hasta que estén muy tiernos. Escurrir.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Dorar {el cebolla picado} en {el aceite-oliva} 4 minutos, sumar {el soja-texturizada=soya} con ajo y páprika y dorar 5 minutos más. Reservar.",
+    "Para la salsa, disolver {el harina-trigo} en {el leche-descremada} fría, llevar a fuego medio y revolver con batidor 5 minutos hasta que espese.",
+    "Licuar la salsa con los ramitos, nuez moscada, sal y pimienta hasta que quede lisa. Si queda muy espesa, sumar un poco del agua de cocción.",
+    "Hervir {el fideos-secos} al dente, escurrirlos guardando medio vaso de agua y mezclarlos con la salsa y {el soja-texturizada=soya}, aflojando con esa agua si hace falta.",
+    "Servir con {el queso-magro} {queso-magro:rallado} por arriba."
+   ]
+  },
+  "minestrone-porotos": {
+   "titulo": "Minestrone de frijoles y verduras",
+   "descripcion": "Sopa espesa italiana con frijoles, fideos cortos y todas las verduras baratas de la semana. Cuatro platos que llenan."
+  },
+  "crepes-proteicos-manzana": {
+   "descripcion": "Crepes finitos de harina, leche, huevo y proteína de soya, rellenos con manzana salteada con canela. Dos crepes por porción."
+  },
+  "natilla-proteica-canela": {
+   "descripcion": "Crema casera de leche, huevo y maicena con proteína de soya y canela, como la de la abuela pero con 20 g de proteína por pote."
+  },
+  "brownie-porotos-cacao": {
+   "titulo": "Brownie de frijoles negros y cacao",
+   "descripcion": "Brownie húmedo hecho con frijoles negros licuados, cacao y avena: nadie adivina el secreto. Nueve cuadrados.",
+   "pasos": [
+    "Usar {el porotos-negros} {porotos-negros:hervido} y bien escurridos (remojo la noche anterior y 60 minutos de hervor, o 1 hora en olla a presión), enjuagados para que no queden con gusto a caldo.",
+    "Precalentar el horno a 180 °C y forrar un molde cuadrado de 20 cm con papel mantequilla.",
+    "Licuar {el porotos-negros} con {el huevos}, {el miel} y {el aceite-girasol} hasta que no se vea ni un pedacito de cáscara: tarda 1 a 2 minutos.",
+    "Sumar {el cacao-amargo}, {el avena}, {el proteina-soja-50}, 1 cucharadita de polvo de hornear, una pizca de sal y vainilla, y licuar 20 segundos más.",
+    "Volcar en el molde, alisar y hornear 25 minutos. Tiene que quedar firme en los bordes y apenas húmedo en el centro: si un palillo sale con migas húmedas, está perfecto.",
+    "Dejar enfriar del todo antes de cortar en 9 cuadrados. En el refrigerador queda todavía más rico."
+   ]
+  },
+  "scones-naranja-avena": {
+   "descripcion": "Scones tiernos con ralladura de naranja, avena y un poco de proteína de soya. Doce unidades: dos por porción con un té.",
+   "pasos": [
+    "Precalentar el horno a 200 °C y forrar una placa con papel mantequilla.",
+    "Rallar la cáscara {del naranja} (solo la parte de color) y exprimir el jugo.",
+    "Mezclar {el harina-trigo}, {el avena}, {el proteina-soja-50}, 2 cucharaditas de polvo de hornear, una pizca de sal y la ralladura.",
+    "Aparte, batir {el huevos=huevo/m} con {el leche-descremada}, {el aceite-girasol}, {el miel} y 3 cucharadas del jugo.",
+    "Unir lo húmedo con lo seco usando un tenedor, solo hasta que se forme una masa desprolija: si se amasa de más, los scones quedan duros.",
+    "Estirar con las manos en un disco de 2,5 cm de alto, cortar en 12 triángulos y ponerlos en la placa separados.",
+    "Pincelar con un poco de jugo y hornear 14 a 16 minutos, hasta que estén dorados abajo y suenen huecos al golpearlos."
+   ]
+  },
+  "licuado-durazno-avena": {
+   "titulo": "Licuado de durazno, avena y soya",
+   "descripcion": "Licuado espeso de durazno, leche, avena y proteína de soya. Barato en verano y con 25 g de proteína."
+  },
+  "arroz-leche-cacao": {
+   "descripcion": "Arroz con leche cremoso con cacao amargo y proteína de soya, para comer tibio o frío. Cuatro potes.",
+   "pasos": [
+    "Lavar {el arroz-blanco} y hervirlo 5 minutos en agua; escurrir. Ese primer hervor saca almidón y evita que se pegue.",
+    "Poner en una olla {el leche-descremada}, {el arroz-blanco}, una rama de canela y una tira de cáscara de limón si tienes, y llevar a hervor suave.",
+    "Cocinar a fuego bajo 30 a 35 minutos, revolviendo cada 5 minutos y raspando el fondo, hasta que {el arroz-blanco} esté muy tierno y el líquido se haya reducido a una crema.",
+    "Disolver {el cacao-amargo} y {el proteina-soja-50} en un poco de la crema caliente en una taza, sin grumos, y volver a la olla.",
+    "Cocinar 3 minutos más revolviendo, apagar, sacar la canela y endulzar con {el miel}.",
+    "Repartir en 4 potes. Frío queda más firme; si lo quieres más suelto, suma un chorrito de agua caliente."
+   ]
+  },
+  "peras-horno-yogur": {
+   "pasos": [
+    "Precalentar el horno a 200 °C.",
+    "Cortar {el pera} por la mitad a lo largo y sacarle el centro con una cucharita.",
+    "Ponerlas en una fuente con la parte cortada hacia arriba, espolvorear canela, rociar con {el miel} y sumar 3 cucharadas de agua al fondo.",
+    "Hornear 20 a 25 minutos, hasta que estén tiernas y los bordes dorados. Si se seca el fondo, sumar un poco más de agua.",
+    "Mientras, tostar {el avena} en una sartén seca 3 minutos, revolviendo, hasta que huela a galleta.",
+    "Servir las mitades tibias con {el yogur-descremado} frío, el almíbar de la fuente y {el avena} por arriba."
+   ]
+  },
+  "pizza-casera-soja": {
+   "titulo": "Pizza casera con salsa y soya",
+   "descripcion": "Masa casera de pizza con salsa de tomate, cebolla y soya condimentada, y poco queso. Una pizza grande, cuatro porciones.",
+   "pasos": [
+    "Disolver 10 g de levadura seca en 250 ml de agua tibia. Sumar {el harina-trigo=harina/f}, una cucharadita de sal y la mitad {del aceite-girasol}, y amasar 10 minutos, hasta que la masa esté lisa y elástica.",
+    "Tapar y dejar levar en un lugar tibio 1 hora, hasta que duplique su tamaño.",
+    "Mientras, rallar {el tomate} (sin la piel) y cocinarlo 10 minutos con orégano, ajo y sal hasta que espese.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Cortar {el cebolla} en pluma fina y saltearla con el resto {del aceite-girasol} y {el soja-texturizada=soya}, páprika y comino, 6 minutos.",
+    "Precalentar el horno al máximo (250 °C). Estirar la masa en una pizzera aceitada, cubrir con la salsa y hornear 10 minutos sola.",
+    "Sacar, repartir el salteado y {el queso-magro} en tiras, y hornear 8 a 10 minutos más, hasta que la base esté dorada y crocante abajo."
+   ]
+  },
+  "canelones-acelga-soja": {
+   "titulo": "Canelones de acelga y soya",
+   "descripcion": "Panqueques caseros rellenos de acelga y soya, gratinados con salsa de tomate. Ocho canelones, dos por plato.",
+   "pasos": [
+    "Licuar {el harina-trigo}, {el leche-descremada}, {el huevos} y una pizca de sal. Dejar reposar 10 minutos.",
+    "En una sartén de 22 cm pincelada con unas gotas {del aceite-girasol}, hacer 8 panqueques finos, 1 minuto por lado. Apilarlos en un plato.",
+    "Hervir {el acelga} 3 minutos, escurrirla apretando bien y picarla.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla picado} en el resto {del aceite-girasol} 5 minutos. Separar un tercio para la salsa y al resto sumarle {el acelga} y {el soja-texturizada=soya} con nuez moscada, sal y pimienta. Cocinar 5 minutos.",
+    "Para la salsa, licuar {el tomate} con lo que separaste, sal y orégano, y cocinar 10 minutos.",
+    "Rellenar cada panqueque con 2 cucharadas, enrollar y acomodar en una fuente sobre un poco de salsa. Cubrir con el resto y hornear 20 minutos a 200 °C."
+   ]
+  },
+  "curry-lentejas-papa": {
+   "pasos": [
+    "Lavar {el lentejas} en un colador y dejarlas en remojo mientras preparas el resto (10 a 15 minutos alcanzan).",
+    "En una olla, rehogar {el cebolla picado} en {el aceite-girasol} 5 minutos. Sumar 2 cucharaditas de curry, 1 de cúrcuma, ajo y un poco de jengibre, y revolver 1 minuto: las especias tostadas largan mucho más sabor.",
+    "Agregar {el tomate} picado, {el papa} y {el zanahoria} en cubos, {el lentejas} escurridas y 900 ml de agua o caldo. Cocinar tapado a fuego bajo 30 minutos, revolviendo cada tanto.",
+    "Mientras, hervir {el arroz-blanco} en el doble de agua con sal, 15 minutos tapado a fuego mínimo.",
+    "Cuando {el lentejas} estén tiernas, sumar {el leche-descremada}, ajustar la sal y cocinar 3 minutos más sin que hierva fuerte.",
+    "Servir el curry sobre {el arroz-blanco}, con cilantro o perejil si tienes."
+   ]
+  },
+  "hamburguesas-garbanzos-zanahoria": {
+   "pasos": [
+    "Usar {el garbanzos} {garbanzos:hervido} (remojo la noche anterior y 90 minutos de hervor, o 40 en olla a presión) y escurrirlos muy bien, secándolos con un paño de cocina.",
+    "Rallar {el zanahoria} fina y apretarla con las manos para sacarle el jugo. Picar {el cebolla} y {cebolla:rehogarlo} en la mitad {del aceite-girasol} 4 minutos.",
+    "Pisar {el garbanzos} con un pisapapas dejando algunos trozos (no hace falta un puré liso). Sumar {el zanahoria}, {el cebolla}, {el avena}, {el huevos=huevo/m}, comino, páprika, ajo y sal.",
+    "Mezclar con las manos y dejar reposar 10 minutos: {el avena} absorbe humedad y las hamburguesas se arman mejor.",
+    "Formar 4 hamburguesas de 2 cm con las manos húmedas y cocinarlas en una plancha con el resto {del aceite-girasol}, 5 minutos por lado a fuego medio, sin moverlas hasta que se dore la base.",
+    "Servir en {el pan-blanco} con {el lechuga} y {el tomate} en rodajas."
+   ]
+  },
+  "tacos-soja-porotos": {
+   "titulo": "Tacos caseros de soya y frijoles",
+   "descripcion": "Tortillas de harina hechas en casa con un relleno picante de soya, frijoles negros, pimentón y tomate, y lechuga fresca. Ocho tacos, dos por plato.",
+   "pasos": [
+    "Mezclar {el harina-trigo=harina/f} con una cucharadita de sal, 20 ml {del aceite-girasol} y unos 130 ml de agua tibia. Amasar 5 minutos hasta que esté lisa, tapar y dejar descansar 15 minutos: así se estira sin encogerse.",
+    "Dividir la masa en 8 bollos y estirar cada uno muy fino, en un disco de 18 cm. Cocinarlos en una sartén seca y bien caliente 40 segundos por lado, hasta que se inflen y tengan manchitas doradas. Apilarlos envueltos en un paño de cocina para que queden blandos.",
+    "Usar {el porotos-negros} {porotos-negros:hervido} (remojo la noche anterior y 60 minutos de hervor).",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla} y {el morron-rojo} en tiras con el resto {del aceite-girasol} 6 minutos. Sumar {el soja-texturizada=soya}, {el porotos-negros}, {el tomate} picado, comino, páprika, ají molido y sal, y cocinar 10 minutos hasta que esté jugoso pero no caldoso.",
+    "Armar cada taco con 2 cucharadas de relleno y {el lechuga} en tiras finas."
+   ]
+  },
+  "budin-mandarina-avena": {
+   "descripcion": "Budín húmedo con jugo y ralladura de mandarina, avena y proteína de soya. Aprovecha la fruta más barata del invierno. Ocho porciones."
+  },
+  "mazamorra-choclo": {
+   "pasos": [
+    "Licuar {el choclo} con la mitad {del leche-descremada} hasta que quede bien liso, 1 minuto. Colarlo apretando con una cuchara si quieres una textura más fina.",
+    "Disolver {el maicena} y {el leche-polvo-descremada} en el resto {del leche-descremada} fría, batiendo con un tenedor.",
+    "Poner todo en una olla con una rama de canela y llevar a fuego medio, revolviendo sin parar con cuchara de madera.",
+    "Cuando hierva, bajar el fuego y cocinar 5 minutos más revolviendo, hasta que espese y nape la cuchara.",
+    "Apagar, sacar la canela y sumar {el miel} y {el esencia-vainilla}.",
+    "Repartir en 4 potes, espolvorear con canela y servir tibia o fría (en el refrigerador espesa más)."
+   ]
+  },
+  "torta-zanahoria": {
+   "pasos": [
+    "La noche anterior (o 4 horas antes), poner {el yogur-descremado} en un colador con una servilleta de papel sobre un bol, en el refrigerador: se escurre el suero y queda espeso y untable.",
+    "Precalentar el horno a 180 °C y aceitar un molde de 22 cm.",
+    "Pelar {el zanahoria} y {zanahoria:rallarlo} fino.",
+    "Batir {el huevos} con {el miel} y {el aceite-girasol} 2 minutos.",
+    "Sumar {el harina-integral}, {el avena}, {el proteina-soja-50}, 2 cucharaditas de polvo de hornear, 2 de canela, nuez moscada y una pizca de sal. Mezclar e incorporar lo rallado.",
+    "Volcar en el molde y hornear 40 minutos, hasta que un palillo salga seco. Dejar enfriar del todo.",
+    "Batir lo escurrido con unas gotas de vainilla y edulcorante a gusto, cubrir la torta y cortar en 8."
+   ]
+  },
+  "leche-asada-proteica": {
+   "descripcion": "El postre casero de leche y huevo horneado hasta que se dora arriba, con un poco de proteína de soya. Seis porciones.",
+   "pasos": [
+    "Precalentar el horno a 170 °C y poner a calentar una bandeja con 2 cm de agua para el baño María.",
+    "Entibiar {el leche-descremada} con la cáscara de medio limón (si tienes) y una rama de canela, sin que hierva. Dejar reposar 10 minutos y sacar la canela.",
+    "Batir {el huevos} con {el miel}, {el proteina-soja-50} y {el esencia-vainilla} hasta integrar, sin hacer mucha espuma.",
+    "Sumar la mezcla tibia de a poco, revolviendo, y colar todo a una fuente de vidrio o 6 potes aptos para horno.",
+    "Hornear a baño María 40 a 45 minutos, hasta que la superficie esté dorada y el centro tiemble apenas al mover la fuente.",
+    "Dejar enfriar y llevar al refrigerador 2 horas: así termina de tomar cuerpo."
+   ]
+  },
+  "pan-leche-avena": {
+   "descripcion": "Pancitos tiernos de leche, avena y un poco de proteína de soya, para la merienda con mermelada o queso. Doce unidades, dos por porción."
+  },
+  "licuado-mandarina-banana": {
+   "descripcion": "Licuado cremoso de mandarina, banana, yogur y proteína de soya. Vitamina C y proteína por pocos pesos."
+  },
+  "bolitas-avena-cacao": {
+   "descripcion": "Bocaditos sin horno de avena, cacao, mantequilla de maní y leche en polvo. Doce bolitas que duran una semana en el refrigerador.",
+   "pasos": [
+    "Procesar {el avena} 20 segundos, hasta que quede como un polvo grueso (si no tienes procesadora, usarla entera: quedan más rústicas).",
+    "Mezclar con {el cacao-amargo}, {el leche-polvo-descremada} y una pizca de sal.",
+    "Sumar {el mantequilla-mani} y {el miel} y mezclar con las manos hasta que se una. Si queda seca, agregar agua de a una cucharadita.",
+    "Formar 12 bolitas del tamaño de una nuez, apretando bien.",
+    "Pasarlas por un poco {del cacao-amargo} para que no se peguen y llevar al refrigerador 30 minutos antes de comer. Dos por porción."
+   ]
+  },
+  "noquis-zapallo-soja": {
+   "titulo": "Ñoquis de zapallo con tuco de soya",
+   "descripcion": "Ñoquis caseros de zapallo y harina con una salsa de tomate y soya. Cuatro platos para el 29 o cualquier día.",
+   "pasos": [
+    "Pelar {el zapallo}, {zapallo:cortarlo} en trozos y hornearlo 30 minutos a 200 °C (o al vapor): así queda más seco que hervido y los ñoquis piden menos {harina-trigo}. Pisarlo y dejarlo enfriar.",
+    "Mezclar el puré con {el huevos=huevo/m}, sal y nuez moscada, y sumar {el harina-trigo=harina/f} de a poco hasta tener una masa blanda que apenas se pegue. No amasar de más: quedan duros.",
+    "Sobre la mesada enharinada, hacer cilindros de 2 cm de grosor y cortar trozos de 2 cm. Pasarlos por un tenedor si quieres las rayitas.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en caldo caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Para el tuco, rehogar {el cebolla picado} en {el aceite-girasol} 5 minutos, sumar {el soja-texturizada=soya} y dorar 3 minutos. Agregar {el tomate} picado, orégano, laurel y sal, y cocinar 15 minutos.",
+    "Hervir los ñoquis en mucha agua con sal, de a tandas. Cuando suben a la superficie, esperar 30 segundos y sacarlos con espumadera.",
+    "Servir con el tuco y {el queso-magro} {queso-magro:rallado} por arriba."
+   ]
+  },
+  "pollo-ajillo-papas": {
+   "pasos": [
+    "Precalentar el horno a 210 °C. Cortar {el papa} en gajos con cáscara, mezclarla con la mitad {del aceite-oliva}, sal y páprika, y hornear 40 minutos en una placa, dando vuelta a la mitad.",
+    "{si pollo-entero:con-hueso} Trozar {el pollo-entero} en presas chicas, sacarle la piel y salar.",
+    "{si pollo-entero:con-hueso} En una sartén grande, calentar el resto {del aceite-oliva} a fuego medio-alto y dorar las presas 4 minutos por lado, hasta que tengan buen color.",
+    "{si pollo-entero:pieza} Cortar {el pollo-entero} en trozos y salar. En una sartén grande, calentar el resto {del aceite-oliva} a fuego medio-alto y dorar los trozos 3 minutos por lado.",
+    "{si pollo-entero:picada} En una sartén grande, calentar el resto {del aceite-oliva} a fuego medio-alto y dorar {el pollo-entero} con sal, {pollo-entero:desgranándolo} con una cuchara de madera, 5 minutos.",
+    "Bajar el fuego, sumar 8 dientes de ajo en láminas y una hoja de laurel, y revolver 1 minuto sin que se quemen (el ajo quemado amarga).",
+    "{si pollo-entero:con-hueso} Agregar 3 cucharadas de vinagre y medio vaso de agua, tapar y cocinar 20 minutos, dando vuelta las presas una vez, hasta que no salga jugo rosado al pincharlas.",
+    "{si pollo-entero:pieza,picada} Agregar 3 cucharadas de vinagre y medio vaso de agua, tapar y cocinar 10 minutos, revolviendo una vez.",
+    "Destapar, dejar reducir la salsa 3 minutos, sumar perejil picado y servir con {el papa}."
+   ]
+  },
+  "pastel-lentejas-papa": {
+   "pasos": [
+    "Hervir {el lentejas} {tiempo lentejas=20 minutos} en agua sin sal (la sal al principio las endurece) y escurrir.",
+    "Rehogar {el cebolla} y {el zanahoria} picadas en {el aceite-girasol} 8 minutos. Sumar {el tomate} picado, páprika, comino y orégano, y cocinar 5 minutos.",
+    "Agregar {el lentejas} con medio vaso de agua y cocinar 10 minutos más, hasta que quede un relleno espeso. Salar y volcar en una fuente.",
+    "Mientras, hervir {el papa} pelada en trozos {tiempo papa=20 minutos}, escurrir y pisar con {el leche-descremada} caliente, sal y nuez moscada.",
+    "Cubrir el relleno con el puré, marcar rayas con un tenedor (así se dora más) y poner {el queso-magro} {queso-magro:rallado} arriba.",
+    "Gratinar 20 minutos a 220 °C, hasta que la superficie esté dorada."
+   ]
+  },
+  "ensalada-arroz-porotos-choclo": {
+   "titulo": "Ensalada de arroz, frijoles y choclo",
+   "descripcion": "Ensalada fría y completa de arroz, frijoles colorados, choclo, tomate y pimentón, con un aliño de comino. Ideal para llevar.",
+   "pasos": [
+    "Usar {el porotos-colorados} {porotos-colorados:hervido} (remojo la noche anterior y 60 minutos de hervor) y enjuagarlos.",
+    "Hervir {el arroz-parboiled} {tiempo arroz-parboiled=18 minutos}, escurrir y pasarlo por agua fría para que quede suelto.",
+    "Picar {el tomate}, {el morron-rojo} y {el cebolla} en cubos chicos, todos del mismo tamaño.",
+    "Batir {el aceite-oliva} con 2 cucharadas de vinagre, una de comino, ajo rallado, sal y pimienta.",
+    "Mezclar {el arroz-parboiled}, {el porotos-colorados}, {el choclo} y las verduras con el aliño. Probar y ajustar.",
+    "Dejar en el refrigerador 20 minutos antes de servir para que se mezclen los sabores. Dura 3 días."
+   ]
+  },
+  "pasta-porotos-bastones": {
+   "titulo": "Pasta de frijoles con tostadas y bastones",
+   "descripcion": "Untable cremoso de frijoles alubia con aceite de oliva, ajo y comino, con tostadas y bastones de zanahoria. Picada barata y con proteína.",
+   "pasos": [
+    "Usar {el porotos-alubia} {porotos-alubia:hervido} (remojo la noche anterior y 50 minutos de hervor), guardando medio vaso del agua de cocción.",
+    "Procesar o pisar {el porotos-alubia} con {el aceite-oliva}, un diente de ajo, el jugo de medio limón, comino y sal. Sumar agua de cocción de a cucharada hasta que quede cremoso y untable.",
+    "Probar y ajustar: si queda chato, más sal o limón; si queda espeso, más agua.",
+    "Pelar {el zanahoria} y {zanahoria:cortarlo} en bastones de 1 cm.",
+    "Tostar {el pan-blanco} en rodajas finas.",
+    "Servir el untable en un bol con páprika y comino por arriba, con las tostadas y los bastones. En el refrigerador dura 4 días."
+   ]
+  },
+  "milanesas-zapallito-pure": {
+   "pasos": [
+    "Cortar {el zapallito} en rodajas de 1 cm a lo largo, salarlas y dejarlas 15 minutos sobre un paño de cocina: largan agua y después no se ablandan en el horno. Secarlas bien.",
+    "Precalentar el horno a 220 °C y pincelar dos placas con {el aceite-girasol}.",
+    "Batir {el huevos} con ajo picado, perejil, sal y pimienta. Pasar cada rodaja por el batido y después por {el pan-rallado}, apretando con la mano.",
+    "Acomodarlas en las placas sin que se toquen y hornear 12 minutos, dar vuelta y hornear 8 minutos más, hasta que estén doradas.",
+    "Mientras, hervir {el papa} pelada en trozos {tiempo papa=20 minutos}, escurrir y pisar con {el leche-descremada} caliente, sal y nuez moscada.",
+    "Servir las milanesas recién salidas del horno, con el puré."
+   ]
+  },
+  "ensalada-alubias-atun-morron": {
+   "titulo": "Ensalada de alubias, atún y pimentón con pan integral",
+   "descripcion": "Frijoles alubia, atún, pimentón, tomate y cebolla con aceite de oliva y limón. Mucha fibra y proteína, sin prender el horno."
+  },
+  "pollo-garbanzos-zapallo-asadera": {
+   "titulo": "Pollo con garbanzos, zapallo y pimentón en una bandeja",
+   "descripcion": "Muslos de pollo sin piel sobre zapallo, pimentón, cebolla y garbanzos, todo en el horno con páprika y comino. Se lava una sola fuente. Cuatro porciones.",
+   "pasos": [
+    "Usar {el garbanzos} {garbanzos:hervido}: remojados la noche anterior y hervidos {tiempo garbanzos=60 minutos}, o de una tanda del freezer. Escurrir y secar con un paño de cocina: así se doran en el horno.",
+    "Precalentar el horno a 220 °C. Cortar {el zapallo} en cubos de 3 cm, {el morron-rojo} en tiras y {el cebolla} en gajos. Mezclarlos en una bandeja grande con {el garbanzos}, la mitad {del aceite-oliva}, 2 cucharaditas de páprika, 1 de comino y sal.",
+    "Hornear 20 minutos, hasta que {el zapallo} empiece a dorarse.",
+    "{si muslo-pollo:pieza} Mientras, salpimentar {el muslo-pollo} y {muslo-pollo:frotarlo} con ajo picado y el resto {del aceite-oliva}, y {muslo-pollo:acomodarlo} sobre las verduras. Hornear {tiempo muslo-pollo=25 minutos} más, hasta que esté bien {muslo-pollo:cocido} en el centro.",
+    "{si muslo-pollo:picada} Mientras, dorar {el muslo-pollo} en una sartén con ajo picado y el resto {del aceite-oliva}, {muslo-pollo:desgranándolo} con una cuchara de madera, 6 minutos, y {muslo-pollo:sumarlo} a la bandeja. Mezclar y hornear 10 minutos más.",
+    "Servir con {el rucula} por encima y unas gotas de limón."
+   ]
+  },
+  "merluza-horno-arroz-chauchas": {
+   "titulo": "Merluza al horno con arroz integral, vainitas y zanahoria",
+   "descripcion": "Filet de merluza al horno con tomate, ajo y perejil sobre vainitas y zanahoria, con arroz integral. Pescado, grano entero y más de 300 g de verdura."
+  },
+  "sopa-merluza-verduras": {
+   "pasos": [
+    "En una olla grande, rehogar {el cebolla} picada y {el zanahoria} en rodajas con {el aceite-oliva} 6 minutos, sin que se doren. Sumar 2 dientes de ajo y 1 cucharadita de páprika y revolver 1 minuto.",
+    "Agregar {el tomate} picado, {el papa} en cubos de 2 cm, 1,5 litros de agua, una hoja de laurel y sal. Hervir tapado {tiempo papa=12 minutos}.",
+    "Sumar {el zapallito} en cubos y cocinar 5 minutos.",
+    "{si merluza:pieza} Agregar {el merluza} en trozos de 4 cm y cocinar a fuego suave {tiempo merluza=5 minutos}, sin revolver, para que no se deshaga.",
+    "{si merluza:picada} Dorar {el merluza} aparte en una sartén, {merluza:desgranándolo} con una cuchara de madera, 6 minutos, y {merluza:sumarlo} a la olla 2 minutos.",
+    "Apagar, sumar perejil picado y unas gotas de limón. Se sirve bien caliente."
+   ]
+  },
+  "hamburguesas-atun-avena-boniato": {
+   "titulo": "Hamburguesas de atún y avena con camote al horno y ensalada",
+   "descripcion": "Hamburguesas de atún, avena, zanahoria y huevo, con bastones de camote al horno y ensalada de lechuga y tomate. Cuatro porciones."
+  },
+  "porotos-soja-tostados": {
+   "titulo": "Frijoles de soya tostados con páprika",
+   "descripcion": "Frijoles de soya remojados, hervidos y tostados al horno hasta quedar crocantes. Uno de los snacks con más proteína y fibra por peso, y de los más baratos. Rinde 8 porciones y dura una semana en un frasco.",
+   "pasos": [
+    "Remojar {el porotos-soja} la noche anterior en abundante agua (duplican su tamaño).",
+    "Escurrir, hervir {el porotos-soja} en agua nueva {tiempo porotos-soja=20 minutos} y escurrir de nuevo. Secarlos muy bien con un paño de cocina: la humedad es lo que impide que queden crocantes.",
+    "Precalentar el horno a 180 °C. Mezclar {el porotos-soja} con {el aceite-oliva}, sal, páprika y una pizca de comino, y extenderlos en una sola capa en una placa.",
+    "Hornear 40 minutos, sacudiendo la placa cada 10, hasta que estén dorados y suenen al moverlos. Se terminan de endurecer al enfriar.",
+    "Guardar en un frasco cerrado, ya fríos. Una porción es un puñado (unos 40 g)."
+   ]
+  },
+  "arroz-integral-lentejas-repollo-huevo": {
+   "pasos": [
+    "Hervir {el arroz-integral} en abundante agua con sal. A los 10 minutos sumar {el lentejas} enjuagadas y seguir {tiempo lentejas=20 minutos} más, hasta que los dos estén tiernos. Colar.",
+    "Mientras, cortar {el repollo} en tiras finas, {el zanahoria} en bastones finos y {el cebolla} en pluma.",
+    "En una sartén grande con {el aceite-girasol} a fuego fuerte, saltear {el cebolla} y {el zanahoria} 4 minutos y sumar {el repollo} 3 minutos más: tiene que quedar apenas crocante.",
+    "Agregar lo colado, salsa de soya o sal, páprika y comino, y saltear 2 minutos.",
+    "Hacer lugar en el centro de la sartén, volcar {el huevos} batidos y revolver hasta que cuajen. Mezclar todo y servir."
+   ]
+  },
+  "fideos-integrales-tuco-lentejas-soja": {
+   "titulo": "Fideos integrales con tuco de lentejas, soya y zapallito",
+   "descripcion": "Un tuco espeso de lentejas, soya texturizada, zapallito y zanahoria sobre fideos integrales. Cuatro porciones; el tuco se congela bien.",
+   "pasos": [
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "En una olla, rehogar {el cebolla} picada, {el zanahoria} rallada y {el zapallito} en cubos chicos con {el aceite-girasol} 8 minutos. Sumar 2 dientes de ajo, orégano, páprika y una hoja de laurel.",
+    "Agregar {el soja-texturizada}, {el lentejas} enjuagadas, {el tomate} picado y 600 ml de agua. Cocinar tapado a fuego bajo {tiempo lentejas=20 minutos}, revolviendo de vez en cuando, hasta que {el lentejas} estén {lentejas:tierno} y el tuco espeso. Salar al final.",
+    "Hervir {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}, colar y servir con el tuco."
+   ]
+  },
+  "pollo-guisado-lentejas-acelga": {
+   "pasos": [
+    "{si muslo-pollo:pieza} Cortar {el muslo-pollo} en trozos grandes y salpimentar. Dorarlo en una olla con {el aceite-girasol} a fuego fuerte, 3 minutos por lado, y {muslo-pollo:sacarlo}.",
+    "{si muslo-pollo:picada} Dorar {el muslo-pollo} en una olla con {el aceite-girasol} a fuego fuerte, {muslo-pollo:desgranándolo} con una cuchara de madera, 5 minutos, y {muslo-pollo:sacarlo}.",
+    "En la misma olla, rehogar {el cebolla} picada y {el zanahoria} en rodajas 5 minutos. Sumar 2 dientes de ajo, páprika, comino y laurel.",
+    "Agregar {el tomate} picado, {el lentejas} enjuagadas, {el papa} en cubos, {el muslo-pollo} y 1 litro de agua. Cocinar tapado a fuego bajo {tiempo lentejas=20 minutos}, hasta que todo esté tierno.",
+    "Sumar {el acelga} picada, cocinar 5 minutos más y salar. Unas gotas de limón al servir ayudan a absorber el hierro."
+   ]
+  },
+  "ensalada-lentejas-arroz-huevo-tomate": {
+   "descripcion": "Lentejas y arroz integral fríos con tomate, zanahoria rallada, cebolla y huevo duro, con vinagreta. Se arma la noche anterior y aguanta tres días en el refrigerador. Cuatro porciones."
+  },
+  "tortillas-integrales-porotos-repollo": {
+   "titulo": "Tortillas integrales caseras con frijoles negros, soya y repollo",
+   "descripcion": "Tortillas de harina integral hechas en la sartén, rellenas de frijoles negros con soya, repollo y zanahoria, con salsa de yogur. Cuatro porciones (8 tortillas).",
+   "pasos": [
+    "Usar {el porotos-negros} {porotos-negros:hervido}: remojados la noche anterior y hervidos {tiempo porotos-negros=60 minutos}, o de una tanda del freezer.",
+    "Para las tortillas: mezclar {el harina-integral} con una cucharadita de sal, la mitad {del aceite-girasol} y unos 150 ml de agua tibia, de a poco, hasta lograr una masa blanda que no se pegue. Amasar 3 minutos, tapar y dejar descansar 15 minutos.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla} picada con el resto {del aceite-girasol} 5 minutos, sumar {el soja-texturizada}, comino, páprika y ajo, y dorar 5 minutos. Agregar {el porotos-negros} y {el tomate} picado y cocinar 8 minutos, pisando una parte con un tenedor.",
+    "Cortar {el repollo} bien fino y rallar {el zanahoria}. Mezclar {el yogur-descremado} con limón, sal y ajo picado.",
+    "Dividir la masa en 8 bollos y estirarlos bien finos. Cocinarlos en una sartén seca y caliente 1 minuto por lado, hasta que hagan burbujas, y guardarlos tapados con un paño de cocina para que sigan blandos.",
+    "Rellenar cada tortilla con el guiso, {el repollo}, {el zanahoria} y la salsa."
+   ]
+  },
+  "sopa-lentejas-fideos-integrales": {
+   "descripcion": "Sopa de lentejas con zapallo, zanahoria, acelga, soya y fideos integrales cortos. Un plato hondo que llena con pocas calorías. Cuatro porciones.",
+   "pasos": [
+    "En una olla grande, rehogar {el cebolla} picada y {el zanahoria} en cubos con {el aceite-girasol} 6 minutos. Sumar ajo, páprika, comino y laurel.",
+    "Agregar {el lentejas} enjuagadas, {el soja-texturizada}, {el zapallo} en cubos, {el tomate} picado y 2 litros de agua. Hervir tapado {tiempo lentejas=20 minutos}.",
+    "Sumar {el fideos-integrales} y {el acelga} picada y cocinar {tiempo fideos-integrales=10 minutos} más, revolviendo para que no se pegue. Salar y servir con perejil."
+   ]
+  },
+  "hamburguesas-porotos-negros-avena": {
+   "titulo": "Hamburguesas de frijoles negros y avena con ensalada de repollo",
+   "descripcion": "Hamburguesas de frijoles negros, soya y avena, doradas en sartén, con ensalada de repollo y zanahoria. Cuatro porciones (8 hamburguesas).",
+   "pasos": [
+    "Usar {el porotos-negros} {porotos-negros:hervido}: remojados la noche anterior y hervidos {tiempo porotos-negros=60 minutos}, o de una tanda del freezer. Escurrir y secar bien.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Pisar {el porotos-negros} con un tenedor, dejando algunos enteros. Mezclar con {el soja-texturizada}, {el avena}, {el huevos} batidos, {el cebolla} rallada, la mitad {del zanahoria} rallada, ajo, comino, páprika y sal. Dejar 10 minutos para que tome cuerpo.",
+    "Formar 8 hamburguesas con las manos húmedas y cocinarlas en una sartén con {el aceite-girasol} a fuego medio, 4 minutos por lado, hasta que estén doradas.",
+    "Servir con {el repollo} cortado bien fino y el resto {del zanahoria} rallada, con limón y sal."
+   ]
+  },
+  "pastel-soja-lentejas-pure-zapallo": {
+   "titulo": "Pastel de soya y lentejas con puré de zapallo y papa",
+   "descripcion": "Relleno de soya, lentejas, zanahoria y tomate bajo un puré de zapallo y papa, gratinado en el horno. Cuatro porciones.",
+   "pasos": [
+    "Hervir {el zapallo} y {el papa} en trozos {tiempo papa=20 minutos}, colar bien y pisar con {el leche-descremada} caliente, sal y nuez moscada.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla} picada y {el zanahoria} rallada con {el aceite-girasol} 6 minutos. Sumar {el soja-texturizada}, ajo, páprika y orégano y dorar 5 minutos.",
+    "Agregar {el lentejas} enjuagadas, {el tomate} picado y 400 ml de agua, y cocinar tapado {tiempo lentejas=20 minutos}, hasta que el relleno esté tierno y sin caldo.",
+    "Precalentar el horno a 200 °C. Poner el relleno en una fuente, cubrir con el puré y hornear 15 minutos, hasta que se dore arriba."
+   ]
+  },
+  "tortilla-horno-acelga-papa-porotos": {
+   "titulo": "Tortilla al horno de acelga, papa y frijoles",
+   "descripcion": "Tortilla alta de huevo con acelga, papa, cebolla y frijoles alubia, hecha en el horno sin dar vuelta. Se come caliente o fría. Cuatro porciones."
+  },
+  "porotos-salsa-tostadas-huevo": {
+   "titulo": "Frijoles en salsa de tomate sobre tostadas integrales, con huevo",
+   "descripcion": "Frijoles alubia en una salsa rápida de tomate con páprika, sobre pan integral tostado y con un huevo. Desayuno salado con legumbre, fibra y proteína.",
+   "pasos": [
+    "Usar {el porotos-alubia} {porotos-alubia:hervido} de una tanda guardada en el freezer (o hervidos {tiempo porotos-alubia=50 minutos} tras remojarlos la noche anterior).",
+    "En una sartén chica con {el aceite-oliva}, rehogar {el cebolla} picada 3 minutos. Sumar {el tomate} rallado, páprika y sal, y cocinar 4 minutos. Agregar {el porotos-alubia} y 2 cucharadas de agua y cocinar 3 minutos más, pisando algunos.",
+    "Mientras, hervir {el huevos=huevo/m} 7 minutos (yema apenas blanda) y tostar {el pan-integral}.",
+    "Servir {el porotos-alubia} sobre {el pan-integral}, con {el huevos=huevo/m} partido al medio."
+   ]
+  },
+  "huevos-salsa-tomate-acelga-pan": {
+   "pasos": [
+    "En una sartén chica con {el aceite-oliva}, rehogar {el cebolla} picada 4 minutos. Sumar ajo, comino y páprika y revolver 30 segundos.",
+    "Agregar {el tomate} picado y sal, y cocinar 6 minutos hasta que espese. Sumar {el acelga} picada fina y cocinar 2 minutos.",
+    "Hacer dos huecos en la salsa y romper {el huevos=huevos/m} adentro, uno en cada hueco. Tapar y cocinar a fuego bajo 5 a 6 minutos, hasta que la clara esté firme y la yema todavía blanda.",
+    "Servir en la misma sartén, con {el pan-integral} tostado para mojar."
+   ]
+  },
+  "hummus-lentejas-bastones": {
+   "pasos": [
+    "Hervir {el lentejas} en agua sin sal {tiempo lentejas=20 minutos}, hasta que estén bien {lentejas:blando}. Colar y dejar entibiar.",
+    "Procesar {el lentejas} con {el yogur-descremado}, {el aceite-oliva}, jugo de 1 limón, 1 diente de ajo, comino y sal hasta que quede bien liso. Si está muy espeso, sumar agua de a cucharadas.",
+    "Cortar {el zanahoria} en bastones y servir con el hummus. En el refrigerador dura 4 días."
+   ]
+  },
+  "carbonada-zapallo-choclo": {
+   "descripcion": "El guiso criollo de carne con zapallo, choclo, papa y durazno, con frijoles en lugar de arroz. Dulce y salado, y rinde cuatro porciones.",
+   "pasos": [
+    "Usar {el porotos-alubia} {porotos-alubia:hervido}: remojados la noche anterior y hervidos {tiempo porotos-alubia=50 minutos}, o de una tanda del freezer.",
+    "{si aguja:guiso} Cortar {el aguja} en cubos de 3 cm y {aguja:dorarlo} en una olla con {el aceite-girasol}, a fuego fuerte y en dos tandas, 5 minutos cada una.",
+    "{si aguja:picada} Dorar {el aguja} en una olla con {el aceite-girasol} a fuego fuerte, {aguja:desgranándolo} con una cuchara de madera, 6 minutos.",
+    "Sumar {el cebolla} y {el morron-rojo} picados y rehogar 5 minutos. Agregar {el tomate} en cubos, páprika, orégano y laurel y cocinar 5 minutos más.",
+    "{si aguja:guiso} Cubrir con 1 litro de agua caliente, salar y cocinar tapado a fuego bajo 1 hora, hasta que {el aguja} se corte con cuchara.",
+    "{si aguja:picada} Cubrir con 1 litro de agua caliente, salar y cocinar tapado a fuego bajo 15 minutos.",
+    "Agregar {el papa} en cubos y {el choclo} y cocinar 10 minutos. Sumar {el zapallo} en cubos y {el porotos-alubia} y seguir {tiempo zapallo=15 minutos}: parte {del zapallo} se deshace y espesa el caldo.",
+    "Sumar {el durazno} en gajos los últimos 5 minutos, para que quede entero. Dejar reposar 10 minutos y servir."
+   ]
+  },
+  "locro-liviano-cerdo": {
+   "descripcion": "Locro de choclo, pallares y zapallo con un corte magro en lugar de tocino y chorizo. Espeso como el de siempre, con la mitad de la grasa. Seis porciones, se congela bien.",
+   "pasos": [
+    "Usar {el porotos-pallares} {porotos-pallares:hervido}: remojados la noche anterior y hervidos {tiempo porotos-pallares=60 minutos}, o de una tanda del freezer. Guardar el caldo.",
+    "{si lomo-cerdo:pieza} Cortar {el lomo-cerdo} en cubos de 2 cm y {lomo-cerdo:dorarlo} en una olla grande con la mitad {del aceite-girasol}, 5 minutos. Retirar.",
+    "{si lomo-cerdo:picada} Dorar {el lomo-cerdo} en una olla grande con la mitad {del aceite-girasol}, {lomo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "En la misma olla, rehogar {el cebolla} y {el puerro} picados 5 minutos. Agregar {el zapallo} en cubos chicos, {el choclo} y 1,5 litros de agua o del caldo guardado. Cocinar tapado 25 minutos, revolviendo cada tanto, hasta que {el zapallo} se deshaga.",
+    "Sumar {el porotos-pallares}, pisar algunos contra la olla para espesar, salar y cocinar 10 minutos más.",
+    "Agregar {el lomo-cerdo} y cocinar 5 minutos, para que no se seque.",
+    "Para la salsa: cocinar {el morron-rojo} picado bien chico en el resto {del aceite-girasol} 6 minutos, apagar y sumar 2 cucharaditas de páprika, ají molido y una cucharada de agua. Servir por encima."
+   ]
+  },
+  "feijoada-liviana-kale-naranja": {
+   "descripcion": "Frijoles negros guisados con lomo de cerdo y laurel, con arroz integral, kale salteado con ajo y naranja. El plato brasileño sin embutidos. Cuatro porciones.",
+   "pasos": [
+    "Usar {el porotos-negros} {porotos-negros:hervido} con laurel: remojados la noche anterior y hervidos {tiempo porotos-negros=60 minutos}, o de una tanda del freezer. Guardar 2 tazas del caldo.",
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "{si lomo-cerdo:pieza} Cortar {el lomo-cerdo} en cubos de 3 cm y salpimentar. Dorar en una olla con la mitad {del aceite-oliva}, 5 minutos, y retirar.",
+    "{si lomo-cerdo:picada} Dorar {el lomo-cerdo} en una olla con la mitad {del aceite-oliva}, {lomo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos, y retirar.",
+    "En la misma olla, rehogar {el cebolla} picada 5 minutos y sumar 3 dientes de ajo, comino y páprika ahumada. Agregar {el porotos-negros} con el caldo y pisar un cucharón contra el fondo. Cocinar 15 minutos sin tapa, hasta que espese.",
+    "Sumar {el lomo-cerdo} y cocinar 6 minutos más a fuego suave.",
+    "Sacarle el tallo duro {al kale}, {kale:cortarlo} en tiras bien finas y saltear 3 minutos con el resto {del aceite-oliva} y ajo.",
+    "Servir con {el arroz-integral}, {el kale} y {el naranja} en rodajas: la vitamina C ayuda a absorber el hierro."
+   ]
+  },
+  "tabule-burgol-pollo-garbanzos": {
+   "descripcion": "Burgol con mucho perejil, tomate, pepino, garbanzos y pollo a la plancha. Se come frío y aguanta dos días en el refrigerador. Dos porciones.",
+   "pasos": [
+    "Hervir {el burgol} en el doble de agua con sal {tiempo burgol=12 minutos}, apagar y dejar tapado 5 minutos. {burgol:Extenderlo} en una fuente para que se enfríe suelto.",
+    "{si pechuga-pollo:pieza} Salpimentar {el pechuga-pollo} y cocinar a la plancha con unas gotas {del aceite-oliva}, unos 5 minutos por lado. Dejar reposar y cortar en cubos.",
+    "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una sartén con unas gotas {del aceite-oliva}, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Dejar enfriar.",
+    "Picar bien fino {el perejil} y {el cebolla-verdeo}. Cortar {el tomate} y {el pepino} en cubos chicos.",
+    "Mezclar todo con {el burgol}, {el garbanzos-lata} {garbanzos-lata:enjuagado}, jugo de 1 limón, sal y el resto {del aceite-oliva}. Terminar con {el pechuga-pollo}. Mejora con media hora de refrigerador."
+   ]
+  },
+  "milanesas-nalga-avena-ensalada": {
+   "descripcion": "Milanesas crocantes hechas al horno, con avena en lugar de pan rallado, con camotes asados y ensalada de repollo, zanahoria y manzana. Cuatro porciones."
+  },
+  "wok-cerdo-fideos-integrales": {
+   "descripcion": "Tiras de lomo de cerdo a fuego fuerte con repollo, pimentón y zanahoria apenas crocantes, fideos integrales y sésamo. Dos porciones en 25 minutos.",
+   "pasos": [
+    "Cocinar {el fideos-integrales} en agua hirviendo un minuto menos de lo que dice el paquete. Colar, enjuagar con agua fría y dejar escurrir.",
+    "Cortar en tiras finas {el repollo}, {el zanahoria}, {el morron-rojo} y {el cebolla}. Mezclar en una taza 3 cucharadas de salsa de soya, jugo de medio limón, jengibre y ajo rallados.",
+    "{si lomo-cerdo:pieza} Cortar {el lomo-cerdo} en tiras de medio centímetro. Dorar en un wok bien caliente con la mitad {del aceite-girasol}, 3 minutos y sin amontonar. Retirar.",
+    "{si lomo-cerdo:picada} Dorar {el lomo-cerdo} en un wok bien caliente con la mitad {del aceite-girasol}, {lomo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "En el mismo wok, con el resto {del aceite-girasol}, saltear {el cebolla}, {el zanahoria} y {el morron-rojo} 3 minutos. Sumar {el repollo} y saltear 2 minutos más.",
+    "Agregar {el fideos-integrales}, {el lomo-cerdo} y la mezcla de la taza, y saltear 2 minutos. Terminar con {el semillas-sesamo}."
+   ]
+  },
+  "ensalada-sardinas-papa-chauchas": {
+   "titulo": "Ensalada de sardinas con papa, vainitas y frijoles"
+  },
+  "bowl-carne-porotos-negros-palta": {
+   "titulo": "Bowl de carne especiada, frijoles negros y palta",
+   "descripcion": "Carne magra con comino y páprika sobre arroz integral, frijoles negros, choclo, tomate y palta. Los sabores de un taco, en plato hondo. Dos porciones.",
+   "pasos": [
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "Usar {el porotos-negros} {porotos-negros:hervido} de una tanda del freezer (o hervidos {tiempo porotos-negros=60 minutos} tras remojarlos la noche anterior) y calentarlos con comino y un poco de su caldo.",
+    "Dorar {el carne-picada-magra} en una sartén con {el aceite-oliva}, {carne-picada-magra:desgranándolo}, 6 minutos. Sumar ajo, comino, páprika, orégano y sal, y 3 cucharadas de agua para levantar el fondo.",
+    "Picar {el tomate} y {el cebolla} y mezclarlos con limón, sal y cilantro o perejil: es la salsa.",
+    "Armar los platos con {el arroz-integral}, {el porotos-negros}, {el carne-picada-magra}, {el choclo} {choclo:cocido}, {el lechuga} en tiras, la salsa y {el palta} en láminas."
+   ]
+  },
+  "cazuela-mondongo-garbanzos": {
+   "titulo": "Cazuela de panza con garbanzos",
+   "descripcion": "La cazuela de invierno, con panza tierna, garbanzos, papa y zanahoria en salsa de tomate. Muy poca grasa y mucha proteína por poca plata. Seis porciones.",
+   "pasos": [
+    "Lavar {el mondongo}, cubrirlo con agua fría, unas gotas de vinagre y laurel, y hervirlo tapado 1 hora y media (35 minutos en olla a presión), hasta que esté tierno. Colar y cortar en tiras.",
+    "Usar {el garbanzos} {garbanzos:hervido}: remojados la noche anterior y hervidos {tiempo garbanzos=60 minutos}, o de una tanda del freezer.",
+    "En una olla grande con {el aceite-oliva}, rehogar {el cebolla}, {el morron-verde} y {el zanahoria} en cubos chicos 8 minutos. Sumar 3 dientes de ajo, páprika, comino y orégano.",
+    "Agregar {el tomate-lata} {tomate-lata:triturado}, {el mondongo}, {el papa} en cubos y agua hasta cubrir. Cocinar a fuego bajo {tiempo papa=20 minutos}.",
+    "Sumar {el garbanzos}, salar y cocinar 10 minutos más, hasta que la salsa espese. Servir con perejil. Al otro día está mejor."
+   ]
+  },
+  "pescadilla-horno-papas-tomate-porotos": {
+   "titulo": "Pescadilla a la portuguesa con papas y frijoles",
+   "descripcion": "Filetes de pescadilla al horno sobre papas, pimentón, cebolla y tomate, con frijoles que se empapan del jugo. Todo en una fuente. Dos porciones.",
+   "pasos": [
+    "Precalentar el horno a 210 °C. Cortar {el papa} en rodajas de medio centímetro, mezclarlas en una fuente con la mitad {del aceite-oliva} y sal, y hornear 15 minutos.",
+    "Mientras, rehogar {el cebolla} y {el morron-rojo} en tiras con el resto {del aceite-oliva} 6 minutos. Sumar {el tomate} picado, ajo, páprika y orégano, y cocinar 6 minutos más. Agregar {el porotos-lata} {porotos-lata:enjuagado}.",
+    "{si pescadilla:pieza} Acomodar {el pescadilla} {pescadilla:salado} sobre {el papa}, cubrir con la salsa y hornear 12 a 15 minutos, hasta que se separe en lascas con un tenedor.",
+    "{si pescadilla:picada} Dorar {el pescadilla} en una sartén con unas gotas de agua, {pescadilla:desgranándolo} con una cuchara de madera, 6 minutos. {pescadilla:Mezclarlo} con la salsa, cubrir {el papa} y hornear 12 minutos.",
+    "Servir con perejil y limón."
+   ]
+  },
+  "moqueca-liviana-tilapia": {
+   "descripcion": "El guiso bahiano de pescado con pimentones, tomate y cilantro, con la leche de coco justa para que perfume. Con arroz integral y arvejas. Cuatro porciones.",
+   "pasos": [
+    "{si tilapia:pieza} Cortar {el tilapia} en trozos grandes y marinar 15 minutos con jugo de limón, ajo y sal.",
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}. Sumar {el arvejas-congeladas} los últimos 5.",
+    "En una cazuela ancha con {el aceite-oliva}, cocinar {el cebolla}, {el morron-rojo} y {el morron-verde} en aros finos 8 minutos. Agregar páprika y {el tomate} en rodajas, tapar y cocinar 8 minutos más.",
+    "{si tilapia:pieza} Acomodar {el tilapia} sobre las verduras, bañar con {el leche-coco} y cocinar tapado a fuego suave 6 a 8 minutos, sin revolver.",
+    "{si tilapia:picada} Dorar {el tilapia} aparte en una sartén, {tilapia:desgranándolo} con una cuchara de madera, 6 minutos. {tilapia:Sumarlo} a la cazuela con {el leche-coco} y cocinar 5 minutos.",
+    "Terminar con cilantro picado y limón, y servir con {el arroz-integral}."
+   ]
+  },
+  "arroz-integral-caballa-arvejas": {
+   "titulo": "Arroz integral con caballa, arvejas y pimentón",
+   "pasos": [
+    "En una olla con {el aceite-oliva}, rehogar {el cebolla}, {el morron-rojo} y {el zanahoria} en cubos chicos 7 minutos. Sumar ajo, páprika y {el tomate} rallado y cocinar 4 minutos.",
+    "Agregar {el arroz-integral}, revolver 1 minuto y cubrir con 500 ml de agua caliente. Salar y cocinar tapado a fuego bajo {tiempo arroz-integral=30 minutos}.",
+    "{si caballa-lata:pieza} Mientras, cocinar {el caballa-lata} a la plancha 3 o 4 minutos por lado y {caballa-lata:desmenuzarlo}.",
+    "{si caballa-lata:picada} Mientras, dorar {el caballa-lata} en una sartén con unas gotas de agua, {caballa-lata:desgranándolo} con una cuchara de madera, 6 minutos.",
+    "{si caballa-lata:lata} Mientras, escurrir {el caballa-lata} y {caballa-lata:separarlo} en trozos grandes.",
+    "Sumar {el arvejas-congeladas} y, si se secó, un chorro de agua. Cocinar 5 minutos.",
+    "Apagar, acomodar {el caballa-lata} arriba, tapar y dejar 5 minutos para que se entibie. Servir con perejil y limón."
+   ]
+  },
+  "pastel-carne-lentejas-pure-coliflor": {
+   "pasos": [
+    "Hervir {el lentejas} en agua {tiempo lentejas=20 minutos} y colar.",
+    "En otra olla, hervir {el papa} en cubos en agua con sal. A los 8 minutos sumar {el coliflor} en ramitos y cocinar 12 minutos más. Colar muy bien, volver a la olla caliente 1 minuto para secar, y pisar con {el leche-descremada}, nuez moscada y sal.",
+    "Rehogar {el cebolla} y {el zanahoria} ralladas con {el aceite-oliva} 5 minutos. Sumar {el carne-picada-magra} y dorar 6 minutos, {carne-picada-magra:desgranándolo}.",
+    "Agregar ajo, páprika, comino, {el tomate-lata} {tomate-lata:triturado} y {el lentejas}. Cocinar 8 minutos, hasta que quede jugoso pero sin líquido.",
+    "Poner el relleno en una fuente, cubrir con el puré, rayar con un tenedor y gratinar a 220 °C 15 minutos."
+   ]
+  },
+  "berenjenas-rellenas-carne-burgol": {
+   "descripcion": "Mitades de berenjena asadas con un relleno de carne magra, burgol y tomate, y apenas mozzarella arriba. Cuatro porciones."
+  },
+  "pita-integral-pollo-pepino-yogur": {
+   "pasos": [
+    "Rallar {el pepino}, salarlo, dejarlo 5 minutos en un colador y apretar para sacarle el agua. Mezclar con {el yogur-descremado}, medio diente de ajo rallado, limón y menta o eneldo.",
+    "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en tiras y {pechuga-pollo:mezclarlo} con la mitad {del aceite-oliva}, orégano, páprika, ajo, limón y sal. Dorar en una sartén bien caliente 6 minutos.",
+    "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una sartén bien caliente con la mitad {del aceite-oliva}, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Condimentar con orégano, páprika, ajo, limón y sal.",
+    "En la misma sartén, con el resto {del aceite-oliva}, dorar {el garbanzos-lata} {garbanzos-lata:escurrido} 3 minutos con páprika.",
+    "Calentar {el pan-pita-integral} 1 minuto por lado, {pan-pita-integral:abrirlo} y rellenar con {el lechuga}, {el tomate} y {el cebolla} en láminas, {el pechuga-pollo}, {el garbanzos-lata} y la salsa."
+   ]
+  },
+  "cuadril-chimichurri-ensalada-porotos": {
+   "titulo": "Cuadril con chimichurri y ensalada de frijoles",
+   "descripcion": "Bife de cuadril a la plancha con chimichurri casero y una ensalada fresca de frijoles cranberry, tomate y pimentón. Dos porciones."
+  },
+  "albondigas-carne-avena-tuco-zapallitos": {
+   "pasos": [
+    "Mezclar {el carne-picada-magra} con {el avena}, {el huevos} {huevos:batido}, la mitad {del cebolla} rallada, ajo, perejil, sal y pimienta. Dejar reposar 10 minutos, para que {el avena} absorba el jugo.",
+    "Rehogar el resto {del cebolla} picada y {el zanahoria} rallada en una olla ancha con {el aceite-oliva} 6 minutos. Sumar ajo, orégano, laurel, {el tomate-lata} {tomate-lata:triturado}, {el papa} en cubos de 2 cm y 2 tazas de agua. Salar y cocinar tapado 10 minutos.",
+    "Formar 20 albóndigas con las manos húmedas y acomodarlas en la salsa hirviendo. Cocinar tapado a fuego bajo 12 minutos, sin revolver.",
+    "Sumar {el zapallito} en cubos, mover la olla para que la salsa cubra todo y cocinar destapado 10 minutos más.",
+    "Servir con albahaca o perejil. En el refrigerador duran 3 días y se congelan bien con su salsa."
+   ]
+  },
+  "caldo-verde-alubias-pollo": {
+   "descripcion": "Sopa portuguesa de papa y hojas verdes, con frijoles alubia y pollo desmenuzado en lugar de chorizo. Cuatro porciones.",
+   "pasos": [
+    "Usar {el porotos-alubia} {porotos-alubia:hervido}: remojados la noche anterior y hervidos {tiempo porotos-alubia=50 minutos}, o de una tanda del freezer.",
+    "Rehogar {el puerro} y {el zanahoria} en rodajas con la mitad {del aceite-oliva} 6 minutos. Sumar 3 dientes de ajo, {el papa} en cubos, laurel y 1,5 litros de agua. Salar.",
+    "{si pechuga-pollo:pieza} Agregar {el pechuga-pollo} y cocinar tapado a fuego bajo 18 minutos. Retirar {el pechuga-pollo} y {pechuga-pollo:desmenuzarlo} con dos tenedores.",
+    "{si pechuga-pollo:picada} Cocinar tapado a fuego bajo 18 minutos. Aparte, dorar {el pechuga-pollo} en una sartén, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos.",
+    "Pisar parte {del papa} contra la olla para espesar el caldo. Sumar {el porotos-alubia} y {el kale} sin tallos y en tiras bien finas, y cocinar 5 minutos.",
+    "Volver {el pechuga-pollo} a la olla, calentar 1 minuto y servir con el resto {del aceite-oliva}, páprika y limón."
+   ]
+  },
+  "arroz-integral-mejillones": {
+   "descripcion": "Un arroz marinero de sartén con pimentón, tomate, arvejas y mejillones, que son de lo más rico en B12, hierro y selenio. Dos porciones.",
+   "pasos": [
+    "En una sartén ancha con {el aceite-oliva}, rehogar {el cebolla} y {el morron-rojo} en cubos chicos 7 minutos. Sumar 2 dientes de ajo, páprika, una pizca de cúrcuma y {el tomate} rallado, y cocinar 5 minutos.",
+    "Agregar {el arroz-integral}, revolver 1 minuto y cubrir con 550 ml de agua caliente. Salar poco y cocinar tapado a fuego bajo {tiempo arroz-integral=30 minutos}.",
+    "Sumar {el arvejas-congeladas} y {el mejillones}, repartidos por encima. Cocinar 5 minutos sin revolver.",
+    "Subir el fuego 1 minuto para que se tueste el fondo, apagar y dejar reposar tapado 5 minutos. Servir con perejil y limón."
+   ]
+  },
+  "tofu-salsa-mani-brocoli-arroz": {
+   "pasos": [
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "Batir {el mantequilla-mani} con 2 cucharadas de salsa de soya, jugo de medio limón, jengibre y ajo rallados y 4 cucharadas de agua caliente, hasta que quede una salsa lisa.",
+    "{si tofu-firme:pieza} Secar {el tofu-firme} con un paño de cocina, {tofu-firme:cortarlo} en cubos y dorar en una sartén antiadherente con {el aceite-girasol} 8 minutos, dando vuelta. Retirar.",
+    "{si tofu-firme:picada} Dorar {el tofu-firme} en una sartén antiadherente con {el aceite-girasol}, {tofu-firme:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "En la misma sartén, saltear {el zanahoria} y {el morron-rojo} en tiras 3 minutos. Sumar {el brocoli} en ramitos chicos y 3 cucharadas de agua, tapar y cocinar 4 minutos.",
+    "Volver {el tofu-firme} a la sartén con la salsa, mezclar 1 minuto y servir sobre {el arroz-integral}."
+   ]
+  },
+  "pejerrey-avena-boniato-ensalada": {
+   "titulo": "Pejerrey al horno con costra de avena y camote",
+   "descripcion": "Filetes de pejerrey crocantes sin freír, con bastones de camote y ensalada de repollo. Dos porciones.",
+   "pasos": [
+    "Precalentar el horno a 220 °C. Cortar {el boniato} en bastones, mezclarlos con un tercio {del aceite-oliva}, páprika y sal, y hornear en una placa 20 minutos.",
+    "Procesar {el avena} unos segundos con ralladura de limón, perejil, ajo y sal.",
+    "{si pejerrey:pieza} Secar {el pejerrey}, {pejerrey:pasarlo} por {el claras} {claras:batido} y después por {el avena}. Acomodar en la misma placa, rociar con otro tercio {del aceite-oliva} y hornear 10 a 12 minutos, dando vuelta una vez.",
+    "{si pejerrey:picada} Mezclar {el pejerrey} con {el claras} {claras:batido} y la mitad {del avena}, formar 6 medallones finos y pasarlos por el resto. Acomodar en la misma placa, rociar con otro tercio {del aceite-oliva} y hornear 15 minutos, dando vuelta una vez.",
+    "Cortar {el repollo} bien fino, rallar {el zanahoria} y cortar {el tomate} en gajos. Condimentar con limón, sal y el resto {del aceite-oliva}, y servir al lado."
+   ]
+  },
+  "cebada-lentejas-champinones-huevo": {
+   "pasos": [
+    "Hervir {el cebada-integral} en abundante agua con sal {tiempo cebada-integral=60 minutos}, hasta que esté tierna pero firme, y colar. Si se remoja la noche anterior, tarda bastante menos.",
+    "En otra olla, hervir {el lentejas} en agua con laurel {tiempo lentejas=20 minutos}, hasta que estén tiernas pero enteras. Colar.",
+    "Dorar {el champinones} en láminas en una sartén grande bien caliente con la mitad {del aceite-oliva}, 5 minutos sin tocar casi. Recién ahí salar.",
+    "Sumar el resto {del aceite-oliva}, {el cebolla} picada, {el zanahoria} rallada y ajo, y cocinar 4 minutos. Agregar {el cebada-integral}, {el lentejas}, páprika y comino, y saltear 3 minutos.",
+    "Agregar {el espinaca} y revolver 1 minuto, hasta que baje.",
+    "Hacer lugar en el centro, volcar {el huevos} y {el claras} apenas batidos y revolver suave hasta que cuajen. Mezclar y servir con limón."
+   ]
+  },
+  "panqueques-integrales-requeson-frutillas": {
+   "titulo": "Panqueques integrales con queso cottage y frutillas",
+   "descripcion": "Panqueques finos de harina integral rellenos de queso cottage con ralladura de limón y frutillas. Dos porciones."
+  },
+  "tostadas-garbanzos-tomate-pepino": {
+   "descripcion": "Garbanzos pisados con queso cottage y limón sobre pan integral, con tomate y pepino. Dos porciones; la pasta dura 3 días.",
+   "pasos": [
+    "Pisar {el garbanzos-lata} {garbanzos-lata:enjuagado} con un tenedor, dejando algunos enteros. Mezclar con {el requeson}, {el aceite-oliva}, limón, comino, sal y pimienta.",
+    "Tostar {el pan-integral}.",
+    "Untar con la pasta y cubrir con {el tomate} y {el pepino} en rodajas finas. Terminar con páprika u orégano."
+   ]
+  },
+  "yogur-ciruelas-almendras-avena": {
+   "pasos": [
+    "Picar {el ciruelas-secas} y mezclar con {el yogur-griego} y {el salvado-avena}. Si hay tiempo, dejar 10 minutos en el refrigerador para que se ablanden.",
+    "Cortar {el manzana} en cubos chicos, con cáscara.",
+    "Servir con {el manzana}, {el almendras} {almendras:picado} y canela."
+   ]
+  },
+  "faina-horno-tomate": {
+   "titulo": "Fainá al horno con tomate y queso cottage",
+   "descripcion": "La fainá de siempre, con harina de garbanzo y menos aceite, servida con tomate y queso cottage. Más proteína y fibra que cualquier masa. Seis porciones."
+  },
+  "muffins-huevo-brocoli-avena": {
+   "descripcion": "Muffins de huevo con mucha verdura y avena, para tener en el refrigerador y resolver el hambre de media tarde. Seis porciones de dos.",
+   "pasos": [
+    "Precalentar el horno a 180 °C y aceitar 12 moldes de muffin con un poco {del aceite-oliva}.",
+    "Picar {el brocoli} bien chico, con el tallo pelado, y {el cebolla}. Rallar {el zanahoria}. Saltear todo con el resto {del aceite-oliva} 5 minutos y dejar entibiar.",
+    "Batir {el huevos} con {el claras}, sal, pimienta, nuez moscada y 1 cucharadita de polvo de hornear. Sumar {el avena} y dejar 5 minutos.",
+    "Mezclar con las verduras, repartir en los moldes y hornear 20 minutos, hasta que estén firmes. En el refrigerador duran 3 días y se comen fríos o calientes."
+   ]
+  },
+  "bolitas-datiles-mani-cacao": {
+   "descripcion": "Bolitas dulces sin azúcar agregada, con harina de maní desgrasada que les da proteína. Ocho porciones de dos; duran 10 días en el refrigerador.",
+   "pasos": [
+    "Remojar {el datiles} en agua caliente 10 minutos. Escurrir y guardar el agua.",
+    "Procesar {el datiles} con 5 cucharadas de esa agua hasta que quede una pasta.",
+    "Sumar {el harina-mani}, {el avena}, {el cacao-amargo} y una pizca de sal y procesar hasta que se junte. Si se desarma, agregar agua de a una cucharada.",
+    "Picar {el mani}, mezclarlo con la masa y formar 16 bolitas. Llevar al refrigerador 30 minutos para que tomen cuerpo."
+   ]
+  },
+  "fideos-integrales-acelga-mani-porotos": {
+   "titulo": "Fideos integrales con acelga, frijoles y maní",
+   "descripcion": "Fideos integrales con acelga salteada con mucho ajo, frijoles alubia y maní picado, que hace de queso rallado. Cuatro porciones muy baratas.",
+   "pasos": [
+    "Usar {el porotos-alubia} {porotos-alubia:hervido}: remojados la noche anterior y hervidos {tiempo porotos-alubia=50 minutos}, o de una tanda del freezer.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Cocinar {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}. Guardar una taza del agua antes de colar.",
+    "Dorar {el soja-texturizada} en una sartén grande con {el aceite-girasol} 5 minutos. Sumar 4 dientes de ajo en láminas, ají molido y {el repollo} en tiras finas, y saltear 4 minutos.",
+    "Agregar {el acelga} en tiras, con las pencas bien picadas, y cocinar 4 minutos. Sumar {el porotos-alubia} y pisar algunos con media taza del agua guardada: se forma una salsa cremosa.",
+    "Mezclar con {el fideos-integrales}, más agua si hace falta, y jugo de limón. Terminar con {el mani} {mani:picado}."
+   ]
+  },
+  "tortitas-arvejas-avena-repollo": {
+   "pasos": [
+    "Hervir {el arvejas-partidas} en agua con laurel {tiempo arvejas-partidas=30 minutos}, hasta que se pisen fácil. Colar muy bien y hacer un puré rústico.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Dorar {el cebolla} picada y {el soja-texturizada} con un tercio {del aceite-girasol} 6 minutos, con ajo, comino y páprika.",
+    "Mezclar {el arvejas-partidas}, el salteado, {el avena}, {el huevos} {huevos:batido} y sal. Dejar 10 minutos en el refrigerador, para que tome cuerpo, y formar 12 medallones.",
+    "Dorarlos en una sartén antiadherente con otro tercio {del aceite-girasol}, 4 minutos por lado, o al horno a 210 °C 20 minutos.",
+    "Cortar {el repollo} bien fino y rallar {el zanahoria}. Condimentar con limón, sal y el resto {del aceite-girasol}, y servir con los medallones."
+   ]
+  },
+  "guiso-arroz-integral-porotos-soja": {
+   "titulo": "Guiso de arroz integral, frijoles y soya",
+   "descripcion": "Guiso espeso de una olla con arroz integral, frijoles, soya y repollo. Llena, se congela bien y cuesta muy poco. Cuatro porciones.",
+   "pasos": [
+    "Usar {el porotos-colorados} {porotos-colorados:hervido}: remojados la noche anterior y hervidos {tiempo porotos-colorados=60 minutos}, o de una tanda del freezer.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla} picada y {el zanahoria} en cubos chicos con {el aceite-girasol} 6 minutos. Sumar {el soja-texturizada}, 3 dientes de ajo, páprika, comino y laurel, y dorar 5 minutos.",
+    "Agregar {el tomate-lata} {tomate-lata:triturado}, {el arroz-integral} y 1 litro de agua caliente. Salar y cocinar tapado a fuego bajo {tiempo arroz-integral=30 minutos}.",
+    "Sumar {el repollo} en tiras y {el porotos-colorados} y cocinar 8 minutos más. Tiene que quedar jugoso: si hace falta, agregar agua caliente."
+   ]
+  },
+  "sopa-lentejas-rojas-zanahoria-jengibre": {
+   "pasos": [
+    "Rehogar {el cebolla} picada con {el aceite-oliva} 5 minutos. Sumar 2 dientes de ajo, una cucharada de jengibre rallado, comino y cúrcuma, y revolver 1 minuto.",
+    "Agregar {el zanahoria} en rodajas finas, {el lentejas-rojas} {lentejas-rojas:enjuagado}, {el tomate-lata} {tomate-lata:triturado} y 1,4 litros de agua. Cocinar tapado 18 minutos, hasta que {el zanahoria} esté tierna.",
+    "Licuar toda la sopa o solo la mitad, según cómo guste. Salar y sumar jugo de limón.",
+    "Servir con {el yogur-descremado} arriba, páprika y cilantro o perejil."
+   ]
+  },
+  "zapallo-asado-garbanzos-yogur": {
+   "pasos": [
+    "Usar {el garbanzos} {garbanzos:hervido}: remojados la noche anterior y hervidos {tiempo garbanzos=60 minutos}, o de una tanda del freezer. Secarlos bien con un paño de cocina.",
+    "Precalentar el horno a 220 °C. Cortar {el zapallo} en gajos de 2 cm con la cáscara y {el cebolla} en gajos. Mezclar con {el garbanzos}, {el aceite-oliva}, comino, páprika y sal en una bandeja amplia.",
+    "Hornear 30 minutos, dando vuelta una vez, hasta que los bordes estén dorados. Sumar {el espinaca} y {el semillas-zapallo} y hornear 2 minutos más.",
+    "Mezclar {el yogur-griego} con medio diente de ajo rallado, limón y sal. Extender en los platos y poner todo arriba."
+   ]
+  },
+  "avena-remojada-zanahoria-pasas": {
+   "pasos": [
+    "Rallar {el zanahoria} bien fina.",
+    "Mezclar en un frasco {el avena}, {el yogur-descremado}, {el leche-descremada}, {el leche-polvo-descremada}, {el zanahoria}, {el pasas-uva}, canela y una pizca de sal.",
+    "Tapar y dejar en el refrigerador toda la noche, o al menos 4 horas.",
+    "Servir con {el nueces} {nueces:picado}. Dura 3 días, así que se pueden armar varios frascos juntos."
+   ]
+  },
+  "revuelto-porotos-morron-pan": {
+   "titulo": "Revuelto de huevo con frijoles y pimentón",
+   "descripcion": "Desayuno salado de sartén: huevo, claras, frijoles, pimentón y tomate, con pan integral.",
+   "pasos": [
+    "Rehogar {el cebolla} y {el morron-rojo} en cubos chicos con {el aceite-oliva} 5 minutos, con comino y páprika.",
+    "Sumar {el porotos-lata} {porotos-lata:enjuagado} y calentar 2 minutos.",
+    "Agregar {el huevos} y {el claras} batidos con sal y revolver suave hasta que cuajen.",
+    "Servir con {el tomate} en cubos y {el pan-integral} {pan-integral:tostado}."
+   ]
+  },
+  "licuado-frutillas-soja-lino": {
+   "titulo": "Licuado vegano de frutillas, soya y lino"
+  },
+  "mousse-requeson-cacao-banana": {
+   "titulo": "Mousse de cacao, queso cottage y banana",
+   "pasos": [
+    "Procesar {el requeson} con {el banana}, {el cacao-amargo} y unas gotas de vainilla hasta que quede bien liso.",
+    "Mezclar {el semillas-chia} y repartir en dos vasos. Llevar al refrigerador al menos 30 minutos, para que tome cuerpo.",
+    "Servir con {el frutillas} en cuartos."
+   ]
+  },
+  "galletas-avena-manzana-pasas": {
+   "titulo": "Galletas de avena, manzana y pasas",
+   "descripcion": "Galletas blandas con manzana rallada, pasas y canela, sin azúcar ni huevo. Ocho porciones de dos, muy baratas.",
+   "pasos": [
+    "Precalentar el horno a 180 °C. Moler {el semillas-lino} y mezclarlas con 5 cucharadas de agua. Dejar 5 minutos: forman un gel que une la masa.",
+    "Rallar {el manzana} con cáscara, sin escurrirla.",
+    "Mezclar {el avena}, {el proteina-soja-50}, canela, una cucharadita de polvo de hornear y una pizca de sal. Sumar {el manzana}, {el semillas-lino}, {el aceite-girasol} y {el pasas-uva}. Si queda seca, agregar agua de a una cucharada.",
+    "Dejar reposar 10 minutos, formar 16 galletas y aplastarlas en una placa con papel de horno.",
+    "Hornear 18 minutos, hasta que los bordes se doren. En un frasco duran 4 días; en el freezer, 2 meses."
+   ]
+  },
+  "dip-porotos-negros-morron-bastones": {
+   "titulo": "Dip de frijoles negros con bastones de verdura",
+   "descripcion": "Frijoles negros procesados con yogur, limón y comino, para comer con pimentón y zanahoria. Cuatro porciones.",
+   "pasos": [
+    "Usar {el porotos-negros} {porotos-negros:hervido} de una tanda del freezer (o hervidos {tiempo porotos-negros=60 minutos} tras remojarlos la noche anterior).",
+    "Procesar {el porotos-negros} con {el yogur-descremado}, {el aceite-oliva}, jugo de 1 limón, medio diente de ajo, comino, páprika ahumada y sal, hasta que quede cremoso.",
+    "Cortar {el morron-rojo} y {el zanahoria} en bastones y servir con el dip. En el refrigerador dura 4 días."
+   ]
+  },
+  "bocaditos-pepino-atun-porotos": {
+   "titulo": "Bocaditos de pepino con atún y frijoles",
+   "descripcion": "Rodajas gruesas de pepino con una pasta de atún y frijoles. Fresco, sin cocinar y con mucha proteína para lo que pesa. Dos porciones."
+  },
+  "quinoa-cremosa-manzana-nueces": {
+   "titulo": "Quinua cremosa con manzana y nueces",
+   "descripcion": "Como un arroz con leche, pero de quinua: más proteína y fibra, y dulce solo por la manzana. Dos porciones."
+  },
+  "avena-horno-arandanos": {
+   "pasos": [
+    "Precalentar el horno a 180 °C. Batir {el huevos} con {el claras}, {el leche-descremada}, {el leche-polvo-descremada}, vainilla y canela.",
+    "Mezclar con {el avena}, {el semillas-lino}, una cucharadita de polvo de hornear y la mitad {del arandanos}. Volcar en una fuente antiadherente.",
+    "Repartir el resto {del arandanos} por encima y hornear 30 minutos, hasta que esté firme en el centro.",
+    "Dejar entibiar y cortar en cuatro. En el refrigerador dura 4 días; se come fría o calentada."
+   ]
+  },
+  "wok-pollo-brocoli-mani": {
+   "pasos": [
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en trozos de 3 cm y {pechuga-pollo:dorarlo} en una olla con {el aceite-girasol}, 5 minutos. Retirar.",
+    "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una olla con {el aceite-girasol}, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "En la misma olla, a fuego fuerte, saltear {el zanahoria} en bastones finos 3 minutos. Sumar {el brocoli} en ramitos chicos, {el morron-rojo} en tiras y 3 cucharadas de agua, y cocinar 4 minutos.",
+    "Volver {el pechuga-pollo} a la olla con ajo, jengibre, 2 cucharadas de salsa de soya y jugo de limón. Mezclar 1 minuto.",
+    "Servir sobre {el arroz-integral} con {el mani} picado grueso."
+   ]
+  },
+  "fideos-integrales-lentejas-champinones": {
+   "pasos": [
+    "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos} y colar.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Picar chico {el champinones} y dorarlos en una olla ancha con la mitad {del aceite-oliva}, a fuego fuerte y sin mover mucho, 8 minutos.",
+    "Sumar el resto {del aceite-oliva}, {el cebolla} y {el zanahoria} picadas, {el soja-texturizada} y ajo, y rehogar 8 minutos.",
+    "Agregar {el tomate-lata} {tomate-lata:triturado}, {el lentejas}, laurel y orégano. Cocinar a fuego bajo 15 minutos.",
+    "Cocinar {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}. Guardar media taza del agua antes de colar.",
+    "Mezclar {el fideos-integrales} con la salsa y un poco del agua guardada. Servir con albahaca."
+   ]
+  },
+  "ensalada-quinoa-porotos-negros-choclo": {
+   "titulo": "Ensalada de quinua, frijoles negros y edamame"
+  },
+  "merluza-tomate-garbanzos-espinaca": {
+   "pasos": [
+    "Usar {el garbanzos} {garbanzos:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo garbanzos=60 minutos}.",
+    "Rehogar {el cebolla} picada en una sartén honda con {el aceite-oliva} 6 minutos. Sumar 3 dientes de ajo, páprika y comino.",
+    "Agregar {el tomate-lata} {tomate-lata:triturado} y {el garbanzos}, y cocinar 8 minutos. Mezclar {el espinaca} hasta que baje.",
+    "{si merluza:pieza} Salar {el merluza}, {merluza:apoyarlo} sobre la salsa y cocinar tapado a fuego bajo 8 minutos, sin dar vuelta.",
+    "{si merluza:picada} Dorar {el merluza} en otra sartén con unas gotas de agua, {merluza:desgranándolo} con una cuchara de madera, 6 minutos. {merluza:Mezclarlo} con la salsa y cocinar 5 minutos.",
+    "Terminar con perejil y ralladura de limón."
+   ]
+  },
+  "bife-criolla-papas-porotos": {
+   "titulo": "Bifes a la criolla con frijoles",
+   "descripcion": "Los bifes de siempre, en capas con papa, tomate y pimentón, con frijoles en la salsa. Dos porciones."
+  },
+  "morrones-rellenos-carne-quinoa": {
+   "titulo": "Pimentones rellenos de carne y quinua",
+   "descripcion": "Pimentones enteros al horno con relleno jugoso. La quinua reemplaza al arroz y suma proteína. Dos porciones."
+  },
+  "arroz-integral-calamares-arvejas": {
+   "pasos": [
+    "Rehogar {el cebolla} y {el morron-rojo} picados en una olla ancha con {el aceite-oliva} 8 minutos. Sumar ajo, páprika y azafrán o cúrcuma.",
+    "Agregar {el tomate-lata} {tomate-lata:triturado} y {el arroz-integral}, revolver 2 minutos y cubrir con 700 ml de agua caliente. Salar y cocinar tapado a fuego bajo {tiempo arroz-integral=30 minutos}.",
+    "Sumar {el arvejas-congeladas} y {el calamar} {calamar:cortado} en trozos chicos, y cocinar destapado 5 minutos, no más.",
+    "Apagar, tapar y dejar reposar 5 minutos. Servir con limón y perejil."
+   ]
+  },
+  "porotos-tropeiro-liviano": {
+   "titulo": "Frijoles tropeiro livianos",
+   "descripcion": "El clásico de Minas Gerais con lomo magro en lugar de tocino y chorizo, y el doble de hojas verdes. Dos porciones."
+  },
+  "garbanzos-especiados-arroz-integral": {
+   "pasos": [
+    "Usar {el garbanzos} {garbanzos:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo garbanzos=60 minutos}.",
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Dorar {el cebolla} picada en una olla ancha con {el aceite-girasol} 12 minutos, hasta que tome color. Sumar {el soja-texturizada}, 4 dientes de ajo, jengibre, comino, coriandro, cúrcuma y ají molido, y revolver 3 minutos.",
+    "Agregar {el tomate-lata} {tomate-lata:triturado}, {el garbanzos} y una taza de agua. Cocinar 15 minutos y aplastar un puñado contra la olla para que espese.",
+    "Mezclar {el espinaca} hasta que baje y servir con {el arroz-integral} y limón."
+   ]
+  },
+  "hamburguesas-merluza-avena-ensalada": {
+   "pasos": [
+    "Picar {el merluza} bien chico a cuchillo y secar con papel. Mezclar con {el avena}, {el huevos} {huevos:batido}, un cuarto {del zanahoria} rallada, ajo, perejil, ralladura de limón, sal y pimienta. Dejar 10 minutos en el refrigerador.",
+    "Mezclar {el repollo} en tiras muy finas con el resto {del zanahoria} rallada, {el manzana} en bastones, la mitad {del aceite-oliva}, vinagre y sal.",
+    "Formar 4 hamburguesas con las manos húmedas y dorarlas en una sartén antiadherente con el resto {del aceite-oliva}, 4 minutos por lado.",
+    "Servir con la ensalada y gajos de limón."
+   ]
+  },
+  "pastel-atun-pure-coliflor-papa": {
+   "descripcion": "El pastel de siempre con atún y frijoles en lugar de carne y la mitad del puré de coliflor. Tres porciones."
+  },
+  "sopa-porotos-negros-huevo": {
+   "titulo": "Sopa cremosa de frijoles negros con huevo",
+   "pasos": [
+    "Usar {el porotos-negros} {porotos-negros:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-negros=60 minutos}.",
+    "Rehogar {el cebolla}, {el morron-verde} y {el zanahoria} picados en una olla con {el aceite-girasol} 10 minutos. Sumar 4 dientes de ajo, comino, páprika y laurel.",
+    "Agregar {el tomate-lata} {tomate-lata:triturado}, {el porotos-negros} y 1,2 litros de agua. Salar y hervir 12 minutos.",
+    "Sacar el laurel y licuar dos tercios, para que quede cremosa con algunos enteros.",
+    "Batir {el huevos} con {el claras} y cocinar revueltos en una sartén antiadherente. Servir sobre la sopa con {el yogur-descremado} y jugo de limón."
+   ]
+  },
+  "chupin-pescado-papas-garbanzos": {
+   "pasos": [
+    "Rehogar {el cebolla} y {el morron-verde} en aros en una olla ancha con {el aceite-oliva} 8 minutos. Sumar ajo, páprika, orégano y laurel.",
+    "Agregar {el papa} en rodajas de medio centímetro, {el tomate-lata} {tomate-lata:triturado}, {el garbanzos-lata} {garbanzos-lata:enjuagado} y 2 tazas de agua. Salar y cocinar tapado {tiempo papa=20 minutos}.",
+    "{si pescadilla:pieza} Acomodar {el pescadilla} {pescadilla:salado} encima y cocinar tapado 8 minutos, moviendo la olla en lugar de revolver.",
+    "{si pescadilla:picada} Dorar {el pescadilla} en una sartén con unas gotas de agua, {pescadilla:desgranándolo} con una cuchara de madera, 6 minutos. {pescadilla:Sumarlo} a la olla y cocinar 5 minutos.",
+    "Servir con perejil y limón."
+   ]
+  },
+  "guiso-porotos-acelga-calabaza": {
+   "titulo": "Guiso de frijoles blancos, acelga y zapallo",
+   "descripcion": "El zapallo se deshace a medias y espesa el guiso. De olla grande, para guardar. Cuatro porciones.",
+   "pasos": [
+    "Usar {el porotos-alubia} {porotos-alubia:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-alubia=60 minutos}.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla} picada en una olla grande con {el aceite-girasol} 6 minutos. Sumar {el soja-texturizada}, 4 dientes de ajo, páprika y comino, y dorar 5 minutos.",
+    "Agregar {el tomate-lata} {tomate-lata:triturado}, {el calabaza} en cubos de 2 cm y 700 ml de agua. Salar y cocinar tapado {tiempo calabaza=15 minutos}.",
+    "Sumar {el porotos-alubia} y {el acelga} en tiras, con las pencas picadas, y cocinar 8 minutos más."
+   ]
+  },
+  "hummus-remolacha-bastones": {
+   "descripcion": "Rosa fuerte, suave y con más proteína que el común. Dura cuatro días en el refrigerador. Cuatro porciones."
+  },
+  "edamame-sesamo": {
+   "descripcion": "Frijoles de soya verdes, del freezer a la mesa en diez minutos. Uno de los snacks con más proteína. Dos porciones."
+  },
+  "galletas-garbanzo-mani-cacao": {
+   "titulo": "Galletas de garbanzos, maní y cacao",
+   "pasos": [
+    "Precalentar el horno a 180 °C. Secar bien {el garbanzos-lata} {garbanzos-lata:enjuagado}.",
+    "Procesar con {el mantequilla-mani}, {el banana}, {el cacao-amargo}, {el proteina-soja}, vainilla, una pizca de sal y una cucharadita de polvo de hornear, hasta que sea una pasta.",
+    "Formar 12 bolitas con las manos húmedas, aplastarlas en una placa con papel mantequilla y hornear 14 minutos. Se afirman al enfriar."
+   ]
+  },
+  "mousse-palta-cacao": {
+   "pasos": [
+    "Procesar {el palta} con {el banana} y {el cacao-amargo} hasta que no queden grumos.",
+    "Sumar {el yogur-descremado}, {el leche-polvo-descremada} y vainilla, y procesar unos segundos más.",
+    "Repartir en dos copas y enfriar 20 minutos. Dura un día en el refrigerador."
+   ]
+  },
+  "rollitos-lechuga-pollo-zanahoria": {
+   "descripcion": "Hojas de lechuga en lugar de masa, con una pasta suave de frijoles y maní. Dos porciones.",
+   "pasos": [
+    "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en tiras finas y cocinar en una sartén antiadherente bien caliente, 4 minutos. Salar.",
+    "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una sartén antiadherente bien caliente, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Salar.",
+    "Pisar {el porotos-lata} {porotos-lata:enjuagado} con {el mantequilla-mani}, limón, salsa de soya y un poco de agua.",
+    "Untar las hojas {del lechuga}, repartir {el pechuga-pollo} y {el zanahoria} rallada, y enrollar."
+   ]
+  },
+  "pudding-chia-cacao-frutillas": {
+   "pasos": [
+    "Batir {el bebida-soja} con {el cacao-amargo}, {el proteina-soja} y vainilla hasta que no queden grumos.",
+    "Mezclar {el semillas-chia}, esperar 5 minutos, revolver otra vez y llevar al refrigerador toda la noche.",
+    "Servir con {el frutillas} en trozos."
+   ]
+  },
+  "crepioca-espinaca-requeson": {
+   "titulo": "Crepioca con espinaca y queso cottage",
+   "descripcion": "El panqueque brasileño de huevo y fécula de yuca, elástico y sin gluten, con relleno fresco."
+  },
+  "avena-remojada-anana-coco": {
+   "titulo": "Avena remojada con piña y coco",
+   "descripcion": "Se arma en un frasco la noche anterior. El ácido de la piña la deja muy fresca.",
+   "pasos": [
+    "Disolver {el leche-polvo-descremada} en {el yogur-descremado}. Mezclar con {el avena}, {el semillas-lino} y un chorrito de agua en un frasco.",
+    "Tapar y dejar en el refrigerador toda la noche.",
+    "A la mañana, sumar {el anana} en cubos y terminar con {el coco-rallado}."
+   ]
+  },
+  "bircher-manzana-avellanas": {
+   "pasos": [
+    "Mezclar {el avena} con el jugo {del naranja} y {el yogur-griego}. Dejar 5 minutos, o toda la noche en el refrigerador.",
+    "Rallar {el manzana} con cáscara y mezclar enseguida para que no se oscurezca.",
+    "Servir con canela y {el avellanas} en trozos."
+   ]
+  },
+  "waffles-boniato-avena": {
+   "titulo": "Waffles de camote y avena"
+  },
+  "bowl-quinoa-huevo-palta": {
+   "titulo": "Bowl salado de quinua, huevo y palta"
+  },
+  "bowl-pollo-edamame-jengibre": {
+   "descripcion": "Pollo glaseado con salsa de soya, jengibre y limón, y verduras crudas que crujen. Dos porciones.",
+   "pasos": [
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en trozos de 3 cm y {pechuga-pollo:dorarlo} en una olla ancha con {el aceite-girasol}, 5 minutos. Retirar.",
+    "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una olla ancha con {el aceite-girasol}, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "Volver {el pechuga-pollo} a la olla con 2 cucharadas de salsa de soya, jengibre rallado, ajo y jugo de limón, y revolver 4 minutos, hasta que brille.",
+    "Hervir {el edamame} 5 minutos y colar. Cortar {el zanahoria} en bastones, {el pepino} en láminas y {el repollo-colorado} en tiras muy finas.",
+    "Servir todo sobre {el arroz-integral}, con {el semillas-sesamo} por encima."
+   ]
+  },
+  "peceto-pure-porotos-chauchas": {
+   "titulo": "Peceto a la mostaza con puré de frijoles y vainitas",
+   "descripcion": "El corte más magro, al horno y en rebanadas finas, con un puré que tiene más proteína y fibra que el de papa. Dos porciones.",
+   "pasos": [
+    "Usar {el porotos-alubia} {porotos-alubia:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-alubia=50 minutos}.",
+    "Precalentar el horno a 200 °C. Untar {el peceto} con mostaza, ajo, romero, sal y pimienta. Dorar en una sartén 1 minuto por lado y hornear 30 minutos. Dejar reposar 10 y cortar en rebanadas finas.",
+    "Rehogar {el cebolla} picada con {el aceite-oliva} 8 minutos. Procesar con {el porotos-alubia} y un poco de agua caliente hasta que quede cremoso.",
+    "Hervir {el chauchas} 7 minutos y colar. Servir con el puré, {el peceto} y su jugo."
+   ]
+  },
+  "cerdo-anana-arroz-integral": {
+   "titulo": "Cerdo agridulce con piña",
+   "descripcion": "El plato de los restaurantes chinos sin fritura ni azúcar: el dulzor sale de la piña. Dos porciones."
+  },
+  "pitas-merluza-repollo-palta": {
+   "pasos": [
+    "Mezclar {el repollo} en tiras muy finas y {el zanahoria} rallada con jugo de limón y sal. Apretar con las manos para que se ablanden.",
+    "Procesar {el palta} con {el yogur-descremado}, ajo, cilantro o perejil y sal.",
+    "Secar {el merluza}, frotar con páprika, comino y sal, y dorar en una sartén con {el aceite-oliva}, 3 minutos por lado. Partir en trozos.",
+    "Calentar {el pan-pita-integral} y rellenar con la ensalada, {el merluza} y la salsa."
+   ]
+  },
+  "guiso-carrero-integral": {
+   "descripcion": "El guiso criollo de olla y cuchara, con carne tierna, frijoles y zapallo que espesa solo. Cuatro porciones.",
+   "pasos": [
+    "Usar {el porotos-frutilla} {porotos-frutilla:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-frutilla=60 minutos}.",
+    "Cortar {el aguja} en cubos de 3 cm y {aguja:dorarlo} en una olla grande con {el aceite-girasol}, 6 minutos.",
+    "Sumar {el cebolla}, {el morron-verde} y {el zanahoria} picados, y rehogar 8 minutos. Agregar ajo, páprika, orégano y laurel.",
+    "Volcar {el tomate-lata} {tomate-lata:triturado} y un litro de agua caliente, salar y cocinar tapado a fuego bajo {tiempo aguja=80 minutos}, hasta que {el aguja} esté bien {aguja:tierno}.",
+    "Agregar {el zapallo} en cubos y cocinar 10 minutos. Sumar {el porotos-frutilla} y {el fideos-integrales}, y cocinar {tiempo fideos-integrales=10 minutos} más."
+   ]
+  },
+  "osobuco-cebada-verduras": {
+   "descripcion": "Se deja solo en la olla mientras haces otra cosa. La cebada toma todo el sabor del hueso. Cuatro porciones."
+  },
+  "baiao-de-dois-kale": {
+   "descripcion": "Arroz y frijoles en la misma olla, como en el nordeste de Brasil, con queso dorado y hojas verdes. Tres porciones."
+  },
+  "ensalada-lentejas-atun-remolacha": {
+   "descripcion": "Se arma con lo que hay en la alacena y aguanta dos días en el refrigerador. Dos porciones."
+  },
+  "chili-carne-boniato": {
+   "titulo": "Chili de carne con camote asado",
+   "pasos": [
+    "Usar {el porotos-colorados} {porotos-colorados:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-colorados=60 minutos}.",
+    "Precalentar el horno a 210 °C y hornear {el boniato} en cubos con sal y páprika 30 minutos.",
+    "Dorar {el carne-picada-magra} en una olla con {el aceite-girasol}, a fuego fuerte, 7 minutos. Sumar {el cebolla} y {el morron-rojo} picados, y cocinar 8 minutos.",
+    "Agregar ajo, comino, ají molido, {el cacao-amargo}, {el tomate-lata} {tomate-lata:triturado}, {el porotos-colorados} y una taza de agua. Cocinar a fuego bajo 20 minutos.",
+    "Servir sobre {el boniato}, con limón y cilantro."
+   ]
+  },
+  "milanesas-merluza-ensalada-porotos": {
+   "titulo": "Milanesas de merluza con ensalada de frijoles"
+  },
+  "pollo-limon-cebada-chauchas": {
+   "titulo": "Pollo al limón con cebada y vainitas"
+  },
+  "fideos-mani-tofu-repollo": {
+   "pasos": [
+    "Batir {el mantequilla-mani} con 2 cucharadas de salsa de soya, jugo de limón, jengibre, ajo y 5 cucharadas de agua caliente.",
+    "Cocinar {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}. Guardar media taza del agua antes de colar.",
+    "{si tofu-firme:pieza} Secar {el tofu-firme}, cortar en cubos y dorar en una sartén ancha con {el aceite-girasol} 7 minutos. Retirar.",
+    "{si tofu-firme:picada} Dorar {el tofu-firme} en una olla ancha con {el aceite-girasol}, {tofu-firme:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "En la misma sartén, saltear {el repollo} y {el zanahoria} en tiras finas a fuego fuerte 4 minutos, para que sigan crocantes.",
+    "Mezclar con {el fideos-integrales}, {el tofu-firme}, la salsa y un poco del agua guardada. Terminar con {el cebolla-verdeo} en aros."
+   ]
+  },
+  "cuadril-brocoli-arroz-sesamo": {
+   "pasos": [
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "{si cuadril:bife} Cortar {el cuadril} en tiras finas y {cuadril:dorarlo} en una sartén ancha bien caliente con {el aceite-girasol}, 3 minutos. Retirar.",
+    "{si cuadril:picada} Dorar {el cuadril} en una olla ancha con {el aceite-girasol}, {cuadril:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "En la misma sartén, cocinar {el brocoli} en ramitos y {el morron-rojo} en tiras con 4 cucharadas de agua, tapado, 4 minutos. Destapar y saltear 2 minutos más.",
+    "Sumar ajo, jengibre, 2 cucharadas de salsa de soya y {el cuadril}, y mezclar 1 minuto. Servir sobre {el arroz-integral} con {el semillas-sesamo} {semillas-sesamo:tostado}."
+   ]
+  },
+  "bowl-cerdo-porotos-negros-mango": {
+   "titulo": "Bowl de cerdo, frijoles negros y mango",
+   "descripcion": "Caribeño y de colores: cerdo con comino, frijoles y una salsa de mango con limón. Dos porciones."
+  },
+  "gazpacho-garbanzos-huevo": {
+   "pasos": [
+    "Usar {el garbanzos} {garbanzos:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo garbanzos=60 minutos}.",
+    "Licuar {el tomate}, {el pepino}, {el morron-rojo}, {el pan-integral}, un diente de ajo, vinagre, sal y la mitad {del aceite-oliva}, hasta que quede liso. Enfriar mientras se hace el resto.",
+    "Secar {el garbanzos} y dorar en una sartén con el resto {del aceite-oliva} y páprika, 8 minutos.",
+    "Hervir {el huevos} 9 minutos, enfriar y picar. Cocinar {el claras} revueltas en la misma sartén.",
+    "Servir la sopa bien fría con {el garbanzos}, {el huevos} y {el claras} por encima."
+   ]
+  },
+  "berenjenas-napolitana-lentejas": {
+   "descripcion": "Rodajas al horno con salsa espesa de lentejas y mozzarella derretida. Tres porciones."
+  },
+  "coliflor-asada-porotos-tahini": {
+   "titulo": "Coliflor asada con frijoles y salsa de tahini",
+   "descripcion": "La coliflor bien dorada tiene gusto a fruto seco. Con frijoles cremosos y limón es una cena entera. Dos porciones.",
+   "pasos": [
+    "Usar {el porotos-alubia} {porotos-alubia:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-alubia=50 minutos}.",
+    "Precalentar el horno a 220 °C. Cortar {el coliflor} en gajos gruesos, untar con {el aceite-oliva}, comino, páprika y sal, y hornear 30 minutos, dando vuelta a la mitad.",
+    "Batir {el yogur-griego} con {el tahini}, jugo de limón, ajo, sal y un poco de agua.",
+    "Pisar la mitad {del porotos-alubia} con un tercio de la salsa y extender en los platos. Encima van {el coliflor}, el resto {del porotos-alubia}, {el rucula} y la salsa."
+   ]
+  },
+  "repollitos-asados-pollo-porotos": {
+   "titulo": "Repollitos de Bruselas asados con pollo y frijoles",
+   "descripcion": "Todo en una bandeja. Asados quedan dulces y crocantes, nada que ver con los hervidos. Dos porciones.",
+   "pasos": [
+    "Usar {el porotos-colorados} {porotos-colorados:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-colorados=60 minutos}.",
+    "Precalentar el horno a 220 °C. Cortar {el repollitos-bruselas} al medio y {el zanahoria} en rodajas, y mezclar en una bandeja con {el aceite-oliva} y sal.",
+    "Untar {el muslo-pollo} con mostaza, ajo y páprika, apoyar entre las verduras y hornear 28 minutos.",
+    "Sumar {el porotos-colorados} los últimos 5 minutos, mezclar con el jugo de la bandeja y terminar con limón."
+   ]
+  },
+  "sopa-oriental-fideos-pollo-huevo": {
+   "pasos": [
+    "Hervir {el huevos} 7 minutos, enfriar en agua y pelar.",
+    "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en trozos de 3 cm y {pechuga-pollo:dorarlo} en una olla ancha con {el aceite-girasol}, 5 minutos. Retirar.",
+    "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una olla ancha con {el aceite-girasol}, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "En la misma olla, dorar {el champinones} en láminas 4 minutos. Sumar ajo, jengibre, 2 cucharadas de salsa de soya y 1,2 litros de agua caliente.",
+    "Al hervir, agregar {el fideos-integrales} y {el zanahoria} en bastones, y cocinar {tiempo fideos-integrales=10 minutos}. A los 5 minutos sumar {el repollo} en tiras y {el pechuga-pollo}.",
+    "Servir con {el huevos} al medio, {el cebolla-verdeo} en aros y ají molido."
+   ]
+  },
+  "tacos-lechuga-carne-porotos": {
+   "titulo": "Tacos de lechuga con carne y frijoles",
+   "pasos": [
+    "Usar {el porotos-negros} {porotos-negros:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-negros=60 minutos}.",
+    "Dorar {el carne-picada-magra} en una sartén antiadherente caliente 6 minutos. Sumar {el morron-verde} en cubos y la mitad {del cebolla} picada, y cocinar 6 minutos.",
+    "Agregar comino, páprika, ajo, {el porotos-negros} y un chorrito de agua, y cocinar 4 minutos.",
+    "Mezclar {el tomate} en cubos con el resto {del cebolla}, limón, sal y cilantro.",
+    "Servir en las hojas {del lechuga}, con la salsa y {el palta} en láminas."
+   ]
+  },
+  "merluza-papel-verduras-quinoa": {
+   "titulo": "Merluza al papel con verduras y quinua",
+   "pasos": [
+    "Lavar {el quinoa} y {quinoa:cocinarlo} en el doble de agua con sal, con tapa, {tiempo quinoa=15 minutos}.",
+    "Precalentar el horno a 210 °C. Cortar {el zapallito}, {el zanahoria} y {el puerro} en bastones muy finos.",
+    "Repartir las verduras en dos hojas grandes de papel mantequilla. Encima van {el merluza}, {el tomate} en rodajas, {el aceite-oliva}, sal, tomillo y limón. Cerrar bien los bordes.",
+    "Hornear 14 minutos. Abrir en la mesa y servir con {el quinoa}."
+   ]
+  },
+  "budin-atun-zanahoria-zapallito": {
+   "pasos": [
+    "Precalentar el horno a 190 °C. Rallar {el zapallito} con poca sal, dejar 10 minutos y escurrir apretando.",
+    "Rehogar {el cebolla} picada y {el zanahoria} rallada con {el aceite-oliva} 7 minutos.",
+    "Batir {el huevos} con {el claras}. Mezclar con {el avena}, {el atun-al-agua} {atun-al-agua:escurrido}, las verduras, perejil, pimienta y una cucharadita de polvo de hornear.",
+    "Volcar en un molde alargado con papel mantequilla y hornear 35 minutos. Dejar entibiar antes de cortar."
+   ]
+  },
+  "croquetas-brocoli-garbanzos": {
+   "pasos": [
+    "Precalentar el horno a 210 °C. Hervir {el brocoli} 4 minutos, colar muy bien y picar chico.",
+    "Pisar {el garbanzos-lata} {garbanzos-lata:enjuagado}. Mezclar con {el brocoli}, {el avena}, {el huevos}, {el claras}, ajo, sal y pimienta. Dejar 10 minutos.",
+    "Formar 10 croquetas de a cucharadas en una placa con papel mantequilla, pincelar con la mitad {del aceite-oliva} y hornear 25 minutos.",
+    "Servir con {el lechuga} y {el tomate}, con vinagre y el resto {del aceite-oliva}."
+   ]
+  },
+  "sopa-tomate-lentejas-rojas-requeson": {
+   "titulo": "Sopa de tomate y lentejas rojas con queso cottage",
+   "pasos": [
+    "Rehogar {el cebolla} y {el zanahoria} picadas en una olla con {el aceite-oliva} 10 minutos. Sumar ajo y páprika.",
+    "Agregar {el tomate-lata} {tomate-lata:triturado}, {el lentejas-rojas} y un litro de agua. Salar y cocinar tapado {tiempo lentejas-rojas=18 minutos}.",
+    "Licuar con albahaca hasta que quede lisa. Servir con {el requeson} en el centro y pimienta."
+   ]
+  },
+  "gelatina-frutillas-yogur": {
+   "descripcion": "Fruta de verdad en lugar del sobre de colores. Quince minutos de trabajo y tres horas de refrigerador. Dos porciones."
+  },
+  "melon-requeson-semillas": {
+   "titulo": "Melón con queso cottage y semillas"
+  },
+  "bruschettas-porotos-tomate": {
+   "titulo": "Bruschettas de frijoles y tomate",
+   "descripcion": "La picada de siempre, con frijoles pisados al ajo que la vuelven una merienda completa. Dos porciones."
+  },
+  "tomates-rellenos-requeson": {
+   "titulo": "Tomates rellenos de queso cottage y hierbas"
+  },
+  "licuado-anana-espinaca-yogur": {
+   "titulo": "Licuado de piña, espinaca y yogur"
+  },
+  "galletas-almendra-naranja": {
+   "titulo": "Galletas de almendra y naranja",
+   "pasos": [
+    "Precalentar el horno a 180 °C. Procesar {el avena} y {el almendras} hasta que parezcan arena gruesa.",
+    "Mezclar con {el proteina-soja}, la ralladura y el jugo {del naranja}, {el huevos}, {el miel} y media cucharadita de polvo de hornear.",
+    "Formar 16 bolitas con las manos húmedas, aplastarlas en una placa con papel mantequilla y hornear 15 minutos."
+   ]
+  },
+  "pate-champinones-porotos": {
+   "titulo": "Paté de champiñones y frijoles",
+   "pasos": [
+    "Dorar {el champinones} en láminas y {el cebolla} picada en una sartén ancha con {el aceite-oliva}, a fuego fuerte, 10 minutos. Sumar ajo y tomillo 1 minuto.",
+    "Procesar con {el porotos-lata} {porotos-lata:enjuagado}, {el nueces}, jugo de limón, sal y pimienta. Enfriar 30 minutos.",
+    "Servir con {el zanahoria} en bastones. Dura 4 días en el refrigerador."
+   ]
+  },
+  "huevos-rellenos-garbanzos": {
+   "pasos": [
+    "Hervir {el huevos} 10 minutos, enfriar en agua y pelar. Cortar al medio y sacar las yemas.",
+    "Procesar las yemas con {el garbanzos-lata} {garbanzos-lata:enjuagado}, mostaza, jugo de limón, sal y agua fría de a cucharadas, hasta que quede cremoso.",
+    "Rellenar, espolvorear páprika y {el perejil picado}, y servir con {el zanahoria} en bastones para el relleno que sobre."
+   ]
+  },
+  "garbanzos-crocantes-cacao-canela": {
+   "pasos": [
+    "Precalentar el horno a 200 °C. Secar muy bien {el garbanzos-lata} {garbanzos-lata:enjuagado} con un paño de cocina.",
+    "Hornear en una sola capa 35 minutos, moviendo la placa cada 10, hasta que estén dorados y crocantes.",
+    "Recién salidos, mezclar con {el cacao-amargo}, {el proteina-soja}, canela, una pizca de sal y unas gotas de agua para que se pegue."
+   ]
+  },
+  "vasitos-garbanzos-pepino-yogur": {
+   "pasos": [
+    "Rallar la mitad {del pepino} y escurrir apretando. Mezclar con {el yogur-griego}, ajo, menta, jugo de limón y sal.",
+    "Mezclar {el garbanzos-lata} {garbanzos-lata:enjuagado} con {el tomate} y el resto {del pepino} en cubos.",
+    "Armar en capas en dos vasos y terminar con páprika."
+   ]
+  },
+  "rollos-canela-manzana": {
+   "descripcion": "El olor a panadería sin mantequilla ni glasé. Se congelan y se calientan en un minuto. Ocho rollos."
+  },
+  "galletas-desayuno-banana-mani": {
+   "pasos": [
+    "Precalentar el horno a 180 °C. Pisar {el banana} y batir con {el mantequilla-mani}, {el huevos} y vainilla.",
+    "Mezclar con {el avena}, {el proteina-soja}, {el pasas-uva}, canela y una cucharadita de polvo de hornear.",
+    "Formar 12 discos grandes en una placa con papel mantequilla y hornear 15 minutos."
+   ]
+  },
+  "brownies-boniato-cacao": {
+   "titulo": "Brownies de camote",
+   "descripcion": "Húmedos y bien oscuros. El camote hace de mantequilla y de azúcar. Nueve cuadrados."
+  },
+  "blondies-garbanzos-banana": {
+   "pasos": [
+    "Precalentar el horno a 180 °C. Procesar {el garbanzos-lata} {garbanzos-lata:enjuagado} con {el banana}, {el mantequilla-mani}, vainilla y 4 cucharadas de agua, hasta que quede liso.",
+    "Sumar {el avena}, {el proteina-soja}, canela y una cucharadita de polvo de hornear, y procesar unos segundos más. Mezclar {el pasas-uva} a mano.",
+    "Extender en un molde con papel mantequilla y hornear 25 minutos."
+   ]
+  },
+  "budin-marmolado-banana-cacao": {
+   "descripcion": "Dos colores con una sola masa, y nada de azúcar: usa las bananas más maduras. Ocho rodajas."
+  },
+  "cookies-cacao-avellanas": {
+   "pasos": [
+    "Precalentar el horno a 180 °C. Procesar {el avena} hasta que sea polvo.",
+    "Pisar {el banana} y mezclar con {el huevos}, {el miel}, {el cacao-amargo}, {el proteina-soja}, media cucharadita de polvo de hornear y lo molido.",
+    "Sumar {el avellanas} en trozos, formar 16 discos en una placa con papel mantequilla y hornear 12 minutos."
+   ]
+  },
+  "crumble-durazno-almendras": {
+   "descripcion": "Fruta que burbujea abajo y avena dorada arriba, sin mantequilla. Con yogur frío. Cuatro porciones."
+  },
+  "pudding-calabaza-chia": {
+   "titulo": "Pudding de zapallo especiado",
+   "descripcion": "Gusto a tarta de zapallo sin prender el horno. Se come frío. Tres porciones."
+  },
+  "donas-horno-cacao": {
+   "descripcion": "Sin freír. Si no tienes molde de donas, salen igual en uno de muffins. Ocho unidades."
+  },
+  "barritas-sesamo-miel": {
+   "pasos": [
+    "Precalentar el horno a 170 °C. Pisar {el banana} con {el miel} y vainilla.",
+    "Mezclar con {el avena}, {el semillas-sesamo}, {el semillas-lino} y {el proteina-soja}. Prensar fuerte en un molde con papel mantequilla.",
+    "Hornear 20 minutos, cortar en 10 en caliente y dejar enfriar para que se endurezcan."
+   ]
+  },
+  "rocas-avena-ciruelas-secas": {
+   "pasos": [
+    "Precalentar el horno a 180 °C. Picar {el ciruelas-secas}.",
+    "Batir {el claras} hasta que hagan espuma. Mezclar con {el avena}, {el proteina-soja}, {el semillas-girasol}, canela y la fruta. Dejar 5 minutos.",
+    "Hacer 12 montoncitos en una placa con papel mantequilla y hornear 14 minutos."
+   ]
+  },
+  "torta-invertida-anana": {
+   "titulo": "Torta invertida de piña",
+   "descripcion": "La piña se carameliza sola contra el molde. Ocho porciones.",
+   "pasos": [
+    "Precalentar el horno a 180 °C. Forrar un molde con papel mantequilla, pincelar con un tercio {del miel} y cubrir con {el anana} en rodajas finas.",
+    "Batir {el huevos} con {el yogur-descremado}, {el aceite-girasol}, vainilla y el resto {del miel}. Mezclar con {el harina-integral}, {el proteina-soja} y 2 cucharaditas de polvo de hornear.",
+    "Volcar sobre la fruta, hornear 38 minutos y dar vuelta tibia."
+   ]
+  },
+  "mousse-maracuya-mango": {
+   "descripcion": "Ácida y aireada, sin crema ni leche condensada. Cuatro copas y tres horas de refrigerador."
+  },
+  "tarta-zapallo-canela": {
+   "descripcion": "El relleno se hace en la licuadora y la base no lleva harina ni mantequilla. Ocho porciones."
+  },
+  "chivito-al-plato-liviano": {
+   "descripcion": "El plato nacional con bife magro, huevo a la plancha y ensalada de frijoles en lugar de fritas y rusa. Dos porciones."
+  },
+  "miniaturas-pescado-ensalada-mixta": {
+   "pasos": [
+    "Precalentar el horno a 220 °C con la placa adentro. Procesar {el avena} con páprika, ajo en polvo y sal, hasta que parezca arena.",
+    "Cortar {el merluza} en trozos de un bocado, secar, pasar por {el huevos} {huevos:batido} y después por lo molido.",
+    "Pincelar la placa caliente con la mitad {del aceite-girasol} y hornear 12 minutos, dando vuelta a la mitad.",
+    "Mezclar {el lechuga}, {el tomate}, {el zanahoria} rallada y {el cebolla} con vinagre y el resto {del aceite-girasol}. Servir con limón."
+   ]
+  },
+  "chaja-liviano": {
+   "pasos": [
+    "Precalentar el horno a 180 °C. Batir {el huevos} con dos tercios {del miel} 8 minutos, hasta que tripliquen su volumen.",
+    "Incorporar {el harina-integral} y {el semillas-lino} con movimientos suaves. Hornear 18 minutos en un molde con papel mantequilla y enfriar.",
+    "Cocinar un tercio {del durazno} con 4 cucharadas de agua 5 minutos y pisar: es el almíbar. Batir {el yogur-griego} con vainilla y el resto {del miel}.",
+    "Cortar la base en dos capas, humedecer con el almíbar y rellenar y cubrir con la crema y el resto {del durazno} en cubos. Enfriar una hora."
+   ]
+  },
+  "pamplona-pollo-ensalada-porotos": {
+   "titulo": "Pamplona de pollo con ensalada de frijoles"
+  },
+  "mejillones-provenzal-pallares": {
+   "descripcion": "De la costa de Maldonado: ajo, perejil y limón, con frijoles cremosos para juntar el jugo. Dos porciones."
+  },
+  "empanadas-tucumanas-integrales": {
+   "pasos": [
+    "Mezclar {el harina-integral} con sal, dos tercios {del aceite-girasol} y 140 ml de agua tibia. Amasar 5 minutos y dejar descansar 30.",
+    "Rehogar {el cebolla} y {el morron-rojo} picados con el resto {del aceite-girasol} 12 minutos. Sumar {el nalga} en cubitos, páprika, comino y ají molido, y cocinar 4 minutos. Salar y enfriar del todo.",
+    "Hervir {el huevos} 10 minutos, enfriar en agua y pelar.",
+    "Mezclar el relleno con {el huevos} {huevos:picado} y {el cebolla-verdeo}. Estirar 12 discos, rellenar y repulgar.",
+    "Hornear a 230 °C 15 minutos, hasta que estén doradas. Servir con limón."
+   ]
+  },
+  "humita-olla-ensalada-porotos": {
+   "titulo": "Humita en olla con ensalada de frijoles",
+   "descripcion": "La del noroeste, cremosa y apenas dulce, con frijoles y tomate para completar el plato. Tres porciones.",
+   "pasos": [
+    "Usar {el porotos-negros} {porotos-negros:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-negros=60 minutos}.",
+    "Rallar o procesar {el choclo} desgranado. Rehogar {el cebolla} y {el morron-rojo} picados en una olla con la mitad {del aceite-oliva} 8 minutos, con páprika y ají molido.",
+    "Sumar {el choclo} y {el leche-descremada}, y cocinar a fuego bajo 15 minutos, revolviendo. Mezclar {el claras} y {el queso-magro}, y revolver 3 minutos. Terminar con albahaca.",
+    "Condimentar {el porotos-negros} y {el tomate} en cubos con el resto {del aceite-oliva}, vinagre y sal. Servir al lado."
+   ]
+  },
+  "vitel-tone-liviano": {
+   "pasos": [
+    "Usar {el porotos-alubia} {porotos-alubia:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-alubia=50 minutos}.",
+    "Hervir {el peceto} entero con {el zanahoria}, laurel, pimienta y sal, a fuego bajo, 50 minutos. Enfriar en el caldo y cortar en rebanadas muy finas.",
+    "Licuar {el atun-al-agua} {atun-al-agua:escurrido} con {el yogur-griego}, mostaza, limón, la mitad {del aceite-oliva} y 3 cucharadas del líquido de cocción. Cubrir las rebanadas y enfriar 2 horas.",
+    "Hervir {el chauchas} 7 minutos y enfriar. Mezclar con {el porotos-alubia}, {el tomate}, {el zanahoria} en rodajas, el resto {del aceite-oliva} y vinagre."
+   ]
+  },
+  "milanesa-napolitana-pure-zapallo": {
+   "descripcion": "Rebozada con avena, con salsa, orégano y mozzarella gratinada. Dos porciones."
+  },
+  "guiso-trigo-garbanzos": {
+   "pasos": [
+    "Remojar {el trigo-grano} y {el garbanzos} toda la noche. Colar.",
+    "Cortar {el aguja} en cubos y {aguja:dorarlo} en una olla grande con {el aceite-girasol}, 6 minutos. Sumar {el cebolla} y {el morron-rojo} picados, ajo, comino y páprika, y cocinar 8 minutos.",
+    "Agregar {el tomate-lata} {tomate-lata:triturado}, {el trigo-grano}, {el garbanzos} y 1,8 litros de agua. Cocinar tapado a fuego bajo 70 minutos y salar al final.",
+    "Sumar {el zapallo} en cubos y cocinar 15 minutos más, hasta que espese el guiso."
+   ]
+  },
+  "cerdo-riojana-arroz": {
+   "descripcion": "Pimentones, arvejas y huevo a la plancha sobre el cerdo dorado, sin las papas fritas. Dos porciones.",
+   "pasos": [
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "Rehogar {el cebolla} y {el morron-rojo} en tiras en una sartén con la mitad {del aceite-girasol}, 10 minutos. Sumar ajo, páprika, {el arvejas-congeladas} y media taza de agua, y cocinar 5 minutos.",
+    "{si lomo-cerdo:pieza} Cortar {el lomo-cerdo} en medallones de 2 cm, salar y dorar en otra sartén con el resto {del aceite-girasol}, 4 minutos por lado.",
+    "{si lomo-cerdo:picada} Dorar {el lomo-cerdo} en una olla ancha con el resto {del aceite-girasol}, {lomo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Salar.",
+    "Hacer {el huevos} a la plancha y picar. Servir {el lomo-cerdo} con las verduras por encima, {el huevos} y {el arroz-integral}."
+   ]
+  },
+  "fugazzeta-integral": {
+   "descripcion": "La pizza porteña de cebolla, con masa integral y una capa de queso cottage que hace rendir el queso. Cuatro porciones."
+  },
+  "torta-galesa-integral": {
+   "pasos": [
+    "Precalentar el horno a 165 °C. Hidratar {el pasas-uva} en {el leche-descremada} {leche-descremada:tibio} 10 minutos.",
+    "Batir {el huevos} con {el miel} y {el aceite-girasol}. Sumar {el pasas-uva} con su líquido.",
+    "Mezclar con {el harina-integral}, {el proteina-soja}, {el cacao-amargo}, {el nueces} en trozos, canela, clavo, nuez moscada y 2 cucharaditas de polvo de hornear.",
+    "Hornear 45 minutos en un molde con papel mantequilla. Enfriar, envolver y esperar al menos un día."
+   ]
+  },
+  "locro-porotos-calabaza": {
+   "titulo": "Locro vegetariano de frijoles y zapallo",
+   "pasos": [
+    "Usar {el porotos-pallares} {porotos-pallares:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-pallares=60 minutos}.",
+    "Usar {el porotos-alubia} {porotos-alubia:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-alubia=50 minutos}.",
+    "Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla} y {el puerro} picados en una olla grande con la mitad {del aceite-girasol} 8 minutos. Sumar {el soja-texturizada}, comino y páprika, y dorar 5 minutos.",
+    "Agregar {el calabaza} en cubos, {el choclo} desgranado, {el porotos-pallares}, {el porotos-alubia} y 1,5 litros de agua. Salar y cocinar 40 minutos, pisando los cubos contra la olla.",
+    "Entibiar el resto {del aceite-girasol} con páprika, ají molido y cebolla verde, y servir como salsa."
+   ]
+  },
+  "medialunas-integrales-yogur": {
+   "descripcion": "No son las de mantequilla de la panadería, pero salen tiernas, con forma y olor de medialuna. Ocho unidades."
+  },
+  "estrogonof-pollo-liviano": {
+   "pasos": [
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en trozos de 3 cm y {pechuga-pollo:dorarlo} en una olla ancha con {el aceite-girasol}, 5 minutos. Retirar.",
+    "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una olla ancha con {el aceite-girasol}, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "En la misma olla, dorar {el champinones} en láminas 6 minutos. Sumar {el cebolla} picada y ajo, y cocinar 5 minutos.",
+    "Agregar {el tomate-lata} {tomate-lata:triturado}, mostaza, páprika y {el pechuga-pollo}, y cocinar 8 minutos.",
+    "Apagar, esperar 2 minutos y mezclar {el yogur-griego}, para que no se corte. Servir con {el arroz-integral} y {el brocoli} al vapor."
+   ]
+  },
+  "galinhada-integral": {
+   "pasos": [
+    "{si muslo-pollo:pieza} Cortar {el muslo-pollo} en trozos de 3 cm y {muslo-pollo:dorarlo} en una olla ancha con {el aceite-girasol}, 5 minutos. Retirar.",
+    "{si muslo-pollo:picada} Dorar {el muslo-pollo} en una olla ancha con {el aceite-girasol}, {muslo-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "En la misma olla, rehogar {el cebolla}, {el morron-rojo} y {el zanahoria} picados 8 minutos. Sumar ajo, cúrcuma y {el tomate} en cubos.",
+    "Agregar {el arroz-integral} y {el muslo-pollo}, cubrir con 750 ml de agua caliente, salar y cocinar tapado a fuego bajo {tiempo arroz-integral=30 minutos}.",
+    "Sumar {el arvejas-congeladas} y {el choclo} desgranado, cocinar 6 minutos más y terminar con cebolla verde y perejil."
+   ]
+  },
+  "vaca-atolada-berza": {
+   "descripcion": "Guiso caipira: la yuca se deshace y la carne queda «empantanada». Con frijoles y hojas verdes. Cuatro porciones."
+  },
+  "bobo-camarones-arroz": {
+   "descripcion": "Crema de yuca y camarones de Bahía, con un toque de coco en lugar de la lata entera. Tres porciones.",
+   "pasos": [
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "Hervir {el mandioca} en trozos 25 minutos, hasta que esté bien tierna, y licuar con {el leche-coco} y una taza de su agua.",
+    "Rehogar {el cebolla} y {el morron-rojo} picados en una olla con {el aceite-girasol} 8 minutos. Sumar ajo, páprika y {el tomate} en cubos, y cocinar 6 minutos.",
+    "Agregar el puré, calentar y sumar {el camarones} con limón y sal, 3 minutos. Terminar con cilantro.",
+    "Servir con {el arroz-integral} y {el berza} en tiras finas y apenas {berza:salteado}."
+   ]
+  },
+  "escondidinho-carne-mandioca": {
+   "titulo": "Escondidinho de carne y yuca",
+   "descripcion": "El pastel del nordeste: relleno jugoso escondido bajo un puré de yuca aligerado con coliflor. Cuatro porciones."
+  },
+  "acaraje-horno-camarones": {
+   "descripcion": "Los buñuelos de frijoles de Salvador, sin freír en dendê, con vinagreta de tomate. Tres porciones."
+  },
+  "cuscuz-nordestino-huevo": {
+   "pasos": [
+    "Mezclar {el polenta} con sal y 5 cucharadas de agua, y dejar 10 minutos para que se hidrate.",
+    "Cocinar al vapor en una cuscuzera o en un colador forrado con un paño de cocina, tapado, 8 minutos.",
+    "Saltear {el berza} en tiras finas en una sartén antiadherente 2 minutos. Sumar {el huevos} {huevos:batido} con {el claras} y revolver hasta que cuajen.",
+    "Servir sobre el cuscuz con {el tomate} en cubos y {el queso-magro}."
+   ]
+  },
+  "pan-queso-boniato-avena": {
+   "titulo": "Pan de queso de camote",
+   "descripcion": "El pão de queijo de Minas con camote y avena: tierno, con queso y con fibra. Dieciséis bolitas, dos por porción."
+  },
+  "tutu-porotos-berza-huevo": {
+   "titulo": "Tutu de frijoles con berza y huevo",
+   "descripcion": "De Minas Gerais: frijoles pisados y espesados con fariña, sin tocino. Barato y muy llenador. Tres porciones."
+  },
+  "bolo-fuba-integral": {
+   "pasos": [
+    "Precalentar el horno a 180 °C. Licuar {el huevos} con {el yogur-descremado}, {el banana}, {el miel} y {el aceite-girasol}.",
+    "Mezclar con {el harina-maiz}, {el harina-integral}, {el proteina-soja}, {el semillas-lino}, una cucharadita de anís y 2 cucharaditas de polvo de hornear.",
+    "Hornear 35 minutos en un molde con papel mantequilla."
+   ]
+  },
+  "curau-choclo-canela": {
+   "pasos": [
+    "Licuar {el choclo} desgranado con {el leche-descremada} y {el leche-polvo-descremada} 3 minutos. Colar solo si lo quieres bien liso: en la cáscara está la fibra.",
+    "Cocinar a fuego bajo con {el miel} y una pizca de sal 15 minutos, revolviendo siempre, hasta que espese.",
+    "Repartir en 4 potes, enfriar y espolvorear canela y {el semillas-lino} {semillas-lino:molido}."
+   ]
+  },
+  "pacoca-mani-avena": {
+   "pasos": [
+    "Procesar {el mani} con {el avena} hasta que parezca arena, sin llegar a pasta.",
+    "Sumar {el datiles}, {el proteina-soja}, una pizca de sal y 2 cucharadas de agua, y procesar hasta que al apretar se una.",
+    "Prensar en 10 moldes chicos, o en una placa y cortar. Dura dos semanas en el refrigerador."
+   ]
+  }
+ }
+}

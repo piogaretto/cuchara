@@ -26,7 +26,7 @@ String cantidadLegible(double v) {
   final r = (v * 10).round() / 10;
   return r == r.roundToDouble()
       ? r.toStringAsFixed(0)
-      : r.toStringAsFixed(1).replaceAll('.', ',');
+      : r.toStringAsFixed(1).replaceAll('.', paisActual.decimal);
 }
 
 /// La cantidad de un nutriente, con más decimales cuanto más chica: 120,
@@ -35,7 +35,7 @@ String cifraNutriente(double v) {
   if (v >= 100) return v.round().toString();
   if (v >= 10) return cantidadLegible(v);
   final r2 = (v * 100).round() / 100;
-  return r2.toStringAsFixed(2).replaceAll('.', ',').replaceAll(RegExp(r',?0+$'), '');
+  return r2.toStringAsFixed(2).replaceAll(RegExp(r'\.?0+$'), '').replaceAll('.', paisActual.decimal);
 }
 
 /// "Arroz integral (crudo)" → "arroz integral".

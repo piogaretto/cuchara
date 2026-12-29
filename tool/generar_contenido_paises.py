@@ -1,11 +1,13 @@
-"""Arma assets/contenido_cl.json y assets/contenido_py.json: los nombres de
-alimentos y los textos de recetas que en Chile y Paraguay se dicen distinto.
+"""Arma assets/contenido_XX.json (cl, py, bo, pe, es): los nombres de alimentos y
+los textos de recetas que en cada país se dicen distinto.
 
 El catálogo y las recetas se escriben en uruguayo. Acá va, por país, cómo se
 dice cada palabra; el script la cambia en nombres, títulos, descripciones y
 pasos, hace concordar el artículo y el adjetivo si cambia el género, y guarda
 solo lo que quedó distinto. Lo que no sale de una palabra (un corte de carne)
 va en `alimentos`; un texto que haya que escribir entero, en `recetas`.
+España, que cambia mucho más, está en palabras_es.py: además lleva regex que se
+aplican antes (`antes`) y después (`despues`), y más `adjetivos` que concuerdan.
 
 Uso: python3 tool/generar_contenido_paises.py
 (correrlo después de sumar alimentos o recetas)
@@ -168,6 +170,147 @@ PAISES = {
         },
         "recetas": {},
     },
+    "bo": {
+        "tuteo": True,
+        "palabras": {
+            **_COMUNES,
+            "asadera/asaderas f": "bandeja/bandejas f",
+            "boniato/boniatos m": "camote/camotes m",
+            "calabacín/calabacines m": "zapallo butternut/zapallos butternut m",
+            "calabaza/calabazas f": "zapallo/zapallos m",
+            "cebolla de verdeo f": "cebolla verde f",
+            "verdeo m": "cebolla verde f",
+            "chaucha/chauchas f": "vainita/vainitas f",
+            "feta/fetas f": "rebanada/rebanadas f",
+            "frankfurter/frankfurters m": "salchicha/salchichas f",
+            "galletita/galletitas f": "galleta/galletas f",
+            "heladera/heladeras f": "refrigerador/refrigeradores m",
+            "maíz para pop m": "maíz para pipoca m",
+            "mandioca/mandiocas f": "yuca/yucas f",
+            "manteca/mantecas f": "mantequilla/mantequillas f",
+            "mondongo m": "panza f",
+            "morrón/morrones m": "pimentón/pimentones m",
+            "pimentón m": "páprika f",
+            "muzzarella f": "mozzarella f",
+            "panceta f": "tocino m",
+            "pancho/panchos m": "hot dog/hot dogs m",
+            "papel manteca m": "papel mantequilla m",
+            "poroto/porotos m": "frijol/frijoles m",
+            "porotos frutilla mp": "frijoles cranberry mp",
+            "quinoa f": "quinua f",
+            "refresco/refrescos m": "gaseosa/gaseosas f",
+            "repasador/repasadores m": "paño de cocina/paños de cocina m",
+            "soja f": "soya f",
+            "zucchini m": "zapallito italiano m",
+            "queso feta m": "queso feta m",
+            "manteca de cacao f": "manteca de cacao f",
+        },
+        "alimentos": {
+            "aji-picante": ("Locoto o ají picante", None),
+            "azucar-rubia": ("Azúcar morena", None),
+            "bife-ancho": ("Ojo de bife", None),
+            "bife-angosto": ("Bife chorizo", None),
+            "calabaza": ("Zapallo butternut", "m"),
+            "calabaza-asada": ("Zapallo butternut asado", "m"),
+            "cocoa-azucarada": ("Cacao azucarado en polvo", "m"),
+            "crema-acida": ("Crema agria", None),
+            "fecula-mandioca": ("Almidón de yuca", "m"),
+            "grasa-cerdo": ("Manteca de cerdo", "f"),
+            "lomo-cocido": ("Lomito de res a la plancha", None),
+            "lomo-vacuno": ("Lomito de res", None),
+            "pata-pollo": ("Pierna de pollo con piel", None),
+            "picana": ("Picaña", None),
+            "picana-cocida": ("Picaña a la plancha", None),
+            "platano-macho": ("Plátano de freír", None),
+            "pochoclo": ("Pipoca sin aceite", "f"),
+            "pochoclo-caramelo": ("Pipoca acaramelada", "f"),
+            "porotos-alubia": ("Frijoles blancos (secos)", None),
+        },
+        "recetas": {},
+    },
+    "pe": {
+        "tuteo": True,
+        "palabras": {
+            **_COMUNES,
+            "asadera/asaderas f": "bandeja/bandejas f",
+            "banana/bananas f": "plátano/plátanos m",
+            "banana y avena licuadas f": "plátano y avena licuados m",
+            "boniato/boniatos m": "camote/camotes m",
+            "bife/bifes m": "bistec/bistecs m",
+            "calabacín/calabacines m": "zapallo butternut/zapallos butternut m",
+            "calabaza/calabazas f": "zapallo/zapallos m",
+            "camarón/camarones m": "langostino/langostinos m",
+            "cebolla de verdeo f": "cebollita china f",
+            "verdeo m": "cebollita china f",
+            "chaucha/chauchas f": "vainita/vainitas f",
+            "cilantro m": "culantro m",
+            "dulce de leche m": "manjar blanco m",
+            "feta/fetas f": "tajada/tajadas f",
+            "frankfurter/frankfurters m": "hot dog/hot dogs m",
+            "frutilla/frutillas f": "fresa/fresas f",
+            "galletita/galletitas f": "galleta/galletas f",
+            "heladera/heladeras f": "refrigeradora/refrigeradoras f",
+            "jengibre m": "kion m",
+            "maíz para pop m": "maíz para canchita m",
+            "mandioca/mandiocas f": "yuca/yucas f",
+            "manteca/mantecas f": "mantequilla/mantequillas f",
+            "mejillón/mejillones m": "choro/choros m",
+            "merienda/meriendas f": "lonche/lonches m",
+            "morrón/morrones m": "pimiento/pimientos m",
+            "pimentón m": "páprika f",
+            "muslo/muslos m": "encuentro/encuentros m",
+            "muzzarella f": "mozzarella f",
+            "panceta f": "tocino m",
+            "pancho/panchos m": "hot dog/hot dogs m",
+            "papel manteca m": "papel mantequilla m",
+            "poroto/porotos m": "frijol/frijoles m",
+            "porotos frutilla mp": "frijoles cranberry mp",
+            "porotos caupí mp": "frijoles castilla mp",
+            "puerro/puerros m": "poro/poros m",
+            "quinoa f": "quinua f",
+            "refresco/refrescos m": "gaseosa/gaseosas f",
+            "remolacha/remolachas f": "beterraga/beterragas f",
+            "repasador/repasadores m": "secador/secadores m",
+            "repollo/repollos m": "col/coles f",
+            "repollo chino m": "col china f",
+            "repollo colorado m": "col morada f",
+            "repollo crespo m": "col crespa f",
+            "salsa de soja f": "sillao m",
+            "soja f": "soya f",
+            "zapallito/zapallitos m": "zapallito italiano/zapallitos italianos m",
+            "zucchini m": "zapallito italiano m",
+            "queso feta m": "queso feta m",
+            "banana split f": "banana split f",
+            "manteca de cacao f": "manteca de cacao f",
+        },
+        "alimentos": {
+            "arveja-china": ("Holantao", "m"),
+            "azucar-impalpable": ("Azúcar en polvo", None),
+            "brotes-soja": ("Frejolito chino", "m"),
+            "calabaza": ("Zapallo butternut", "m"),
+            "calabaza-asada": ("Zapallo butternut asado", "m"),
+            "cocoa-azucarada": ("Cacao azucarado en polvo", "m"),
+            "crema-acida": ("Crema agria", None),
+            "grasa-cerdo": ("Manteca de cerdo", "f"),
+            "harina-leudante": ("Harina preparada", None),
+            "harina-trigo": ("Harina de trigo sin preparar", None),
+            "lomo-cocido": ("Lomo fino a la plancha", None),
+            "lomo-vacuno": ("Lomo fino de res", None),
+            "pan-blanco": ("Pan blanco", None),
+            "pata-pollo": ("Pierna de pollo con piel", None),
+            "picana": ("Picaña", None),
+            "picana-cocida": ("Picaña a la plancha", None),
+            "pochoclo": ("Canchita sin aceite", "f"),
+            "pochoclo-caramelo": ("Canchita acaramelada", "f"),
+            "pollo-garron": ("Pierna con encuentro de pollo", None),
+            "platano-macho": ("Plátano bellaco (para freír)", None),
+            "porotos-alubia": ("Frijoles blancos (secos)", None),
+            "porotos-amarillos": ("Frijoles canario (secos)", None),
+            "porotos-pallares": ("Pallares (secos)", None),
+            "vieiras": ("Conchas de abanico", "fp"),
+        },
+        "recetas": {},
+    },
     "es": ESPANA,
 }
 
@@ -246,6 +389,12 @@ class Traductor:
             elif "=" in p and not p.startswith("{tiempo"):
                 antes, alias = p[:-1].split("=", 1)
                 partes[i] = antes + "=" + self._palabras(alias) + "}"
+            elif not p.startswith(("{tiempo", "{si")):  # {boniato:pisarlo}, {el pan tibio}
+                m = re.match(r"(\{(?:(?:el|del) )?[\w-]+)(.*)", p)
+                resto = m[2]
+                for patron, nuevo in self.antes:
+                    resto = patron.sub(nuevo, resto)
+                partes[i] = m[1] + resto
         if self.tuteo:
             partes = [p if p.startswith("{") else a_tu(p) for p in partes]
         t = "".join(partes)

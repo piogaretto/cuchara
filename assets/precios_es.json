@@ -27,6 +27,12 @@
    "fecha": "2026-12-28",
    "nota": "Precio de la tienda online de fines de diciembre de 2026, leído en finditapp.es."
   },
+  "alcampo": {
+   "nombre": "Alcampo",
+   "url": "https://www.compraonline.alcampo.es",
+   "fecha": "2026-12-29",
+   "nota": "Precio de la tienda online de fines de diciembre de 2026, leído en finditapp.es."
+  },
   "eci": {
    "nombre": "El Corte Inglés",
    "url": "https://www.elcorteingles.es/supermercado",
@@ -77,14 +83,14 @@
    "detalle": "Carne picada de vacuno baja en grasa, 15,97 € el kilo o litro"
   },
   "tofu-firme": {
-   "porKg": 19.16,
-   "fuente": "estimado",
-   "detalle": "Precio uruguayo ($ 819) × 0.0234, la relación de precios de alimentos parecidos"
+   "porKg": 6.36,
+   "fuente": "mercadona",
+   "detalle": "Tofu firme 275 g, 1,75 €"
   },
   "tempeh": {
-   "porKg": 37.44,
+   "porKg": 13,
    "fuente": "estimado",
-   "detalle": "Precio uruguayo ($ 1600) × 0.0234, la relación de precios de alimentos parecidos"
+   "detalle": "Supuesto: el doble que el tofu"
   },
   "arroz-integral": {
    "porKg": 1.65,
@@ -177,9 +183,9 @@
    "detalle": "Pimiento rojo, 2,90 € el kilo o litro"
   },
   "champinones": {
-   "porKg": 12.78,
+   "porKg": 5,
    "fuente": "estimado",
-   "detalle": "Precio uruguayo ($ 600) × 0.0213, la relación de precios de alimentos parecidos"
+   "detalle": "Supuesto: algo menos que el portobello"
   },
   "tomate": {
    "porKg": 2.0,
@@ -442,7 +448,7 @@
    "detalle": "Precio uruguayo ($ 230) × 0.0155, la relación general"
   },
   "proteina-soja-50": {
-   "porKg": 8,
+   "porKg": 8.36,
    "fuente": "estimado",
    "detalle": "Supuesto: como la soja texturizada"
   },
@@ -482,9 +488,9 @@
    "detalle": "Cacao puro, 16,60 € el kilo o litro"
   },
   "soja-texturizada": {
-   "porKg": 8,
-   "fuente": "estimado",
-   "detalle": "Supuesto: soja texturizada de marca blanca, unos 2 € los 250 g"
+   "porKg": 8.36,
+   "fuente": "alcampo",
+   "detalle": "Soja texturizada 250 g, 2,09 €"
   },
   "gluten-trigo": {
    "porKg": 9,
@@ -4822,9 +4828,9 @@
    "detalle": "Berenjena (2.59 por kg) ÷ 0.9, lo que rinde al cocinarlo"
   },
   "champinones-cocidos": {
-   "porKg": 18.26,
+   "porKg": 7.14,
    "fuente": "estimado",
-   "detalle": "Champiñones (12.78 por kg) ÷ 0.7, lo que rinde al cocinarlo"
+   "detalle": "Champiñones (5 por kg) ÷ 0.7, lo que rinde al cocinarlo"
   },
   "esparragos-cocidos": {
    "porKg": 20.94,
@@ -5752,7 +5758,7 @@
    "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
   },
   "milanesa-soja": {
-   "porKg": 2.89,
+   "porKg": 2.98,
    "fuente": "estimado",
    "detalle": "Suma de lo que cuestan los ingredientes de una receta común"
   },

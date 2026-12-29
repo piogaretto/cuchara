@@ -87,7 +87,8 @@ class _HojaPresupuestoState extends ConsumerState<_HojaPresupuesto> {
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             decoration: InputDecoration(
               labelText: 'Otro monto'.tr,
-              prefixText: '${paisActual.simbolo} ',
+              prefixText: paisActual.simboloDespues ? null : '${paisActual.simbolo} ',
+              suffixText: paisActual.simboloDespues ? paisActual.simbolo : null,
               helperText: 'Entre ${pesos(paisActual.presupuestoMinimo)} y ${pesos(paisActual.presupuestoMaximo)}.'.tr,
               suffixIcon: IconButton(
                 tooltip: 'Usar este monto'.tr,

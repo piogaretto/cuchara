@@ -720,7 +720,7 @@
    "descripcion": "Hamburguesas al horno de lentejas, avena y zanahoria, con ensalada de repollo. Ocho hamburguesas, dos por persona (o tres, si tienes más hambre).",
    "pasos": [
     "Hervir {el lentejas} {tiempo lentejas=25 minutos} y {lentejas:escurrirlo} bien.",
-    "{lentejas:Pisarlo} con {el avena}, {el zanahoria rallado}, {el cebolla picado} y {cebolla:rehogado}, comino, ajo y sal.",
+    "{lentejas:Aplastarlo} con {el avena}, {el zanahoria rallado}, {el cebolla picado} y {cebolla:rehogado}, comino, ajo y sal.",
     "Formar 8 hamburguesas y hornearlas en una bandeja aceitada 12 minutos por lado a 200 °C.",
     "Servir con {el repollo} en tiras finas con limón y un poco de {aceite-girasol}."
    ]
@@ -944,7 +944,7 @@
    "pasos": [
     "{si soja-texturizada}Hidratar {el soja-texturizada} 10 minutos en agua caliente y {soja-texturizada:escurrirlo}; se suma a la salsa con {el lentejas}.",
     "{sino soja-texturizada:picada,pieza} Dorar {el soja-texturizada} en una sartén caliente, {soja-texturizada:desgranándolo} con una cuchara de madera, 6 minutos; se suma a la salsa con {el lentejas}.",
-    "Hervir {el papa} con cáscara, {papa:pelarlo} y {papa:pisarlo} en caliente.",
+    "Hervir {el papa} con cáscara, {papa:pelarlo} y {papa:aplastarlo} en caliente.",
     "Mezclar con {el huevos=huevo/m}, sal y {el harina-trigo=harina de trigo} poco a poco hasta tener una masa que no se pegue. Hacer cilindros y cortar los ñoquis.",
     "Para la salsa, hervir {el lentejas} {tiempo lentejas=20 minutos}. Rehogar {el cebolla} y {el zanahoria} en {el aceite-girasol}, sumar {el tomate} y {el lentejas} y cocinar 15 minutos.",
     "Hervir los ñoquis hasta que suban y servir con la salsa."
@@ -986,7 +986,7 @@
    "pasos": [
     "Usar {el garbanzos} {garbanzos:hervido} y bien {garbanzos:seco}.",
     "{garbanzos:Mezclarlo} con {el aceite-girasol}, pimentón, comino y sal.",
-    "Hornear 30 minutos a 200 °C, moviendo la bandeja cada 10, hasta que estén {garbanzos:crocante}."
+    "Hornear 30 minutos a 200 °C, moviendo la bandeja cada 10, hasta que estén {garbanzos:crujiente}."
    ]
   },
   "torta-zapallitos": {
@@ -1035,7 +1035,7 @@
    "pasos": [
     "Para la masa, mezclar {el harina-trigo=harina de trigo} con 35 ml de {aceite-girasol}, sal y unos 140 ml de agua templada. Amasar y dejar descansar 15 minutos.",
     "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en caldo caliente y escurrirla apretando bien.",
-    "Hervir {el zapallo} en cubos {tiempo zapallo=10 minutos} y {zapallo:pisarlo}.",
+    "Hervir {el zapallo} en cubos {tiempo zapallo=10 minutos} y {zapallo:aplastarlo}.",
     "Rehogar {el cebolla} en el resto {del aceite-girasol} y mezclar con {el soja-texturizada=soja}, {el zapallo}, {el huevos=huevo/m}, nuez moscada y sal.",
     "Forrar una tartera con la masa, rellenar, tapar con el resto de la masa y hornear 35 minutos a 200 °C."
    ]
@@ -1058,7 +1058,7 @@
     "Hervir {el arroz-blanco} {tiempo arroz-blanco=15 minutos}.",
     "Mezclar {el soja-texturizada=soja} con {el arroz-blanco}, {el avena}, {el huevos=huevo/m}, {el zanahoria rallado}, {el cebolla picado}, ajo y sal. Formar 8 hamburguesas.",
     "Hornearlas en una bandeja untada con {el aceite-girasol} 12 minutos por lado a 200 °C.",
-    "Servir con {el zapallo} {zapallo:hervido} y {zapallo:pisado}."
+    "Servir con {el zapallo} {zapallo:hervido} y {zapallo:aplastado}."
    ]
   },
   "estofado-soja-papas": {
@@ -1148,7 +1148,14 @@
    "descripcion": "Pan integral con ricotta, espinaca salteada y huevo. Calcio, colina, folato y proteína para arrancar."
   },
   "merluza-pure-brocoli": {
-   "descripcion": "Merluza con puré de boniato, brócoli y semillas de lino: ligero y muy completo."
+   "descripcion": "Merluza con puré de boniato, brócoli y semillas de lino: ligero y muy completo.",
+   "pasos": [
+    "Hervir {el boniato} {tiempo boniato=15 minutos} y {boniato:aplastarlo} con {el leche-descremada}.",
+    "Cocinar {el brocoli} al vapor 6 minutos.",
+    "{si merluza:pieza} Hacer {el merluza} en una sartén con {el aceite-oliva}, {tiempo merluza=3 minutos} por lado, con limón.",
+    "{si merluza:picada} Dorar {el merluza} en una sartén con {el aceite-oliva} y limón, {merluza:desgranándolo} con una cuchara de madera, 6 minutos.",
+    "Servir con el puré, {el brocoli}, {el espinaca crudo} y {el semillas-lino} {semillas-lino:molido}."
+   ]
   },
   "pudding-chia-yogur": {
    "descripcion": "Chía hidratada en leche con yogur griego, fresas, plátano y almendras. Se deja hecho la noche anterior.",
@@ -1326,7 +1333,13 @@
   },
   "hamburguesas-seitan-porotos": {
    "titulo": "Hamburguesas de seitán y alubias",
-   "descripcion": "Hamburguesas de gluten y alubias negras a la plancha, en pan con lechuga y tomate."
+   "descripcion": "Hamburguesas de gluten y alubias negras a la plancha, en pan con lechuga y tomate.",
+   "pasos": [
+    "Usar {el porotos-negros} {porotos-negros:hervido} y {porotos-negros:aplastarlo} con {el cebolla} {cebolla:rehogado}, ajo, comino, pimentón y sal.",
+    "Sumar {el avena} y {el gluten-trigo} y amasar 2 minutos con un chorrito de agua, hasta que la masa esté elástica.",
+    "Formar 4 hamburguesas finas y cocinarlas en la plancha con {el aceite-girasol}, 5 minutos por lado.",
+    "Servir en {el pan-blanco} con {el lechuga} y {el tomate}."
+   ]
   },
   "crema-zapallo-lentejas": {
    "titulo": "Crema de calabaza con lentejas",
@@ -1341,7 +1354,12 @@
   },
   "polenta-dulce-banana": {
    "titulo": "Polenta dulce con leche y plátano",
-   "descripcion": "Polenta cocida en leche con canela y un poco de proteína de soja, con plátano aplastado. Llena y cuesta poco."
+   "descripcion": "Polenta cocida en leche con canela y un poco de proteína de soja, con plátano aplastado. Llena y cuesta poco.",
+   "pasos": [
+    "Calentar {el leche-descremada} con canela y {el proteina-soja-50}, revolviendo para que no queden grumos.",
+    "Sumar {el polenta} en lluvia y cocinar 3 minutos sin dejar de revolver, hasta que espese.",
+    "Servir con {el banana} {banana:aplastado} por arriba."
+   ]
   },
   "chocolatada-proteica": {
    "pasos": [
@@ -1374,7 +1392,7 @@
   "sopa-pollo-fideos": {
    "descripcion": "Sopa casera de pollo con zanahoria, patata, calabaza y fideos. Rinde cuatro platos y reconforta.",
    "pasos": [
-    "{si pollo-entero} Hervir {el pollo-entero=pollo} {pollo-entero:trozado} en 2 litros de agua con {el cebolla}, sal y laurel, 30 minutos, sacando la espuma.",
+    "{si pollo-entero} Hervir {el pollo-entero=pollo} {pollo-entero:troceado} en 2 litros de agua con {el cebolla}, sal y laurel, 30 minutos, sacando la espuma.",
     "{si pollo-entero} Retirar {el pollo-entero=pollo}, {pollo-entero:desmenuzarlo} y descartar huesos y piel.",
     "{sino pollo-entero:pieza,picada} Hervir 2 litros de agua con {el cebolla}, sal y laurel, 10 minutos, para hacer el caldo.",
     "Sumar al caldo {el zanahoria}, {el papa} y {el zapallo} en cubos y cocinar 15 minutos.",
@@ -1559,7 +1577,7 @@
     "Cortar {el pan-blanco} en cubos y remojarlo en {el leche-descremada} templada 15 minutos, hasta que esté bien blando.",
     "Precalentar el horno a 170 °C y poner a calentar una bandeja de horno con 2 cm de agua para el baño María.",
     "Aplastar {el banana} con un tenedor; cuanto más maduro, más dulce queda sin añadir azúcar.",
-    "Batir o aplastar lo remojado con {el huevos}, {el proteina-soja-50}, {el esencia-vainilla}, canela y la mitad {del banana} {banana:pisado}, hasta tener una mezcla uniforme.",
+    "Batir o aplastar lo remojado con {el huevos}, {el proteina-soja-50}, {el esencia-vainilla}, canela y la mitad {del banana} {banana:aplastado}, hasta tener una mezcla uniforme.",
     "Mezclar con el resto {del banana}, volcar en un molde de bizcocho aceitado y ponerlo dentro de la bandeja de horno con agua.",
     "Hornear 45 minutos, hasta que el centro esté firme al tocarlo y un cuchillo salga limpio.",
     "Dejar enfriar y llevar a la nevera 2 horas antes de desmoldar: frío se corta mucho mejor. Cortar en 6 raciones."
@@ -1682,7 +1700,7 @@
     "Batir {el huevos} en un bol aparte y sumarles un cucharón de la mezcla caliente, poco a poco y batiendo: así se templan y no se cortan.",
     "Volcar todo en la olla junto con lo disuelto y cocinar a fuego bajo, revolviendo sin parar con cuchara de madera, 5 a 7 minutos, hasta que espese y cubra el dorso de la cuchara.",
     "Apagar, sacar la canela, sumar {el esencia-vainilla} y endulzar con edulcorante a gusto.",
-    "Repartir en 4 vasitos, tapar con film tocando la superficie (para que no haga nata) y enfriar 2 horas. Servir con canela espolvoreada."
+    "Repartir en 4 vasitos, tapar con film tocando la superficie (para que no haga costra) y enfriar 2 horas. Servir con canela espolvoreada."
    ]
   },
   "brownie-porotos-cacao": {
@@ -1848,7 +1866,7 @@
    "titulo": "Ensaladilla rusa con pollo",
    "descripcion": "La clásica de patata, zanahoria y huevo, con pollo hervido desmenuzado y un aliño de yogur en vez de mayonesa. Cuatro platos.",
    "pasos": [
-    "{si pollo-entero} Hervir {el pollo-entero=pollo} {pollo-entero:trozado} en agua con sal, laurel y pimienta en grano, 35 minutos. Dejar templar, sacar piel y huesos y desmenuzar. El caldo se guarda para otra comida.",
+    "{si pollo-entero} Hervir {el pollo-entero=pollo} {pollo-entero:troceado} en agua con sal, laurel y pimienta en grano, 35 minutos. Dejar templar, sacar piel y huesos y desmenuzar. El caldo se guarda para otra comida.",
     "{sino pollo-entero:pieza,picada} Cocinar {el pollo-entero} en agua con sal, laurel y pimienta en grano hasta que esté a punto. Dejar templar y {pollo-entero:desmenuzarlo} o {pollo-entero:cortarlo} en cubitos.",
     "Pelar {el papa} y {el zanahoria} y cortar todo en cubos de 1 cm, todo del mismo tamaño para que se cocine uniforme.",
     "Hervir los cubos en agua con sal: {el zanahoria} 5 minutos sola, después sumar {el papa} y seguir 8 a 10 minutos más, hasta que estén tiernos pero no se deshagan. Escurrir y enfriar.",
@@ -3554,7 +3572,7 @@
    "pasos": [
     "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
     "Pelar {el remolacha}, cortar en cubos pequeños y hervir 15 minutos. Colar y enfriar.",
-    "Batir {el aceite-oliva} con vinagre, mostaza, sal y pimienta. Mezclar con {el lentejas} todavía {lentejas:tibio}.",
+    "Batir {el aceite-oliva} con vinagre, mostaza, sal y pimienta. Mezclar con {el lentejas} todavía {lentejas:templado}.",
     "Sumar {el remolacha}, {el tomate} en cubos, {el cebolla} en juliana fina, {el rucula} y {el atun-al-agua} {atun-al-agua:escurrido}."
    ]
   },
@@ -3934,7 +3952,7 @@
    "pasos": [
     "Precalentar el horno a 200 °C. Cortar {el ciruela} en el centro y sacar los huesos.",
     "Hornear boca arriba con canela y 2 cucharadas de agua 18 minutos, hasta que suelte jugo.",
-    "Servir {ciruela:tibio} sobre {el yogur-griego}, con su jugo y {el almendras} en trozos."
+    "Servir {ciruela:templado} sobre {el yogur-griego}, con su jugo y {el almendras} en trozos."
    ]
   },
   "palitos-helados-mango-maracuya": {
@@ -4498,7 +4516,7 @@
   "torta-galesa-integral": {
    "descripcion": "La tarta negra de Chubut, cargada de frutas secas y especias. Envuelta, mejora con los días. Doce raciones.",
    "pasos": [
-    "Precalentar el horno a 165 °C. Hidratar {el pasas-uva} en {el leche-descremada} {leche-descremada:tibio} 10 minutos.",
+    "Precalentar el horno a 165 °C. Hidratar {el pasas-uva} en {el leche-descremada} {leche-descremada:templado} 10 minutos.",
     "Batir {el huevos} con {el miel} y {el aceite-girasol}. Sumar {el pasas-uva} con su líquido.",
     "Mezclar con {el harina-integral}, {el proteina-soja}, {el cacao-amargo}, {el nueces} en trozos, canela, clavo, nuez moscada y 2 cucharaditas de levadura química.",
     "Hornear 45 minutos en un molde con papel de horno. Enfriar, envolver y esperar al menos un día."

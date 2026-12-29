@@ -37,8 +37,12 @@ const _gruposAGusto = {'agua', 'condimento', 'aromatico', 'leudante'};
 const _aGusto = {'limon', 'jugo-limon', 'azucar', 'azucar-mascabo', 'cebolla-verdeo'};
 
 /// Alimentos que se llaman como un plato o como otra palabra: "servir el
-/// hummus", "un molde de budín", "hasta que quede lisa".
-const _seConfunden = {'hummus', 'budin', 'lisa'};
+/// hummus", "un molde de budín" (en España, de bizcocho), "hasta que quede lisa".
+const _seConfunden = {'hummus', 'budin', 'bizcochuelo', 'lisa'};
+
+/// Cortes que en España se llaman como otra cosa: "un molde redondo" (el
+/// peceto), "la tapa" de la tarta o de la olla (la nalga).
+const _otrosSentidos = {'redondo', 'tapa'};
 
 /// Palabras que, sueltas en un paso, nombran un alimento del catálogo. De los
 /// que usa alguna receta, la primera de su nombre (o el nombre entero si es
@@ -46,7 +50,7 @@ const _seConfunden = {'hummus', 'budin', 'lisa'};
 /// solas no son la crema de avellanas ni la masa filo. Y algunas más que se
 /// usan solas.
 Set<String> _palabrasDeAlimentos(Catalogo catalogo, List<Receta> recetas, String idioma) {
-  const genericas = {'galletas', 'bebida', 'copos', 'semillas', 'pasta', 'biscoitos', 'flocos', 'sementes'};
+  const genericas = {'galletas', 'tortitas', 'crema', 'bebida', 'copos', 'semillas', 'pasta', 'biscoitos', 'flocos', 'sementes'};
   final usados = {for (final r in recetas) for (final i in r.ingredientes) i.alimento.id};
   return {
     for (final a in catalogo.todos)
@@ -59,7 +63,7 @@ Set<String> _palabrasDeAlimentos(Catalogo catalogo, List<Receta> recetas, String
     ...(idioma == 'pt'
         ? const ['frango', 'seitan', 'ovo', 'leite', 'queijo', 'soja', 'amendoim']
         : const ['pollo', 'seitán', 'huevo', 'leche', 'queso', 'soja']),
-  };
+  }.difference(_otrosSentidos);
 }
 
 /// Palabras que solo valen para el alimento original: un paso que las usa
@@ -85,7 +89,7 @@ bool _vaConElOriginal(String paso, Receta r) {
 
 /// Lo que se puede nombrar suelto: no es un ingrediente de la receta.
 const _permitidos = {
-  'es': ['tamaño de una nuez', 'salsa de soja', 'salsa de soya', 'papel mantequilla', 'saca almidón', 'cebolla en polvo', 'nuez moscada', 'pan proteico'],
+  'es': ['tamaño de una nuez', 'salsa de soja', 'salsa de soya', 'papel mantequilla', 'saca almidón', 'cebolla verde', 'cebolla en polvo', 'nuez moscada', 'pan proteico'],
   'pt': ['como cream cheese', 'molho de soja', 'cebola em pó', 'noz-moscada', 'pão proteico'],
 };
 
@@ -205,7 +209,13 @@ void main() {
                 final viejo = minuscula(i.alimento.nombre);
                 final otros = [for (final o in ings) minuscula(o.alimento.nombre)];
                 if (otros.any((o) => o.contains(viejo))) continue;
-                expect(texto, isNot(contains(viejo)), reason: '${r.id}: con ${alt.id} sigue diciendo $viejo');
+                // La palabra entera: "col" no está en "colado".
+                var suelto = texto;
+                for (final p in _permitidos[idioma]!) {
+                  suelto = suelto.replaceAll(p, ' ');
+                }
+                final entero = RegExp('(?<!\\p{L})${RegExp.escape(viejo)}(?!\\p{L})', unicode: true);
+                expect(suelto, isNot(contains(entero)), reason: '${r.id}: con ${alt.id} sigue diciendo $viejo');
               }
             }
           }

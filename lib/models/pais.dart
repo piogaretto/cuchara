@@ -79,6 +79,67 @@ enum Pais {
     montosSugeridos: [600000, 900000, 1350000, 2000000, 3000000],
     presupuestoMinimo: 220000,
     presupuestoMaximo: 30000000,
+  ),
+  bolivia(
+    codigo: 'BO',
+    nombre: 'Bolivia',
+    idioma: 'es',
+    tuteo: true,
+    palabras: {'soja': 'soya'},
+    simbolo: 'Bs',
+    moneda: 'BOB',
+    nombreMoneda: 'bolivianos',
+    archivoPrecios: 'assets/precios_bo.json',
+    archivoContenido: 'assets/contenido_bo.json',
+    dondePrecios: 'súper de Bolivia',
+    factor: 0.18,
+    montosSugeridos: [750, 1100, 1600, 2400, 3600],
+    presupuestoMinimo: 250,
+    presupuestoMaximo: 36000,
+  ),
+  peru(
+    codigo: 'PE',
+    nombre: 'Perú',
+    idioma: 'es',
+    tuteo: true,
+    palabras: {
+      'soja': 'soya', 'la merienda': 'el lonche', 'merienda': 'lonche', //
+      'meriendas': 'tomas de lonche', 'merendar': 'tomar de lonche', //
+    },
+    simbolo: 'S/',
+    moneda: 'PEN',
+    nombreMoneda: 'soles',
+    archivoPrecios: 'assets/precios_pe.json',
+    archivoContenido: 'assets/contenido_pe.json',
+    dondePrecios: 'súper de Lima',
+    factor: 0.068,
+    montosSugeridos: [270, 400, 600, 850, 1300],
+    presupuestoMinimo: 100,
+    presupuestoMaximo: 13000,
+  ),
+  espana(
+    codigo: 'ES',
+    nombre: 'España',
+    idioma: 'es',
+    tuteo: true,
+    palabras: {
+      'acá': 'aquí', 'recién arranca': 'acaba de empezar', 'a la mañana': 'por la mañana', //
+      'almacén': 'despensa', 'verdulería': 'frutería', 'básquetbol': 'baloncesto', //
+      'porción': 'ración', 'porciones': 'raciones', //
+      'agregar': 'añadir', 'agrega': 'añade', 'destildar': 'desmarcar', 'tilda': 'marca', //
+      'desanotarla': 'quitarla', 'sacar': 'quitar', 'sacarla': 'quitarla', 'sacarlo': 'quitarlo', //
+      'sacando': 'quitando', 'saca': 'quita', 'sacamos': 'quitamos', 'sacaste': 'quitaste', //
+    },
+    simbolo: '€',
+    moneda: 'EUR',
+    nombreMoneda: 'euros',
+    archivoPrecios: 'assets/precios_es.json',
+    archivoContenido: 'assets/contenido_es.json',
+    dondePrecios: 'súper de España',
+    factor: 0.0155,
+    montosSugeridos: [80, 120, 170, 240, 350],
+    presupuestoMinimo: 30,
+    presupuestoMaximo: 3000,
   );
 
   const Pais({
@@ -99,7 +160,7 @@ enum Pais {
     required this.presupuestoMaximo,
   });
 
-  /// Código ISO 3166 (UY, AR, BR, CL, PY).
+  /// Código ISO 3166 (UY, AR, BR, CL, PY, BO, PE, ES).
   final String codigo;
   final String nombre;
 
@@ -109,11 +170,11 @@ enum Pais {
   /// Si a la persona se le habla de tú y no de vos (ver `l10n/es_tu.dart`).
   final bool tuteo;
 
-  /// Palabras sueltas de la interfaz que acá se dicen distinto, en minúscula.
+  /// Palabras o frases cortas de la interfaz que acá se dicen distinto, en minúscula.
   /// Las de alimentos y recetas van en [archivoContenido].
   final Map<String, String> palabras;
 
-  /// Signo de la moneda: "$", "R$" o "Gs.".
+  /// Signo de la moneda: "$", "R$", "Gs.", "Bs", "S/" o "€".
   final String simbolo;
 
   /// Código ISO 4217 de la moneda.
@@ -149,6 +210,16 @@ enum Pais {
   /// plato sale R$ 4,50; en pesos los centavos no se usan).
   bool get conCentavos => factor < 1;
 
+  /// Cómo se escriben los números: "1.250,50", y en Perú "1,250.50".
+  String get decimal => this == Pais.peru ? '.' : ',';
+  String get miles => this == Pais.peru ? ',' : '.';
+
+  /// Si el signo va después del número: "4,50 €".
+  bool get simboloDespues => this == Pais.espana;
+
+  /// [numero] con el signo de la moneda, sin que el renglón corte entre los dos.
+  String conSimbolo(String numero) => simboloDespues ? '$numero\u00A0$simbolo' : '$simbolo\u00A0$numero';
+
   static Pais? porCodigo(String? codigo) {
     for (final p in values) {
       if (p.codigo == codigo) return p;
@@ -174,7 +245,7 @@ enum Pais {
   double convertir(double monto, Pais desde) {
     if (desde == this) return monto;
     final crudo = monto / desde.factor * factor;
-    final paso = crudo >= 100000 ? 10000.0 : crudo >= 10000 ? 1000.0 : crudo >= 1000 ? 100.0 : 50.0;
+    final paso = crudo >= 100000 ? 10000.0 : crudo >= 10000 ? 1000.0 : crudo >= 1000 ? 100.0 : factor < 0.05 ? 10.0 : 50.0;
     final redondo = (crudo / paso).round() * paso;
     return redondo.clamp(presupuestoMinimo, presupuestoMaximo);
   }

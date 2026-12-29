@@ -259,6 +259,7 @@ ESPANA = {
         (r"\bde a una cucharad(a|ita)\b", r"cucharad\1 a cucharad\1"), (r"\bde a cucharada(s|)\b", "a cucharadas"), (r"\bde a cucharaditas\b", "a cucharaditas"),
         (r"\bno se traban\b", "no se atascan"), (r"\bminutos alcanzan\b", "minutos bastan"), (r"\bel calor de la salsa alcanza\b", "el calor de la salsa basta"),
         (r"\bcada tanto\b", "de vez en cuando"), (r"\blargan (agua|mucho)\b", r"sueltan \1"), (r"\bbowl\b(?=.? y mezclarla)", "bol"),
+        (r"\bno haga nata\b", "no haga costra"),
         (r"\bServir el untable\b", "Servir la crema"),
         (r"\bTrozos de pollo doradas\b", "Trozos de pollo dorados"),
         (r"\bTortitas caseras rellenos de acelga y soja, gratinados\b", "Tortitas caseras rellenas de acelga y soja, gratinadas"),

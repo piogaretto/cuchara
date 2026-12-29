@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/comunidad.dart';
+import '../../models/pais.dart';
 import '../../models/receta.dart';
 import '../../state/comunidad.dart';
 import '../pages/comunidad/cuenta_page.dart';
@@ -13,7 +14,7 @@ Color colorEstrella(BuildContext context) =>
     Theme.of(context).brightness == Brightness.dark ? const Color(0xFFFFCF4D) : const Color(0xFFC98A00);
 
 /// "4,6" con una coma, como se escribe acá.
-String promedioLegible(double p) => p.toStringAsFixed(1).replaceAll('.', ',');
+String promedioLegible(double p) => p.toStringAsFixed(1).replaceAll('.', paisActual.decimal);
 
 /// ★ 4,6 · 12 — para las filas de las listas. Sin calificaciones no muestra nada.
 class EstrellasCompactas extends StatelessWidget {
