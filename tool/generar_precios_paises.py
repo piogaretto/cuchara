@@ -1,7 +1,8 @@
-"""Arma assets/precios_ar.json, _br, _cl y _py.
+"""Arma assets/precios_ar.json, _br, _cl, _py y _es.
 
 Los precios con fuente salen de las tiendas online y relevamientos citados
-abajo (Argentina y Brasil) y en precios_cl_py.py (Chile y Paraguay). Para los alimentos sin precio a la vista se estima: el
+abajo (Argentina y Brasil), en precios_cl_py.py (Chile y Paraguay) y en
+precios_es.py (España). Para los alimentos sin precio a la vista se estima: el
 precio uruguayo de assets/precios.json por la relación de precios entre los
 dos países dentro del mismo grupo de alimentos (la mediana de los que sí
 tienen precio publicado), o la mediana general si el grupo no tiene ninguno.
@@ -16,6 +17,7 @@ from pathlib import Path
 from generar_alimentos import AMPLIACION
 from otros_alimentos import CASERAS, TABLAS
 from precios_cl_py import CL, CL_FUENTES, PY, PY_FUENTES
+from precios_es import ES, ES_FUENTES, ES_SUPUESTOS
 
 RAIZ = Path(__file__).resolve().parent.parent
 
@@ -641,7 +643,7 @@ BR_OTROS = {
 
 
 def redondear(v, moneda):
-    if moneda == "BRL":
+    if moneda in ("BRL", "EUR"):
         return round(v, 2) if v < 100 else round(v, 1)
     return int(round(v / 10) * 10) if v > 1000 else int(round(v))
 
@@ -888,6 +890,7 @@ for nombre, reales, ampliacion, otros, fuentes, moneda, supuestos in [
     ("br", BR, BR_AMPLIACION, BR_OTROS, BR_FUENTES, "BRL", BR_SUPUESTOS),
     ("cl", CL, {}, {}, CL_FUENTES, "CLP", CL_SUPUESTOS),
     ("py", PY, {}, {}, PY_FUENTES, "PYG", {}),
+    ("es", ES, {}, {}, ES_FUENTES, "EUR", ES_SUPUESTOS),
 ]:
     datos, general = armar(reales, ampliacion, otros, fuentes, moneda, supuestos)
     (RAIZ / f"assets/precios_{nombre}.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n")

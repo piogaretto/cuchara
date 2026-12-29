@@ -14,6 +14,7 @@ import json
 import re
 from pathlib import Path
 
+from palabras_es import ESPANA
 from tuteo import a_tu
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -167,6 +168,7 @@ PAISES = {
         },
         "recetas": {},
     },
+    "es": ESPANA,
 }
 
 _DETERMINANTES = [  # m, f, mp, fp
@@ -208,11 +210,13 @@ def _como(original, nueva):
 class Traductor:
     def __init__(self, pais):
         self.tuteo = pais["tuteo"]
+        self.antes, self.despues = ([(re.compile(a), b) for a, b in pais.get(k, [])] for k in ("antes", "despues"))
+        adjetivos = "|".join(filter(None, [_ADJETIVOS, pais.get("adjetivos")]))
         self.tabla = _tabla(pais["palabras"])
         palabras = "|".join(sorted(map(re.escape, self.tabla), key=len, reverse=True))
         dets = "|".join(sorted({d for fila in _DETERMINANTES for d in fila}, key=len, reverse=True))
         self.patron = re.compile(
-            rf"(?<![\w-])(?:(?P<det>{dets}) )?(?P<pal>{palabras})(?P<adj>(?: (?:más )?(?:{_ADJETIVOS})[oa]s?)*)(?![\w-])", re.I
+            rf"(?<![\w-])(?:(?P<det>{dets}) )?(?P<pal>{palabras})(?P<adj>(?: (?:más )?(?:{adjetivos})[oa]s?)*)(?![\w-])", re.I
         )
 
     def _cambiar(self, m):
@@ -227,29 +231,40 @@ class Traductor:
             adj = re.sub(r"(?<!m)[oa]s?(?= |$)", final, adj)
         return (det + " " if det else "") + _como(m["pal"], nueva) + adj
 
+    def _palabras(self, t):
+        for patron, nuevo in self.antes:
+            t = patron.sub(nuevo, t)
+        return self.patron.sub(self._cambiar, t)
+
     def texto(self, t):
         # Las referencias de los pasos ({el boniato picado}) concuerdan solas:
         # adentro solo se toca el nombre escrito a mano ({x=soja}).
         partes = re.split(r"(\{[^{}]*\})", t)
         for i, p in enumerate(partes):
             if not p.startswith("{"):
-                partes[i] = self.patron.sub(self._cambiar, p)
+                partes[i] = self._palabras(p)
             elif "=" in p and not p.startswith("{tiempo"):
                 antes, alias = p[:-1].split("=", 1)
-                partes[i] = antes + "=" + self.patron.sub(self._cambiar, alias) + "}"
+                partes[i] = antes + "=" + self._palabras(alias) + "}"
         if self.tuteo:
             partes = [p if p.startswith("{") else a_tu(p) for p in partes]
-        return "".join(partes)
+        t = "".join(partes)
+        for patron, nuevo in self.despues:
+            t = patron.sub(nuevo, t)
+        return t
 
     def nombre(self, a):
         """El nombre de un alimento y su género, si cambió."""
-        nuevo = self.patron.sub(self._cambiar, a["nombre"])
+        nuevo = self._palabras(a["nombre"])
         m = self.patron.match(a["nombre"])
         genero = None
         if m:
             antes, _, despues = self.tabla[m["pal"].lower()]
             if antes[0] != despues[0] or ("p" in despues) != ("p" in antes):
                 genero = despues
+        if genero:  # "Porotos negros (secos)" → "Alubias negras (secas)"
+            final = ("o", "a", "os", "as")[_GENEROS.index(genero)]
+            nuevo = re.sub(r"\((crud|sec|escurrid)[oa]s?\)", rf"(\1{final})", nuevo)
         return nuevo, genero
 
 
