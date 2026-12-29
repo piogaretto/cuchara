@@ -28,6 +28,10 @@ void main() {
     expect(Pais.detectar(const [Locale('es', 'PY')]), Pais.paraguay);
     expect(Pais.detectar(const [Locale('es', 'BO')]), Pais.bolivia);
     expect(Pais.detectar(const [Locale('es', 'PE')]), Pais.peru);
+    expect(Pais.detectar(const [Locale('es', 'NI')]), Pais.nicaragua);
+    expect(Pais.detectar(const [Locale('es', 'HN')]), Pais.honduras);
+    expect(Pais.detectar(const [Locale('es', 'SV')]), Pais.elSalvador);
+    expect(Pais.detectar(const [Locale('es', 'GT')]), Pais.guatemala);
     expect(Pais.detectar(const [Locale('en', 'US'), Locale('es', 'AR')]), Pais.argentina);
     expect(Pais.detectar(const [Locale('pt', 'PT')]), Pais.brasil);
     expect(Pais.detectar(const [Locale('en', 'US')]), Pais.uruguay);
@@ -92,6 +96,11 @@ void main() {
     expect(pesos(1300), 'S/\u00A01,300');
     expect(pesos(7.9), 'S/\u00A07.90');
     expect(cantidadLegible(2.5), '2.5');
+    paisActual = Pais.elSalvador;
+    expect(pesos(1300), '\$\u00A01,300');
+    expect(pesos(4.5), '\$\u00A04.50');
+    paisActual = Pais.nicaragua;
+    expect(pesosDetalle(4.46), 'C\$\u00A04.5');
     expect(cifraNutriente(0.3), '0.3');
   });
 
@@ -100,11 +109,13 @@ void main() {
     expect(Pais.argentina.convertir(6000, Pais.uruguay), 180000);
     expect(Pais.uruguay.convertir(180000, Pais.argentina), 6000);
     expect(Pais.uruguay.convertir(6000, Pais.uruguay), 6000);
+    // En dólares los montos son chicos: se redondea de a 10.
+    expect(Pais.elSalvador.convertir(6000, Pais.uruguay), 120);
     // Nunca queda fuera del rango que acepta el país.
     expect(Pais.brasil.convertir(1500, Pais.uruguay), Pais.brasil.presupuestoMinimo);
   });
 
-  for (final pais in [Pais.argentina, Pais.brasil, Pais.chile, Pais.paraguay, Pais.bolivia, Pais.peru]) {
+  for (final pais in Pais.values.where((p) => p != Pais.uruguay)) {
     test('${pais.nombre}: con el presupuesto más bajo sugerido, hay receta para cada comida', () async {
       paisActual = pais;
       final repo = RecetasDelArchivo();

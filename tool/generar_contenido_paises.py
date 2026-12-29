@@ -1,5 +1,5 @@
-"""Arma assets/contenido_XX.json (cl, py, bo, pe): los nombres de alimentos y
-los textos de recetas que en cada país se dicen distinto.
+"""Arma assets/contenido_<país>.json (Chile, Paraguay, Bolivia, Perú y Centroamérica): los
+nombres de alimentos y los textos de recetas que allá se dicen distinto.
 
 El catálogo y las recetas se escriben en uruguayo. Acá va, por país, cómo se
 dice cada palabra; el script la cambia en nombres, títulos, descripciones y
@@ -14,6 +14,7 @@ import json
 import re
 from pathlib import Path
 
+from palabras_centroamerica import CENTROAMERICA
 from tuteo import a_tu
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -308,6 +309,7 @@ PAISES = {
         },
         "recetas": {},
     },
+    **CENTROAMERICA,
 }
 
 _DETERMINANTES = [  # m, f, mp, fp
@@ -321,7 +323,7 @@ _DETERMINANTES = [  # m, f, mp, fp
 _GENEROS = ("m", "f", "mp", "fp")
 _ADJETIVOS = (
     "ahumad|asad|congelad|licuad|pisad|fresc|madur|dorad|rellen|cortad|crud|tiern|sol|enter|cocid|hervid|rallad|picad|saltead|"
-    "sec|amarill|roj|blanc|pelad|frit|triturad|aceitad|untad|negr"
+    "sec|amarill|roj|blanc|pelad|frit|triturad|aceitad|untad|negr|húmed|invertid|salad|caser"
 )
 
 
@@ -336,9 +338,9 @@ def _tabla(palabras):
     tabla = {}
     for antes, despues in palabras.items():
         (s, p, g), (s2, p2, g2) = _leer(antes), _leer(despues)
-        tabla[s] = (g, s2, g2)
+        tabla[s.lower()] = (g, s2, g2)
         if p:
-            tabla[p] = (g + "p", p2, g2 + "p")
+            tabla[p.lower()] = (g + "p", p2, g2 + "p")
     return tabla
 
 
@@ -349,6 +351,7 @@ def _como(original, nueva):
 class Traductor:
     def __init__(self, pais):
         self.tuteo = pais["tuteo"]
+        self.punto = pais.get("punto", False)  # 1.5 litros y no 1,5
         self.tabla = _tabla(pais["palabras"])
         palabras = "|".join(sorted(map(re.escape, self.tabla), key=len, reverse=True))
         dets = "|".join(sorted({d for fila in _DETERMINANTES for d in fila}, key=len, reverse=True))
@@ -378,6 +381,8 @@ class Traductor:
             elif "=" in p and not p.startswith("{tiempo"):
                 antes, alias = p[:-1].split("=", 1)
                 partes[i] = antes + "=" + self.patron.sub(self._cambiar, alias) + "}"
+        if self.punto:
+            partes = [re.sub(r"(?<=\d),(?=\d)", ".", p) for p in partes]
         if self.tuteo:
             partes = [p if p.startswith("{") else a_tu(p) for p in partes]
         return "".join(partes)

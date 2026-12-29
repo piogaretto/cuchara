@@ -116,6 +116,73 @@ enum Pais {
     montosSugeridos: [270, 400, 600, 850, 1300],
     presupuestoMinimo: 100,
     presupuestoMaximo: 13000,
+  ),
+  nicaragua(
+    codigo: 'NI',
+    nombre: 'Nicaragua',
+    idioma: 'es',
+    palabras: {'soja': 'soya', 'tildá': 'marcá', 'destildar': 'desmarcar', 'freezá': 'congelá'},
+    simbolo: r'C$',
+    moneda: 'NIO',
+    nombreMoneda: 'córdobas',
+    archivoPrecios: 'assets/precios_ni.json',
+    archivoContenido: 'assets/contenido_ni.json',
+    dondePrecios: 'súper de Managua',
+    factor: 1.07,
+    montosSugeridos: [4000, 6500, 9500, 14000, 21000],
+    presupuestoMinimo: 1600,
+    presupuestoMaximo: 210000,
+  ),
+  honduras(
+    codigo: 'HN',
+    nombre: 'Honduras',
+    idioma: 'es',
+    palabras: {'soja': 'soya', 'tildá': 'marcá', 'destildar': 'desmarcar', 'freezá': 'congelá'},
+    simbolo: 'L',
+    moneda: 'HNL',
+    nombreMoneda: 'lempiras',
+    archivoPrecios: 'assets/precios_hn.json',
+    archivoContenido: 'assets/contenido_hn.json',
+    dondePrecios: 'súper de Tegucigalpa',
+    factor: 0.44,
+    montosSugeridos: [1800, 2600, 4000, 5700, 8800],
+    presupuestoMinimo: 650,
+    presupuestoMaximo: 88000,
+  ),
+  elSalvador(
+    codigo: 'SV',
+    nombre: 'El Salvador',
+    idioma: 'es',
+    palabras: {'soja': 'soya', 'tildá': 'marcá', 'destildar': 'desmarcar', 'freezá': 'congelá'},
+    simbolo: r'$',
+    moneda: 'USD',
+    nombreMoneda: 'dólares',
+    archivoPrecios: 'assets/precios_sv.json',
+    archivoContenido: 'assets/contenido_sv.json',
+    dondePrecios: 'súper de San Salvador',
+    factor: 0.0199,
+    montosSugeridos: [80, 120, 180, 260, 400],
+    presupuestoMinimo: 30,
+    presupuestoMaximo: 4000,
+  ),
+  guatemala(
+    codigo: 'GT',
+    nombre: 'Guatemala',
+    idioma: 'es',
+    palabras: {
+      'soja': 'soya', 'tildá': 'marcá', 'destildar': 'desmarcar', 'freezá': 'congelá', //
+      'merienda': 'refacción', 'meriendas': 'refacciones', 'merendar': 'refaccionar', 'merendás': 'refaccionás',
+    },
+    simbolo: 'Q',
+    moneda: 'GTQ',
+    nombreMoneda: 'quetzales',
+    archivoPrecios: 'assets/precios_gt.json',
+    archivoContenido: 'assets/contenido_gt.json',
+    dondePrecios: 'súper de Ciudad de Guatemala',
+    factor: 0.173,
+    montosSugeridos: [700, 1000, 1500, 2200, 3400],
+    presupuestoMinimo: 250,
+    presupuestoMaximo: 35000,
   );
 
   const Pais({
@@ -186,9 +253,11 @@ enum Pais {
   /// plato sale R$ 4,50; en pesos los centavos no se usan).
   bool get conCentavos => factor < 1;
 
-  /// Cómo se escriben los números: "1.250,50", y en Perú "1,250.50".
-  String get decimal => this == Pais.peru ? '.' : ',';
-  String get miles => this == Pais.peru ? ',' : '.';
+  /// Cómo se escriben los números: "1.250,50", y en Perú y Centroamérica
+  /// "1,250.50".
+  String get decimal => _conPunto ? '.' : ',';
+  String get miles => _conPunto ? ',' : '.';
+  bool get _conPunto => const {peru, nicaragua, honduras, elSalvador, guatemala}.contains(this);
 
   static Pais? porCodigo(String? codigo) {
     for (final p in values) {
@@ -215,7 +284,7 @@ enum Pais {
   double convertir(double monto, Pais desde) {
     if (desde == this) return monto;
     final crudo = monto / desde.factor * factor;
-    final paso = crudo >= 100000 ? 10000.0 : crudo >= 10000 ? 1000.0 : crudo >= 1000 ? 100.0 : 50.0;
+    final paso = crudo >= 100000 ? 10000.0 : crudo >= 10000 ? 1000.0 : crudo >= 1000 ? 100.0 : crudo >= 200 ? 50.0 : 10.0;
     final redondo = (crudo / paso).round() * paso;
     return redondo.clamp(presupuestoMinimo, presupuestoMaximo);
   }
