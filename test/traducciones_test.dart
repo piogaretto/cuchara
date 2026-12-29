@@ -178,6 +178,40 @@ void main() {
     expect(TipoComida.cena.etiqueta, 'Cena');
   });
 
+  test('en Chile se habla de tú, y la merienda es la once', () {
+    paisActual = Pais.chile;
+    final voseo = RegExp(r'(?<!\p{L})(vos|sos|\p{L}+[áéí]s|\p{L}+[áéí])(?!\p{L})', caseSensitive: false, unicode: true);
+    // Terminan igual, pero no son voseo.
+    const noSon = {
+      'más', 'sé', 'está', 'así', 'acá', 'ahí', 'qué', 'país', 'además', 'después', 'demás', 'límite', 'comí', //
+      'olvidé', 'esté', 'mí', 'aquí', 'té', 'maní', 'café',
+    };
+    final quedan = {
+      for (final m in moldesMarcados())
+        for (final x in voseo.allMatches(m.tr))
+          if (!noSon.contains(x[0]!.toLowerCase())) '${x[0]} en "${m.tr}"',
+    };
+    expect(quedan, isEmpty, reason: 'Correr tool/generar_tuteo.py');
+    expect('Para vos'.tr, 'Para ti');
+    expect('¿Cuánto querés gastar en comida por mes?'.tr, '¿Cuánto quieres gastar en comida por mes?');
+    expect(TipoComida.merienda.etiqueta, 'Once');
+    expect('¿Qué merendás hoy?'.tr, '¿Qué tomas de once hoy?');
+    expect('Pasás de ${10} % a ${20} %'.tr, 'Pasas de 10 % a 20 %');
+    // En Ecuador la merienda es la cena.
+    paisActual = Pais.ecuador;
+    expect(TipoComida.merienda.etiqueta, 'Refrigerio');
+    expect('¿Qué merendás hoy?'.tr, '¿Qué comes de refrigerio hoy?');
+    paisActual = Pais.colombia;
+    expect('Para vos'.tr, 'Para ti');
+    expect(TipoComida.merienda.etiqueta, 'Merienda');
+    paisActual = Pais.espana;
+    expect('Por porción'.tr, 'Por ración');
+    expect('Agregar receta'.tr, 'Añadir receta');
+    // En Paraguay se vosea.
+    paisActual = Pais.paraguay;
+    expect('Para vos'.tr, 'Para vos');
+  });
+
   test('los moldes traducen textos con valores intercalados', () {
     paisActual = Pais.brasil;
     expect('Unos ${pesos(12.5)} por día. Lo que se pasa lo cambiamos por algo más barato.'.tr, 'Cerca de R\$ 12,50 por dia. O que passar, trocamos por algo mais barato.');

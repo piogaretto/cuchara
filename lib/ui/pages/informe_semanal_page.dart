@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../logic/analisis_dia.dart';
 import '../../logic/informe_semanal.dart';
 import '../../models/diario.dart';
+import '../../models/pais.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import 'mi_dia_page.dart';
@@ -280,7 +281,7 @@ class _Destacados extends StatelessWidget {
                 Chip(
                   label: Text(
                     r.fraccion == null
-                        ? '${r.nutriente.nombre} ${r.total.toStringAsFixed(1).replaceAll('.', ',')} ${r.nutriente.unidad}'
+                        ? '${r.nutriente.nombre} ${r.total.toStringAsFixed(1).replaceAll('.', paisActual.decimal)} ${r.nutriente.unidad}'
                         : '${r.nutriente.nombre} ${(r.fraccion! * 100).round()} %',
                     style: const TextStyle(fontFeatures: cifras),
                   ),

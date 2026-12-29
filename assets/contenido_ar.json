@@ -161,6 +161,38 @@
   },
   "mousse-requeson-cacao-banana": {
    "titulo": "Mousse de cacao, queso cottage y banana"
+  },
+  "crepioca-espinaca-requeson": {
+   "titulo": "Crepioca con espinaca y queso cottage"
+  },
+  "waffles-boniato-avena": {
+   "titulo": "Waffles de batata y avena"
+  },
+  "chili-carne-boniato": {
+   "titulo": "Chili de carne con batata asada"
+  },
+  "sopa-tomate-lentejas-rojas-requeson": {
+   "titulo": "Sopa de tomate y lentejas rojas con queso cottage"
+  },
+  "melon-requeson-semillas": {
+   "titulo": "Melón con queso cottage y semillas"
+  },
+  "tomates-rellenos-requeson": {
+   "titulo": "Tomates rellenos de queso cottage y hierbas"
+  },
+  "manzana-dip-mani-yogur": {
+   "descripcion": "El gusto de la pasta de maní estirado con yogur: rinde el doble con la mitad de grasa."
+  },
+  "brownies-boniato-cacao": {
+   "titulo": "Brownies de batata",
+   "descripcion": "Húmedos y bien oscuros. La batata hace de manteca y de azúcar. Nueve cuadrados."
+  },
+  "fugazzeta-integral": {
+   "descripcion": "La pizza porteña de cebolla, con masa integral y una capa de queso cottage que hace rendir el queso. Cuatro porciones."
+  },
+  "pan-queso-boniato-avena": {
+   "titulo": "Pan de queso de batata",
+   "descripcion": "El pão de queijo de Minas con batata y avena: tierno, con queso y con fibra. Dieciséis bolitas, dos por porción."
   }
  }
 }

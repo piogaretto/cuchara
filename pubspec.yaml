@@ -76,7 +76,37 @@ flutter:
     - assets/precios.json
     - assets/precios_ar.json
     - assets/precios_br.json
+    - assets/precios_cl.json
+    - assets/precios_py.json
+    - assets/precios_ec.json
+    - assets/precios_co.json
+    - assets/precios_ni.json
+    - assets/precios_hn.json
+    - assets/precios_sv.json
+    - assets/precios_gt.json
     - assets/contenido_ar.json
+    - assets/contenido_cl.json
+    - assets/contenido_py.json
+    - assets/precios_bo.json
+    - assets/precios_pe.json
+    - assets/precios_es.json
+    - assets/contenido_bo.json
+    - assets/contenido_pe.json
+    - assets/contenido_ec.json
+    - assets/contenido_co.json
+    - assets/contenido_ni.json
+    - assets/contenido_hn.json
+    - assets/contenido_sv.json
+    - assets/contenido_gt.json
+    - assets/precios_ve.json
+    - assets/precios_pa.json
+    - assets/precios_cr.json
+    - assets/contenido_ve.json
+    - assets/contenido_pa.json
+    - assets/contenido_cr.json
+    - assets/contenido_es.json
+    - assets/precios_mx.json
+    - assets/contenido_mx.json
     - assets/contenido_pt.json
     - assets/apps/
 

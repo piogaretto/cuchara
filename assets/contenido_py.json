@@ -1,0 +1,373 @@
+{
+ "_nota": "Lo que se llama distinto que en Uruguay, por id. Lo genera tool/generar_contenido_paises.py: no editar a mano.",
+ "alimentos": {
+  "carne-picada-magra": "Carne molida magra (90/10)",
+  "boniato": "Batata",
+  "morron-rojo": "Locote rojo",
+  "palta": "Aguacate",
+  "queso-magro": "Queso light",
+  "carne-picada-comun": "Carne molida común (80/20)",
+  "arroz-parboiled": "Arroz parbolizado (crudo)",
+  "pan-blanco": "Pan blanco (felipe)",
+  "requeson": "Queso cottage",
+  "lomo-vacuno": "Lomito vacuno",
+  "nalga": "Carnaza negra",
+  "bife-angosto": "Bife de chorizo",
+  "asado-de-tira": "Costilla vacuna (asado de tira)",
+  "carne-picada-cerdo": "Carne molida de cerdo",
+  "carne-picada-pollo": "Carne molida de pollo",
+  "frankfurter": "Salchichas",
+  "maiz-pisingallo": "Maíz para pororó (pisingallo)",
+  "fecula-mandioca": "Almidón de mandioca",
+  "calabaza": "Calabaza",
+  "morron-verde": "Locote verde",
+  "morron-amarillo": "Locote amarillo",
+  "cebolla-verdeo": "Cebollita de hoja",
+  "pure-tomate": "Puré de tomate",
+  "anana": "Piña",
+  "papaya": "Mamón",
+  "maracuya": "Mburucuyá (pulpa)",
+  "queso-dambo": "Queso danbo",
+  "cilantro": "Cilantro fresco (kuratú)",
+  "cocoa-azucarada": "Cacao azucarado en polvo",
+  "jugo-anana": "Jugo de piña",
+  "bebida-cola": "Gaseosa cola",
+  "bebida-lima-limon": "Gaseosa de lima limón",
+  "aceite-palta": "Aceite de aguacate",
+  "bife-ancho": "Ojo de bife",
+  "picana": "Tapa cuadril (picaña)",
+  "solomillo-cerdo": "Lomito de cerdo",
+  "morron-lata": "Locotes en conserva",
+  "anana-lata": "Piña en almíbar",
+  "vainillas": "Vainillas",
+  "pochoclo": "Pororó sin aceite",
+  "carne-picada-especial": "Carne molida especial",
+  "pavo-picado": "Carne molida de pavo",
+  "frankfurter-pollo": "Salchichas de pollo",
+  "frankfurter-pavo": "Salchichas de pavo",
+  "feijoa": "Feijoa (guayaba del país)",
+  "nectar-papaya": "Néctar de mamón",
+  "jugo-maracuya": "Jugo de mburucuyá",
+  "chips-batata": "Chips de batata",
+  "pochoclo-caramelo": "Pororó acaramelado",
+  "porotos-frutilla": "Porotos cranberry (secos)",
+  "azucar-rubia": "Azúcar morena",
+  "bebida-naranja": "Gaseosa de naranja",
+  "bebida-uva": "Gaseosa de uva",
+  "bebida-cola-zero": "Gaseosa cola sin azúcar",
+  "boniato-asado": "Batata asada",
+  "calabaza-asada": "Calabaza asada",
+  "picada-cocida": "Carne molida cocida",
+  "lomo-cocido": "Lomito vacuno a la plancha",
+  "nalga-cocida": "Carnaza negra cocida",
+  "bebida-guarana": "Gaseosa de guaraná"
+ },
+ "generos": {
+  "boniato": "f",
+  "palta": "m",
+  "asado-de-tira": "f",
+  "frankfurter": "fp",
+  "fecula-mandioca": "m",
+  "calabaza": "f",
+  "pure-tomate": "m",
+  "anana": "f",
+  "papaya": "m",
+  "cocoa-azucarada": "m",
+  "bebida-cola": "f",
+  "bebida-lima-limon": "f",
+  "anana-lata": "f",
+  "frankfurter-pollo": "fp",
+  "frankfurter-pavo": "fp",
+  "feijoa": "f",
+  "bebida-naranja": "f",
+  "bebida-uva": "f",
+  "bebida-cola-zero": "f",
+  "boniato-asado": "f",
+  "calabaza-asada": "f",
+  "bebida-guarana": "f"
+ },
+ "recetas": {
+  "picadillo-soja-arroz": {
+   "descripcion": "La soja texturizada hace de carne molida: rinde, llena y cuesta poco."
+  },
+  "salmon-boniato-brocoli": {
+   "titulo": "Salmón al horno con batata y brócoli",
+   "descripcion": "Salmón con omega-3 y vitamina D, batata con vitamina A y brócoli con vitamina C y K. De lo más completo que hay."
+  },
+  "bowl-quinoa-lentejas": {
+   "titulo": "Bowl de quinoa, lentejas, huevo y aguacate",
+   "descripcion": "Quinoa y lentejas con huevo, aguacate, espinaca y semillas: proteína completa, hierro, folato y magnesio en un plato."
+  },
+  "merluza-lentejas-acelga": {
+   "descripcion": "Pescado blanco sobre lentejas guisadas con acelga y locote: proteína magra, hierro, folato y potasio."
+  },
+  "ensalada-garbanzos-atun": {
+   "descripcion": "Garbanzos, atún, huevo, rúcula, locote y tomate. Rápida, saciante y con mucho de todo."
+  },
+  "tempeh-brocoli-arroz": {
+   "descripcion": "Tempeh dorado con brócoli, locote, champiñones y espinaca, sobre arroz integral y con semillas de lino."
+  },
+  "hummus-bastones": {
+   "descripcion": "Hummus casero de garbanzos y tahini con zanahoria y locote para mojar."
+  },
+  "brochetas-seitan": {
+   "descripcion": "Brochetas al horno o a la parrilla de seitán, locote, cebolla y zapallito, con arroz."
+  },
+  "seitan-portuguesa": {
+   "descripcion": "Seitán en salsa de tomate, locote y cebolla, con puré de papa. Como el pollo a la portuguesa, sin pollo."
+  },
+  "fajitas-seitan": {
+   "descripcion": "Tortillas de harina hechas en casa con tiras de seitán, locote, cebolla y repollo."
+  },
+  "chivito-seitan": {
+   "descripcion": "El chivito de siempre con bife de seitán: huevo, lechuga, tomate, locote y papas al horno."
+  },
+  "pizza-proteica": {
+   "descripcion": "Masa de pizza con harina y gluten, salsa de tomate y queso light. Una pizza, cuatro porciones."
+  },
+  "porotos-arroz-criollo": {
+   "descripcion": "Porotos negros guisados con locote y cebolla, con arroz blanco. Proteína completa y mucha fibra."
+  },
+  "fideos-lentejas-bolognesa": {
+   "descripcion": "Las lentejas hacen de carne molida en un tuco espeso, con fideos."
+  },
+  "pollo-verduras-lentejas": {
+   "descripcion": "Pechuga al horno con batata, locote y brócoli asados sobre lentejas. Proteína magra, hierro, vitamina A y C."
+  },
+  "ensalada-lentejas-cabra": {
+   "descripcion": "Lentejas con rúcula, espinaca, huevo, tomate, nueces, queso de cabra y aguacate. Hierro, folato, magnesio y grasas buenas."
+  },
+  "chili-soja-porotos": {
+   "descripcion": "Guiso picante de soja texturizada y porotos colorados con tomate y locote, sobre arroz."
+  },
+  "avena-salada-huevo": {
+   "descripcion": "Avena cocida en caldo con huevo pochado, tomate y cebollita de hoja. Un desayuno salado distinto.",
+   "pasos": [
+    "Disolver {el proteina-soja-50} en el caldo antes de sumar {el avena}.",
+    "Cocinar {el avena} en 250 ml de caldo 5 minutos.",
+    "Hacer un hueco, poner {el huevos=huevo/m} adentro, tapar y cocinar 3 minutos más.",
+    "Servir con {el tomate picado}, {el aceite-girasol}, pimienta y cebollita de hoja."
+   ]
+  },
+  "salmon-quinoa-palta": {
+   "titulo": "Bowl de salmón, quinoa y aguacate",
+   "descripcion": "Salmón a la plancha con quinoa, aguacate, espinaca, zanahoria y semillas. Omega-3, vitamina D, potasio y magnesio."
+  },
+  "carne-magra-verduras": {
+   "titulo": "Carne magra salteada con brócoli y batata",
+   "descripcion": "Carne molida magra salteada con brócoli y locote, con batata al horno. Hierro, zinc, B12, vitamina A y C."
+  },
+  "merluza-pure-brocoli": {
+   "titulo": "Merluza al limón con puré de batata y brócoli",
+   "descripcion": "Merluza con puré de batata, brócoli y semillas de lino: liviano y muy completo."
+  },
+  "ensalada-pollo-quinoa": {
+   "descripcion": "Pechuga a la plancha con quinoa, rúcula, espinaca, frutillas, nueces y aguacate."
+  },
+  "tostadas-requeson-huevo-tomate": {
+   "titulo": "Tostadas con queso cottage, huevo y tomate",
+   "descripcion": "Pan integral tostado con queso cottage, tomate y huevo a la plancha. Un desayuno salado que llena."
+  },
+  "requeson-banana-avena": {
+   "titulo": "Queso cottage con banana y avena tostada",
+   "descripcion": "Queso cottage cremoso con banana, avena tostada y canela. Proteína de la leche sin cocinar nada."
+  },
+  "galletas-arroz-queso-tomate": {
+   "descripcion": "Galletas de arroz con queso light y tomate. Un picoteo crocante y liviano."
+  },
+  "wok-fideos-soja-verduras": {
+   "descripcion": "Fideos salteados con soja texturizada, repollo, zanahoria y locote, con salsa de soja y jengibre."
+  },
+  "porotos-negros-boniato-soja": {
+   "titulo": "Cazuela de porotos negros, batata y soja",
+   "descripcion": "Porotos negros con soja, batata y tomate, con comino y pimentón. Sobre un poco de arroz."
+  },
+  "arroz-pollo-verduras": {
+   "descripcion": "El clásico de olla con muslos de pollo sin piel, arroz, locote, zanahoria y tomate."
+  },
+  "pastel-papa-soja": {
+   "descripcion": "Relleno de soja texturizada con cebolla y locote, cubierto con puré de papa y gratinado. Cuatro porciones."
+  },
+  "pollo-horno-papas-boniato": {
+   "titulo": "Pollo al horno con papas y batata",
+   "descripcion": "Pollo entero trozado al horno con papa, batata y cebolla. El corte más barato del súper para cuatro."
+  },
+  "pastel-choclo-soja": {
+   "descripcion": "Relleno de soja texturizada con cebolla y locote, tapado con una crema de choclo y polenta gratinada. Cuatro porciones."
+  },
+  "polenta-estofado-pollo": {
+   "descripcion": "Polenta blanda con un estofado de pollo, cebolla, locote y tomate cocido despacio. Plato de invierno para cuatro."
+  },
+  "tacos-soja-porotos": {
+   "descripcion": "Tortillas de harina hechas en casa con un relleno picante de soja, porotos negros, locote y tomate, y lechuga fresca. Ocho tacos, dos por plato."
+  },
+  "ensalada-arroz-porotos-choclo": {
+   "descripcion": "Ensalada fría y completa de arroz, porotos colorados, choclo, tomate y locote, con un aliño de comino. Ideal para llevar."
+  },
+  "ensalada-alubias-atun-morron": {
+   "titulo": "Ensalada de alubias, atún y locote con pan integral",
+   "descripcion": "Porotos alubia, atún, locote, tomate y cebolla con aceite de oliva y limón. Mucha fibra y proteína, sin prender el horno."
+  },
+  "pollo-garbanzos-zapallo-asadera": {
+   "titulo": "Pollo con garbanzos, zapallo y locote en una asadera",
+   "descripcion": "Muslos de pollo sin piel sobre zapallo, locote, cebolla y garbanzos, todo en el horno con pimentón y comino. Se lava una sola fuente. Cuatro porciones."
+  },
+  "hamburguesas-atun-avena-boniato": {
+   "titulo": "Hamburguesas de atún y avena con batata al horno y ensalada",
+   "descripcion": "Hamburguesas de atún, avena, zanahoria y huevo, con bastones de batata al horno y ensalada de lechuga y tomate. Cuatro porciones."
+  },
+  "nalga-ensalada-tibia-lentejas": {
+   "titulo": "Churrasco de carnaza negra con ensalada tibia de lentejas"
+  },
+  "milanesas-nalga-avena-ensalada": {
+   "titulo": "Milanesas de carnaza negra al horno rebozadas en avena",
+   "descripcion": "Milanesas crocantes hechas al horno, con avena en lugar de pan rallado, con batatas asadas y ensalada de repollo, zanahoria y manzana. Cuatro porciones."
+  },
+  "wok-cerdo-fideos-integrales": {
+   "descripcion": "Tiras de lomo de cerdo a fuego fuerte con repollo, locote y zanahoria apenas crocantes, fideos integrales y sésamo. Dos porciones en 25 minutos."
+  },
+  "bowl-carne-porotos-negros-palta": {
+   "titulo": "Bowl de carne especiada, porotos negros y aguacate",
+   "descripcion": "Carne magra con comino y pimentón sobre arroz integral, porotos negros, choclo, tomate y aguacate. Los sabores de un taco, en plato hondo. Dos porciones."
+  },
+  "pescadilla-horno-papas-tomate-porotos": {
+   "descripcion": "Filetes de pescadilla al horno sobre papas, locote, cebolla y tomate, con porotos que se empapan del jugo. Todo en una fuente. Dos porciones."
+  },
+  "moqueca-liviana-tilapia": {
+   "descripcion": "El guiso bahiano de pescado con locotes, tomate y cilantro, con la leche de coco justa para que perfume. Con arroz integral y arvejas. Cuatro porciones."
+  },
+  "arroz-integral-caballa-arvejas": {
+   "titulo": "Arroz integral con caballa, arvejas y locote"
+  },
+  "cuadril-chimichurri-ensalada-porotos": {
+   "descripcion": "Bife de cuadril a la plancha con chimichurri casero y una ensalada fresca de porotos cranberry, tomate y locote. Dos porciones."
+  },
+  "arroz-integral-mejillones": {
+   "descripcion": "Un arroz marinero de sartén con locote, tomate, arvejas y mejillones, que son de lo más rico en B12, hierro y selenio. Dos porciones."
+  },
+  "pejerrey-avena-boniato-ensalada": {
+   "titulo": "Pejerrey al horno con costra de avena y batata",
+   "descripcion": "Filetes de pejerrey crocantes sin freír, con bastones de batata y ensalada de repollo. Dos porciones."
+  },
+  "tostadas-palta-huevo-tomate": {
+   "titulo": "Tostadas integrales con aguacate, huevo revuelto y tomate",
+   "descripcion": "Pan integral con aguacate pisado, revuelto de huevo con claras y tomate. Grasa de la buena y más de 20 g de proteína."
+  },
+  "panqueques-integrales-requeson-frutillas": {
+   "titulo": "Panqueques integrales con queso cottage y frutillas",
+   "descripcion": "Panqueques finos de harina integral rellenos de queso cottage con ralladura de limón y frutillas. Dos porciones."
+  },
+  "tostadas-garbanzos-tomate-pepino": {
+   "descripcion": "Garbanzos pisados con queso cottage y limón sobre pan integral, con tomate y pepino. Dos porciones; la pasta dura 3 días."
+  },
+  "faina-horno-tomate": {
+   "titulo": "Fainá al horno con tomate y queso cottage",
+   "descripcion": "La fainá de siempre, con harina de garbanzo y menos aceite, servida con tomate y queso cottage. Más proteína y fibra que cualquier masa. Seis porciones."
+  },
+  "revuelto-porotos-morron-pan": {
+   "titulo": "Revuelto de huevo con porotos y locote",
+   "descripcion": "Desayuno salado de sartén: huevo, claras, porotos, locote y tomate, con pan integral."
+  },
+  "mousse-requeson-cacao-banana": {
+   "titulo": "Mousse de cacao, queso cottage y banana"
+  },
+  "dip-porotos-negros-morron-bastones": {
+   "descripcion": "Porotos negros procesados con yogur, limón y comino, para comer con locote y zanahoria. Cuatro porciones."
+  },
+  "bife-criolla-papas-porotos": {
+   "descripcion": "Los bifes de siempre, en capas con papa, tomate y locote, con porotos en la salsa. Dos porciones."
+  },
+  "morrones-rellenos-carne-quinoa": {
+   "titulo": "Locotes rellenos de carne y quinoa",
+   "descripcion": "Locotes enteros al horno con relleno jugoso. La quinoa reemplaza al arroz y suma proteína. Dos porciones."
+  },
+  "mousse-palta-cacao": {
+   "titulo": "Mousse de aguacate y cacao",
+   "descripcion": "El aguacate le da la textura de una mousse de verdad y no se siente. Grasas buenas en lugar de crema. Dos porciones."
+  },
+  "copa-yogur-papaya-lino": {
+   "titulo": "Copa de mamón, yogur y lino"
+  },
+  "crepioca-espinaca-requeson": {
+   "titulo": "Crepioca con espinaca y queso cottage"
+  },
+  "avena-remojada-anana-coco": {
+   "titulo": "Avena remojada con piña y coco",
+   "descripcion": "Se arma en un frasco la noche anterior. El ácido de la piña la deja muy fresca."
+  },
+  "tostadas-arvejas-huevo-menta": {
+   "descripcion": "Las arvejas pisadas hacen de aguacate: verdes, cremosas y mucho más baratas."
+  },
+  "waffles-boniato-avena": {
+   "titulo": "Waffles de batata y avena"
+  },
+  "bowl-quinoa-huevo-palta": {
+   "titulo": "Bowl salado de quinoa, huevo y aguacate"
+  },
+  "cerdo-anana-arroz-integral": {
+   "titulo": "Cerdo agridulce con piña",
+   "descripcion": "El plato de los restaurantes chinos sin fritura ni azúcar: el dulzor sale de la piña. Dos porciones."
+  },
+  "pitas-merluza-repollo-palta": {
+   "titulo": "Pitas de merluza con repollo y aguacate"
+  },
+  "chili-carne-boniato": {
+   "titulo": "Chili de carne con batata asada"
+  },
+  "sopa-tomate-lentejas-rojas-requeson": {
+   "titulo": "Sopa de tomate y lentejas rojas con queso cottage"
+  },
+  "melon-requeson-semillas": {
+   "titulo": "Melón con queso cottage y semillas"
+  },
+  "tomates-rellenos-requeson": {
+   "titulo": "Tomates rellenos de queso cottage y hierbas"
+  },
+  "licuado-anana-espinaca-yogur": {
+   "titulo": "Licuado de piña, espinaca y yogur"
+  },
+  "palitos-helados-mango-maracuya": {
+   "titulo": "Palitos helados de mango y mburucuyá"
+  },
+  "brownies-boniato-cacao": {
+   "titulo": "Brownies de batata",
+   "descripcion": "Húmedos y bien oscuros. La batata hace de manteca y de azúcar. Nueve cuadrados."
+  },
+  "torta-invertida-anana": {
+   "titulo": "Torta invertida de piña",
+   "descripcion": "La piña se carameliza sola contra el molde. Ocho porciones."
+  },
+  "mousse-maracuya-mango": {
+   "titulo": "Mousse de mburucuyá y mango"
+  },
+  "cerdo-riojana-arroz": {
+   "descripcion": "Locotes, arvejas y huevo a la plancha sobre el cerdo dorado, sin las papas fritas. Dos porciones."
+  },
+  "fugazzeta-integral": {
+   "descripcion": "La pizza porteña de cebolla, con masa integral y una capa de queso cottage que hace rendir el queso. Cuatro porciones."
+  },
+  "locro-porotos-calabaza": {
+   "pasos": [
+    "Usar {el porotos-pallares} {porotos-pallares:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-pallares=60 minutos}.",
+    "Usar {el porotos-alubia} {porotos-alubia:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-alubia=50 minutos}.",
+    "Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla} y {el puerro} picados en una olla grande con la mitad {del aceite-girasol} 8 minutos. Sumar {el soja-texturizada}, comino y pimentón, y dorar 5 minutos.",
+    "Agregar {el calabaza} en cubos, {el choclo} desgranado, {el porotos-pallares}, {el porotos-alubia} y 1,5 litros de agua. Salar y cocinar 40 minutos, pisando los cubos contra la olla.",
+    "Entibiar el resto {del aceite-girasol} con pimentón, ají molido y cebollita de hoja, y servir como salsa."
+   ]
+  },
+  "galinhada-integral": {
+   "pasos": [
+    "{si muslo-pollo:pieza} Cortar {el muslo-pollo} en trozos de 3 cm y {muslo-pollo:dorarlo} en una olla ancha con {el aceite-girasol}, 5 minutos. Retirar.",
+    "{si muslo-pollo:picada} Dorar {el muslo-pollo} en una olla ancha con {el aceite-girasol}, {muslo-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "En la misma olla, rehogar {el cebolla}, {el morron-rojo} y {el zanahoria} picados 8 minutos. Sumar ajo, cúrcuma y {el tomate} en cubos.",
+    "Agregar {el arroz-integral} y {el muslo-pollo}, cubrir con 750 ml de agua caliente, salar y cocinar tapado a fuego bajo {tiempo arroz-integral=30 minutos}.",
+    "Sumar {el arvejas-congeladas} y {el choclo} desgranado, cocinar 6 minutos más y terminar con cebollita de hoja y perejil."
+   ]
+  },
+  "pan-queso-boniato-avena": {
+   "titulo": "Pan de queso de batata",
+   "descripcion": "El pão de queijo de Minas con batata y avena: tierno, con queso y con fibra. Dieciséis bolitas, dos por porción."
+  }
+ }
+}
