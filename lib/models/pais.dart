@@ -46,12 +46,47 @@ enum Pais {
     montosSugeridos: [400, 600, 850, 1200, 1900],
     presupuestoMinimo: 150,
     presupuestoMaximo: 20000,
+  ),
+  chile(
+    codigo: 'CL',
+    nombre: 'Chile',
+    idioma: 'es',
+    tuteo: true,
+    // "Meriendas" y "merendar" solo aparecen como verbo: "¿Qué meriendas hoy?".
+    palabras: {'soja': 'soya', 'merienda': 'once', 'meriendas': 'tomas de once', 'merendar': 'tomar de once'},
+    simbolo: r'$',
+    moneda: 'CLP',
+    nombreMoneda: 'pesos',
+    archivoPrecios: 'assets/precios_cl.json',
+    archivoContenido: 'assets/contenido_cl.json',
+    dondePrecios: 'súper de Santiago',
+    factor: 21,
+    montosSugeridos: [85000, 130000, 190000, 270000, 420000],
+    presupuestoMinimo: 30000,
+    presupuestoMaximo: 4000000,
+  ),
+  paraguay(
+    codigo: 'PY',
+    nombre: 'Paraguay',
+    idioma: 'es',
+    simbolo: 'Gs.',
+    moneda: 'PYG',
+    nombreMoneda: 'guaraníes',
+    archivoPrecios: 'assets/precios_py.json',
+    archivoContenido: 'assets/contenido_py.json',
+    dondePrecios: 'súper de Asunción',
+    factor: 150,
+    montosSugeridos: [600000, 900000, 1350000, 2000000, 3000000],
+    presupuestoMinimo: 220000,
+    presupuestoMaximo: 30000000,
   );
 
   const Pais({
     required this.codigo,
     required this.nombre,
     required this.idioma,
+    this.tuteo = false,
+    this.palabras = const {},
     required this.simbolo,
     required this.moneda,
     required this.nombreMoneda,
@@ -64,14 +99,21 @@ enum Pais {
     required this.presupuestoMaximo,
   });
 
-  /// Código ISO 3166 (UY, AR, BR).
+  /// Código ISO 3166 (UY, AR, BR, CL, PY).
   final String codigo;
   final String nombre;
 
   /// Idioma de la interfaz y del contenido: 'es' o 'pt'.
   final String idioma;
 
-  /// Signo de la moneda: "$" o "R$".
+  /// Si a la persona se le habla de tú y no de vos (ver `l10n/es_tu.dart`).
+  final bool tuteo;
+
+  /// Palabras sueltas de la interfaz que acá se dicen distinto, en minúscula.
+  /// Las de alimentos y recetas van en [archivoContenido].
+  final Map<String, String> palabras;
+
+  /// Signo de la moneda: "$", "R$" o "Gs.".
   final String simbolo;
 
   /// Código ISO 4217 de la moneda.
@@ -84,7 +126,7 @@ enum Pais {
   final String archivoPrecios;
 
   /// JSON con los nombres de alimentos y recetas que en este país se dicen
-  /// distinto (en Argentina, batata y no boniato; en Brasil, todo en
+  /// distinto (en Argentina, batata; en Chile, camote; en Brasil, todo en
   /// portugués). null en Uruguay: es como están escritos el catálogo y las
   /// recetas.
   final String? archivoContenido;
@@ -115,7 +157,7 @@ enum Pais {
   }
 
   /// El país según el idioma y la región del teléfono, sin pedir ubicación:
-  /// primero una región que la app conozca (es-AR, pt-BR, es-UY); si no hay,
+  /// primero una región que la app conozca (es-AR, pt-BR, es-CL); si no hay,
   /// portugués lleva a Brasil; si no, Uruguay.
   static Pais detectar(Iterable<Locale> locales) {
     for (final l in locales) {

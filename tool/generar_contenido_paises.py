@@ -1,0 +1,293 @@
+"""Arma assets/contenido_cl.json y assets/contenido_py.json: los nombres de
+alimentos y los textos de recetas que en Chile y Paraguay se dicen distinto.
+
+El catálogo y las recetas se escriben en uruguayo. Acá va, por país, cómo se
+dice cada palabra; el script la cambia en nombres, títulos, descripciones y
+pasos, hace concordar el artículo y el adjetivo si cambia el género, y guarda
+solo lo que quedó distinto. Lo que no sale de una palabra (un corte de carne)
+va en `alimentos`; un texto que haya que escribir entero, en `recetas`.
+
+Uso: python3 tool/generar_contenido_paises.py
+(correrlo después de sumar alimentos o recetas)
+"""
+import json
+import re
+from pathlib import Path
+
+from tuteo import a_tu
+
+RAIZ = Path(__file__).resolve().parent.parent
+
+# "singular/plural género": "singular/plural género". Sin plural, no cambia.
+_COMUNES = {
+    "ananá/ananás m": "piña/piñas f",
+    "ananá se carameliza solo m": "piña se carameliza sola f",
+    "carne picada f": "carne molida f",
+    "queso magro m": "queso light m",
+    "requesón m": "queso cottage m",
+    "pulpa de tomate f": "puré de tomate m",
+    "porotos frutilla mp": "porotos cranberry mp",
+    "cocoa f": "cacao m",
+}
+
+PAISES = {
+    "cl": {
+        "tuteo": True,
+        "palabras": {
+            **_COMUNES,
+            "banana/bananas f": "plátano/plátanos m",
+            "banana y avena licuadas f": "plátano y avena licuados m",
+            "boniato/boniatos m": "camote/camotes m",
+            "bife/bifes m": "bistec/bistecs m",
+            "calabacín/calabacines m": "zapallo butternut/zapallos butternut m",
+            "calabaza/calabazas f": "zapallo/zapallos m",
+            "cebolla de verdeo f": "cebollín m",
+            "verdeo m": "cebollín m",
+            "chaucha/chauchas f": "poroto verde/porotos verdes m",
+            "chauchas amarillas fp": "porotos verdes amarillos mp",
+            "dulce de leche m": "manjar m",
+            "feta/fetas f": "rebanada/rebanadas f",
+            "frankfurter/frankfurters m": "vienesa/vienesas f",
+            "galletita/galletitas f": "galleta/galletas f",
+            "aceite de girasol m": "aceite de maravilla m",
+            "semillas de girasol f": "semillas de maravilla f",
+            "asadera/asaderas f": "bandeja/bandejas f",
+            "heladera/heladeras f": "refrigerador/refrigeradores m",
+            "repasador/repasadores m": "paño de cocina/paños de cocina m",
+            "maíz para pop m": "maíz para cabritas m",
+            "mandioca/mandiocas f": "yuca/yucas f",
+            "manteca/mantecas f": "mantequilla/mantequillas f",
+            "mejillón/mejillones m": "chorito/choritos m",
+            "merienda/meriendas f": "once/once f",
+            "mondongo m": "guatitas fp",
+            "morrón/morrones m": "pimentón/pimentones m",
+            "muslo/muslos m": "trutro/trutros m",
+            "muzzarella f": "mozzarella f",
+            "panceta f": "tocino m",
+            "pancho/panchos m": "hot dog/hot dogs m",
+            "papel manteca m": "papel mantequilla m",
+            "pimentón m": "ají de color m",
+            "remolacha/remolachas f": "betarraga/betarragas f",
+            "soja f": "soya f",
+            "zapallito/zapallitos m": "zapallo italiano/zapallos italianos m",
+            "zucchini m": "zapallo italiano m",
+            "refresco/refrescos m": "bebida/bebidas f",
+            "cuadril m": "asiento m",
+            "peceto m": "pollo ganso m",
+            "nalga f": "posta negra f",
+            "polvo de hornear m": "polvos de hornear mp",
+            # Quedan igual aunque tengan adentro una de las de arriba.
+            "banana split f": "banana split f",
+            "queso feta m": "queso feta m",
+            "manteca de cacao f": "manteca de cacao f",
+        },
+        "alimentos": {
+            "aguja": ("Sobrecostilla", "f"),
+            "alcaucil": ("Alcachofa", "f"),
+            "arroz-parboiled": ("Arroz pregraneado (crudo)", None),
+            "avena": ("Avena tradicional", None),
+            "azucar-impalpable": ("Azúcar flor", None),
+            "bebida-cola": ("Bebida cola", "f"),
+            "bebida-cola-zero": ("Bebida cola sin azúcar", "f"),
+            "bebida-guarana": ("Bebida de guaraná", "f"),
+            "bebida-lima-limon": ("Bebida de lima limón", "f"),
+            "bebida-naranja": ("Bebida de naranja", "f"),
+            "bebida-uva": ("Bebida de uva", "f"),
+            "berlinesas": ("Berlines rellenos", "mp"),
+            "bife-ancho": ("Lomo vetado", None),
+            "bife-angosto": ("Lomo liso", None),
+            "bola-de-lomo": ("Posta rosada", "f"),
+            "calabaza": ("Zapallo butternut", "m"),
+            "calabaza-asada": ("Zapallo butternut asado", "m"),
+            "chivito": ("Chivito uruguayo al pan", None),
+            "cocoa-azucarada": ("Cacao azucarado en polvo", "m"),
+            "colita-cuadril": ("Punta picana", "f"),
+            "costilla-cerdo": ("Costillar de cerdo", "m"),
+            "feijoa": ("Feijoa (guayaba del país)", "f"),
+            "grasa-cerdo": ("Manteca de cerdo", "f"),
+            "harina-leudante": ("Harina con polvos de hornear", None),
+            "harina-trigo": ("Harina de trigo (sin polvos)", None),
+            "lomo-cocido": ("Filete vacuno a la plancha", None),
+            "lomo-vacuno": ("Filete vacuno", None),
+            "mollejas-pollo": ("Contres de pollo", "mp"),
+            "morcilla": ("Prietas", "fp"),
+            "pan-blanco": ("Pan blanco (marraqueta)", None),
+            "pata-pollo": ("Trutro corto de pollo con piel", "m"),
+            "pelon": ("Nectarín", None),
+            "picana": ("Punta de ganso", "f"),
+            "picana-cocida": ("Punta de ganso a la plancha", "f"),
+            "pochoclo": ("Cabritas sin aceite", "fp"),
+            "pochoclo-caramelo": ("Cabritas acarameladas", "fp"),
+            "pollo-garron": ("Trutro entero de pollo con piel", "m"),
+            "queso-fundido": ("Queso fundido en láminas", None),
+            "quinoto": ("Kumquats", None),
+            "roast-beef": ("Huachalomo", None),
+            "solomillo-cerdo": ("Filete de cerdo", None),
+            "vainillas": ("Galletas de champaña", "fp"),
+            "vieiras": ("Ostiones", "mp"),
+        },
+        "recetas": {},
+    },
+    "py": {
+        "tuteo": False,
+        "palabras": {
+            **_COMUNES,
+            "boniato/boniatos m": "batata/batatas f",
+            "calabacín/calabacines m": "calabaza/calabazas f",
+            "cebolla de verdeo f": "cebollita de hoja f",
+            "verdeo m": "cebollita de hoja f",
+            "frankfurter/frankfurters m": "salchicha/salchichas f",
+            "maíz para pop m": "maíz para pororó m",
+            "maracuyá/maracuyás m": "mburucuyá/mburucuyás m",
+            "morrón/morrones m": "locote/locotes m",
+            "palta/paltas f": "aguacate/aguacates m",
+            "papaya/papayas f": "mamón/mamones m",
+            "refresco/refrescos m": "gaseosa/gaseosas f",
+            "nalga f": "carnaza negra f",
+        },
+        "alimentos": {
+            "arroz-parboiled": ("Arroz parbolizado (crudo)", None),
+            "asado-de-tira": ("Costilla vacuna (asado de tira)", "f"),
+            "azucar-rubia": ("Azúcar morena", None),
+            "bife-ancho": ("Ojo de bife", None),
+            "bife-angosto": ("Bife de chorizo", None),
+            "cilantro": ("Cilantro fresco (kuratú)", None),
+            "cocoa-azucarada": ("Cacao azucarado en polvo", "m"),
+            "feijoa": ("Feijoa (guayaba del país)", "f"),
+            "fecula-mandioca": ("Almidón de mandioca", "m"),
+            "lomo-cocido": ("Lomito vacuno a la plancha", None),
+            "lomo-vacuno": ("Lomito vacuno", None),
+            "pan-blanco": ("Pan blanco (felipe)", None),
+            "picana": ("Tapa cuadril (picaña)", "f"),
+            "pochoclo": ("Pororó sin aceite", None),
+            "pochoclo-caramelo": ("Pororó acaramelado", None),
+            "queso-dambo": ("Queso danbo", None),
+            "solomillo-cerdo": ("Lomito de cerdo", None),
+            "vainillas": ("Vainillas", None),
+        },
+        "recetas": {},
+    },
+}
+
+_DETERMINANTES = [  # m, f, mp, fp
+    ("el", "la", "los", "las"),
+    ("del", "de la", "de los", "de las"),
+    ("al", "a la", "a los", "a las"),
+    ("un", "una", "unos", "unas"),
+    ("mucho", "mucha", "muchos", "muchas"),
+    ("poco", "poca", "pocos", "pocas"),
+]
+_GENEROS = ("m", "f", "mp", "fp")
+_ADJETIVOS = (
+    "ahumad|asad|congelad|licuad|pisad|fresc|madur|dorad|rellen|cortad|crud|tiern|sol|enter|cocid|hervid|rallad|picad|saltead|"
+    "sec|amarill|roj|blanc|pelad|frit|triturad|aceitad|untad|negr"
+)
+
+
+def _leer(forma):
+    palabra, genero = forma.rsplit(" ", 1)
+    singular, _, plural = palabra.partition("/")
+    return singular, plural, genero
+
+
+def _tabla(palabras):
+    """palabra → (género, palabra nueva, género nuevo), en minúscula."""
+    tabla = {}
+    for antes, despues in palabras.items():
+        (s, p, g), (s2, p2, g2) = _leer(antes), _leer(despues)
+        tabla[s] = (g, s2, g2)
+        if p:
+            tabla[p] = (g + "p", p2, g2 + "p")
+    return tabla
+
+
+def _como(original, nueva):
+    return nueva[0].upper() + nueva[1:] if original[:1].isupper() else nueva
+
+
+class Traductor:
+    def __init__(self, pais):
+        self.tuteo = pais["tuteo"]
+        self.tabla = _tabla(pais["palabras"])
+        palabras = "|".join(sorted(map(re.escape, self.tabla), key=len, reverse=True))
+        dets = "|".join(sorted({d for fila in _DETERMINANTES for d in fila}, key=len, reverse=True))
+        self.patron = re.compile(
+            rf"(?<![\w-])(?:(?P<det>{dets}) )?(?P<pal>{palabras})(?P<adj>(?: (?:más )?(?:{_ADJETIVOS})[oa]s?)*)(?![\w-])", re.I
+        )
+
+    def _cambiar(self, m):
+        genero, nueva, nuevo_genero = self.tabla[m["pal"].lower()]
+        det, adj = m["det"] or "", m["adj"]
+        if genero != nuevo_genero:
+            i, j = _GENEROS.index(genero), _GENEROS.index(nuevo_genero)
+            fila = next((f for f in _DETERMINANTES if f[i] == det.lower()), None)
+            if fila:
+                det = _como(det, fila[j])
+            final = ("o", "a", "os", "as")[j]
+            adj = re.sub(r"(?<!m)[oa]s?(?= |$)", final, adj)
+        return (det + " " if det else "") + _como(m["pal"], nueva) + adj
+
+    def texto(self, t):
+        # Las referencias de los pasos ({el boniato picado}) concuerdan solas:
+        # adentro solo se toca el nombre escrito a mano ({x=soja}).
+        partes = re.split(r"(\{[^{}]*\})", t)
+        for i, p in enumerate(partes):
+            if not p.startswith("{"):
+                partes[i] = self.patron.sub(self._cambiar, p)
+            elif "=" in p and not p.startswith("{tiempo"):
+                antes, alias = p[:-1].split("=", 1)
+                partes[i] = antes + "=" + self.patron.sub(self._cambiar, alias) + "}"
+        if self.tuteo:
+            partes = [p if p.startswith("{") else a_tu(p) for p in partes]
+        return "".join(partes)
+
+    def nombre(self, a):
+        """El nombre de un alimento y su género, si cambió."""
+        nuevo = self.patron.sub(self._cambiar, a["nombre"])
+        m = self.patron.match(a["nombre"])
+        genero = None
+        if m:
+            antes, _, despues = self.tabla[m["pal"].lower()]
+            if antes[0] != despues[0] or ("p" in despues) != ("p" in antes):
+                genero = despues
+        return nuevo, genero
+
+
+def armar(pais):
+    alimentos = json.loads((RAIZ / "assets/alimentos.json").read_text())
+    recetas = json.loads((RAIZ / "assets/recetas.json").read_text())
+    ids = {a["id"] for a in alimentos}
+    assert not set(pais["alimentos"]) - ids, set(pais["alimentos"]) - ids
+    t = Traductor(pais)
+    nombres, generos, textos = {}, {}, {}
+    for a in alimentos:
+        nombre, genero = pais["alimentos"].get(a["id"]) or t.nombre(a)
+        if nombre != a["nombre"]:
+            nombres[a["id"]] = nombre
+            if genero and genero != a["genero"]:
+                generos[a["id"]] = genero
+    for r in recetas:
+        propia = pais["recetas"].get(r["id"], {})
+        cambios = {}
+        for campo in ("titulo", "descripcion"):
+            nuevo = propia.get(campo) or t.texto(r[campo])
+            if nuevo != r[campo]:
+                cambios[campo] = nuevo
+        pasos = propia.get("pasos") or [t.texto(p) for p in r["pasos"]]
+        if pasos != r["pasos"]:
+            cambios["pasos"] = pasos
+        if cambios:
+            textos[r["id"]] = cambios
+    return {
+        "_nota": "Lo que se llama distinto que en Uruguay, por id. Lo genera tool/generar_contenido_paises.py: no editar a mano.",
+        "alimentos": nombres,
+        "generos": generos,
+        "recetas": textos,
+    }
+
+
+if __name__ == "__main__":
+    for codigo, pais in PAISES.items():
+        datos = armar(pais)
+        (RAIZ / f"assets/contenido_{codigo}.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n")
+        print(codigo, len(datos["alimentos"]), "alimentos y", len(datos["recetas"]), "recetas con nombre propio")

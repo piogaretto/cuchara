@@ -1,7 +1,7 @@
-"""Arma assets/precios_ar.json y assets/precios_br.json.
+"""Arma assets/precios_ar.json, _br, _cl y _py.
 
 Los precios con fuente salen de las tiendas online y relevamientos citados
-abajo (16/12/2026). Para los alimentos sin precio a la vista se estima: el
+abajo (Argentina y Brasil) y en precios_cl_py.py (Chile y Paraguay). Para los alimentos sin precio a la vista se estima: el
 precio uruguayo de assets/precios.json por la relación de precios entre los
 dos países dentro del mismo grupo de alimentos (la mediana de los que sí
 tienen precio publicado), o la mediana general si el grupo no tiene ninguno.
@@ -15,6 +15,7 @@ from pathlib import Path
 
 from generar_alimentos import AMPLIACION
 from otros_alimentos import CASERAS, TABLAS
+from precios_cl_py import CL, CL_FUENTES, PY, PY_FUENTES
 
 RAIZ = Path(__file__).resolve().parent.parent
 
@@ -691,9 +692,12 @@ BR_SUPUESTOS = {
     "caja-pulpa": (25, "Supuesto: alimento común en Brasil"),
     "pinon-araucaria": (20, "Supuesto: alimento común en Brasil"),
 }
+CL_SUPUESTOS = {
+    "aceite-soja": (2211, "Supuesto: como el aceite vegetal Cuisine & Co 900 ml, $1.990"),
+}
 
 # Lo que ya está cocido cuesta lo mismo que en crudo, repartido en lo que rinde:
-# id: (crudo, peso cocido / peso crudo). Vale para los tres países.
+# id: (crudo, peso cocido / peso crudo). Vale para todos los países.
 COCIDOS = {
     "arroz-blanco-cocido": ("arroz-blanco", 2.8),
     "arroz-integral-cocido": ("arroz-integral", 2.6),
@@ -882,6 +886,8 @@ calculados_uruguay()
 for nombre, reales, ampliacion, otros, fuentes, moneda, supuestos in [
     ("ar", AR, AR_AMPLIACION, AR_OTROS, AR_FUENTES, "ARS", AR_SUPUESTOS),
     ("br", BR, BR_AMPLIACION, BR_OTROS, BR_FUENTES, "BRL", BR_SUPUESTOS),
+    ("cl", CL, {}, {}, CL_FUENTES, "CLP", CL_SUPUESTOS),
+    ("py", PY, {}, {}, PY_FUENTES, "PYG", {}),
 ]:
     datos, general = armar(reales, ampliacion, otros, fuentes, moneda, supuestos)
     (RAIZ / f"assets/precios_{nombre}.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n")

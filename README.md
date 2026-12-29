@@ -51,8 +51,8 @@ Hay tres archivos:
   en pesos por kg (o por litro si se mide en ml), con su fuente: Disco, Ta-Ta,
   El Naranjo o la Lista Inteligente del MEF, con fecha. Los que dicen
   `"fuente": "estimado"` son supuestos a revisar. Un alimento nuevo necesita
-  su precio (hay un test que lo controla). Los de Argentina y Brasil están en
-  `precios_ar.json` y `precios_br.json`, que arma
+  su precio (hay un test que lo controla). Los de los demás países están en
+  `precios_ar.json`, `_br`, `_cl` y `_py`, que arma
   `tool/generar_precios_paises.py`: lo que no tiene precio publicado se estima
   a partir del uruguayo.
 - `assets/contenido_ar.json` y `assets/contenido_pt.json`: los nombres de cada
@@ -60,6 +60,12 @@ Hay tres archivos:
   Argentina trae solo lo que allá se dice distinto (batata, gaseosa, pasta de
   maní) y el portugués, todo. Una receta nueva que nombre algo de eso en el
   título, la descripción o los pasos necesita su entrada (hay un test).
+  `contenido_cl.json` (Chile) y `contenido_py.json` (Paraguay) no se escriben a
+  mano: los arma `python3 tool/generar_contenido_paises.py` con las palabras de
+  cada país. Hay que correrlo después de sumar recetas o alimentos.
+- En Chile se habla de tú: `python3 tool/generar_tuteo.py` arma
+  `lib/l10n/es_tu.dart` a partir de los textos de `lib/l10n/pt.dart`. Hay que
+  correrlo después de sumar un texto con voseo.
 
 ```json
 {

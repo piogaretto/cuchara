@@ -477,6 +477,28 @@ void main() {
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/34_argentina_receta_$n.png'));
     });
+    testWidgets('chile $n', (t) async {
+      eleccionesDePrueba['cena'] = 'merluza-pure-brocoli';
+      await _app(t, _presupuesto(130000), b, null, null, null, null, null, Pais.chile);
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/39_chile_para_vos_$n.png'));
+      await _ir(t, find.text('Merluza al limón con puré de camote y brócoli'));
+      await t.tap(find.text('Merluza al limón con puré de camote y brócoli'));
+      await t.pumpAndSettle();
+      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -500));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/40_chile_receta_$n.png'));
+    });
+    testWidgets('paraguay $n', (t) async {
+      eleccionesDePrueba['cena'] = 'merluza-pure-brocoli';
+      await _app(t, _presupuesto(1350000), b, null, null, null, null, null, Pais.paraguay);
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/41_paraguay_para_vos_$n.png'));
+      await _ir(t, find.text('Merluza al limón con puré de batata y brócoli'));
+      await t.tap(find.text('Merluza al limón con puré de batata y brócoli'));
+      await t.pumpAndSettle();
+      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -500));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/42_paraguay_receta_$n.png'));
+    });
     testWidgets('para vos presupuesto $n', (t) async {
       await _app(t, _conPresupuesto, b);
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/10_para_vos_presupuesto_$n.png'));

@@ -14,7 +14,9 @@ import 'ayuda.dart';
 /// Palabras que en ese país no se usan para ese alimento, y cómo se dice.
 /// Una receta o un alimento nuevo que las traiga necesita su versión en
 /// `assets/contenido_ar.json` (Argentina), `assets/contenido_pt.json`
-/// (Brasil) o, si es de Uruguay, corregirse en el original.
+/// (Brasil) o, si es de Uruguay, corregirse en el original. Los de Chile y
+/// Paraguay salen de `tool/generar_contenido_paises.py`: correrlo, y si la
+/// palabra no está en sus tablas, sumarla.
 const _ajenas = {
   Pais.uruguay: {
     'batatas?': 'boniato',
@@ -36,6 +38,49 @@ const _ajenas = {
     'pulpa de tomate': 'puré de tomate',
     'plantillas': 'vainillas',
     'cocoa': 'cacao',
+  },
+  Pais.chile: {
+    'boniatos?|batatas?': 'camote',
+    'bananas?(?! split)': 'plátano',
+    'refrescos?|gaseosas?': 'bebida',
+    'chauchas?': 'porotos verdes',
+    'morr[oó]n(es)?|locotes?': 'pimentón',
+    'remolachas?': 'betarraga',
+    'anan[aá]s?': 'piña',
+    'zapallitos?|zucchini': 'zapallo italiano',
+    'calabac[ií]n(es)?': 'zapallo butternut',
+    'soja': 'soya',
+    'manteca(?! de (cerdo|cacao))': 'mantequilla',
+    'carne picada': 'carne molida',
+    'mandioca': 'yuca',
+    'galletitas?': 'galletas',
+    'frankfurters?|panchos?': 'vienesas, hot dog',
+    'muzzarella': 'mozzarella',
+    'panceta': 'tocino',
+    'heladera': 'refrigerador',
+    'asadera': 'bandeja',
+    'meriendas?': 'once',
+    'dulce de leche': 'manjar',
+    'mejillones|mondongo|cuadril|peceto|nalga': 'choritos, guatitas, asiento, pollo ganso, posta negra',
+    'requesón': 'queso cottage',
+    'pop|pochoclo': 'cabritas',
+    'vos|tenés|querés|podés|usás|hacés': 'tú',
+  },
+  Pais.paraguay: {
+    'boniatos?|camotes?': 'batata',
+    'refrescos?': 'gaseosa',
+    'morr[oó]n(es)?': 'locote',
+    'paltas?': 'aguacate',
+    'anan[aá]s?': 'piña',
+    'papayas?': 'mamón',
+    'maracuy[aá]': 'mburucuyá',
+    'calabac[ií]n(es)?': 'calabaza',
+    'carne picada': 'carne molida',
+    'requesón': 'queso cottage',
+    'queso magro': 'queso light',
+    'pop|pochoclo': 'pororó',
+    'frankfurters?': 'salchichas',
+    'nalga': 'carnaza negra',
   },
   Pais.brasil: {
     'feijão-de-lima': 'feijão-fava',
@@ -65,7 +110,7 @@ void main() {
           ],
         ];
         for (final e in _ajenas[pais]!.entries) {
-          final patron = RegExp('(?<![\\p{L}])${e.key}(?![\\p{L}])', caseSensitive: false, unicode: true);
+          final patron = RegExp('(?<![\\p{L}])(${e.key})(?![\\p{L}])', caseSensitive: false, unicode: true);
           expect([for (final (id, t) in textos) if (patron.hasMatch(t)) '$id: $t'], isEmpty,
               reason: 'En ${pais.nombre} se dice ${e.value}');
         }
@@ -77,8 +122,9 @@ void main() {
     });
   }
 
-  test('el contenido argentino solo trae lo que cambia, y de cosas que existen', () {
-    final ar = jsonDecode(contenidoDelArchivo(Pais.argentina)!) as Map<String, dynamic>;
+  for (final pais in [Pais.argentina, Pais.chile, Pais.paraguay]) {
+  test('${pais.nombre}: el contenido solo trae lo que cambia, y de cosas que existen', () {
+    final ar = jsonDecode(contenidoDelArchivo(pais)!) as Map<String, dynamic>;
     final uy = catalogoDelArchivo();
     final porId = {for (final r in recetas(Pais.uruguay, uy)) r.id: r};
     (ar['alimentos'] as Map).forEach((id, nombre) => expect(uy.obtener(id).nombre, isNot(nombre), reason: '$id'));
@@ -93,6 +139,18 @@ void main() {
       if (t['descripcion'] != null) expect(t['descripcion'], isNot(r!.descripcion), reason: '$id');
       if (t['pasos'] != null) expect(t['pasos'], hasLength(r!.pasos.length), reason: '$id');
     });
+  });
+
+  }
+
+  test('en Chile y Paraguay los textos concuerdan con el nombre de allá', () {
+    Receta receta(Pais p, String id) => recetas(p, catalogoDelArchivo(p)).firstWhere((r) => r.id == id);
+    String pasos(Receta r) => resolverPasos(r.pasos, r.ingredientes, idioma: 'es').map(textoDePaso).join(' ');
+    expect(receta(Pais.chile, 'budin-banana-avena').descripcion,
+        'Budín húmedo sin azúcar: lo endulzan los plátanos maduros. Diez porciones.');
+    expect(receta(Pais.paraguay, 'chili-carne-boniato').titulo, 'Chili de carne con batata asada');
+    expect(pasos(receta(Pais.chile, 'merluza-pure-brocoli')), contains('Hervir el camote 15 minutos y pisarlo'));
+    expect(pasos(receta(Pais.paraguay, 'merluza-pure-brocoli')), contains('Hervir la batata 15 minutos y pisarla'));
   });
 
   test('en Argentina los pasos concuerdan con el nombre de allá', () {
@@ -113,6 +171,13 @@ void main() {
       (Pais.uruguay, 'pochoclo', 'pochoclo'),
       (Pais.argentina, 'requesón', 'requeson'),
       (Pais.argentina, 'pita', 'pan-pita'),
+      (Pais.chile, 'morrón', 'morron-rojo'),
+      (Pais.chile, 'banana', 'banana'),
+      (Pais.chile, 'camote', 'boniato'),
+      (Pais.chile, 'trutro', 'pollo-garron'),
+      (Pais.paraguay, 'palta', 'palta'),
+      (Pais.paraguay, 'locote', 'morron-rojo'),
+      (Pais.uruguay, 'aguacate', 'palta'),
       (Pais.brasil, 'aipim', 'mandioca'),
       (Pais.brasil, 'mexerica', 'mandarina'),
     ]) {

@@ -23,6 +23,8 @@ void main() {
     expect(Pais.detectar(const [Locale('es', 'AR')]), Pais.argentina);
     expect(Pais.detectar(const [Locale('pt', 'BR')]), Pais.brasil);
     expect(Pais.detectar(const [Locale('es', 'UY')]), Pais.uruguay);
+    expect(Pais.detectar(const [Locale('es', 'CL')]), Pais.chile);
+    expect(Pais.detectar(const [Locale('es', 'PY')]), Pais.paraguay);
     expect(Pais.detectar(const [Locale('en', 'US'), Locale('es', 'AR')]), Pais.argentina);
     expect(Pais.detectar(const [Locale('pt', 'PT')]), Pais.brasil);
     expect(Pais.detectar(const [Locale('en', 'US')]), Pais.uruguay);
@@ -94,7 +96,7 @@ void main() {
     expect(Pais.brasil.convertir(1500, Pais.uruguay), Pais.brasil.presupuestoMinimo);
   });
 
-  for (final pais in [Pais.argentina, Pais.brasil]) {
+  for (final pais in [Pais.argentina, Pais.brasil, Pais.chile, Pais.paraguay]) {
     test('${pais.nombre}: con el presupuesto más bajo sugerido, hay receta para cada comida', () async {
       paisActual = pais;
       final repo = RecetasDelArchivo();

@@ -85,7 +85,7 @@ bool _vaConElOriginal(String paso, Receta r) {
 
 /// Lo que se puede nombrar suelto: no es un ingrediente de la receta.
 const _permitidos = {
-  'es': ['tamaño de una nuez', 'salsa de soja', 'cebolla en polvo', 'nuez moscada', 'pan proteico'],
+  'es': ['tamaño de una nuez', 'salsa de soja', 'salsa de soya', 'papel mantequilla', 'saca almidón', 'cebolla en polvo', 'nuez moscada', 'pan proteico'],
   'pt': ['como cream cheese', 'molho de soja', 'cebola em pó', 'noz-moscada', 'pão proteico'],
 };
 
