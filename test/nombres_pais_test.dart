@@ -337,6 +337,39 @@ const _ajenas = {
     'livian[oa]s?|tibi[oa]s?': 'ligero, templado',
     'vos|tenés|querés|podés|usás|hacés': 'tú',
   },
+  Pais.mexico: {
+    'boniatos?|batatas?': 'camote',
+    'bananas?(?! split)|bananos?': 'plátano',
+    'chauchas?|vainitas?': 'ejotes',
+    'choclos?': 'elote',
+    'tomates?(?! verde| \\(tomatillo)(?<!pasta de tomate|puré de tomate|jugo de tomate)': 'jitomate',
+    'arvejas?|guisantes?': 'chícharos',
+    'morr[oó]n(es)?|pimentón': 'pimiento, páprika',
+    'anan[aá]s?': 'piña',
+    'paltas?': 'aguacate',
+    'frutillas?': 'fresas',
+    'remolachas?': 'betabel',
+    'repollos?': 'col',
+    'puerros?': 'poro',
+    'zapall(ito|o)s?|zucchini|calabac[ií]n(es)?': 'calabacita, calabaza',
+    'porotos?': 'frijoles',
+    'soja': 'soya',
+    'maní|cacahuetes?': 'cacahuate',
+    'sésamo': 'ajonjolí',
+    'caballa': 'macarela',
+    'manteca(?! de (cerdo|cacao))': 'mantequilla',
+    'carne picada': 'carne molida',
+    'mandioca': 'yuca',
+    'galletitas?': 'galletas',
+    'ricota': 'requesón',
+    'frankfurters?|panchos?': 'salchichas, hot dog',
+    'panceta|muzzarella': 'tocino, mozzarella',
+    'heladera|freezer|asadera|repasador|ómnibus': 'refrigerador, congelador, charola, trapo, camión',
+    'mondongo|cuadril|peceto|nalga|entraña|osobuco': 'panza, aguayón, cuete, pulpa negra, arrachera, chambarete',
+    'pop|pochoclo': 'palomitas',
+    'pisar(l[oa]s?)?|pisad[oa]s?|rehogar(l[oa]s?)?|rehogad[oa]s?': 'machacar, sofreír',
+    'vos|tenés|querés|podés|usás|hacés': 'tú',
+  },
   Pais.brasil: {
     'feijão-de-lima': 'feijão-fava',
     'queijo magro': 'queijo minas light',
@@ -425,6 +458,19 @@ void main() {
     expect(pasos(receta(Pais.colombia, 'merluza-pure-brocoli')), contains('Hervir la batata 15 minutos y pisarla'));
   });
 
+  test('en México los textos concuerdan con el nombre de allá', () {
+    final catalogo = catalogoDelArchivo(Pais.mexico);
+    final todas = {for (final r in recetas(Pais.mexico, catalogo)) r.id: r};
+    String pasos(String id) =>
+        resolverPasos(todas[id]!.pasos, todas[id]!.ingredientes, idioma: 'es').map(textoDePaso).join(' ');
+    expect(todas['zapallitos-rellenos-soja']!.descripcion, startsWith('Calabacitas ahuecadas y rellenas con soya'));
+    expect(todas['torta-invertida-anana']!.titulo, 'Pastel invertido de piña');
+    expect(pasos('merluza-pure-brocoli'), contains('Hervir el camote 15 minutos y machacarlo'));
+    expect(pasos('ensalada-papa-remolacha-lentejas'), contains('Lavar el betabel sin pelarlo'));
+    expect(pasos('sopa-arvejas-huevo'), contains('No hace falta remojarlos'));
+    expect(pasos('fideos-salsa-coliflor-soja'), contains('Hervir la pasta seca al dente, escurrirla'));
+  });
+
   test('en Argentina los pasos concuerdan con el nombre de allá', () {
     final ar = catalogoDelArchivo(Pais.argentina);
     final r = recetas(Pais.argentina, ar).firstWhere((r) => r.id == 'merluza-pure-brocoli');
@@ -476,6 +522,15 @@ void main() {
       (Pais.espana, 'poroto', 'porotos-negros'),
       (Pais.uruguay, 'cacahuete', 'mani'),
       (Pais.uruguay, 'patata', 'papa'),
+      (Pais.mexico, 'jitomate', 'tomate'),
+      (Pais.mexico, 'tomate', 'tomate'),
+      (Pais.mexico, 'elote', 'choclo'),
+      (Pais.mexico, 'ejote', 'chauchas'),
+      (Pais.mexico, 'chícharo', 'arvejas-frescas'),
+      (Pais.mexico, 'banana', 'banana'),
+      (Pais.mexico, 'aguayón', 'cuadril'),
+      (Pais.mexico, 'fideos', 'fideos-secos'),
+      (Pais.uruguay, 'jitomate', 'tomate'),
       (Pais.uruguay, 'aguacate', 'palta'),
       (Pais.ecuador, 'verde', 'platano-macho'),
       (Pais.ecuador, 'guineo', 'banana'),

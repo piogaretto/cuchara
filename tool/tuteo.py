@@ -29,6 +29,7 @@ açaí ananá marroquí paté maracuyá glasé francés chajá chipá goiás par
 habrá va podrá porqué inglés aquí detrás atrás jamás quizás mburucuyá pororó kuratú papá mamá acarajé tupí japonés
 toné baião holandés portugués través interés revés estrés irá tendrá
 bogotá panamá pasapurés
+panqué ajonjolí
 """.split())
 
 _VOSEO = re.compile(r"\b[^\W\d_]*(?:[áéí]s|[áéí])\b")

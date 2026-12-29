@@ -299,6 +299,23 @@ enum Pais {
     montosSugeridos: [80, 120, 170, 240, 350],
     presupuestoMinimo: 30,
     presupuestoMaximo: 3000,
+  ),
+  mexico(
+    codigo: 'MX',
+    nombre: 'México',
+    idioma: 'es',
+    tuteo: true,
+    palabras: {'soja': 'soya', 'acá': 'aquí'},
+    simbolo: r'$',
+    moneda: 'MXN',
+    nombreMoneda: 'pesos',
+    archivoPrecios: 'assets/precios_mx.json',
+    archivoContenido: 'assets/contenido_mx.json',
+    dondePrecios: 'súper de Ciudad de México',
+    factor: 0.41,
+    montosSugeridos: [1700, 2500, 3700, 5300, 8200],
+    presupuestoMinimo: 600,
+    presupuestoMaximo: 82000,
   );
 
   const Pais({
@@ -369,12 +386,11 @@ enum Pais {
   /// plato sale R$ 4,50; en pesos los centavos no se usan).
   bool get conCentavos => factor < 1;
 
-  /// Cómo se escriben los números: "1.250,50", y en Perú, Panamá y Centroamérica
-  /// (Costa Rica no)
-  /// "1,250.50".
+  /// Cómo se escriben los números: "1.250,50", y en Perú, México, Panamá y
+  /// Centroamérica (Costa Rica no), "1,250.50".
   String get decimal => _conPunto ? '.' : ',';
   String get miles => _conPunto ? ',' : '.';
-  bool get _conPunto => const {peru, nicaragua, honduras, elSalvador, guatemala, panama}.contains(this);
+  bool get _conPunto => const {peru, nicaragua, honduras, elSalvador, guatemala, panama, mexico}.contains(this);
 
   /// Si el signo va después del número: "4,50 €".
   bool get simboloDespues => this == Pais.espana;

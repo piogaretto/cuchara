@@ -8,6 +8,9 @@ solo lo que quedó distinto. Lo que no sale de una palabra (un corte de carne)
 va en `alimentos`; un texto que haya que escribir entero, en `recetas`.
 España, que cambia mucho más, está en palabras_es.py: además lleva regex que se
 aplican antes (`antes`) y después (`despues`), y más `adjetivos` que concuerdan.
+Lo que queda por retocar después de cambiar las palabras va en `arreglos`
+(expresión y reemplazo, para todos los textos) o, si es de una receta sola, en
+`retoques`: por id de receta (o "*" para todas), qué buscar y qué poner.
 
 Uso: python3 tool/generar_contenido_paises.py
 (correrlo después de sumar alimentos o recetas)
@@ -16,8 +19,9 @@ import json
 import re
 from pathlib import Path
 
-from paises_ec_co import PAISES_EC_CO
+from nombres_mx import MX
 from nombres_ve_pa_cr import CR, PA, VE
+from paises_ec_co import PAISES_EC_CO
 from palabras_centroamerica import CENTROAMERICA
 from palabras_es import ESPANA
 from tuteo import a_tu
@@ -320,6 +324,7 @@ PAISES = {
 }
 
 PAISES.update(PAISES_EC_CO)
+PAISES["mx"] = {**MX, "palabras": {**_COMUNES, **MX["palabras"]}}
 
 _DETERMINANTES = [  # m, f, mp, fp
     ("el", "la", "los", "las"),
@@ -360,7 +365,6 @@ def _como(original, nueva):
 class Traductor:
     def __init__(self, pais):
         self.tuteo = pais["tuteo"]
-        self.punto = pais.get("punto", False)  # 1.5 litros y no 1,5
         self.punto = pais.get("punto", False)  # 1.5 litros y no 1,5
         self.antes, self.despues = ([(re.compile(a), b) for a, b in pais.get(k, [])] for k in ("antes", "despues"))
         adjetivos = "|".join(filter(None, [_ADJETIVOS, pais.get("adjetivos")]))
@@ -435,11 +439,28 @@ class Traductor:
         return nuevo, genero
 
 
+def _retocador(pais, receta):
+    arreglos = pais.get("retoques", {})
+    propios = arreglos.get(receta, [])
+
+    def retocar(t):
+        for busca, pone in [*propios, *arreglos.get("*", [])]:
+            t, veces = re.subn(busca, pone, t)
+            if veces and busca in retocar.usados:
+                retocar.usados[busca] = True
+        return t
+
+    retocar.usados = {busca: False for busca, _ in propios}
+    return retocar
+
+
 def armar(pais):
     alimentos = json.loads((RAIZ / "assets/alimentos.json").read_text())
     recetas = json.loads((RAIZ / "assets/recetas.json").read_text())
     ids = {a["id"] for a in alimentos}
     assert not set(pais["alimentos"]) - ids, set(pais["alimentos"]) - ids
+    sin_receta = set(pais.get("retoques", {})) - {r["id"] for r in recetas} - {"*"}
+    assert not sin_receta, sin_receta
     t = Traductor(pais)
     nombres, generos, textos = {}, {}, {}
     for a in alimentos:
@@ -450,12 +471,15 @@ def armar(pais):
                 generos[a["id"]] = genero
     for r in recetas:
         propia = pais["recetas"].get(r["id"], {})
+        retocar = _retocador(pais, r["id"])
         cambios = {}
         for campo in ("titulo", "descripcion"):
-            nuevo = propia.get(campo) or t.texto(r[campo])
+            nuevo = propia.get(campo) or retocar(t.texto(r[campo]))
             if nuevo != r[campo]:
                 cambios[campo] = nuevo
-        pasos = propia.get("pasos") or [t.texto(p) for p in r["pasos"]]
+        pasos = propia.get("pasos") or [retocar(t.texto(p)) for p in r["pasos"]]
+        for busca, usado in retocar.usados.items():
+            assert usado, f"El arreglo de {r['id']} no encontró: {busca}"
         if pasos != r["pasos"]:
             cambios["pasos"] = pasos
         if cambios:

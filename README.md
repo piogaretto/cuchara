@@ -53,7 +53,7 @@ Hay tres archivos:
   `"fuente": "estimado"` son supuestos a revisar. Un alimento nuevo necesita
   su precio (hay un test que lo controla). Los de los demás países están en
   `precios_ar.json`, `_br`, `_cl`, `_py`, `_bo`, `_pe`, `_ec`, `_co`, `_ni`, `_hn`, `_sv`, `_gt`,
-  `_ve`, `_pa`, `_cr` y `_es`, que arma
+  `_ve`, `_pa`, `_cr`, `_es` y `_mx`, que arma
   `tool/generar_precios_paises.py`: lo que no tiene precio publicado se estima
   a partir del uruguayo.
 - `assets/contenido_ar.json` y `assets/contenido_pt.json`: los nombres de cada
@@ -64,7 +64,7 @@ Hay tres archivos:
   Los de los demás países (`contenido_cl.json`, etc.) no se escriben a
   mano: los arma `python3 tool/generar_contenido_paises.py` con las palabras de
   cada país. Hay que correrlo después de sumar recetas o alimentos.
-- En Chile, Bolivia, Perú, Ecuador, Colombia, Venezuela, Panamá y España se habla de tú: `python3 tool/generar_tuteo.py` arma
+- En Chile, Bolivia, Perú, Ecuador, Colombia, Venezuela, Panamá, España y México se habla de tú: `python3 tool/generar_tuteo.py` arma
   `lib/l10n/es_tu.dart` a partir de los textos de `lib/l10n/pt.dart`. Hay que
   correrlo después de sumar un texto con voseo.
 

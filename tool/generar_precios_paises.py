@@ -21,6 +21,7 @@ from precios_cl_py import CL, CL_FUENTES, PY, PY_FUENTES
 from precios_ec_co import CO, CO_FUENTES, CO_SUPUESTOS, EC, EC_FUENTES, EC_SUPUESTOS
 from precios_ve_pa_cr import CR, CR_FUENTES, PA, PA_FUENTES, VE, VE_FUENTES
 from precios_es import ES, ES_FUENTES, ES_SUPUESTOS
+from precios_mx import MX, MX_FUENTES, MX_SUPUESTOS
 
 RAIZ = Path(__file__).resolve().parent.parent
 
@@ -646,7 +647,7 @@ BR_OTROS = {
 
 
 def redondear(v, moneda):
-    if moneda in ("BRL", "BOB", "PEN", "USD", "HNL", "GTQ", "PAB", "EUR"):  # con centavos
+    if moneda in ("BRL", "BOB", "PEN", "USD", "HNL", "GTQ", "PAB", "EUR", "MXN"):  # con centavos
         return round(v, 2) if v < 100 else round(v, 1)
     return int(round(v / 10) * 10) if v > 1000 else int(round(v))
 
@@ -915,6 +916,7 @@ for nombre, reales, ampliacion, otros, fuentes, moneda, supuestos in [
     ("pa", PA, {}, {}, PA_FUENTES, "PAB", {}),
     ("cr", CR, {}, {}, CR_FUENTES, "CRC", {}),
     ("es", ES, {}, {}, ES_FUENTES, "EUR", ES_SUPUESTOS),
+    ("mx", MX, {}, {}, MX_FUENTES, "MXN", MX_SUPUESTOS),
 ]:
     datos, general = armar(reales, ampliacion, otros, fuentes, moneda, supuestos)
     (RAIZ / f"assets/precios_{nombre}.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n")

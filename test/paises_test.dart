@@ -38,6 +38,7 @@ void main() {
     expect(Pais.detectar(const [Locale('es', 'PA')]), Pais.panama);
     expect(Pais.detectar(const [Locale('es', 'CR')]), Pais.costaRica);
     expect(Pais.detectar(const [Locale('es', 'ES')]), Pais.espana);
+    expect(Pais.detectar(const [Locale('es', 'MX')]), Pais.mexico);
     expect(Pais.detectar(const [Locale('en', 'US'), Locale('es', 'AR')]), Pais.argentina);
     expect(Pais.detectar(const [Locale('pt', 'PT')]), Pais.brasil);
     expect(Pais.detectar(const [Locale('en', 'US')]), Pais.uruguay);
@@ -119,6 +120,9 @@ void main() {
     paisActual = Pais.espana;
     expect(pesos(4.5), '4,50\u00A0€');
     expect(pesos(1250), '1.250\u00A0€');
+    paisActual = Pais.mexico;
+    expect(pesos(1250), '\$\u00A01,250');
+    expect(pesos(24.5), '\$\u00A024.50');
   });
 
   test('al cambiar de país el presupuesto pasa a la otra moneda', () {
