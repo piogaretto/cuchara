@@ -57,3 +57,10 @@ legumbre o grano integral, mondongo, sardinas, caballa, pescadilla, tilapia, pej
 mejillones, platos de Argentina y Brasil (carbonada, locro, feijoada, moqueca) y más
 desayunos y colaciones. Para eso, la vara cuenta también como grano integral el burgol,
 la cebada integral y el pan pita integral, y como pescado los nuevos.
+
+Las 80 de 2026-12-29 (de 297 a 377) suman granos y verduras que ninguna receta usaba:
+mijo, trigo sarraceno, cuscús, porotos caupí, hinojo, repollitos de Bruselas, okra,
+corvina, camarones, hígado, ananá, melón, ciruela y maracuyá. `nutritiva` va solo en las
+que cubren al menos el 90 % de su parte de vitaminas y minerales (el test pide 85 %).
+
+`sin gluten` no va si los pasos piden salsa de soja, que casi siempre lleva trigo.
