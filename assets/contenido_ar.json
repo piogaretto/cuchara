@@ -182,6 +182,10 @@
   },
   "manzana-dip-mani-yogur": {
    "descripcion": "El gusto de la pasta de maní estirado con yogur: rinde el doble con la mitad de grasa."
+  },
+  "brownies-boniato-cacao": {
+   "titulo": "Brownies de batata",
+   "descripcion": "Húmedos y bien oscuros. La batata hace de manteca y de azúcar. Nueve cuadrados."
   }
  }
 }

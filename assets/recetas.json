@@ -20229,5 +20229,2045 @@
       "Mezclar {el garbanzos-lata} {garbanzos-lata:enjuagado} con {el tomate} y el resto {del pepino} en cubos.",
       "Armar en capas en dos vasos y terminar con pimentón."
     ]
+  },
+  {
+    "id": "panqueques-cacao-frutillas",
+    "titulo": "Panqueques de cacao con frutillas",
+    "descripcion": "Saben a torta de chocolate y se hacen en la licuadora, sin azúcar. Dos porciones.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 20,
+    "rinde": 2,
+    "etiquetas": [
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 110,
+        "ajustable": true,
+        "minimo": 70,
+        "maximo": 170,
+        "fijo": true
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 15,
+        "fijo": true
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 120,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "claras",
+        "cantidad": 90
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 100
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 15
+      },
+      {
+        "alimento": "frutillas",
+        "cantidad": 300,
+        "ajustable": true,
+        "minimo": 150,
+        "maximo": 450
+      }
+    ],
+    "pasos": [
+      "Licuar {el avena}, {el cacao-amargo}, {el proteina-soja}, {el banana}, {el huevos}, {el claras}, {el leche-descremada} y una cucharadita de polvo de hornear. Dejar 5 minutos.",
+      "Cocinar 8 panqueques chicos en una sartén antiadherente a fuego bajo, 2 minutos por lado: se queman fácil.",
+      "Servir con {el frutillas} en láminas."
+    ]
+  },
+  {
+    "id": "panqueques-ricota-limon-durazno",
+    "titulo": "Panqueques altos de ricota y limón con duraznos",
+    "descripcion": "Esponjosos como los de cafetería, con fruta tibia en lugar de almíbar. Dos porciones.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 25,
+    "rinde": 2,
+    "etiquetas": [
+      "nutritiva",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 110,
+        "ajustable": true,
+        "minimo": 70,
+        "maximo": 170,
+        "fijo": true
+      },
+      {
+        "alimento": "ricota-magra",
+        "cantidad": 90
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "claras",
+        "cantidad": 90
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 120
+      },
+      {
+        "alimento": "durazno",
+        "cantidad": 350,
+        "ajustable": true,
+        "minimo": 180,
+        "maximo": 500
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 10
+      }
+    ],
+    "pasos": [
+      "Batir {el ricota-magra} con {el huevos}, {el leche-descremada}, vainilla y ralladura de limón. Sumar {el harina-integral}, {el semillas-lino} y una cucharadita y media de polvo de hornear.",
+      "Batir {el claras} a nieve y mezclar con movimientos suaves.",
+      "Cocinar 6 panqueques en una sartén antiadherente a fuego bajo, tapados, 3 minutos por lado.",
+      "En la misma sartén, calentar {el durazno} en gajos con canela y 2 cucharadas de agua 4 minutos. Servir por encima."
+    ]
+  },
+  {
+    "id": "budin-pan-integral-peras",
+    "titulo": "Budín de pan integral con peras",
+    "descripcion": "Para el pan que quedó duro. Se hornea a la noche y resuelve cuatro desayunos.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pan-integral",
+        "cantidad": 240,
+        "fijo": true
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 500
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "claras",
+        "cantidad": 120
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 50
+      },
+      {
+        "alimento": "pera",
+        "cantidad": 400
+      },
+      {
+        "alimento": "pasas-uva",
+        "cantidad": 40
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 180 °C. Batir {el huevos} con {el claras}, {el leche-descremada}, {el leche-polvo-descremada}, vainilla y canela.",
+      "Cortar {el pan-integral} en cubos, mezclar con el batido y dejar 10 minutos para que lo absorba.",
+      "Sumar {el pera} en cubos y {el pasas-uva}, volcar en una fuente antiadherente y hornear 35 minutos, hasta que esté firme."
+    ]
+  },
+  {
+    "id": "avena-datiles-nueces",
+    "titulo": "Avena cremosa con dátiles y nueces",
+    "descripcion": "Los dátiles se deshacen en la leche caliente y dejan gusto a caramelo.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 12,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "rápido",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 45,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 75
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 300
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 15
+      },
+      {
+        "alimento": "datiles",
+        "cantidad": 25,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 45
+      },
+      {
+        "alimento": "nueces",
+        "cantidad": 7,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 18
+      }
+    ],
+    "pasos": [
+      "Picar {el datiles} y calentar en una olla con {el leche-descremada} y {el leche-polvo-descremada}, pisando con un tenedor.",
+      "Sumar {el avena}, canela y una pizca de sal, y cocinar a fuego bajo 6 minutos, revolviendo.",
+      "Servir con {el nueces} en trozos."
+    ]
+  },
+  {
+    "id": "avena-cacao-naranja",
+    "titulo": "Avena de chocolate y naranja",
+    "descripcion": "Como un bombón de naranja, en versión desayuno caliente.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 12,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "rápido",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 45,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 75
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 300
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 8
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 6
+      },
+      {
+        "alimento": "naranja",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 260
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 6
+      }
+    ],
+    "pasos": [
+      "Disolver {el cacao-amargo} y {el proteina-soja} en un poco {del leche-descremada} fría, sin grumos.",
+      "Calentar el resto {del leche-descremada} con {el avena} y la ralladura {del naranja}, sumar esa mezcla y cocinar 6 minutos, revolviendo.",
+      "Servir con {el naranja} en gajos y un hilo de {miel}."
+    ]
+  },
+  {
+    "id": "cuscus-dulce-leche-pasas",
+    "titulo": "Cuscús dulce con leche, pasas y mandarina",
+    "descripcion": "El primo rápido del arroz con leche: cinco minutos tapado y listo. Dos porciones.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 10,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "rápido",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "cuscus",
+        "cantidad": 100,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 160
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 400
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 50
+      },
+      {
+        "alimento": "pasas-uva",
+        "cantidad": 25
+      },
+      {
+        "alimento": "mandarina",
+        "cantidad": 250
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 15
+      }
+    ],
+    "pasos": [
+      "Calentar {el leche-descremada} con {el leche-polvo-descremada}, {el pasas-uva}, canela y vainilla hasta que hierva.",
+      "Apagar, sumar {el cuscus}, tapar 5 minutos y soltar con un tenedor.",
+      "Servir con {el mandarina} en gajos y {el semillas-lino}."
+    ]
+  },
+  {
+    "id": "rollos-canela-manzana",
+    "titulo": "Rollos integrales de canela y manzana",
+    "descripcion": "El olor a panadería sin manteca ni glasé. Se congelan y se calientan en un minuto. Ocho rollos.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 75,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 350,
+        "fijo": true
+      },
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 45,
+        "fijo": true
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 250
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "manzana",
+        "cantidad": 350,
+        "fijo": true
+      },
+      {
+        "alimento": "pasas-uva",
+        "cantidad": 60
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15
+      }
+    ],
+    "pasos": [
+      "Mezclar {el harina-integral}, {el gluten-trigo}, 5 g de levadura seca y sal con {el yogur-descremado} tibio, {el huevos} y {el aceite-girasol}. Amasar 8 minutos y dejar levar 30 minutos.",
+      "Cocinar {el manzana} rallada con {el pasas-uva}, canela y un chorrito de agua 8 minutos, hasta que se seque.",
+      "Estirar la masa en un rectángulo, cubrir con la fruta, enrollar y cortar en 8. Precalentar el horno a 180 °C mientras levan 10 minutos más.",
+      "Hornear 22 minutos, hasta que estén dorados."
+    ]
+  },
+  {
+    "id": "pan-dulce-integral-pasas",
+    "titulo": "Pan dulce integral con pasas y nueces",
+    "descripcion": "El de las fiestas, con harina integral, ralladura de naranja y sin azúcar agregada. Diez rodajas.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 120,
+    "rinde": 10,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 400,
+        "fijo": true
+      },
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 70,
+        "fijo": true
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 250
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "pasas-uva",
+        "cantidad": 90
+      },
+      {
+        "alimento": "nueces",
+        "cantidad": 25
+      },
+      {
+        "alimento": "naranja",
+        "cantidad": 100,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15
+      }
+    ],
+    "pasos": [
+      "Mezclar {el harina-integral}, {el gluten-trigo}, 7 g de levadura seca y sal. Sumar {el leche-descremada} tibia, {el huevos}, {el aceite-girasol}, vainilla, y la ralladura y el jugo {del naranja}.",
+      "Amasar 10 minutos, tapar y dejar levar 45 minutos.",
+      "Incorporar {el pasas-uva} y {el nueces} en trozos, pasar a un molde alto y dejar levar 20 minutos más.",
+      "Hornear a 175 °C 35 minutos. Enfriar del todo antes de cortar."
+    ]
+  },
+  {
+    "id": "crepes-avena-ricota-durazno",
+    "titulo": "Crepes de avena rellenos de ricota y durazno",
+    "descripcion": "Finitos, sin harina, con un relleno que parece crema. Dos porciones.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 20,
+    "rinde": 2,
+    "etiquetas": [
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 90,
+        "ajustable": true,
+        "minimo": 55,
+        "maximo": 140,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55
+      },
+      {
+        "alimento": "claras",
+        "cantidad": 120
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 200
+      },
+      {
+        "alimento": "ricota-magra",
+        "cantidad": 90
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 80
+      },
+      {
+        "alimento": "durazno",
+        "cantidad": 300,
+        "ajustable": true,
+        "minimo": 150,
+        "maximo": 450
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 10
+      }
+    ],
+    "pasos": [
+      "Licuar {el avena} con {el huevos}, {el claras}, {el leche-descremada}, {el semillas-lino} y vainilla. Dejar 5 minutos.",
+      "Cocinar 6 crepes finos en una sartén antiadherente, 1 minuto y medio por lado.",
+      "Batir {el ricota-magra} con {el yogur-descremado}, canela y ralladura de limón. Rellenar con esa crema y {el durazno} en cubos."
+    ]
+  },
+  {
+    "id": "bowl-banana-mani-yogur",
+    "titulo": "Bowl helado de banana, maní y cacao",
+    "descripcion": "Banana congelada y yogur hacen un helado que se come con cuchara a la mañana.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 7,
+    "etiquetas": [
+      "vegetariana",
+      "sin cocción",
+      "rápido",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "banana",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 200
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 250
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 25,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 50
+      },
+      {
+        "alimento": "mani",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 20
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 5
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 8
+      }
+    ],
+    "pasos": [
+      "Tener {el banana} en rodajas, {banana:congelado} de la noche anterior.",
+      "Licuar {el banana} con {el yogur-descremado}, {el cacao-amargo} y {el proteina-soja} hasta que quede espeso.",
+      "Servir con {el avena} {avena:tostado} y {el mani} en trozos."
+    ]
+  },
+  {
+    "id": "granola-cacao-coco",
+    "titulo": "Granola de cacao y coco",
+    "descripcion": "La que imita a los cereales de chocolate, pero con proteína y sin azúcar. Ocho porciones.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 40,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 260,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 60,
+        "fijo": true
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 30,
+        "fijo": true
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 200,
+        "fijo": true
+      },
+      {
+        "alimento": "semillas-girasol",
+        "cantidad": 40
+      },
+      {
+        "alimento": "coco-rallado",
+        "cantidad": 10
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 150 °C. Licuar {el banana} con {el cacao-amargo}, vainilla y 4 cucharadas de agua.",
+      "Mezclar con {el avena}, {el proteina-soja}, {el semillas-girasol} y {el coco-rallado}, apretando para que haga grumos.",
+      "Hornear 30 minutos en una placa, revolviendo a la mitad. Enfriar antes de guardar en un frasco; dura tres semanas."
+    ]
+  },
+  {
+    "id": "avena-horneada-banana-cacao",
+    "titulo": "Avena al horno con banana y cacao",
+    "descripcion": "Entre brownie y budín. Una fuente, cuatro desayunos, y también va fría.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 130,
+        "maximo": 320,
+        "fijo": true
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 300,
+        "fijo": true
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 450
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 40
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 20
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 180 °C. Pisar dos tercios {del banana} y batir con {el huevos}, {el leche-descremada} y vainilla.",
+      "Mezclar con {el avena}, {el cacao-amargo}, {el proteina-soja} y una cucharadita de polvo de hornear.",
+      "Volcar en una fuente antiadherente, cubrir con el resto {del banana} en rodajas y hornear 30 minutos."
+    ]
+  },
+  {
+    "id": "yogur-compota-ciruela-avena",
+    "titulo": "Yogur con compota de ciruela y avena tostada",
+    "descripcion": "Compota en diez minutos, sin azúcar, y avena crocante de sartén. Dos porciones.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 15,
+    "rinde": 2,
+    "etiquetas": [
+      "vegetariana",
+      "rápido",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "ciruela",
+        "cantidad": 350
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 450
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 30
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 100
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 10
+      }
+    ],
+    "pasos": [
+      "Cocinar {el ciruela} en trozos con canela y 3 cucharadas de agua, tapado, 10 minutos. Entibiar.",
+      "Tostar {el avena} y {el semillas-lino} en una sartén seca 4 minutos, revolviendo.",
+      "Disolver {el leche-polvo-descremada} en {el yogur-descremado} y servir en capas con la compota y lo tostado."
+    ]
+  },
+  {
+    "id": "galletas-desayuno-banana-mani",
+    "titulo": "Galletas de desayuno de banana y maní",
+    "descripcion": "Grandes y blandas, para comer en el ómnibus. Doce unidades, dos por porción.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 30,
+    "rinde": 6,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 200,
+        "fijo": true
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 250,
+        "fijo": true
+      },
+      {
+        "alimento": "mantequilla-mani",
+        "cantidad": 35,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 45,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55,
+        "fijo": true
+      },
+      {
+        "alimento": "pasas-uva",
+        "cantidad": 40
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 180 °C. Pisar {el banana} y batir con {el mantequilla-mani}, {el huevos} y vainilla.",
+      "Mezclar con {el avena}, {el proteina-soja}, {el pasas-uva}, canela y una cucharadita de polvo de hornear.",
+      "Formar 12 discos grandes en una placa con papel manteca y hornear 15 minutos."
+    ]
+  },
+  {
+    "id": "licuado-datiles-cacao-leche",
+    "titulo": "Licuado de cacao y dátiles",
+    "descripcion": "Una chocolatada espesa, endulzada con fruta y con avena para que dure hasta el mediodía.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin cocción",
+      "rápido",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 300
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 12
+      },
+      {
+        "alimento": "datiles",
+        "cantidad": 25,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 45
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 30,
+        "ajustable": true,
+        "minimo": 15,
+        "maximo": 55
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 8
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 5
+      }
+    ],
+    "pasos": [
+      "Licuar {el avena} y {el semillas-lino} en seco, hasta que sean polvo.",
+      "Sumar {el leche-descremada}, {el leche-polvo-descremada}, {el datiles}, {el cacao-amargo} y hielo, y licuar 2 minutos."
+    ]
+  },
+  {
+    "id": "brownies-boniato-cacao",
+    "titulo": "Brownies de boniato",
+    "descripcion": "Húmedos y bien oscuros. El boniato hace de manteca y de azúcar. Nueve cuadrados.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 50,
+    "rinde": 9,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin lactosa",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "boniato",
+        "cantidad": 400,
+        "fijo": true
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 40,
+        "fijo": true
+      },
+      {
+        "alimento": "harina-integral",
+        "cantidad": 90,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 50,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "datiles",
+        "cantidad": 80
+      },
+      {
+        "alimento": "nueces",
+        "cantidad": 15
+      }
+    ],
+    "pasos": [
+      "Pinchar {el boniato} y cocinar en el microondas 9 minutos, hasta que esté {boniato:tierno}. Pelar. Precalentar el horno a 180 °C.",
+      "Procesar {el boniato} con {el datiles}, {el huevos} y vainilla.",
+      "Mezclar con {el cacao-amargo}, {el harina-integral}, {el proteina-soja}, una cucharadita de polvo de hornear y 4 cucharadas de agua. Sumar {el nueces}.",
+      "Hornear 22 minutos en un molde cuadrado. Tienen que quedar húmedos; enfriar antes de cortar."
+    ]
+  },
+  {
+    "id": "blondies-garbanzos-banana",
+    "titulo": "Blondies de garbanzos y banana",
+    "descripcion": "El brownie rubio, sin huevo ni harina. Ocho cuadrados.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 40,
+    "rinde": 8,
+    "etiquetas": [
+      "vegana",
+      "sin lactosa",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "garbanzos-lata",
+        "cantidad": 300,
+        "fijo": true
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 150,
+        "fijo": true
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 80,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 45,
+        "fijo": true
+      },
+      {
+        "alimento": "mantequilla-mani",
+        "cantidad": 30,
+        "fijo": true
+      },
+      {
+        "alimento": "pasas-uva",
+        "cantidad": 40
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 180 °C. Procesar {el garbanzos-lata} {garbanzos-lata:enjuagado} con {el banana}, {el mantequilla-mani}, vainilla y 4 cucharadas de agua, hasta que quede liso.",
+      "Sumar {el avena}, {el proteina-soja}, canela y una cucharadita de polvo de hornear, y procesar unos segundos más. Mezclar {el pasas-uva} a mano.",
+      "Extender en un molde con papel manteca y hornear 25 minutos."
+    ]
+  },
+  {
+    "id": "budin-limon-chia",
+    "titulo": "Budín de limón y chía",
+    "descripcion": "Bien ácido y tierno por el yogur. Se corta en ocho rodajas y se congela.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 50,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 200,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 45,
+        "fijo": true
+      },
+      {
+        "alimento": "semillas-chia",
+        "cantidad": 20
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 250
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 60
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 15,
+        "maximo": 45
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 175 °C. Batir {el huevos} con {el yogur-descremado}, {el miel}, {el aceite-girasol}, la ralladura de 2 limones y 3 cucharadas de jugo.",
+      "Mezclar con {el harina-integral}, {el proteina-soja}, {el semillas-chia} y 2 cucharaditas de polvo de hornear.",
+      "Hornear 38 minutos en un molde alargado, hasta que un palillo salga limpio."
+    ]
+  },
+  {
+    "id": "budin-marmolado-banana-cacao",
+    "titulo": "Budín marmolado de banana y cacao",
+    "descripcion": "Dos colores con una sola masa, y nada de azúcar: usá las bananas más maduras. Ocho rodajas.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 50,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "banana",
+        "cantidad": 300,
+        "fijo": true
+      },
+      {
+        "alimento": "harina-integral",
+        "cantidad": 180,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 40,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 150
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 15,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 35
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 175 °C. Pisar {el banana} y batir con {el huevos}, {el yogur-descremado}, {el aceite-girasol} y vainilla.",
+      "Sumar {el harina-integral}, {el proteina-soja} y 2 cucharaditas de polvo de hornear. Pasar la mitad a otro bowl y mezclarla con {el cacao-amargo} y 2 cucharadas de agua.",
+      "Volcar de a cucharadas alternadas en un molde alargado, pasar un cuchillo en zigzag y hornear 38 minutos."
+    ]
+  },
+  {
+    "id": "cookies-cacao-avellanas",
+    "titulo": "Cookies de cacao y avellanas",
+    "descripcion": "Gusto a crema de avellanas, con el centro blando. Dieciséis unidades, dos por porción.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 30,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin lactosa",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 160,
+        "fijo": true
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 30,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 45,
+        "fijo": true
+      },
+      {
+        "alimento": "avellanas",
+        "cantidad": 30,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55,
+        "fijo": true
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 120,
+        "fijo": true
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 35
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 180 °C. Procesar {el avena} hasta que sea polvo.",
+      "Pisar {el banana} y mezclar con {el huevos}, {el miel}, {el cacao-amargo}, {el proteina-soja}, media cucharadita de polvo de hornear y lo molido.",
+      "Sumar {el avellanas} en trozos, formar 16 discos en una placa con papel manteca y hornear 12 minutos."
+    ]
+  },
+  {
+    "id": "alfajores-avena-datiles",
+    "titulo": "Alfajores de avena con dulce de dátiles",
+    "descripcion": "El relleno es pasta de dátiles con vainilla y una pizca de sal: parece dulce de leche. Ocho alfajores.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 40,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin lactosa",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 150,
+        "fijo": true
+      },
+      {
+        "alimento": "harina-integral",
+        "cantidad": 80,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 55,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55,
+        "fijo": true
+      },
+      {
+        "alimento": "datiles",
+        "cantidad": 130,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 30
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 10
+      }
+    ],
+    "pasos": [
+      "Remojar {el datiles} en agua caliente 15 minutos. Escurrir, guardando el agua, y procesar con vainilla, una pizca de sal y 2 cucharadas de esa agua.",
+      "Precalentar el horno a 175 °C. Moler {el avena} y mezclar con {el harina-integral}, {el proteina-soja}, {el cacao-amargo}, {el huevos}, {el aceite-girasol} y agua del remojo hasta que se una.",
+      "Estirar de medio centímetro, cortar 16 tapas y hornear 10 minutos. Enfriar y unir de a dos con el relleno."
+    ]
+  },
+  {
+    "id": "cheesecake-yogur-frutillas",
+    "titulo": "Cheesecake liviana de yogur y frutillas",
+    "descripcion": "Base de avena y banana, relleno alto de yogur griego y fruta fresca. Ocho porciones.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 60,
+    "rinde": 8,
+    "etiquetas": [
+      "vegetariana",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 140,
+        "fijo": true
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 100,
+        "fijo": true
+      },
+      {
+        "alimento": "yogur-griego",
+        "cantidad": 400,
+        "fijo": true
+      },
+      {
+        "alimento": "ricota-magra",
+        "cantidad": 150,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "maicena",
+        "cantidad": 20,
+        "fijo": true
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 30
+      },
+      {
+        "alimento": "frutillas",
+        "cantidad": 400
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 25
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 170 °C. Pisar {el banana}, mezclar con {el avena} y {el semillas-lino}, prensar en un molde y hornear 10 minutos.",
+      "Licuar {el yogur-griego} con {el ricota-magra}, {el huevos}, {el maicena}, {el miel}, vainilla y ralladura de limón.",
+      "Volcar sobre la base y hornear 35 minutos, hasta que el centro apenas tiemble. Enfriar 4 horas.",
+      "Cubrir con {el frutillas} en láminas."
+    ]
+  },
+  {
+    "id": "pastafrola-integral-membrillo",
+    "titulo": "Pastafrola integral con membrillo casero",
+    "descripcion": "La de siempre, con membrillo fresco cocido en lugar del dulce en pan, que es mitad azúcar. Diez porciones.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 75,
+    "rinde": 10,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 240,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 65,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "membrillo",
+        "cantidad": 600,
+        "fijo": true
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 60
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 25,
+        "fijo": true
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 80
+      }
+    ],
+    "pasos": [
+      "Pelar {el membrillo}, cortar en cubos y cocinar tapado con {el miel} y media taza de agua 30 minutos. Pisar.",
+      "Mezclar {el harina-integral}, {el proteina-soja}, una cucharadita de polvo de hornear, {el huevos}, {el aceite-girasol}, {el yogur-descremado} y ralladura de limón. Enfriar la masa 15 minutos.",
+      "Forrar una tartera con dos tercios de la masa, rellenar y cubrir con tiras cruzadas.",
+      "Hornear a 180 °C 28 minutos. Enfriar antes de cortar."
+    ]
+  },
+  {
+    "id": "vasitos-frutillas-crema-avena",
+    "titulo": "Vasitos de frutillas con crema",
+    "descripcion": "Las frutillas con crema del verano, con yogur griego batido y un crocante de avena. Dos porciones.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 15,
+    "rinde": 2,
+    "etiquetas": [
+      "vegetariana",
+      "rápido",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "frutillas",
+        "cantidad": 300,
+        "ajustable": true,
+        "minimo": 150,
+        "maximo": 450
+      },
+      {
+        "alimento": "yogur-griego",
+        "cantidad": 220
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 40,
+        "ajustable": true,
+        "minimo": 20,
+        "maximo": 75
+      },
+      {
+        "alimento": "almendras",
+        "cantidad": 8
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 8
+      }
+    ],
+    "pasos": [
+      "Tostar {el avena} y {el almendras} picadas en una sartén con {el miel} y canela 4 minutos. Enfriar en un plato para que quede crocante.",
+      "Batir {el yogur-griego} con vainilla. Armar capas con {el frutillas} en láminas y terminar con el crocante."
+    ]
+  },
+  {
+    "id": "crumble-durazno-almendras",
+    "titulo": "Crumble de duraznos y almendras",
+    "descripcion": "Fruta que burbujea abajo y avena dorada arriba, sin manteca. Con yogur frío. Cuatro porciones.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "vegetariana",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "durazno",
+        "cantidad": 700,
+        "fijo": true
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 100,
+        "fijo": true
+      },
+      {
+        "alimento": "almendras",
+        "cantidad": 20
+      },
+      {
+        "alimento": "claras",
+        "cantidad": 60,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 15,
+        "fijo": true
+      },
+      {
+        "alimento": "yogur-griego",
+        "cantidad": 240
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 190 °C. Poner {el durazno} en gajos en una fuente, con jugo de limón y canela.",
+      "Mezclar {el avena}, {el proteina-soja}, {el almendras} picadas y {el claras} hasta que haga grumos. Repartir encima.",
+      "Hornear 30 minutos y servir tibio con {el yogur-griego}."
+    ]
+  },
+  {
+    "id": "clafoutis-ciruelas",
+    "titulo": "Clafoutis de ciruelas",
+    "descripcion": "Un postre francés de campo: la fruta entera bajo una masa de panqueque que se infla. Seis porciones.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 50,
+    "rinde": 6,
+    "etiquetas": [
+      "nutritiva",
+      "vegetariana",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "ciruela",
+        "cantidad": 600,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165,
+        "fijo": true
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 350
+      },
+      {
+        "alimento": "harina-integral",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 40
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 25
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 15
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 180 °C. Poner {el ciruela} en mitades, sin carozo, en una fuente antiadherente.",
+      "Licuar {el huevos} con {el leche-descremada}, {el leche-polvo-descremada}, {el harina-integral}, {el semillas-lino}, {el miel} y vainilla.",
+      "Volcar sobre la fruta y hornear 38 minutos, hasta que esté inflado y dorado."
+    ]
+  },
+  {
+    "id": "pudding-calabaza-chia",
+    "titulo": "Pudding de calabaza especiado",
+    "descripcion": "Gusto a tarta de calabaza sin prender el horno. Se come frío. Tres porciones.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 20,
+    "rinde": 3,
+    "etiquetas": [
+      "nutritiva",
+      "vegetariana",
+      "sin gluten",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "calabaza",
+        "cantidad": 400,
+        "fijo": true
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 300
+      },
+      {
+        "alimento": "semillas-chia",
+        "cantidad": 25,
+        "fijo": true
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 25
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 10
+      }
+    ],
+    "pasos": [
+      "Cocinar {el calabaza} en cubos en el microondas 9 minutos, o al vapor. Enfriar.",
+      "Licuar con {el yogur-descremado}, {el leche-polvo-descremada}, {el miel}, canela, jengibre y nuez moscada.",
+      "Mezclar {el semillas-chia}, repartir en tres vasos y enfriar 2 horas."
+    ]
+  },
+  {
+    "id": "helado-durazno-yogur",
+    "titulo": "Helado de durazno y yogur",
+    "descripcion": "Durazno congelado y licuadora: helado cremoso en el momento. Tres porciones.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 10,
+    "rinde": 3,
+    "etiquetas": [
+      "nutritiva",
+      "vegetariana",
+      "sin gluten",
+      "sin cocción",
+      "rápido",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "durazno",
+        "cantidad": 450,
+        "fijo": true
+      },
+      {
+        "alimento": "yogur-griego",
+        "cantidad": 220,
+        "fijo": true
+      },
+      {
+        "alimento": "semillas-chia",
+        "cantidad": 12
+      }
+    ],
+    "pasos": [
+      "Tener {el durazno} en cubos, {durazno:congelado} de la noche anterior.",
+      "Procesar hasta que parezca arena. Sumar {el yogur-griego}, {el semillas-chia} y vainilla, y procesar hasta que quede cremoso.",
+      "Servir enseguida, o llevar 30 minutos al freezer."
+    ]
+  },
+  {
+    "id": "trufas-zanahoria-coco",
+    "titulo": "Trufas de zanahoria y coco",
+    "descripcion": "Todo el gusto de la torta de zanahoria en un bocado. Doce trufas, dos por porción.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 20,
+    "rinde": 6,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin lactosa",
+      "sin cocción",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "zanahoria",
+        "cantidad": 150,
+        "fijo": true
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "datiles",
+        "cantidad": 90,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 40,
+        "fijo": true
+      },
+      {
+        "alimento": "coco-rallado",
+        "cantidad": 10
+      }
+    ],
+    "pasos": [
+      "Procesar {el datiles} con {el zanahoria} rallada hasta que sea una pasta.",
+      "Sumar {el avena}, {el proteina-soja}, canela y jengibre, y procesar. Si no se une, agregar agua de a cucharaditas.",
+      "Formar 12 bolitas, pasarlas por {el coco-rallado} y enfriar 1 hora."
+    ]
+  },
+  {
+    "id": "donas-horno-cacao",
+    "titulo": "Donas de cacao al horno",
+    "descripcion": "Sin freír. Si no tenés molde de donas, salen igual en uno de muffins. Ocho unidades.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 30,
+    "rinde": 8,
+    "etiquetas": [
+      "vegetariana",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 170,
+        "fijo": true
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 30,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 35,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 220
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 50
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 12,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 30
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 180 °C. Batir {el huevos} con {el yogur-descremado}, {el miel}, {el aceite-girasol} y vainilla.",
+      "Mezclar con {el harina-integral}, {el cacao-amargo}, {el proteina-soja} y 2 cucharaditas de polvo de hornear.",
+      "Repartir en 8 moldes y hornear 14 minutos."
+    ]
+  },
+  {
+    "id": "muffins-banana-nueces",
+    "titulo": "Muffins de banana y nueces",
+    "descripcion": "El destino de las bananas negras. Sin azúcar ni aceite. Ocho unidades.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 35,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "banana",
+        "cantidad": 320,
+        "fijo": true
+      },
+      {
+        "alimento": "harina-integral",
+        "cantidad": 160,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 45,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 120
+      },
+      {
+        "alimento": "nueces",
+        "cantidad": 25
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 180 °C. Pisar {el banana} y batir con {el huevos}, {el yogur-descremado} y canela.",
+      "Mezclar con {el harina-integral}, {el proteina-soja}, 2 cucharaditas de polvo de hornear y la mitad {del nueces}.",
+      "Repartir en 8 moldes, cubrir con el resto {del nueces} y hornear 20 minutos."
+    ]
+  },
+  {
+    "id": "barritas-sesamo-miel",
+    "titulo": "Barritas de sésamo y miel",
+    "descripcion": "Crocantes por fuera, como un turrón de kiosco pero con avena. Diez barritas.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 30,
+    "rinde": 10,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 200,
+        "fijo": true
+      },
+      {
+        "alimento": "semillas-sesamo",
+        "cantidad": 40,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 70,
+        "fijo": true
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 70,
+        "fijo": true
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 150,
+        "fijo": true
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 25
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 170 °C. Pisar {el banana} con {el miel} y vainilla.",
+      "Mezclar con {el avena}, {el semillas-sesamo}, {el semillas-lino} y {el proteina-soja}. Prensar fuerte en un molde con papel manteca.",
+      "Hornear 20 minutos, cortar en 10 en caliente y dejar enfriar para que se endurezcan."
+    ]
+  },
+  {
+    "id": "rocas-avena-ciruelas-secas",
+    "titulo": "Rocas de avena y ciruelas secas",
+    "descripcion": "Irregulares, crocantes y muy buenas para la panza. Doce unidades, dos por porción.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 25,
+    "rinde": 6,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 150,
+        "fijo": true
+      },
+      {
+        "alimento": "ciruelas-secas",
+        "cantidad": 100,
+        "fijo": true
+      },
+      {
+        "alimento": "claras",
+        "cantidad": 90,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 30,
+        "fijo": true
+      },
+      {
+        "alimento": "semillas-girasol",
+        "cantidad": 20
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 180 °C. Picar {el ciruelas-secas}.",
+      "Batir {el claras} hasta que hagan espuma. Mezclar con {el avena}, {el proteina-soja}, {el semillas-girasol}, canela y la fruta. Dejar 5 minutos.",
+      "Hacer 12 montoncitos en una placa con papel manteca y hornear 14 minutos."
+    ]
+  },
+  {
+    "id": "torta-remolacha-cacao",
+    "titulo": "Torta húmeda de cacao y remolacha",
+    "descripcion": "La remolacha no se siente: deja la miga húmeda y de un rojo oscuro. Diez porciones, para cumpleaños.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 60,
+    "rinde": 10,
+    "etiquetas": [
+      "vegetariana",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "remolacha",
+        "cantidad": 350,
+        "fijo": true
+      },
+      {
+        "alimento": "harina-integral",
+        "cantidad": 200,
+        "fijo": true
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 50,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 45,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165,
+        "fijo": true
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 80
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 150
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 14,
+        "maximo": 45
+      }
+    ],
+    "pasos": [
+      "Pelar {el remolacha}, cortar en cubos chicos y hervir 15 minutos. Colar. Precalentar el horno a 175 °C.",
+      "Licuar {el remolacha} con {el huevos}, {el yogur-descremado}, {el miel}, {el aceite-girasol} y vainilla.",
+      "Mezclar con {el harina-integral}, {el cacao-amargo}, {el proteina-soja} y 2 cucharaditas de polvo de hornear. Hornear 35 minutos en un molde redondo."
+    ]
+  },
+  {
+    "id": "torta-invertida-anana",
+    "titulo": "Torta invertida de ananá",
+    "descripcion": "El ananá se carameliza solo contra el molde. Ocho porciones.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 55,
+    "rinde": 8,
+    "etiquetas": [
+      "vegetariana",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "anana",
+        "cantidad": 500,
+        "fijo": true
+      },
+      {
+        "alimento": "harina-integral",
+        "cantidad": 200,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 45,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 200
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 50
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 15,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 35
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 180 °C. Forrar un molde con papel manteca, pincelar con un tercio {del miel} y cubrir con {el anana} en rodajas finas.",
+      "Batir {el huevos} con {el yogur-descremado}, {el aceite-girasol}, vainilla y el resto {del miel}. Mezclar con {el harina-integral}, {el proteina-soja} y 2 cucharaditas de polvo de hornear.",
+      "Volcar sobre la fruta, hornear 38 minutos y dar vuelta tibia."
+    ]
+  },
+  {
+    "id": "arroz-leche-integral-manzana",
+    "titulo": "Arroz con leche integral con manzana",
+    "descripcion": "El de la abuela con arroz integral, dulce por la manzana y la leche reducida. Cuatro porciones.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 110,
+        "ajustable": true,
+        "minimo": 70,
+        "maximo": 170
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 900
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 50
+      },
+      {
+        "alimento": "manzana",
+        "cantidad": 400
+      },
+      {
+        "alimento": "semillas-chia",
+        "cantidad": 15
+      }
+    ],
+    "pasos": [
+      "Hervir {el arroz-integral} en agua {tiempo arroz-integral=20 minutos} y colar.",
+      "Disolver {el leche-polvo-descremada} en {el leche-descremada}, sumar {el arroz-integral}, canela y cáscara de limón, y cocinar a fuego bajo 25 minutos, revolviendo.",
+      "Agregar {el manzana} rallada y {el semillas-chia} los últimos 5 minutos. Servir tibio o frío."
+    ]
+  },
+  {
+    "id": "mousse-maracuya-mango",
+    "titulo": "Mousse de maracuyá y mango",
+    "descripcion": "Ácida y aireada, sin crema ni leche condensada. Cuatro copas y tres horas de heladera.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 15,
+    "rinde": 4,
+    "etiquetas": [
+      "sin gluten",
+      "rápido",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "maracuya",
+        "cantidad": 120,
+        "fijo": true
+      },
+      {
+        "alimento": "mango",
+        "cantidad": 250,
+        "fijo": true
+      },
+      {
+        "alimento": "yogur-griego",
+        "cantidad": 350,
+        "fijo": true
+      },
+      {
+        "alimento": "gelatina-sin-sabor",
+        "cantidad": 6,
+        "fijo": true
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 15
+      }
+    ],
+    "pasos": [
+      "Hidratar {el gelatina-sin-sabor} en 3 cucharadas de agua fría 5 minutos y calentar sin que hierva, hasta que se disuelva.",
+      "Licuar {el mango} con {el yogur-griego}, {el miel} y dos tercios {del maracuya}. Sumar {el gelatina-sin-sabor} en un hilo.",
+      "Repartir en 4 copas, enfriar 3 horas y terminar con el resto {del maracuya}."
+    ]
+  },
+  {
+    "id": "banana-split-liviano",
+    "titulo": "Banana split liviana",
+    "descripcion": "La copa de la heladería con yogur griego y una salsa de cacao de un minuto. Dos porciones.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 7,
+    "rinde": 2,
+    "etiquetas": [
+      "vegetariana",
+      "sin gluten",
+      "sin cocción",
+      "rápido",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "banana",
+        "cantidad": 200,
+        "fijo": true
+      },
+      {
+        "alimento": "yogur-griego",
+        "cantidad": 250
+      },
+      {
+        "alimento": "frutillas",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 10
+      },
+      {
+        "alimento": "mani",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 20
+      }
+    ],
+    "pasos": [
+      "Mezclar {el cacao-amargo} con vainilla y agua caliente de a cucharaditas, hasta que sea una salsa.",
+      "Cortar {el banana} a lo largo y poner en dos platos. Encima van {el yogur-griego} bien frío, {el frutillas}, la salsa y {el mani} en trozos."
+    ]
+  },
+  {
+    "id": "guayabas-asadas-ricota",
+    "titulo": "Guayabas asadas con ricota",
+    "descripcion": "El Romeo y Julieta brasileño con la fruta entera en lugar del dulce. Dos porciones.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 25,
+    "rinde": 2,
+    "etiquetas": [
+      "vegetariana",
+      "sin gluten",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "guayaba",
+        "cantidad": 350,
+        "fijo": true
+      },
+      {
+        "alimento": "ricota-magra",
+        "cantidad": 40
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 180
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 5
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 200 °C. Cortar {el guayaba} al medio, pincelar con {el miel} y hornear 18 minutos, boca arriba.",
+      "Batir {el ricota-magra} con {el yogur-descremado} y ralladura de limón. Rellenar la fruta tibia con la crema."
+    ]
+  },
+  {
+    "id": "tarta-zapallo-canela",
+    "titulo": "Tarta dulce de zapallo y canela",
+    "descripcion": "El relleno se hace en la licuadora y la base no lleva harina ni manteca. Ocho porciones.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 70,
+    "rinde": 8,
+    "etiquetas": [
+      "nutritiva",
+      "vegetariana",
+      "postre",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "zapallo",
+        "cantidad": 800,
+        "fijo": true
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 170,
+        "fijo": true
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 100,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165,
+        "fijo": true
+      },
+      {
+        "alimento": "leche-polvo-descremada",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 45
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 25
+      }
+    ],
+    "pasos": [
+      "Hornear o cocinar al vapor {el zapallo} en cubos 20 minutos. Escurrir muy bien. Precalentar el horno a 180 °C.",
+      "Pisar {el banana}, mezclar con {el avena} y {el semillas-lino}, prensar en una tartera y hornear 10 minutos.",
+      "Licuar {el zapallo} con {el huevos}, {el leche-polvo-descremada}, {el miel}, canela, jengibre y nuez moscada. Volcar y hornear 32 minutos. Comer fría."
+    ]
   }
 ]

@@ -63,4 +63,8 @@ mijo, trigo sarraceno, cuscús, porotos caupí, hinojo, repollitos de Bruselas, 
 corvina, camarones, hígado, ananá, melón, ciruela y maracuyá. `nutritiva` va solo en las
 que cubren al menos el 90 % de su parte de vitaminas y minerales (el test pide 85 %).
 
+Las 40 de 2026-12-29 (417 en total) son dulces: 15 desayunos y 25 meriendas y postres,
+endulzados con fruta, dátiles o poca miel; la proteína de soja y la harina integral las
+llevan a la vara.
+
 `sin gluten` no va si los pasos piden salsa de soja, que casi siempre lleva trigo.

@@ -6451,6 +6451,368 @@
     "Misture {o garbanzos-lata} {garbanzos-lata:lavado} com {o tomate} e o resto {do pepino} em cubos.",
     "Monte em camadas em dois copos e finalize com páprica."
    ]
+  },
+  "panqueques-cacao-frutillas": {
+   "titulo": "Panquecas de cacau com morango",
+   "descripcion": "Têm gosto de bolo de chocolate e se fazem no liquidificador, sem açúcar. Duas porções.",
+   "pasos": [
+    "Bata no liquidificador {o avena}, {o cacao-amargo}, {o proteina-soja}, {o banana}, {o huevos}, {o claras}, {o leche-descremada} e uma colher de chá de fermento em pó. Deixe 5 minutos.",
+    "Faça 8 panquecas pequenas numa frigideira antiaderente em fogo baixo, 2 minutos de cada lado: queimam fácil.",
+    "Sirva com {o frutillas} em lâminas."
+   ]
+  },
+  "panqueques-ricota-limon-durazno": {
+   "titulo": "Panquecas altas de ricota e limão com pêssego",
+   "descripcion": "Fofinhas como as de cafeteria, com fruta morna no lugar da calda. Duas porções.",
+   "pasos": [
+    "Bata {o ricota-magra} com {o huevos}, {o leche-descremada}, baunilha e raspas de limão. Junte {o harina-integral}, {o semillas-lino} e uma colher de chá e meia de fermento em pó.",
+    "Bata {o claras} em neve e misture com movimentos suaves.",
+    "Faça 6 panquecas numa frigideira antiaderente em fogo baixo, com tampa, 3 minutos de cada lado.",
+    "Na mesma frigideira, aqueça {o durazno} em gomos com canela e 2 colheres de água por 4 minutos. Sirva por cima."
+   ]
+  },
+  "budin-pan-integral-peras": {
+   "titulo": "Pudim de pão integral com pera",
+   "descripcion": "Para o pão que ficou duro. Assa-se à noite e resolve quatro cafés da manhã.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C. Bata {o huevos} com {o claras}, {o leche-descremada}, {o leche-polvo-descremada}, baunilha e canela.",
+    "Corte {o pan-integral} em cubos, misture com o líquido e deixe 10 minutos para absorver.",
+    "Junte {o pera} em cubos e {o pasas-uva}, despeje numa forma antiaderente e asse por 35 minutos, até firmar."
+   ]
+  },
+  "avena-datiles-nueces": {
+   "titulo": "Mingau cremoso de aveia com tâmara e nozes",
+   "descripcion": "A tâmara desmancha no leite quente e deixa gosto de caramelo.",
+   "pasos": [
+    "Pique {o datiles} e aqueça numa panela com {o leche-descremada} e {o leche-polvo-descremada}, amassando com um garfo.",
+    "Junte {o avena}, canela e uma pitada de sal, e cozinhe em fogo baixo por 6 minutos, mexendo.",
+    "Sirva com {o nueces} em pedaços."
+   ]
+  },
+  "avena-cacao-naranja": {
+   "titulo": "Mingau de aveia com chocolate e laranja",
+   "descripcion": "Como um bombom de laranja, em versão café da manhã quente.",
+   "pasos": [
+    "Dissolva {o cacao-amargo} e {o proteina-soja} num pouco {do leche-descremada} gelada, sem grumos.",
+    "Aqueça o resto {do leche-descremada} com {o avena} e as raspas {do naranja}, junte essa mistura e cozinhe por 6 minutos, mexendo.",
+    "Sirva com {o naranja} em gomos e um fio de {miel}."
+   ]
+  },
+  "cuscus-dulce-leche-pasas": {
+   "titulo": "Cuscuz marroquino doce com leite, passas e tangerina",
+   "descripcion": "O primo rápido do arroz-doce: cinco minutos tampado e pronto. Duas porções.",
+   "pasos": [
+    "Aqueça {o leche-descremada} com {o leche-polvo-descremada}, {o pasas-uva}, canela e baunilha até ferver.",
+    "Desligue, junte {o cuscus}, tampe por 5 minutos e solte com um garfo.",
+    "Sirva com {o mandarina} em gomos e {o semillas-lino}."
+   ]
+  },
+  "rollos-canela-manzana": {
+   "titulo": "Rolinhos integrais de canela e maçã",
+   "descripcion": "O cheiro de padaria sem manteiga nem glacê. Congelam e esquentam em um minuto. Oito rolinhos.",
+   "pasos": [
+    "Misture {o harina-integral}, {o gluten-trigo}, 5 g de fermento biológico seco e sal com {o yogur-descremado} em temperatura ambiente, {o huevos} e {o aceite-girasol}. Sove por 8 minutos e deixe crescer por 30 minutos.",
+    "Cozinhe {o manzana} ralada com {o pasas-uva}, canela e um pouquinho de água por 8 minutos, até secar.",
+    "Abra a massa num retângulo, cubra com a fruta, enrole e corte em 8. Preaqueça o forno a 180 °C enquanto crescem mais 10 minutos.",
+    "Asse por 22 minutos, até dourar."
+   ]
+  },
+  "pan-dulce-integral-pasas": {
+   "titulo": "Panetone integral com passas e nozes",
+   "descripcion": "O das festas, com farinha integral, raspas de laranja e sem açúcar adicionado. Dez fatias.",
+   "pasos": [
+    "Misture {o harina-integral}, {o gluten-trigo}, 7 g de fermento biológico seco e sal. Junte {o leche-descremada} em temperatura morna, {o huevos}, {o aceite-girasol}, baunilha, e as raspas e o suco {do naranja}.",
+    "Sove por 10 minutos, cubra e deixe crescer por 45 minutos.",
+    "Incorpore {o pasas-uva} e {o nueces} em pedaços, passe para uma forma alta e deixe crescer mais 20 minutos.",
+    "Asse a 175 °C por 35 minutos. Deixe esfriar por completo antes de cortar."
+   ]
+  },
+  "crepes-avena-ricota-durazno": {
+   "titulo": "Crepes de aveia recheados com ricota e pêssego",
+   "descripcion": "Fininhos, sem farinha, com um recheio que parece creme. Duas porções.",
+   "pasos": [
+    "Bata {o avena} com {o huevos}, {o claras}, {o leche-descremada}, {o semillas-lino} e baunilha no liquidificador. Deixe 5 minutos.",
+    "Faça 6 crepes finos numa frigideira antiaderente, 1 minuto e meio de cada lado.",
+    "Bata {o ricota-magra} com {o yogur-descremado}, canela e raspas de limão. Recheie com esse creme e {o durazno} em cubos."
+   ]
+  },
+  "bowl-banana-mani-yogur": {
+   "titulo": "Tigela gelada de banana, amendoim e cacau",
+   "descripcion": "Banana congelada e iogurte fazem um sorvete para comer de colher de manhã.",
+   "pasos": [
+    "Tenha {o banana} em rodelas, {banana:congelado} desde a noite anterior.",
+    "Bata {o banana} com {o yogur-descremado}, {o cacao-amargo} e {o proteina-soja} até ficar espesso.",
+    "Sirva com {o avena} {avena:tostado} e {o mani} em pedaços."
+   ]
+  },
+  "granola-cacao-coco": {
+   "titulo": "Granola de cacau e coco",
+   "descripcion": "A que imita os cereais de chocolate, mas com proteína e sem açúcar. Oito porções.",
+   "pasos": [
+    "Preaqueça o forno a 150 °C. Bata {o banana} com {o cacao-amargo}, baunilha e 4 colheres de água no liquidificador.",
+    "Misture com {o avena}, {o proteina-soja}, {o semillas-girasol} e {o coco-rallado}, apertando para formar grumos.",
+    "Asse por 30 minutos numa assadeira, mexendo na metade. Deixe esfriar antes de guardar num pote; dura três semanas."
+   ]
+  },
+  "avena-horneada-banana-cacao": {
+   "titulo": "Aveia assada com banana e cacau",
+   "descripcion": "Entre brownie e bolo. Uma travessa, quatro cafés da manhã, e também vai bem fria.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C. Amasse dois terços {do banana} e bata com {o huevos}, {o leche-descremada} e baunilha.",
+    "Misture com {o avena}, {o cacao-amargo}, {o proteina-soja} e uma colher de chá de fermento em pó.",
+    "Despeje numa forma antiaderente, cubra com o resto {do banana} em rodelas e asse por 30 minutos."
+   ]
+  },
+  "yogur-compota-ciruela-avena": {
+   "titulo": "Iogurte com compota de ameixa e aveia tostada",
+   "descripcion": "Compota em dez minutos, sem açúcar, e aveia crocante de frigideira. Duas porções.",
+   "pasos": [
+    "Cozinhe {o ciruela} em pedaços com canela e 3 colheres de água, com tampa, por 10 minutos. Deixe amornar.",
+    "Toste {o avena} e {o semillas-lino} numa frigideira seca por 4 minutos, mexendo.",
+    "Dissolva {o leche-polvo-descremada} {no yogur-descremado} e sirva em camadas com a compota e os grãos tostados."
+   ]
+  },
+  "galletas-desayuno-banana-mani": {
+   "titulo": "Biscoitos de café da manhã de banana e amendoim",
+   "descripcion": "Grandes e macios, para comer no ônibus. Doze unidades, duas por porção.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C. Amasse {o banana} e bata com {o mantequilla-mani}, {o huevos} e baunilha.",
+    "Misture com {o avena}, {o proteina-soja}, {o pasas-uva}, canela e uma colher de chá de fermento em pó.",
+    "Modele 12 discos grandes numa assadeira com papel-manteiga e asse por 15 minutos."
+   ]
+  },
+  "licuado-datiles-cacao-leche": {
+   "titulo": "Vitamina de cacau e tâmara",
+   "descripcion": "Um achocolatado encorpado, adoçado com fruta e com aveia para durar até o almoço.",
+   "pasos": [
+    "Bata {o avena} e {o semillas-lino} a seco, até virarem pó.",
+    "Junte {o leche-descremada}, {o leche-polvo-descremada}, {o datiles}, {o cacao-amargo} e gelo, e bata por 2 minutos."
+   ]
+  },
+  "brownies-boniato-cacao": {
+   "titulo": "Brownies de batata-doce",
+   "descripcion": "Úmidos e bem escuros. A batata-doce faz as vezes da manteiga e do açúcar. Nove quadrados.",
+   "pasos": [
+    "Fure {o boniato} e cozinhe no micro-ondas por 9 minutos, até ficar {boniato:macio}. Descasque. Preaqueça o forno a 180 °C.",
+    "Processe {o boniato} com {o datiles}, {o huevos} e baunilha.",
+    "Misture com {o cacao-amargo}, {o harina-integral}, {o proteina-soja}, uma colher de chá de fermento em pó e 4 colheres de água. Junte {o nueces}.",
+    "Asse por 22 minutos numa forma quadrada. Devem ficar úmidos; deixe esfriar antes de cortar."
+   ]
+  },
+  "blondies-garbanzos-banana": {
+   "titulo": "Blondies de grão-de-bico e banana",
+   "descripcion": "O brownie loiro, sem ovo nem farinha. Oito quadrados.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C. Processe {o garbanzos-lata} {garbanzos-lata:lavado} com {o banana}, {o mantequilla-mani}, baunilha e 4 colheres de água, até ficar liso.",
+    "Junte {o avena}, {o proteina-soja}, canela e uma colher de chá de fermento em pó, e processe mais alguns segundos. Misture {o pasas-uva} à mão.",
+    "Espalhe numa forma com papel-manteiga e asse por 25 minutos."
+   ]
+  },
+  "budin-limon-chia": {
+   "titulo": "Bolo de limão e chia",
+   "descripcion": "Bem azedinho e macio por causa do iogurte. Corta-se em oito fatias e congela.",
+   "pasos": [
+    "Preaqueça o forno a 175 °C. Bata {o huevos} com {o yogur-descremado}, {o miel}, {o aceite-girasol}, as raspas de 2 limões e 3 colheres de suco.",
+    "Misture com {o harina-integral}, {o proteina-soja}, {o semillas-chia} e 2 colheres de chá de fermento em pó.",
+    "Asse por 38 minutos numa forma alongada, até um palito sair limpo."
+   ]
+  },
+  "budin-marmolado-banana-cacao": {
+   "titulo": "Bolo mármore de banana e cacau",
+   "descripcion": "Duas cores com uma só massa, e nada de açúcar: use as bananas mais maduras. Oito fatias.",
+   "pasos": [
+    "Preaqueça o forno a 175 °C. Amasse {o banana} e bata com {o huevos}, {o yogur-descremado}, {o aceite-girasol} e baunilha.",
+    "Junte {o harina-integral}, {o proteina-soja} e 2 colheres de chá de fermento em pó. Passe metade para outra tigela e misture com {o cacao-amargo} e 2 colheres de água.",
+    "Despeje às colheradas alternadas numa forma alongada, passe uma faca em zigue-zague e asse por 38 minutos."
+   ]
+  },
+  "cookies-cacao-avellanas": {
+   "titulo": "Cookies de cacau e avelã",
+   "descripcion": "Gosto de creme de avelã, com o centro macio. Dezesseis unidades, duas por porção.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C. Processe {o avena} até virar pó.",
+    "Amasse {o banana} e misture com {o huevos}, {o miel}, {o cacao-amargo}, {o proteina-soja}, meia colher de chá de fermento em pó e o que foi moído.",
+    "Junte {o avellanas} em pedaços, modele 16 discos numa assadeira com papel-manteiga e asse por 12 minutos."
+   ]
+  },
+  "alfajores-avena-datiles": {
+   "titulo": "Alfajores de aveia com doce de tâmara",
+   "descripcion": "O recheio é pasta de tâmara com baunilha e uma pitada de sal: parece doce de leite. Oito alfajores.",
+   "pasos": [
+    "Deixe {o datiles} de molho em água quente por 15 minutos. Escorra, reservando a água, e processe com baunilha, uma pitada de sal e 2 colheres dessa água.",
+    "Preaqueça o forno a 175 °C. Moa {o avena} e misture com {o harina-integral}, {o proteina-soja}, {o cacao-amargo}, {o huevos}, {o aceite-girasol} e água do molho até dar liga.",
+    "Abra com meio centímetro, corte 16 discos e asse por 10 minutos. Deixe esfriar e una de dois em dois com o recheio."
+   ]
+  },
+  "cheesecake-yogur-frutillas": {
+   "titulo": "Cheesecake leve de iogurte e morango",
+   "descripcion": "Base de aveia e banana, recheio alto de iogurte grego e fruta fresca. Oito porções.",
+   "pasos": [
+    "Preaqueça o forno a 170 °C. Amasse {o banana}, misture com {o avena} e {o semillas-lino}, prense numa forma e asse por 10 minutos.",
+    "Bata {o yogur-griego} com {o ricota-magra}, {o huevos}, {o maicena}, {o miel}, baunilha e raspas de limão no liquidificador.",
+    "Despeje sobre a base e asse por 35 minutos, até o centro quase não tremer. Leve à geladeira por 4 horas.",
+    "Cubra com {o frutillas} em lâminas."
+   ]
+  },
+  "pastafrola-integral-membrillo": {
+   "titulo": "Pastafrola integral com marmelo caseiro",
+   "descripcion": "A torta rio-platense de treliça, com marmelo fresco cozido no lugar da marmelada, que é metade açúcar. Dez porções.",
+   "pasos": [
+    "Descasque {o membrillo}, corte em cubos e cozinhe com tampa, {o miel} e meia xícara de água por 30 minutos. Amasse.",
+    "Misture {o harina-integral}, {o proteina-soja}, uma colher de chá de fermento em pó, {o huevos}, {o aceite-girasol}, {o yogur-descremado} e raspas de limão. Leve a massa à geladeira por 15 minutos.",
+    "Forre uma forma com dois terços da massa, recheie e cubra com tiras cruzadas.",
+    "Asse a 180 °C por 28 minutos. Deixe esfriar antes de cortar."
+   ]
+  },
+  "vasitos-frutillas-crema-avena": {
+   "titulo": "Copinhos de morango com creme",
+   "descripcion": "O morango com creme do verão, com iogurte grego batido e um crocante de aveia. Duas porções.",
+   "pasos": [
+    "Toste {o avena} e {o almendras} picadas numa frigideira com {o miel} e canela por 4 minutos. Deixe esfriar num prato para ficar crocante.",
+    "Bata {o yogur-griego} com baunilha. Monte camadas com {o frutillas} em lâminas e finalize com o crocante."
+   ]
+  },
+  "crumble-durazno-almendras": {
+   "titulo": "Crumble de pêssego e amêndoas",
+   "descripcion": "Fruta borbulhando embaixo e aveia dourada em cima, sem manteiga. Com iogurte gelado. Quatro porções.",
+   "pasos": [
+    "Preaqueça o forno a 190 °C. Ponha {o durazno} em gomos numa travessa, com suco de limão e canela.",
+    "Misture {o avena}, {o proteina-soja}, {o almendras} picadas e {o claras} até formar grumos. Distribua por cima.",
+    "Asse por 30 minutos e sirva morno com {o yogur-griego}."
+   ]
+  },
+  "clafoutis-ciruelas": {
+   "titulo": "Clafoutis de ameixa",
+   "descripcion": "Uma sobremesa francesa do interior: a fruta sob uma massa de panqueca que infla. Seis porções.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C. Ponha {o ciruela} em metades, sem caroço, numa forma antiaderente.",
+    "Bata {o huevos} com {o leche-descremada}, {o leche-polvo-descremada}, {o harina-integral}, {o semillas-lino}, {o miel} e baunilha no liquidificador.",
+    "Despeje sobre a fruta e asse por 38 minutos, até inflar e dourar."
+   ]
+  },
+  "pudding-calabaza-chia": {
+   "titulo": "Pudim de abóbora com especiarias",
+   "descripcion": "Gosto de torta de abóbora sem ligar o forno. Come-se frio. Três porções.",
+   "pasos": [
+    "Cozinhe {o calabaza} em cubos no micro-ondas por 9 minutos, ou no vapor. Deixe esfriar.",
+    "Bata com {o yogur-descremado}, {o leche-polvo-descremada}, {o miel}, canela, gengibre e noz-moscada no liquidificador.",
+    "Misture {o semillas-chia}, distribua em três copos e leve à geladeira por 2 horas."
+   ]
+  },
+  "helado-durazno-yogur": {
+   "titulo": "Sorvete de pêssego e iogurte",
+   "descripcion": "Pêssego congelado e liquidificador: sorvete cremoso na hora. Três porções.",
+   "pasos": [
+    "Tenha {o durazno} em cubos, {durazno:congelado} desde a noite anterior.",
+    "Processe até parecer areia. Junte {o yogur-griego}, {o semillas-chia} e baunilha, e processe até ficar cremoso.",
+    "Sirva logo, ou leve 30 minutos ao freezer."
+   ]
+  },
+  "trufas-zanahoria-coco": {
+   "titulo": "Trufas de cenoura e coco",
+   "descripcion": "Todo o gosto do bolo de cenoura americano numa mordida. Doze trufas, duas por porção.",
+   "pasos": [
+    "Processe {o datiles} com {o zanahoria} ralada até virar uma pasta.",
+    "Junte {o avena}, {o proteina-soja}, canela e gengibre, e processe. Se não der liga, acrescente água às colheradas.",
+    "Modele 12 bolinhas, passe {no coco-rallado} e leve à geladeira por 1 hora."
+   ]
+  },
+  "donas-horno-cacao": {
+   "titulo": "Donuts de cacau de forno",
+   "descripcion": "Sem fritar. Sem forma de donut, saem igual numa de muffin. Oito unidades.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C. Bata {o huevos} com {o yogur-descremado}, {o miel}, {o aceite-girasol} e baunilha.",
+    "Misture com {o harina-integral}, {o cacao-amargo}, {o proteina-soja} e 2 colheres de chá de fermento em pó.",
+    "Distribua em 8 forminhas e asse por 14 minutos."
+   ]
+  },
+  "muffins-banana-nueces": {
+   "titulo": "Muffins de banana e nozes",
+   "descripcion": "O destino das bananas bem maduras. Sem açúcar nem óleo. Oito unidades.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C. Amasse {o banana} e bata com {o huevos}, {o yogur-descremado} e canela.",
+    "Misture com {o harina-integral}, {o proteina-soja}, 2 colheres de chá de fermento em pó e metade {do nueces}.",
+    "Distribua em 8 forminhas, cubra com o resto {do nueces} e asse por 20 minutos."
+   ]
+  },
+  "barritas-sesamo-miel": {
+   "titulo": "Barrinhas de gergelim e mel",
+   "descripcion": "Crocantes por fora, como um doce de gergelim mas com aveia. Dez barrinhas.",
+   "pasos": [
+    "Preaqueça o forno a 170 °C. Amasse {o banana} com {o miel} e baunilha.",
+    "Misture com {o avena}, {o semillas-sesamo}, {o semillas-lino} e {o proteina-soja}. Prense com força numa forma com papel-manteiga.",
+    "Asse por 20 minutos, corte em 10 ainda quente e deixe esfriar para endurecer."
+   ]
+  },
+  "rocas-avena-ciruelas-secas": {
+   "titulo": "Rochinhas de aveia e ameixa seca",
+   "descripcion": "Irregulares, crocantes e muito boas para o intestino. Doze unidades, duas por porção.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C. Pique {o ciruelas-secas}.",
+    "Bata {o claras} até espumar. Misture com {o avena}, {o proteina-soja}, {o semillas-girasol}, canela e a fruta. Deixe 5 minutos.",
+    "Faça 12 montinhos numa assadeira com papel-manteiga e asse por 14 minutos."
+   ]
+  },
+  "torta-remolacha-cacao": {
+   "titulo": "Bolo úmido de cacau e beterraba",
+   "descripcion": "A beterraba não se sente: deixa a massa úmida e de um vermelho escuro. Dez porções, para aniversários.",
+   "pasos": [
+    "Descasque {o remolacha}, corte em cubos pequenos e cozinhe por 15 minutos. Escorra. Preaqueça o forno a 175 °C.",
+    "Bata {o remolacha} com {o huevos}, {o yogur-descremado}, {o miel}, {o aceite-girasol} e baunilha no liquidificador.",
+    "Misture com {o harina-integral}, {o cacao-amargo}, {o proteina-soja} e 2 colheres de chá de fermento em pó. Asse por 35 minutos numa forma redonda."
+   ]
+  },
+  "torta-invertida-anana": {
+   "titulo": "Bolo invertido de abacaxi",
+   "descripcion": "O abacaxi carameliza sozinho contra a forma. Oito porções.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C. Forre uma forma com papel-manteiga, pincele com um terço {do miel} e cubra com {o anana} em rodelas finas.",
+    "Bata {o huevos} com {o yogur-descremado}, {o aceite-girasol}, baunilha e o resto {do miel}. Misture com {o harina-integral}, {o proteina-soja} e 2 colheres de chá de fermento em pó.",
+    "Despeje sobre a fruta, asse por 38 minutos e desenforme ainda morno."
+   ]
+  },
+  "arroz-leche-integral-manzana": {
+   "titulo": "Arroz-doce integral com maçã",
+   "descripcion": "O da avó com arroz integral, doce pela maçã e pelo leite reduzido. Quatro porções.",
+   "pasos": [
+    "Cozinhe {o arroz-integral} em água por {tiempo arroz-integral=20 minutos} e escorra.",
+    "Dissolva {o leche-polvo-descremada} {no leche-descremada}, junte {o arroz-integral}, canela e casca de limão, e cozinhe em fogo baixo por 25 minutos, mexendo.",
+    "Acrescente {o manzana} ralada e {o semillas-chia} nos últimos 5 minutos. Sirva morno ou frio."
+   ]
+  },
+  "mousse-maracuya-mango": {
+   "titulo": "Mousse de maracujá e manga",
+   "descripcion": "Azedinha e aerada, sem creme de leite nem leite condensado. Quatro taças e três horas de geladeira.",
+   "pasos": [
+    "Hidrate {o gelatina-sin-sabor} em 3 colheres de água fria por 5 minutos e aqueça sem ferver, até dissolver.",
+    "Bata {o mango} com {o yogur-griego}, {o miel} e dois terços {do maracuya}. Junte {o gelatina-sin-sabor} em fio.",
+    "Distribua em 4 taças, leve à geladeira por 3 horas e finalize com o resto {do maracuya}."
+   ]
+  },
+  "banana-split-liviano": {
+   "titulo": "Banana split leve",
+   "descripcion": "A taça da sorveteria com iogurte grego e uma calda de cacau de um minuto. Duas porções.",
+   "pasos": [
+    "Misture {o cacao-amargo} com baunilha e água quente às colheradas, até virar uma calda.",
+    "Corte {o banana} no comprimento e ponha em dois pratos. Por cima vão {o yogur-griego} bem gelado, {o frutillas}, a calda e {o mani} em pedaços."
+   ]
+  },
+  "guayabas-asadas-ricota": {
+   "titulo": "Goiabas assadas com ricota",
+   "descripcion": "O Romeu e Julieta com a fruta inteira no lugar da goiabada. Duas porções.",
+   "pasos": [
+    "Preaqueça o forno a 200 °C. Corte {o guayaba} ao meio, pincele com {o miel} e asse por 18 minutos, com o corte para cima.",
+    "Bata {o ricota-magra} com {o yogur-descremado} e raspas de limão. Recheie a fruta morna com o creme."
+   ]
+  },
+  "tarta-zapallo-canela": {
+   "titulo": "Torta doce de abóbora e canela",
+   "descripcion": "O recheio se faz no liquidificador e a base não leva farinha nem manteiga. Oito porções.",
+   "pasos": [
+    "Asse ou cozinhe no vapor {o zapallo} em cubos por 20 minutos. Escorra muito bem. Preaqueça o forno a 180 °C.",
+    "Amasse {o banana}, misture com {o avena} e {o semillas-lino}, prense numa forma e asse por 10 minutos.",
+    "Bata {o zapallo} com {o huevos}, {o leche-polvo-descremada}, {o miel}, canela, gengibre e noz-moscada no liquidificador. Despeje e asse por 32 minutos. Coma fria."
+   ]
   }
  }
 }
