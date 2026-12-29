@@ -46,7 +46,11 @@ const _seConfunden = {'hummus', 'budin', 'lisa'};
 /// solas no son la crema de avellanas ni la masa filo. Y algunas más que se
 /// usan solas.
 Set<String> _palabrasDeAlimentos(Catalogo catalogo, List<Receta> recetas, String idioma) {
-  const genericas = {'pulpa', 'centro', 'galletas', 'bebida', 'copos', 'semillas', 'pasta', 'biscoitos', 'flocos', 'sementes'};
+  // 'punta trasera', 'pulpa negra', 'chile dulce'… en Venezuela, Panamá y Costa Rica.
+  const genericas = {
+    'punta', 'pulpa', 'vuelta', 'mano', 'chile', 'centro', //
+    'galletas', 'bebida', 'copos', 'semillas', 'pasta', 'biscoitos', 'flocos', 'sementes', //
+  };
   final usados = {for (final r in recetas) for (final i in r.ingredientes) i.alimento.id};
   return {
     for (final a in catalogo.todos)

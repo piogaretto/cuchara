@@ -27,6 +27,8 @@ ThemeData construirTema(Brightness brillo) {
     colorScheme: esquema,
     useMaterial3: true,
     fontFamily: 'Figtree',
+    // Figtree no trae el signo del colón (₡): sale con la letra del teléfono.
+    fontFamilyFallback: const ['sans-serif'],
   );
   final t = base.textTheme;
   return base.copyWith(
