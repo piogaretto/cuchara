@@ -27,7 +27,7 @@ _NO_SON = set("""
 más sé está así acá allá ahí qué país además después demás límite comí olvidé esté maní puré ají té bebé fainá
 açaí ananá marroquí paté maracuyá glasé francés chajá chipá goiás paraná ceará fubá anís café mí sí día dé será
 habrá va podrá porqué inglés aquí detrás atrás jamás quizás mburucuyá pororó kuratú papá mamá acarajé tupí japonés
-toné baião holandés portugués través interés revés estrés irá tendrá
+toné baião panamá holandés portugués través interés revés estrés irá tendrá
 """.split())
 
 _VOSEO = re.compile(r"\b[^\W\d_]*(?:[áéí]s|[áéí])\b")

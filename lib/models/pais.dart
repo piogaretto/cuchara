@@ -183,6 +183,57 @@ enum Pais {
     montosSugeridos: [700, 1000, 1500, 2200, 3400],
     presupuestoMinimo: 250,
     presupuestoMaximo: 35000,
+  ),
+  // Los comercios marcan en dólares; en bolívares los precios cambiarían cada semana.
+  venezuela(
+    codigo: 'VE',
+    nombre: 'Venezuela',
+    idioma: 'es',
+    tuteo: true,
+    palabras: {'soja': 'soya', 'destildar': 'desmarcar'},
+    simbolo: '\$',
+    moneda: 'USD',
+    nombreMoneda: 'dólares',
+    archivoPrecios: 'assets/precios_ve.json',
+    archivoContenido: 'assets/contenido_ve.json',
+    dondePrecios: 'súper de Venezuela',
+    factor: 0.02,
+    montosSugeridos: [80, 120, 180, 260, 400],
+    presupuestoMinimo: 30,
+    presupuestoMaximo: 4000,
+  ),
+  panama(
+    codigo: 'PA',
+    nombre: 'Panamá',
+    idioma: 'es',
+    tuteo: true,
+    palabras: {'soja': 'soya', 'destildar': 'desmarcar'},
+    simbolo: 'B/.',
+    moneda: 'PAB',
+    nombreMoneda: 'balboas',
+    archivoPrecios: 'assets/precios_pa.json',
+    archivoContenido: 'assets/contenido_pa.json',
+    dondePrecios: 'súper de Panamá',
+    factor: 0.022,
+    montosSugeridos: [90, 130, 200, 290, 440],
+    presupuestoMinimo: 35,
+    presupuestoMaximo: 4400,
+  ),
+  costaRica(
+    codigo: 'CR',
+    nombre: 'Costa Rica',
+    idioma: 'es',
+    palabras: {'soja': 'soya', 'tildá': 'marcá', 'destildar': 'desmarcar', 'freezá': 'congelá'},
+    simbolo: '₡',
+    moneda: 'CRC',
+    nombreMoneda: 'colones',
+    archivoPrecios: 'assets/precios_cr.json',
+    archivoContenido: 'assets/contenido_cr.json',
+    dondePrecios: 'súper de Costa Rica',
+    factor: 12,
+    montosSugeridos: [48000, 72000, 110000, 160000, 240000],
+    presupuestoMinimo: 18000,
+    presupuestoMaximo: 2400000,
   );
 
   const Pais({
@@ -203,7 +254,7 @@ enum Pais {
     required this.presupuestoMaximo,
   });
 
-  /// Código ISO 3166 (UY, AR, BR, CL, PY, BO, PE).
+  /// Código ISO 3166 (UY, AR, BR, CL, PY, BO, PE, VE, PA, CR).
   final String codigo;
   final String nombre;
 
@@ -217,7 +268,7 @@ enum Pais {
   /// Las de alimentos y recetas van en [archivoContenido].
   final Map<String, String> palabras;
 
-  /// Signo de la moneda: "$", "R$", "Gs.", "Bs" o "S/".
+  /// Signo de la moneda: "$", "R$", "Gs.", "Bs", "S/", "B/."….
   final String simbolo;
 
   /// Código ISO 4217 de la moneda.
@@ -253,11 +304,12 @@ enum Pais {
   /// plato sale R$ 4,50; en pesos los centavos no se usan).
   bool get conCentavos => factor < 1;
 
-  /// Cómo se escriben los números: "1.250,50", y en Perú y Centroamérica
+  /// Cómo se escriben los números: "1.250,50", y en Perú, Panamá y Centroamérica
+  /// (Costa Rica no)
   /// "1,250.50".
   String get decimal => _conPunto ? '.' : ',';
   String get miles => _conPunto ? ',' : '.';
-  bool get _conPunto => const {peru, nicaragua, honduras, elSalvador, guatemala}.contains(this);
+  bool get _conPunto => const {peru, nicaragua, honduras, elSalvador, guatemala, panama}.contains(this);
 
   static Pais? porCodigo(String? codigo) {
     for (final p in values) {

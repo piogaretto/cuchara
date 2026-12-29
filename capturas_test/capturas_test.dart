@@ -35,6 +35,11 @@ Future<void> _fuentes() async {
   }
   await fig.load();
   final sdk = File(Platform.resolvedExecutable).parent.parent.parent.parent.parent.parent.path;
+  // La letra del sistema, para lo que Figtree no trae (₡).
+  final sistema = File('/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf');
+  if (sistema.existsSync()) {
+    await (FontLoader('sans-serif')..addFont(Future.value(ByteData.sublistView(sistema.readAsBytesSync())))).load();
+  }
   final iconos = FontLoader('MaterialIcons')
     ..addFont(Future.value(ByteData.sublistView(
         File('$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf').readAsBytesSync())));
@@ -526,13 +531,17 @@ void main() {
       (49, Pais.honduras, 5700.0),
       (51, Pais.elSalvador, 260.0),
       (53, Pais.guatemala, 2200.0),
+      (55, Pais.venezuela, 260.0),
+      (57, Pais.panama, 290.0),
+      (59, Pais.costaRica, 160000.0),
     ]) {
       testWidgets('${pais.name} $n', (t) async {
+        final titulo = 'Merluza al limón con puré de ${pais == Pais.venezuela ? 'batata' : 'camote'} y brócoli';
         eleccionesDePrueba['cena'] = 'merluza-pure-brocoli';
         await _app(t, _presupuesto(monto), b, null, null, null, null, null, pais);
         await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/${i}_${pais.name}_para_vos_$n.png'));
-        await _ir(t, find.text('Merluza al limón con puré de camote y brócoli'));
-        await t.tap(find.text('Merluza al limón con puré de camote y brócoli'));
+        await _ir(t, find.text(titulo));
+        await t.tap(find.text(titulo));
         await t.pumpAndSettle();
         await t.drag(find.byType(CustomScrollView).last, const Offset(0, -500));
         await t.pumpAndSettle();

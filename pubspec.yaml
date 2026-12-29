@@ -93,6 +93,12 @@ flutter:
     - assets/contenido_hn.json
     - assets/contenido_sv.json
     - assets/contenido_gt.json
+    - assets/precios_ve.json
+    - assets/precios_pa.json
+    - assets/precios_cr.json
+    - assets/contenido_ve.json
+    - assets/contenido_pa.json
+    - assets/contenido_cr.json
     - assets/contenido_pt.json
     - assets/apps/
 

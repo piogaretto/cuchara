@@ -1,4 +1,4 @@
-"""Arma assets/contenido_<país>.json (Chile, Paraguay, Bolivia, Perú y Centroamérica): los
+"""Arma assets/contenido_<país>.json (Chile, Paraguay, Bolivia, Perú, Venezuela y Centroamérica): los
 nombres de alimentos y los textos de recetas que allá se dicen distinto.
 
 El catálogo y las recetas se escriben en uruguayo. Acá va, por país, cómo se
@@ -14,6 +14,7 @@ import json
 import re
 from pathlib import Path
 
+from nombres_ve_pa_cr import CR, PA, VE
 from palabras_centroamerica import CENTROAMERICA
 from tuteo import a_tu
 
@@ -310,6 +311,7 @@ PAISES = {
         "recetas": {},
     },
     **CENTROAMERICA,
+    **{codigo: {**p, "palabras": {**_COMUNES, **p["palabras"]}} for codigo, p in (("ve", VE), ("pa", PA), ("cr", CR))},
 }
 
 _DETERMINANTES = [  # m, f, mp, fp
@@ -353,6 +355,8 @@ class Traductor:
         self.tuteo = pais["tuteo"]
         self.punto = pais.get("punto", False)  # 1.5 litros y no 1,5
         self.tabla = _tabla(pais["palabras"])
+        # Lo que no concuerda solo: (expresión, reemplazo), sobre el texto ya cambiado.
+        self.arreglos = [(re.compile(a), b) for a, b in pais.get("arreglos", ())]
         palabras = "|".join(sorted(map(re.escape, self.tabla), key=len, reverse=True))
         dets = "|".join(sorted({d for fila in _DETERMINANTES for d in fila}, key=len, reverse=True))
         self.patron = re.compile(
@@ -385,11 +389,16 @@ class Traductor:
             partes = [re.sub(r"(?<=\d),(?=\d)", ".", p) for p in partes]
         if self.tuteo:
             partes = [p if p.startswith("{") else a_tu(p) for p in partes]
-        return "".join(partes)
+        return self._arreglar("".join(partes))
+
+    def _arreglar(self, t):
+        for patron, nuevo in self.arreglos:
+            t = patron.sub(nuevo, t)
+        return t
 
     def nombre(self, a):
         """El nombre de un alimento y su género, si cambió."""
-        nuevo = self.patron.sub(self._cambiar, a["nombre"])
+        nuevo = self._arreglar(self.patron.sub(self._cambiar, a["nombre"]))
         m = self.patron.match(a["nombre"])
         genero = None
         if m:

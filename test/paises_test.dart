@@ -32,6 +32,9 @@ void main() {
     expect(Pais.detectar(const [Locale('es', 'HN')]), Pais.honduras);
     expect(Pais.detectar(const [Locale('es', 'SV')]), Pais.elSalvador);
     expect(Pais.detectar(const [Locale('es', 'GT')]), Pais.guatemala);
+    expect(Pais.detectar(const [Locale('es', 'VE')]), Pais.venezuela);
+    expect(Pais.detectar(const [Locale('es', 'PA')]), Pais.panama);
+    expect(Pais.detectar(const [Locale('es', 'CR')]), Pais.costaRica);
     expect(Pais.detectar(const [Locale('en', 'US'), Locale('es', 'AR')]), Pais.argentina);
     expect(Pais.detectar(const [Locale('pt', 'PT')]), Pais.brasil);
     expect(Pais.detectar(const [Locale('en', 'US')]), Pais.uruguay);
@@ -95,6 +98,12 @@ void main() {
     paisActual = Pais.peru;
     expect(pesos(1300), 'S/\u00A01,300');
     expect(pesos(7.9), 'S/\u00A07.90');
+    paisActual = Pais.venezuela;
+    expect(pesos(2.5), '\$\u00A02,50');
+    paisActual = Pais.costaRica;
+    expect(pesos(72000), '₡\u00A072.000');
+    paisActual = Pais.panama;
+    expect(pesos(4400), 'B/.\u00A04,400');
     expect(cantidadLegible(2.5), '2.5');
     paisActual = Pais.elSalvador;
     expect(pesos(1300), '\$\u00A01,300');
@@ -111,6 +120,8 @@ void main() {
     expect(Pais.uruguay.convertir(6000, Pais.uruguay), 6000);
     // En dólares los montos son chicos: se redondea de a 10.
     expect(Pais.elSalvador.convertir(6000, Pais.uruguay), 120);
+    expect(Pais.venezuela.convertir(6000, Pais.uruguay), 120);
+    expect(Pais.panama.convertir(6000, Pais.uruguay), 130);
     // Nunca queda fuera del rango que acepta el país.
     expect(Pais.brasil.convertir(1500, Pais.uruguay), Pais.brasil.presupuestoMinimo);
   });
