@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../logic/calculo_calorico.dart';
+import '../../logic/peso.dart';
 import '../../logic/presupuesto.dart';
+import '../../models/necesidad.dart';
 import '../../models/pais.dart';
 import '../../models/perfil.dart';
 import '../../models/preferencias.dart';
@@ -23,6 +25,7 @@ import 'comunidad/seccion_cuenta.dart';
 import 'ajustes_page.dart';
 import '../widgets/comunes.dart';
 import '../widgets/hoja.dart';
+import '../widgets/necesidades.dart';
 import '../../l10n/traducir.dart';
 
 class PerfilPage extends ConsumerStatefulWidget {
@@ -43,7 +46,9 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
   final _altura = TextEditingController();
   final _presupuesto = TextEditingController();
   Objetivo _objetivo = Objetivo.mantener;
+  Ritmo _ritmo = Ritmo.normal;
   Actividad _actividad = Actividad.sedentaria;
+  Set<Necesidad> _necesidades = const {};
 
   /// Proteína por kilo elegida a mano; null: la sugerida para la actividad.
   double? _proteinaPorKg;
@@ -70,7 +75,9 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
     _base.text = p.gastoBase.round().toString();
     _extra.text = p.gastoExtra == 0 ? '' : p.gastoExtra.round().toString();
     _objetivo = p.objetivo;
+    _ritmo = p.ritmo;
     _actividad = p.actividad;
+    _necesidades = p.necesidades;
     _proteinaPorKg = p.proteinaPorKg;
     _sexo = p.sexo;
     _edad.text = p.edad?.toString() ?? '';
@@ -90,9 +97,12 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
         return null;
       };
 
-  /// Perfil sin el gasto, solo para estimarlo a partir del cuerpo.
+  /// Perfil sin el gasto, solo para lo que sale del cuerpo y lo elegido.
   Perfil get _cuerpo => Perfil(
         gastoBase: 0,
+        objetivo: _objetivo,
+        actividad: _actividad,
+        necesidades: _necesidades,
         sexo: _sexo,
         edad: _numero(_edad)?.round(),
         pesoKg: _numero(_peso),
@@ -129,6 +139,8 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
       presupuestoMensual: _numero(_presupuesto),
       actividad: _actividad,
       proteinaPorKg: _proteinaPorKg,
+      ritmo: _ritmo,
+      necesidades: _necesidades,
       // Lo pone la balanza (ver state/peso.dart), no el formulario.
       ajusteKcal: ref.read(perfilProvider).value?.ajusteKcal ?? 0,
     );
@@ -278,7 +290,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Las tablas de requerimientos son para mayores de 14 años, sin embarazo ni lactancia.'.tr,
+                      'Las tablas de requerimientos son para mayores de 14 años.'.tr,
                       style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
                     ),
                   ],
@@ -337,6 +349,43 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                       selected: {_objetivo},
                       onSelectionChanged: (s) => _cambio(() => _objetivo = s.first),
                     ),
+                    if (_cuerpo.gestante && _objetivo != Objetivo.mantener) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        'En el embarazo y dando el pecho no buscamos bajar ni subir: tu meta es lo que gastás más lo que pide esta etapa.'.tr,
+                        style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
+                      ),
+                    ] else if (_objetivo != Objetivo.mantener) ...[
+                      const SizedBox(height: 16),
+                      Text('Ritmo'.tr, style: tema.textTheme.titleSmall),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final r in Ritmo.values)
+                            ChoiceChip(
+                              label: Text(r.etiqueta),
+                              selected: _ritmo == r,
+                              onSelected: (_) => _cambio(() => _ritmo = r),
+                            ),
+                        ],
+                      ),
+                      if (_numero(_peso) case final kg? when kg > 0) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          'Unos ${cambioLegible(ritmoBuscado(_objetivo, kg, _ritmo))} por semana.'.tr,
+                          style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
+                        ),
+                      ],
+                      if (_cuerpo.noConvieneBajar) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          'Para tu altura, tu peso ya está por debajo de lo saludable. Te conviene mantener o subir, y hablarlo con un médico.'.tr,
+                          style: tema.textTheme.bodyMedium?.copyWith(color: esquema.error),
+                        ),
+                      ],
+                    ],
                     const SizedBox(height: 20),
                     Text('Actividad'.tr, style: tema.textTheme.titleSmall),
                     const SizedBox(height: 8),
@@ -359,13 +408,17 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                     ),
                     const SizedBox(height: 16),
                     _Proteina(
-                      porKg: _proteinaPorKg ?? _actividad.proteinaSugerida(_objetivo),
-                      sugerida: _actividad.proteinaSugerida(_objetivo),
+                      porKg: _proteinaPorKg ?? _cuerpo.proteinaSugerida,
+                      sugerida: _cuerpo.proteinaSugerida,
                       aMano: _proteinaPorKg != null,
                       pesoKg: _numero(_peso),
                       onCambio: (v) => _cambio(() => _proteinaPorKg = v),
                     ),
                   ],
+                ),
+                BloqueNecesidades(
+                  elegidas: _necesidades,
+                  onCambio: (n) => _cambio(() => _necesidades = n),
                 ),
                 Bloque(
                   titulo: 'Tu presupuesto'.tr,
@@ -441,12 +494,15 @@ class _Resumen extends StatelessWidget {
     final tema = Theme.of(context);
     final esquema = tema.colorScheme;
     final total = perfil.gastoBase + perfil.gastoExtra;
+    final parte = ((perfil.factor - 1).abs() * 100).round();
     final ajuste = switch (perfil.objetivo) {
-      Objetivo.bajar => ', menos 20 % para bajar de peso'.tr,
+      _ when perfil.gestante =>
+        perfil.kcalEtapa == 0 ? '' : ', más ${perfil.kcalEtapa.round()} kcal por esta etapa'.tr,
+      Objetivo.bajar => ', menos $parte % para bajar de peso'.tr,
       Objetivo.mantener => '',
-      Objetivo.subir => ', más 12 % para subir de peso'.tr,
+      Objetivo.subir => ', más $parte % para subir de peso'.tr,
     };
-    final porPeso = perfil.ajusteKcal.round();
+    final porPeso = perfil.gestante ? 0 : perfil.ajusteKcal.round();
     final ajustePeso = porPeso == 0 ? '' : ' ${porPeso > 0 ? '+' : '−'}${porPeso.abs()} kcal por cómo viene tu peso.'.tr;
     final numeros = tema.textTheme.bodyMedium?.copyWith(fontFeatures: cifras);
 

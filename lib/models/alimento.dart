@@ -26,6 +26,7 @@ class Alimento {
     String? forma,
     this.coccion,
     this.medidas = const [],
+    this.contiene = const {},
     String? medidaInicial,
   }) : _forma = forma, // ignore: prefer_initializing_formals
         _medidaInicial = medidaInicial; // ignore: prefer_initializing_formals
@@ -69,6 +70,10 @@ class Alimento {
   /// de `assets/medidas.json`.
   final List<Medida> medidas;
 
+  /// Lo que lleva que alguien puede tener que evitar: gluten, leche, carne…
+  /// Sale de `assets/contiene.json` (ver `models/necesidad.dart`).
+  final Set<String> contiene;
+
   Medida? medida(String clave) => medidas.where((m) => m.clave == clave).firstOrNull;
 
   /// La que se usa normalmente: un huevo mediano, una rebanada de pan. null
@@ -95,6 +100,7 @@ class Alimento {
         forma: _forma,
         coccion: coccion,
         medidas: medidas,
+        contiene: contiene,
         medidaInicial: _medidaInicial,
       );
 
@@ -115,6 +121,7 @@ class Alimento {
             Medida(e.key, (e.value as num).toDouble()),
         ],
         medidaInicial: json['medidaInicial'] as String?,
+        contiene: {...(json['contiene'] as List? ?? const []).cast<String>()},
         nutrientes: {
           for (final e in (json['nutrientes'] as Map<String, dynamic>? ?? const {}).entries)
             e.key: (e.value as num).toDouble(),

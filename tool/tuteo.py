@@ -13,12 +13,12 @@ cargá carga|cenás cenas|cociná cocina|compartí comparte|completá completa|c
 comés comes|congelá congela|contanos cuéntanos|cortá corta|cubrís cubres|dale dale|dejá deja|desayunás desayunas
 disolvela disuélvela|elegís eliges|elegí elige|enfriá enfría|entrenás entrenas|entrá entra|escribí escribe
 escurrila escúrrela|esperá espera|freezá congela|gastás gastas|guardás guardas|guardá guarda|hacés haces
-hacé haz|hervilo hiérvelo|hidratá hidrata|incorporala incorpórala|licuá licúa|llevá lleva|marcala márcala
+hacé haz|leé lee|hervilo hiérvelo|hidratá hidrata|incorporala incorpórala|licuá licúa|llevá lleva|marcala márcala
 marcalas márcalas|marcá marca|merendás meriendas|mezclá mezcla|mirá mira|necesitás necesitas|pagás pagas
 pasás pasas|pedí pide|pegala pégala|permití permite|pesés peses|podés puedes|ponele ponle|poné pon|prendé activa
 preparás preparas|probá prueba|quedás quedas|querés quieres|repartí reparte|revisá revisa|revolvé revuelve
 revolvés revuelves|sabés sabes|serví sirve|sos eres|subís subes|sumá suma|tenés tienes|tildá marca|tocá toca
-usá usa|usás usas|venís vienes|volvés vuelves|volvé vuelve
+condimentá condimenta|usá usa|usás usas|venís vienes|volvés vuelves|volvé vuelve
 """
 VERBOS = dict(par.rsplit(" ", 1) for par in re.split(r"[|\n]", _VERBOS) if par.strip())
 
@@ -48,5 +48,6 @@ def a_tu(texto):
         if m[0].lower() not in VERBOS and m[0].lower() not in _NO_SON:
             raise SystemExit(f"¿Es voseo? Agregar a tool/tuteo.py: {m[0]!r} en {texto!r}")
     texto = re.sub(r"[^\W\d_]+", verbo, texto)
+    texto = re.sub(r"\b([Cc]on) vos\b", r"\1tigo", texto)
     texto = re.sub(r"\b([Pp]ara|[Pp]or|[Aa]|[Dd]e) vos\b", r"\1 ti", texto)
     return re.sub(r"\b[Vv]os\b", lambda m: _como(m[0], "tú"), texto)

@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/comunidad.dart';
 import '../../logic/busqueda.dart';
+import '../../logic/necesidades.dart';
 import '../../logic/texto.dart';
+import '../../models/preferencias.dart';
 import '../../models/receta.dart';
 import '../../state/comunidad.dart';
 import '../../state/providers.dart';
@@ -12,6 +14,7 @@ import '../widgets/animaciones.dart';
 import '../widgets/campo_busqueda.dart';
 import '../widgets/comunes.dart';
 import '../widgets/estrellas.dart';
+import '../widgets/necesidades.dart';
 import 'comunidad/cuenta_page.dart';
 import 'comunidad/editor_receta_page.dart';
 import 'detalle_receta_page.dart';
@@ -53,15 +56,22 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
   String _busqueda = '';
   TipoComida? _tipo;
   Origen _origen = Origen.todas;
+  FiltrosReceta _filtros = const FiltrosReceta();
+
+  /// Solo las que van con las necesidades del perfil. Prendido de entrada:
+  /// a una persona celíaca no se le muestra gluten salvo que lo pida.
+  bool _vaConmigo = true;
   OrdenExplorar _orden = OrdenExplorar.valoradas;
 
-  bool get _filtrando => _busqueda.isNotEmpty || _tipo != null || _origen != Origen.todas;
+  bool get _filtrando => _busqueda.isNotEmpty || _tipo != null || _origen != Origen.todas || !_filtros.vacio;
 
-  bool _coincide(Receta r) {
+  bool _coincide(Receta r) => _coincideCon(r, _filtros);
+
+  bool _coincideCon(Receta r, FiltrosReceta filtros) {
     if (_tipo != null && r.tipoComida != _tipo) return false;
     if (_origen == Origen.gente && !r.esDeComunidad) return false;
     if (_origen == Origen.cuchara && r.esDeComunidad) return false;
-    return true;
+    return filtros.admite(r);
   }
 
   /// Ordena sin perder el orden original en los empates (List.sort no es estable).
@@ -98,11 +108,14 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
     final oficiales = ref.watch(recetasProvider);
     final comunidad = hayComunidad ? ref.watch(comunidadProvider) : const AsyncData(<Receta>[]);
     final puntajes = hayComunidad ? ref.watch(puntajesProvider) : const <String, Puntaje>{};
-    final preferencias = ref.watch(preferenciasProvider).value ?? const {};
+    final preferencias = ref.watch(preferenciasEfectivasProvider).value ?? const {};
+    final vaConmigo = ref.watch(vaConmigoProvider).value;
 
+    var todas = <Receta>[];
     final Widget cuerpo;
     if (oficiales case AsyncData(value: final ofi)) {
-      final todas = [...comunidad.value ?? const <Receta>[], ...ofi];
+      todas = [...comunidad.value ?? const <Receta>[], ...ofi];
+      if (_vaConmigo && vaConmigo != null) todas.retainWhere(vaConmigo);
       final lista = _ordenar(buscarRecetas(todas.where(_coincide), _busqueda), puntajes);
       final destacadas = hayComunidad && !_filtrando
           ? (_ordenar(todas, puntajes)..retainWhere((r) => (puntajes[r.ref]?.cantidad ?? 0) > 0)).take(3).toList()
@@ -152,15 +165,23 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
               final r = lista[i];
               final evitados = [
                 for (final ing in r.ingredientes)
-                  if (preferencias.containsKey(ing.alimento.id)) minuscula(ing.nombre),
+                  if (ing.cantidad > 0 && preferencias.containsKey(ing.alimento.id)) minuscula(ing.nombre),
               ];
+              final porNecesidad = r.ingredientes
+                  .any((i) => i.cantidad > 0 && preferencias[i.alimento.id]?.motivo == Motivo.necesidad);
               // Las primeras entran escalonadas; las que aparecen al bajar, sin demora.
               return Entrada(
                 orden: i < 8 ? i + 2 : 0,
                 child: _FilaExplorar(
                   receta: r,
                   puntaje: puntajes[r.ref],
-                  aviso: evitados.isEmpty ? null : 'Lleva ${enumerar(evitados)}, que no comés'.tr,
+                  aviso: evitados.isEmpty
+                      ? null
+                      : !porNecesidad
+                          ? 'Lleva ${enumerar(evitados)}, que no comés'.tr
+                          : (vaConmigo?.call(r) ?? true)
+                              ? 'Te cambiamos ${enumerar(evitados)}'.tr
+                              : 'Lleva ${enumerar(evitados)}, que no va con vos'.tr,
                   conAutor: hayComunidad,
                   onTap: () => _abrir(r),
                 ),
@@ -229,6 +250,33 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
               child: Row(
                 children: [
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: FilterChip(
+                      avatar: const Icon(Icons.tune, size: 18),
+                      showCheckmark: false,
+                      label: Text(_filtros.vacio ? 'Filtros'.tr : 'Filtros (${_filtros.cantidad})'.tr),
+                      selected: !_filtros.vacio,
+                      onSelected: (_) => mostrarFiltros(
+                        context,
+                        filtros: _filtros,
+                        onCambio: (f) => setState(() => _filtros = f),
+                        cuantas: (f) => buscarRecetas(
+                          todas.where((r) => _coincideCon(r, f)),
+                          _busqueda,
+                        ).length,
+                      ),
+                    ),
+                  ),
+                  if (vaConmigo != null)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: FilterChip(
+                        label: Text('Va conmigo'.tr),
+                        selected: _vaConmigo,
+                        onSelected: (si) => setState(() => _vaConmigo = si),
+                      ),
+                    ),
                   for (final t in TipoComida.values)
                     Padding(
                       padding: const EdgeInsets.only(right: 8),
@@ -252,7 +300,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
 
   Widget _vacio() {
     final tema = Theme.of(context);
-    final soloGente = _origen == Origen.gente && _tipo == null && _busqueda.isEmpty;
+    final soloGente = _origen == Origen.gente && _tipo == null && _busqueda.isEmpty && _filtros.vacio;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
       child: Column(
@@ -263,7 +311,9 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
           Text(
             soloGente
                 ? 'La comunidad recién arranca. Compartí la primera receta.'.tr
-                : _tipo == null
+                : !_filtros.vacio
+                    ? 'Probá sacando algún filtro.'.tr
+                    : _tipo == null
                     ? 'Probá con otro ingrediente o con el nombre de la receta.'.tr
                     : 'Probá sacando el filtro de ${_tipo!.etiqueta.toLowerCase()}.'.tr,
             style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant),

@@ -120,6 +120,63 @@ void main() {
     expect(find.text('En vez de leche descremada'), findsOneWidget);
   });
 
+  testWidgets('elegir una necesidad en el perfil adapta Para vos y Explorar', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    await tester.tap(find.text('Perfil'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Elegir'), 200, scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(find.text('Elegir'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Elegir'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Vegetariana'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Sin carne ni pescado.'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(InputChip, 'Vegetariana'), findsOneWidget);
+
+    await tester.tap(find.text('Para vos').first);
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ActionChip, 'Vegetariana'), findsOneWidget);
+    await tester.scrollUntilVisible(find.textContaining('Dejamos afuera'), 200);
+
+    await tester.tap(find.text('Explorar'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'bowl de pollo');
+    await tester.pumpAndSettle();
+    expect(find.text('Bowl de pollo con arroz integral'), findsNothing);
+    // Sacando el filtro se ve igual, con el aviso.
+    await tester.tap(find.text('Va conmigo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bowl de pollo con arroz integral'), findsOneWidget);
+    expect(find.textContaining('que no va con vos'), findsWidgets);
+  });
+
+  testWidgets('Explorar: los filtros se combinan y se limpian', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    await tester.tap(find.text('Explorar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Va conmigo'), findsNothing); // sin necesidades en el perfil
+    await tester.tap(find.text('Filtros'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ver 465 recetas'), findsOneWidget);
+    await tester.tap(find.text('Para subir de peso'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sin gluten'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ver 465 recetas'), findsNothing);
+    await tester.tap(find.textContaining(RegExp(r'^Ver \d+ recetas$')));
+    await tester.pumpAndSettle();
+    expect(find.text('Filtros (2)'), findsOneWidget);
+    await tester.tap(find.text('Filtros (2)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Limpiar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ver 465 recetas'), findsOneWidget);
+  });
+
   testWidgets('evitar un ingrediente necesario esconde la receta', (tester) async {
     await _iniciar(tester, perfilEjemplo, {
       'huevos': const PreferenciaAlimento(motivo: Motivo.noMeGusta, sinReemplazo: true),

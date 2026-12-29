@@ -1,6 +1,7 @@
 import '../models/alimento.dart';
 import '../models/ingrediente.dart';
 import '../models/preferencias.dart';
+import 'necesidades.dart';
 import '../models/receta.dart';
 import 'pasos.dart';
 import 'texto.dart';
@@ -40,9 +41,11 @@ class RecetaPersonalizada {
     required this.cambios,
     required this.bloqueantes,
     this.presupuesto,
+    this._porNecesidad = false,
   });
 
   final Receta original;
+  final bool _porNecesidad;
 
   /// Pesos para una porción de esta comida, si la persona cargó un
   /// presupuesto.
@@ -57,6 +60,10 @@ class RecetaPersonalizada {
   final List<Ingrediente> bloqueantes;
 
   bool get disponible => bloqueantes.isEmpty;
+
+  /// No está disponible por las necesidades de la persona, no por algo que
+  /// marcó ella.
+  bool get bloqueadaPorNecesidad => _porNecesidad;
   bool get fuePersonalizada => cambios.isNotEmpty;
   bool get fueAbaratada => cambios.any((c) => c.porPrecio);
 
@@ -114,7 +121,10 @@ RecetaPersonalizada personalizar(
       continue;
     }
     final manual = reemplazoValido(ing.alimento, pref, preferencias, catalogo, lugar: lugar.de(ing));
-    final nuevo = ing.fijo
+    // Por una necesidad solo se cambia lo que no hace al plato: a un
+    // vegetariano se le ofrecen recetas sin carne, no un asado de tofu.
+    final porNecesidad = pref.motivo == Motivo.necesidad;
+    var nuevo = ing.fijo || (porNecesidad && !cambiablePorNecesidad(ing))
         ? null
         : manual != null
             ? ing.conAlimento(manual)
@@ -122,6 +132,7 @@ RecetaPersonalizada personalizar(
                 ? null
                 : reemplazoAutomatico(ing, preferencias, catalogo,
                     conPresupuesto: presupuesto != null, lugar: lugar.de(ing));
+    if (nuevo != null && porNecesidad && !_sigueSiendo(receta.titulo, ing, nuevo)) nuevo = null;
     if (nuevo != null) {
       ingredientes.add(nuevo);
       cambios.add(CambioPorPreferencia(original: ing, nuevo: nuevo, motivo: pref.motivo));
@@ -143,8 +154,23 @@ RecetaPersonalizada personalizar(
     cambios: cambios,
     bloqueantes: bloqueantes,
     presupuesto: presupuesto,
+    porNecesidad: bloqueantes.any((i) => preferencias[i.alimento.id]?.motivo == Motivo.necesidad),
   );
 }
+
+/// Palabras de un título, también en singular ("zapallitos" → "zapallito").
+Set<String> _palabrasDe(String titulo) => {
+      for (final p in normalizar(titulo).split(RegExp('[^a-z]+')))
+        if (p.length > 2) ...[p, p.replaceFirst(RegExp(r'e?s$'), ''), p.replaceFirst(RegExp(r's$'), '')],
+    };
+
+String _primeraPalabra(Ingrediente i) => normalizar(i.alimento.nombre).split(RegExp('[^a-z]+')).first;
+
+/// Si con [nuevo] la receta sigue siendo la que dice el título: los fideos
+/// de arroz siguen siendo "Fideos con…", el queso crema de una "Tarta de
+/// ricota" no.
+bool _sigueSiendo(String titulo, Ingrediente ing, Ingrediente nuevo) =>
+    !_palabrasDe(titulo).contains(_primeraPalabra(ing)) || _primeraPalabra(ing) == _primeraPalabra(nuevo);
 
 /// Ahorro mínimo por porción para que valga la pena cambiar: 2 pesos
 /// uruguayos, pasados a la moneda del país.
@@ -171,14 +197,10 @@ void _abaratar(
   LugarEnReceta lugar,
 ) {
   final tocados = {for (final c in cambios) c.nuevo?.alimento.id};
-  // Palabras del título, también en singular ("zapallitos" → "zapallito").
-  final enTitulo = {
-    for (final p in normalizar(titulo).split(RegExp('[^a-z]+')))
-      if (p.length > 2) ...[p, p.replaceFirst(RegExp(r'e?s$'), ''), p.replaceFirst(RegExp(r's$'), '')],
-  };
+  final enTitulo = _palabrasDe(titulo);
   bool daNombre(Ingrediente i) =>
       !gruposProteicos.contains(i.alimento.grupo) &&
-      enTitulo.contains(normalizar(i.alimento.nombre).split(RegExp('[^a-z]+')).first);
+      enTitulo.contains(_primeraPalabra(i));
   // El gluten amasado con harina es la masa (pan proteico, pizza): con soja
   // texturizada no leva ni se estira.
   final hayMasa = ingredientes.any((i) => i.alimento.grupo == 'harina');

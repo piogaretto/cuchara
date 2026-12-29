@@ -4,6 +4,7 @@ import '../models/perfil.dart';
 import '../models/preferencias.dart';
 import 'calculo_calorico.dart';
 import 'macros.dart';
+import 'necesidades.dart';
 import '../models/receta.dart';
 import 'personalizador.dart';
 import 'presupuesto.dart';
@@ -35,6 +36,7 @@ class RecetaAjustada {
     required this.tolerancia,
     this.personalizacion,
     this.metaProteina,
+    this.desajuste = 0,
   });
 
   /// La receta sobre la que se ajustó (ya personalizada, si hubo cambios).
@@ -49,6 +51,10 @@ class RecetaAjustada {
   /// Gramos de proteína que se buscan en esta porción. null: solo kcal
   /// (sin peso en el perfil no hay meta de proteína).
   final double? metaProteina;
+
+  /// Cuánto se aleja de lo que la persona necesita además de las kcal y la
+  /// proteína: poco sodio, mucho hierro… (ver [desajusteNecesidades]).
+  final double desajuste;
 
   double get kcalOriginal => receta.kcal;
   double get kcal => ingredientes.fold(0, (s, i) => s + i.kcal);
@@ -94,7 +100,19 @@ class RecetaAjustada {
   /// kcal, la proteína y el presupuesto. 0 = perfecta. Pasarse del
   /// presupuesto pesa el doble: si cuesta un 25 % más de lo que entra, es
   /// como si le faltara la mitad de la proteína.
-  double get puntaje => encaje + 2 * excesoPresupuesto;
+  ///
+  /// Lo que necesita por su salud o su día a día se suma aparte.
+  double get puntaje => encaje + 2 * excesoPresupuesto + desajuste;
+
+  RecetaAjustada _conDesajuste(double d) => RecetaAjustada(
+        receta: receta,
+        ingredientes: ingredientes,
+        meta: meta,
+        tolerancia: tolerancia,
+        personalizacion: personalizacion,
+        metaProteina: metaProteina,
+        desajuste: d,
+      );
 
   /// Llega a las kcal y a la proteína de la comida.
   bool get alcanzoMetas => alcanzoMeta && alcanzoProteina;
@@ -169,7 +187,9 @@ RecetaAjustada adaptarParaPerfil(
   final presupuesto = presupuestoPorComida(perfil, tipo);
   RecetaAjustada adaptar(double? apuntarA) {
     final p = personalizar(receta, preferencias, catalogo, presupuesto: presupuesto, apuntarA: apuntarA);
-    return ajustarReceta(p.receta, m.kcal, metaProteina: m.proteina, personalizacion: p);
+    final a = ajustarReceta(p.receta, m.kcal, metaProteina: m.proteina, personalizacion: p);
+    final d = desajusteNecesidades(receta, [for (final i in a.ingredientes) (i.ingrediente.alimento, i.cantidad)], perfil);
+    return d == 0 ? a : a._conDesajuste(d);
   }
 
   var a = adaptar(null);
