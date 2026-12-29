@@ -377,7 +377,8 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       decoration: InputDecoration(
                         labelText: 'Para comida, por mes (opcional)'.tr,
-                        prefixText: '${paisActual.simbolo} ',
+                        prefixText: paisActual.simboloDespues ? null : '${paisActual.simbolo} ',
+                        suffixText: paisActual.simboloDespues ? paisActual.simbolo : null,
                         helperText: 'Lo que querés gastar vos, en ${paisActual.nombreMoneda.tr}. Se aplica al instante: si es poco, '
                             'cambiamos lo caro por soja, gluten, arroz, avena o legumbres.'.tr,
                         helperMaxLines: 3,
@@ -596,7 +597,7 @@ class _Proteina extends StatelessWidget {
   /// null vuelve a la sugerida.
   final ValueChanged<double?> onCambio;
 
-  String _g(double v) => v.toStringAsFixed(1).replaceAll('.', ',');
+  String _g(double v) => v.toStringAsFixed(1).replaceAll('.', paisActual.decimal);
 
   @override
   Widget build(BuildContext context) {

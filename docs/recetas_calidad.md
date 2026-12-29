@@ -57,3 +57,19 @@ legumbre o grano integral, mondongo, sardinas, caballa, pescadilla, tilapia, pej
 mejillones, platos de Argentina y Brasil (carbonada, locro, feijoada, moqueca) y más
 desayunos y colaciones. Para eso, la vara cuenta también como grano integral el burgol,
 la cebada integral y el pan pita integral, y como pescado los nuevos.
+
+Las 80 de 2026-12-29 (de 297 a 377) suman granos y verduras que ninguna receta usaba:
+mijo, trigo sarraceno, cuscús, porotos caupí, hinojo, repollitos de Bruselas, okra,
+corvina, camarones, hígado, ananá, melón, ciruela y maracuyá. `nutritiva` va solo en las
+que cubren al menos el 90 % de su parte de vitaminas y minerales (el test pide 85 %).
+
+Las 40 de 2026-12-29 (417 en total) son dulces: 15 desayunos y 25 meriendas y postres,
+endulzados con fruta, dátiles o poca miel; la proteína de soja y la harina integral las
+llevan a la vara.
+
+Las 48 también de 2026-12-29 (465 en total) son platos típicos de Uruguay, Argentina y
+Brasil. Las etiquetas `típica de Uruguay`, `típica de Argentina` y `típica de Brasil`
+van en ellas y en las típicas que ya estaban; un plato rioplatense lleva las dos primeras.
+El trigo en grano cuenta como integral.
+
+`sin gluten` no va si los pasos piden salsa de soja, que casi siempre lleva trigo.

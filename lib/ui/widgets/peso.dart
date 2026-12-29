@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/health_connect.dart';
 import '../../models/diario.dart';
+import '../../models/pais.dart';
 import '../../models/perfil.dart';
 import '../../models/peso.dart';
 import '../../state/entrenamientos.dart';
@@ -18,7 +19,7 @@ import 'hoja.dart';
 import '../../l10n/traducir.dart';
 
 /// "64,8 kg".
-String kgLegible(double kg) => '${kg.toStringAsFixed(1).replaceAll('.', ',')} kg';
+String kgLegible(double kg) => '${kg.toStringAsFixed(1).replaceAll('.', paisActual.decimal)} kg';
 
 /// "−0,3 kg" o "+0,2 kg".
 String cambioLegible(double kg) {
@@ -239,7 +240,7 @@ class _HojaAnotar extends StatefulWidget {
 
 class _HojaAnotarState extends State<_HojaAnotar> {
   late final _c = TextEditingController(
-    text: widget.inicial == null ? '' : widget.inicial!.toStringAsFixed(1).replaceAll('.', ','),
+    text: widget.inicial == null ? '' : widget.inicial!.toStringAsFixed(1).replaceAll('.', paisActual.decimal),
   );
   String? _error;
 
@@ -377,7 +378,7 @@ class _PintaPeso extends CustomPainter {
       final kg = lo + (hi - lo) * (1 - f);
       final yy = alto2 * f;
       canvas.drawLine(Offset(izq, yy), Offset(size.width, yy), pinturaGuia);
-      final tp = _t(kg.toStringAsFixed(kg.abs() >= 100 ? 0 : 1).replaceAll('.', ','));
+      final tp = _t(kg.toStringAsFixed(kg.abs() >= 100 ? 0 : 1).replaceAll('.', paisActual.decimal));
       tp.paint(canvas, Offset(izq - tp.width - 6, yy - tp.height / 2));
     }
 
