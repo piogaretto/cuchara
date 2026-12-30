@@ -34,6 +34,14 @@ List<String> get _dias => paisActual.idioma == 'pt'
     ? const ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom']
     : const ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
 
+/// "diciembre", o "Diciembre 2026" con [conAnio].
+String mesLegible(DateTime d, {bool conAnio = false}) {
+  final m = (paisActual.idioma == 'pt'
+      ? const ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+      : const ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'])[d.month - 1];
+  return conAnio ? '${m[0].toUpperCase()}${m.substring(1)} ${d.year}' : m;
+}
+
 String diaCorto(DateTime d) => _dias[d.weekday - 1];
 
 /// "Hoy", "Ayer" o "mié 10 dic".
