@@ -25,6 +25,10 @@ reemplaza a `package:flutter/material.dart` desde Flutter 3.47.
 1. **Meta diaria** = (gasto diario + gasto extra) × factor del objetivo
    (bajar ×0,80 · mantener ×1,00 · subir ×1,12).
    Ej.: 2000 + 500 = 2500, bajando de peso → 2000 kcal.
+   El gasto diario se calcula con el cuerpo (Mifflin-St Jeor × 1,2) si no se
+   escribe. El gasto extra es, en este orden: lo entrenado hoy según Health
+   Connect, el número que puso la persona, o una estimación por la actividad
+   elegida (`Perfil.gastoPorActividad`). Vale uno solo: nunca se suman.
 2. **Meta por comida**: desayuno 25 %, almuerzo 35 %, merienda 10 %, cena 30 %,
    snack 10 % (`lib/logic/calculo_calorico.dart`).
 3. **Ajuste** (`lib/logic/ajustador_receta.dart`): solo se tocan los
@@ -89,6 +93,9 @@ Hay tres archivos:
 
 Los valores de las recetas y del catálogo son aproximados, de ejemplo.
 
+Lo que los pasos usan sin pesarlo (sal, ajo, limón) no hace falta cargarlo: el
+detalle lo junta solo en "También vas a usar" (`lib/logic/a_gusto.dart`).
+
 ## Alimentos que no te gustan o te caen mal
 
 Lo que la persona necesita (vegetariana, celíaca, presión alta, embarazo…) está
@@ -120,7 +127,8 @@ La pestaña **Mi día** junta lo que comés (recetas con sus porciones, en su
 versión para vos u original, y alimentos sueltos por gramos) y muestra una
 barra por nutriente con el % de lo que necesitás: energía, macros, fibra,
 grasas (saturadas, omega-3, omega-6…), 13 vitaminas, 10 minerales y los 9
-aminoácidos esenciales.
+aminoácidos esenciales. Lo general queda a la vista y el resto se abre al
+tocar cada sección.
 
 - **Lo que necesitás** sale de las Ingestas Dietéticas de Referencia (DRI) de
   las Academias Nacionales de EE. UU., según sexo, edad y peso del perfil

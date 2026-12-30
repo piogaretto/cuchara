@@ -372,7 +372,7 @@ Catalogo catalogoDelArchivo([Pais pais = Pais.uruguay]) => parsearCatalogo(
 
 const perfilEjemplo = Perfil(
   gastoBase: 2000,
-  gastoExtra: 500,
+  gastoExtraPuesto: 500,
   objetivo: Objetivo.bajar,
   sexo: Sexo.hombre,
   edad: 30,

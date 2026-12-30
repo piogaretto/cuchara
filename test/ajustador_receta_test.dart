@@ -37,7 +37,7 @@ Receta _receta() => const Receta(
 void main() {
   group('calculo calórico', () {
     test('ejemplo: 2000 + 500 bajando de peso da 2000 kcal', () {
-      const p = Perfil(gastoBase: 2000, gastoExtra: 500, objetivo: Objetivo.bajar);
+      const p = Perfil(gastoBase: 2000, gastoExtraPuesto: 500, objetivo: Objetivo.bajar);
       expect(metaDiaria(p), 2000);
       expect(metaPorComida(p, TipoComida.almuerzo), 700);
     });
@@ -93,7 +93,7 @@ void main() {
   test('las recetas de ejemplo se leen bien y se pueden ajustar', () {
     final recetas = parsearRecetas(File('assets/recetas.json').readAsStringSync(), catalogoDelArchivo());
     expect(recetas, isNotEmpty);
-    const p = Perfil(gastoBase: 2000, gastoExtra: 500, objetivo: Objetivo.bajar);
+    const p = Perfil(gastoBase: 2000, gastoExtraPuesto: 500, objetivo: Objetivo.bajar);
     for (final r in recetas) {
       final a = ajustarReceta(r, metaPorComida(p, r.tipoComida));
       for (final i in a.ingredientes) {
@@ -163,7 +163,7 @@ void main() {
 
     test('con las recetas de verdad, Para vos llega a la proteína de cada comida', () {
       final recetas = parsearRecetas(File('assets/recetas.json').readAsStringSync(), catalogoDelArchivo());
-      const p = Perfil(gastoBase: 2200, gastoExtra: 300, pesoKg: 65, actividad: Actividad.fuerza);
+      const p = Perfil(gastoBase: 2200, gastoExtraPuesto: 300, pesoKg: 65, actividad: Actividad.fuerza);
       for (final tipo in [TipoComida.desayuno, TipoComida.almuerzo, TipoComida.merienda, TipoComida.cena]) {
         final opciones = [for (final r in recetas.where((r) => r.tipoComida == tipo)) ajustarParaPerfil(r, p)]
           ..sort((a, b) => a.encaje.compareTo(b.encaje));

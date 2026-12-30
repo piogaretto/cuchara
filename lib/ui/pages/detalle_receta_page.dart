@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/compartir.dart';
+import '../../logic/a_gusto.dart';
 import '../../logic/medidas.dart';
 import '../../logic/ajustador_receta.dart';
 import '../../logic/analisis_dia.dart';
@@ -38,6 +39,7 @@ class DetalleRecetaPage extends ConsumerStatefulWidget {
     this.desdeParaVos = false,
     this.paraAgregar = false,
     this.deHoy = true,
+    this.porciones,
   });
 
   /// La receta original, tal cual la escribió el autor.
@@ -54,6 +56,9 @@ class DetalleRecetaPage extends ConsumerStatefulWidget {
   /// Si el día al que se suma es hoy: la meta es lo que falta de hoy. Para
   /// otro día, la normal de esa comida.
   final bool deHoy;
+
+  /// Con cuántas porciones arranca. null: las que rinde la receta.
+  final int? porciones;
 
   @override
   ConsumerState<DetalleRecetaPage> createState() => _DetalleRecetaPageState();
@@ -83,7 +88,7 @@ class _Fila {
 class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
   /// Arranca en lo que rinde la receta: lo que se cocina de una vez. Para
   /// anotarla en un día, en lo que se come: una porción.
-  late int _porciones = widget.paraAgregar ? 1 : widget.receta.rinde;
+  late int _porciones = widget.porciones ?? (widget.paraAgregar ? 1 : widget.receta.rinde);
   late bool _verParaVos = widget.desdeParaVos;
 
   @override
@@ -136,6 +141,28 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
     ].join(' · ');
 
     final secundario = tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant);
+    final aGusto = aGustoDe(receta);
+    final guardada = (ref.watch(diaProvider).value ?? const <EntradaDia>[])
+        .any((e) => e is EntradaReceta && e.recetaId == receta.id);
+
+    // El mismo ida y vuelta que en Para vos: guardarla dos veces no suma otra.
+    Future<void> alternarGuardada() async {
+      final messenger = ScaffoldMessenger.of(context);
+      final dia = ref.read(diaProvider.notifier);
+      await (guardada
+          ? dia.quitarReceta(receta.id)
+          : dia.agregar(EntradaReceta(recetaId: receta.id, porciones: _porciones.toDouble(), paraVos: paraVos)));
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(
+          content: Text(
+            guardada
+                ? 'La sacaste de Mi día.'.tr
+                : '${_porciones == 1 ? 'Una porción guardada'.tr : '$_porciones porciones guardadas'.tr} en Mi día. '
+                    'Marcala ahí cuando la comas.'.tr,
+          ),
+        ));
+    }
 
     EntradaReceta entrada() {
       final e = EntradaReceta(recetaId: receta.id, porciones: _porciones.toDouble(), paraVos: _verParaVos);
@@ -180,22 +207,11 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
               ),
               if (!widget.paraAgregar)
                 IconButton(
-                  tooltip: 'Guardar en Mi día'.tr,
+                  tooltip: guardada ? 'Sacar de Mi día'.tr : 'Guardar en Mi día'.tr,
+                  isSelected: guardada,
                   icon: const Icon(Icons.bookmark_add_outlined),
-                  onPressed: () async {
-                    await ref.read(diaProvider.notifier).agregar(EntradaReceta(
-                          recetaId: receta.id,
-                          porciones: _porciones.toDouble(),
-                          paraVos: paraVos,
-                        ));
-                    if (!context.mounted) return;
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                      content: Text(
-                        '${_porciones == 1 ? 'Una porción guardada'.tr : '$_porciones porciones guardadas'.tr} en Mi día. '
-                        'Marcala ahí cuando la comas.'.tr,
-                      ),
-                    ));
-                  },
+                  selectedIcon: const Icon(Icons.bookmark_added),
+                  onPressed: alternarGuardada,
                 ),
             ],
           ),
@@ -209,7 +225,6 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                   Text(receta.descripcion, style: tema.textTheme.bodyLarge),
                 ],
                 if (receta.esDeComunidad) AccionesComunidad(receta: receta),
-                CalificarReceta(receta: receta),
                 if (pers != null && !pers.disponible) ...[
                   const SizedBox(height: 20),
                   _Aviso(
@@ -317,6 +332,10 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                     animar: animar,
                     onTap: () => mostrarHojaAlimento(context, f.original.alimento),
                   ),
+                if (aGusto.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text('También vas a usar: ${enumerar(aGusto)}.'.tr, style: secundario),
+                ],
                 const Divider(height: 24),
                 Row(
                   children: [
@@ -379,6 +398,8 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                       ],
                     ),
                   ),
+                // Se califica después de cocinarla: va al final.
+                CalificarReceta(receta: receta),
               ],
             ),
           ),

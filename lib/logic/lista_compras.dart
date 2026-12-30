@@ -137,17 +137,29 @@ double redondearCompra(double cantidad) {
 }
 
 /// Junta lo que piden todas las comidas del día, por alimento, para [dias]
-/// días iguales. Ordenada por pasillo y, dentro de cada uno, por nombre.
-List<ItemCompra> armarListaCompras(Iterable<List<Consumo>> comidas, {int dias = 1}) {
+/// días iguales. Lo que [yaComidas] tiene de hoy no se compra para hoy, pero
+/// sí para los días que siguen. Ordenada por pasillo y, dentro de cada uno,
+/// por nombre.
+List<ItemCompra> armarListaCompras(
+  Iterable<List<Consumo>> comidas, {
+  Iterable<List<Consumo>> yaComidas = const [],
+  int dias = 1,
+}) {
   final total = <String, double>{};
   final alimentos = <String, Alimento>{};
-  for (final c in comidas.expand((c) => c)) {
-    if (_noSeCompran.contains(c.alimento.grupo) || c.cantidad <= 0) continue;
-    total[c.alimento.id] = (total[c.alimento.id] ?? 0) + c.cantidad;
-    alimentos[c.alimento.id] = c.alimento;
+  void sumar(Iterable<List<Consumo>> lista, int veces) {
+    if (veces <= 0) return;
+    for (final c in lista.expand((c) => c)) {
+      if (_noSeCompran.contains(c.alimento.grupo) || c.cantidad <= 0) continue;
+      total[c.alimento.id] = (total[c.alimento.id] ?? 0) + c.cantidad * veces;
+      alimentos[c.alimento.id] = c.alimento;
+    }
   }
+
+  sumar(comidas, dias);
+  sumar(yaComidas, dias - 1);
   final items = [
-    for (final e in total.entries) ItemCompra(alimentos[e.key]!, redondearCompra(e.value * dias), dias: dias),
+    for (final e in total.entries) ItemCompra(alimentos[e.key]!, redondearCompra(e.value), dias: dias),
   ];
   items.sort((a, b) {
     final p = a.pasillo.index.compareTo(b.pasillo.index);

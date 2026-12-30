@@ -61,7 +61,7 @@ void main() {
     await tester.tap(find.text('Explorar'));
     await tester.pumpAndSettle();
     expect(find.text('De la gente'), findsNothing);
-    expect(find.text('Compartir'), findsNothing);
+    expect(find.text('Subir receta'), findsNothing);
   });
 
   testWidgets('explorar junta las de la gente con las de Cuchara, con autor y estrellas', (tester) async {
@@ -201,7 +201,7 @@ void main() {
     final comunidad = await _iniciar(tester, cuenta: const Cuenta(id: 'yo', nombre: 'Juan'), recetas: []);
     await _irAComunidad(tester);
     expect(find.textContaining('Compartí la primera receta'), findsOneWidget);
-    await tester.tap(find.text('Compartir').first);
+    await tester.tap(find.text('Subir receta').first);
     await tester.pumpAndSettle();
 
     await tester.enterText(find.widgetWithText(TextFormField, 'Nombre de la receta'), 'Ensalada tibia');

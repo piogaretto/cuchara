@@ -35,16 +35,23 @@ enum Ritmo {
   String get etiqueta => _etiqueta.tr;
 }
 
-/// Cuánto y cómo entrena la persona. No cambia las calorías (eso es el
-/// gasto extra) sino cómo se reparten: la proteína por kilo y, con ella,
-/// los carbohidratos y las grasas.
+/// Cuánto y cómo entrena la persona. Cambia cómo se reparten las calorías
+/// (la proteína por kilo y, con ella, los carbohidratos y las grasas) y, si
+/// no se sabe cuánto gasta entrenando, cuántas se suman (ver
+/// [Perfil.gastoExtra]).
+///
+/// [horas] por semana y [met] son los de una persona típica de cada grupo,
+/// con los MET del Compendium of Physical Activities: caminar a buen ritmo
+/// 4,3, pesas y circuitos 5, trotar, pedalear o nadar 8.
 enum Actividad {
-  sedentaria('Poca', 'Poco movimiento, sin entrenar.'),
-  moderada('Moderada', 'Caminás o hacés algo de ejercicio 2 o 3 veces por semana.'),
-  fuerza('Fuerza', 'Pesas, calistenia o crossfit, 3 veces por semana o más.'),
-  resistencia('Resistencia', 'Correr, bici o natación, varias horas por semana.');
+  sedentaria('Poca', 'Poco movimiento, sin entrenar.', horas: 0, met: 1),
+  moderada('Moderada', 'Caminás o hacés algo de ejercicio 2 o 3 veces por semana.', horas: 3, met: 4.3),
+  fuerza('Fuerza', 'Pesas, calistenia o crossfit, 3 veces por semana o más.', horas: 4, met: 5),
+  resistencia('Resistencia', 'Correr, bici o natación, varias horas por semana.', horas: 5, met: 8);
 
-  const Actividad(this._etiqueta, this._descripcion);
+  const Actividad(this._etiqueta, this._descripcion, {required this.horas, required this.met});
+  final double horas;
+  final double met;
   final String _etiqueta;
   String get etiqueta => _etiqueta.tr;
   final String _descripcion;
@@ -76,7 +83,7 @@ enum Sexo {
 class Perfil {
   const Perfil({
     required this.gastoBase,
-    this.gastoExtra = 0,
+    this.gastoExtraPuesto,
     this.objetivo = Objetivo.mantener,
     this.sexo,
     this.edad,
@@ -93,8 +100,18 @@ class Perfil {
   /// Lo que la persona gasta en un día normal (metabolismo + vida diaria), en kcal.
   final double gastoBase;
 
-  /// Gasto adicional (entrenamiento, deporte), en kcal por día.
-  final double gastoExtra;
+  /// Gasto adicional (entrenamiento, deporte) en kcal por día, si se sabe: a
+  /// mano o según Health Connect. null: se estima con la [actividad].
+  final double? gastoExtraPuesto;
+
+  /// El gasto adicional que se usa. Uno solo: si hay un número, la actividad
+  /// no suma nada encima.
+  double get gastoExtra => gastoExtraPuesto ?? gastoPorActividad;
+
+  /// Lo que suma la [actividad] en un día promedio, de a 10 kcal. Descuenta
+  /// lo que se gastaría igual en reposo, que ya está en el gasto base.
+  double get gastoPorActividad =>
+      (actividad.horas / 7 * (actividad.met - 1) * reposoPorHora / 10).roundToDouble() * 10;
   final Objetivo objetivo;
 
   // Datos del cuerpo: opcionales para las recetas, necesarios para "Mi día".
@@ -163,7 +180,7 @@ class Perfil {
 
   Perfil _copiar({double? gastoExtra, double? pesoKg, double? ajusteKcal, double? Function()? presupuesto}) => Perfil(
         gastoBase: gastoBase,
-        gastoExtra: gastoExtra ?? this.gastoExtra,
+        gastoExtraPuesto: gastoExtra ?? gastoExtraPuesto,
         objetivo: objetivo,
         sexo: sexo,
         edad: edad,
@@ -201,9 +218,22 @@ class Perfil {
     return sexo == Sexo.hombre ? base + 5 : base - 161;
   }
 
+  /// Hasta la 1.18 el gasto extra vacío se guardaba como 0: ahora se estima
+  /// con la actividad. Salvo que la balanza ya haya corregido la meta: esa
+  /// corrección incluye lo que se gasta entrenando.
+  static double? _extraDe(Map<String, dynamic> json) {
+    final v = (json['gastoExtra'] as num?)?.toDouble();
+    if (v == 0 && json['extraPuesto'] != true && ((json['ajusteKcal'] as num?) ?? 0) == 0) return null;
+    return v;
+  }
+
+  /// Lo que se gasta en un día sin entrenar, según el cuerpo: Mifflin-St Jeor
+  /// × 1,2 (actividad baja; el entrenamiento va aparte, en el gasto extra).
+  double? get gastoBaseEstimado => metabolismoBasal == null ? null : metabolismoBasal! * 1.2;
+
   factory Perfil.fromJson(Map<String, dynamic> json) => Perfil(
         gastoBase: (json['gastoBase'] as num).toDouble(),
-        gastoExtra: (json['gastoExtra'] as num?)?.toDouble() ?? 0,
+        gastoExtraPuesto: _extraDe(json),
         objetivo: Objetivo.values.byName(json['objetivo'] as String? ?? 'mantener'),
         sexo: json['sexo'] == null ? null : Sexo.values.byName(json['sexo'] as String),
         edad: json['edad'] as int?,
@@ -221,7 +251,7 @@ class Perfil {
 
   Map<String, dynamic> toJson() => {
         'gastoBase': gastoBase,
-        'gastoExtra': gastoExtra,
+        if (gastoExtraPuesto != null) ...{'gastoExtra': gastoExtraPuesto, 'extraPuesto': true},
         'objetivo': objetivo.name,
         if (sexo != null) 'sexo': sexo!.name,
         if (edad != null) 'edad': edad,

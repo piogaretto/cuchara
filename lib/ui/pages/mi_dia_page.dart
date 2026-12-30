@@ -23,6 +23,7 @@ import '../widgets/comunes.dart';
 import '../widgets/aporte_al_dia.dart';
 import '../widgets/buscador_alimentos.dart';
 import '../widgets/hoja_sugerencias.dart';
+import 'bienvenida_page.dart';
 import 'detalle_alimento_page.dart';
 import 'detalle_receta_page.dart';
 import 'diario_page.dart';
@@ -136,7 +137,8 @@ void abrirListaCompras(BuildContext context) =>
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ListaComprasPage()));
 
 /// Las recetas guardadas, cada una con su "La comí" que la pasa al diario
-/// de hoy. Tocar la fila cambia porciones o la saca de las guardadas.
+/// de hoy. Tocar la fila abre la receta, para cocinarla; los puntitos cambian
+/// las porciones o la sacan de las guardadas.
 class _Guardadas extends ConsumerWidget {
   const _Guardadas();
 
@@ -154,24 +156,38 @@ class _Guardadas extends ConsumerWidget {
       HapticFeedback.lightImpact();
       mostrarPuntos(boton, 10);
       final messenger = ScaffoldMessenger.of(context);
-      final antes = await ref.read(comidasHechasHoyProvider.future);
-      await comerGuardada(ref, i);
+      final antes = await ref.read(lugaresHechosHoyProvider.future);
+      final deshacer = await comerGuardada(ref, i);
+      if (deshacer == null) return;
       final todas = await ref.read(comidasDelDiaProvider.future);
-      final despues = await ref.read(comidasHechasHoyProvider.future);
-      if (todas.isNotEmpty && todas.difference(antes).isNotEmpty && todas.difference(despues).isEmpty && context.mounted) {
-        lanzarConfeti(context);
-        messenger.showSnackBar(SnackBar(content: Text('¡Día redondo! Anotaste todas las comidas de hoy.'.tr)));
-      }
+      final despues = await ref.read(lugaresHechosHoyProvider.future);
+      final redondo = todas.isNotEmpty && todas.difference(antes).isNotEmpty && todas.difference(despues).isEmpty;
+      if (redondo && context.mounted) lanzarConfeti(context);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(
+          content: Text(
+            redondo ? '¡Día redondo! Anotaste todas las comidas de hoy.'.tr : 'Anotada en lo que comiste hoy.'.tr,
+          ),
+          action: SnackBarAction(label: 'Deshacer'.tr, onPressed: deshacer),
+          persist: false,
+        ));
     }
+
+    void editar(int i) =>
+        _editar(context, editor, i, guardadas[i], catalogo, quitarTexto: 'Sacar de guardadas'.tr);
 
     return SliverList.list(
       children: [
         EncabezadoSeccion('Guardadas'.tr),
         for (var i = 0; i < guardadas.length; i++)
           InkWell(
-            onTap: () => _editar(context, editor, i, guardadas[i], catalogo, quitarTexto: 'Sacar de guardadas'.tr),
+            onTap: () => switch (guardadas[i]) {
+              final EntradaReceta e when recetas[e.recetaId] != null => _abrirReceta(context, recetas[e.recetaId]!, e),
+              _ => editar(i),
+            },
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 16, 12),
+              padding: const EdgeInsets.fromLTRB(20, 12, 4, 12),
               child: Row(
                 children: [
                   Expanded(
@@ -205,6 +221,11 @@ class _Guardadas extends ConsumerWidget {
                       icon: const Icon(Icons.check_circle_outline, size: 18),
                       label: Text('La comí'.tr),
                     ),
+                  ),
+                  IconButton(
+                    tooltip: 'Cambiar porciones o sacarla'.tr,
+                    onPressed: () => editar(i),
+                    icon: const Icon(Icons.more_vert),
                   ),
                 ],
               ),
@@ -263,7 +284,17 @@ List<Widget> contenidoDelDia(
             kcal: consumos == null || i >= consumos.length
                 ? 0
                 : consumos[i].fold<double>(0, (s, c) => s + c.alimento.kcalPor100 * c.cantidad / 100),
-            onTap: () => _editar(context, editor, i, entradas[i], catalogo),
+            onTap: () => _editar(
+              context,
+              editor,
+              i,
+              entradas[i],
+              catalogo,
+              receta: switch (entradas[i]) {
+                EntradaReceta(:final recetaId) => recetas[recetaId],
+                _ => null,
+              },
+            ),
           ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
@@ -291,6 +322,7 @@ List<Widget> contenidoDelDia(
           context,
           r,
           alTocar: (n) => _sumarDeSugerencia(context, editor, n),
+          plegadas: true,
         ),
       AsyncValue(hasValue: true, value: null) => [
           SliverToBoxAdapter(child: FaltaPerfil(perfil: perfil, alIrAPerfil: alIrAPerfil)),
@@ -331,6 +363,10 @@ class FaltaPerfil extends StatelessWidget {
           const SizedBox(height: 16),
           FilledButton(
             onPressed: () {
+              if (perfil == null) {
+                abrirBienvenida(context);
+                return;
+              }
               Navigator.of(context).popUntil((r) => r.isFirst);
               alIrAPerfil();
             },
@@ -344,11 +380,13 @@ class FaltaPerfil extends StatelessWidget {
 
 /// Las barras de todos los nutrientes, por sección, con las fuentes al pie.
 /// Tocar una muestra alimentos que lo traen; [alTocar] cambia qué se hace.
+/// Con [plegadas], queda a la vista lo general y el resto se abre al tocarlo.
 List<Widget> seccionesDeNutrientes(
   BuildContext context,
   List<ResultadoNutriente> resultados, {
   String? notaExtra,
   void Function(ResultadoNutriente)? alTocar,
+  bool plegadas = false,
 }) {
   final tocar = alTocar ?? (ResultadoNutriente r) => verSugerencias(context, r);
   final tema = Theme.of(context);
@@ -364,16 +402,25 @@ List<Widget> seccionesDeNutrientes(
         ),
       ),
     ),
-    for (final seccion in Seccion.values) ...[
-      SliverToBoxAdapter(
-        child: EncabezadoSeccion(seccion.etiqueta, color: colorDeSeccion(seccion, tema.brightness)),
-      ),
-      SliverList.list(
-        children: [
-          for (final r in resultados.where((r) => r.nutriente.seccion == seccion)) BarraNutriente(r, alTocar: () => tocar(r)),
-        ],
-      ),
-    ],
+    for (final seccion in Seccion.values)
+      if (plegadas && seccion != Seccion.general)
+        SliverToBoxAdapter(
+          child: _SeccionPlegada(
+            seccion,
+            [for (final r in resultados) if (r.nutriente.seccion == seccion) r],
+            alTocar: tocar,
+          ),
+        )
+      else ...[
+        SliverToBoxAdapter(
+          child: EncabezadoSeccion(seccion.etiqueta, color: colorDeSeccion(seccion, tema.brightness)),
+        ),
+        SliverList.list(
+          children: [
+            for (final r in resultados.where((r) => r.nutriente.seccion == seccion)) BarraNutriente(r, alTocar: () => tocar(r)),
+          ],
+        ),
+      ],
     SliverToBoxAdapter(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
@@ -460,8 +507,20 @@ Future<void> _sumarDeSugerencia(BuildContext context, EditorDia editor, Resultad
   );
 }
 
+/// La receta tal como se guardó o se comió, para cocinarla.
+void _abrirReceta(BuildContext context, Receta r, EntradaReceta e, {bool deHoy = true}) =>
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => DetalleRecetaPage(
+        receta: r,
+        desdeParaVos: e.paraVos,
+        porciones: e.porciones.ceil(),
+        deHoy: deHoy,
+      ),
+    ));
+
+/// Con [receta], la hoja de porciones también la puede abrir.
 Future<void> _editar(BuildContext context, EditorDia editor, int i, EntradaDia e, Catalogo? catalogo,
-    {String? quitarTexto}) async {
+    {String? quitarTexto, Receta? receta}) async {
   final quitar = quitarTexto ?? 'Quitar del día'.tr;
   switch (e) {
     case EntradaAlimento(:final alimentoId):
@@ -474,7 +533,16 @@ Future<void> _editar(BuildContext context, EditorDia editor, int i, EntradaDia e
       final nueva = await mostrarHoja<EntradaReceta?>(
         context: context,
         showDragHandle: true,
-        builder: (_) => _EditarReceta(entrada: e, quitarTexto: quitar),
+        builder: (hoja) => _EditarReceta(
+          entrada: e,
+          quitarTexto: quitar,
+          alVer: receta == null
+              ? null
+              : () {
+                  Navigator.of(hoja).pop();
+                  _abrirReceta(context, receta, e, deHoy: editor.esHoy);
+                },
+        ),
       );
       if (nueva == null) return;
       return nueva.porciones == 0 ? editor.quitar(i) : editor.reemplazar(i, nueva);
@@ -586,10 +654,13 @@ class _FilaEntrada extends StatelessWidget {
 }
 
 class _EditarReceta extends StatefulWidget {
-  const _EditarReceta({required this.entrada, required this.quitarTexto});
+  const _EditarReceta({required this.entrada, required this.quitarTexto, this.alVer});
 
   final EntradaReceta entrada;
   final String quitarTexto;
+
+  /// Abre la receta. null: no se ofrece.
+  final VoidCallback? alVer;
 
   @override
   State<_EditarReceta> createState() => _EditarRecetaState();
@@ -639,6 +710,14 @@ class _EditarRecetaState extends State<_EditarReceta> {
             selected: {_e.paraVos},
             onSelectionChanged: (s) => setState(() => _e = _e.copyWith(paraVos: s.first)),
           ),
+          if (widget.alVer != null) ...[
+            const SizedBox(height: 16),
+            OutlinedButton.icon(
+              onPressed: widget.alVer,
+              icon: const Icon(Icons.menu_book_outlined),
+              label: Text('Ver la receta'.tr),
+            ),
+          ],
           const SizedBox(height: 24),
           Row(
             children: [
@@ -730,6 +809,40 @@ class _ElegirRecetaState extends ConsumerState<_ElegirReceta> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Un grupo de nutrientes cerrado, con cuántos ya están cubiertos.
+class _SeccionPlegada extends StatelessWidget {
+  const _SeccionPlegada(this.seccion, this.resultados, {required this.alTocar});
+
+  final Seccion seccion;
+  final List<ResultadoNutriente> resultados;
+  final void Function(ResultadoNutriente) alTocar;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final conMeta = resultados.where((r) => r.meta.tipo == TipoMeta.alcanzar).toList();
+    final cubiertos = conMeta.where((r) => (r.fraccion ?? 0) >= 1).length;
+    return ExpansionTile(
+      key: PageStorageKey('seccion-${seccion.name}'),
+      shape: const Border(),
+      tilePadding: const EdgeInsets.symmetric(horizontal: 20),
+      leading: Icon(Icons.circle, size: 10, color: colorDeSeccion(seccion, tema.brightness)),
+      minTileHeight: 56,
+      title: Text(seccion.etiqueta, style: tema.textTheme.titleMedium),
+      subtitle: conMeta.isEmpty
+          ? null
+          : Text(
+              'Cubriste $cubiertos de ${conMeta.length}'.tr,
+              style: tema.textTheme.bodySmall?.copyWith(
+                color: tema.colorScheme.onSurfaceVariant,
+                fontFeatures: cifras,
+              ),
+            ),
+      children: [for (final r in resultados) BarraNutriente(r, alTocar: () => alTocar(r))],
     );
   }
 }
