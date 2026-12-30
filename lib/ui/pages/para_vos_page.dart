@@ -21,8 +21,10 @@ import '../../state/entrenamientos.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import '../widgets/animaciones.dart';
+import '../widgets/cambio_precio.dart';
 import '../widgets/campo_busqueda.dart';
 import '../widgets/comunes.dart';
+import '../widgets/guardar_receta.dart';
 import '../widgets/hoja_presupuesto.dart';
 import '../widgets/necesidades.dart';
 import '../widgets/pasos_hoy.dart';
@@ -407,6 +409,16 @@ class _BloqueComida extends ConsumerWidget {
     final guardada = (ref.watch(diaProvider).value ?? const <EntradaDia>[])
         .any((e) => e is EntradaReceta && e.recetaId == recetaId);
 
+    // Pasa la que se acaba de guardar a otro día u otra comida.
+    Future<void> otroDia() async {
+      final e = (ref.read(diaProvider).value ?? const <EntradaDia>[])
+          .whereType<EntradaReceta>()
+          .where((e) => e.recetaId == recetaId)
+          .firstOrNull;
+      if (e == null || !context.mounted) return;
+      await guardarReceta(context, ref, elegida.personalizacion?.original ?? elegida.receta, paraVos: true, mover: e);
+    }
+
     Future<void> guardar() async {
       HapticFeedback.selectionClick();
       final messenger = ScaffoldMessenger.of(context);
@@ -417,7 +429,9 @@ class _BloqueComida extends ConsumerWidget {
           content: Text(guardada
               ? 'La sacaste de Mi día.'.tr
               : 'Guardada en Mi día. Cuando la comas, marcala ahí y suma a tu racha.'.tr),
-          action: deshacer == null ? null : SnackBarAction(label: 'Deshacer'.tr, onPressed: deshacer),
+          action: deshacer != null
+              ? SnackBarAction(label: 'Deshacer'.tr, onPressed: deshacer)
+              : SnackBarAction(label: 'Otro día'.tr, onPressed: otroDia),
           persist: false,
         ));
     }
@@ -739,6 +753,10 @@ class _FilaParaVos extends StatelessWidget {
                       ),
                     ],
                   ),
+                  if (textoCambioPorPrecio(a.personalizacion?.cambios) case final cambio?) ...[
+                    const SizedBox(height: 4),
+                    Text(cambio, style: tema.textTheme.bodyMedium?.copyWith(color: esquema.primary)),
+                  ],
                 ],
               ),
             ),

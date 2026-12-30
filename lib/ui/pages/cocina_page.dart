@@ -16,7 +16,7 @@ final _tildadoProvider = Provider((ref) => <String, Set<String>>{});
 /// La receta para tener al lado de la cocina: letra grande, pantalla siempre
 /// prendida y todo para ir tildando.
 class CocinaPage extends ConsumerStatefulWidget {
-  const CocinaPage({super.key, required this.id, required this.titulo, required this.porciones, required this.ingredientes, required this.pasos, this.receta});
+  const CocinaPage({super.key, required this.id, required this.titulo, required this.porciones, required this.ingredientes, required this.pasos, this.receta, this.cambio});
 
   /// Lo tildado se recuerda por receta y porciones.
   final String id;
@@ -27,6 +27,9 @@ class CocinaPage extends ConsumerStatefulWidget {
 
   /// Para avisar si no va con lo que la persona necesita.
   final Receta? receta;
+
+  /// Lo que el presupuesto cambió, si algo.
+  final String? cambio;
 
   @override
   ConsumerState<CocinaPage> createState() => _CocinaPageState();
@@ -113,6 +116,11 @@ class _CocinaPageState extends ConsumerState<CocinaPage> {
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: AvisoNoVa(widget.receta),
                 ),
+                if (widget.cambio case final cambio?)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 0, 8, 4),
+                    child: Text(cambio, style: tema.textTheme.titleMedium?.copyWith(color: esquema.primary)),
+                  ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(8, 0, 8, 16),
                   child: Text(

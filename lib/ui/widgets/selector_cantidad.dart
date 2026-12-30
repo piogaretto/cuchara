@@ -190,24 +190,49 @@ class FilaComidas extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: control,
-        builder: (context, _) => SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: margen,
-          child: Row(
-            children: [
-              for (final (i, c) in const [...comidasPrincipales, null].indexed)
-                Padding(
-                  padding: EdgeInsetsDirectional.only(start: i == 0 ? 0 : 8),
-                  child: ChoiceChip(
-                    key: Key('comida-${c?.name ?? 'ninguna'}'),
-                    label: Text(c?.etiqueta ?? 'Entre comidas'.tr),
-                    showCheckmark: false,
-                    selected: control.comida == c,
-                    onSelected: (_) => control.comida = c,
-                  ),
+        builder: (context, _) => ChipsComida(
+          elegida: control.comida,
+          entreComidas: true,
+          margen: margen,
+          alElegir: (c) => control.comida = c,
+        ),
+      );
+}
+
+/// Las comidas del día en una fila que se desliza. Con [entreComidas], al
+/// final va esa opción (null).
+class ChipsComida extends StatelessWidget {
+  const ChipsComida({
+    super.key,
+    required this.elegida,
+    required this.alElegir,
+    this.entreComidas = false,
+    this.margen = EdgeInsets.zero,
+  });
+
+  final TipoComida? elegida;
+  final ValueChanged<TipoComida?> alElegir;
+  final bool entreComidas;
+  final EdgeInsets margen;
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: margen,
+        child: Row(
+          children: [
+            for (final (i, c) in [...comidasPrincipales, if (entreComidas) null].indexed)
+              Padding(
+                padding: EdgeInsetsDirectional.only(start: i == 0 ? 0 : 8),
+                child: ChoiceChip(
+                  key: Key('comida-${c?.name ?? 'ninguna'}'),
+                  label: Text(c?.etiqueta ?? 'Entre comidas'.tr),
+                  showCheckmark: false,
+                  selected: elegida == c,
+                  onSelected: (_) => alElegir(c),
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
       );
 }

@@ -80,15 +80,79 @@ void main() {
     await tester.tap(find.text(receta.titulo).last);
     await tester.pumpAndSettle();
     expect(find.text('${receta.rinde} porciones'), findsOneWidget);
-    await tester.tap(find.byTooltip('Guardar en Mi día'));
-    await tester.pumpAndSettle();
+    Future<void> guardar(int mas) async {
+      await tester.tap(find.byIcon(mas == 0 ? Icons.bookmark_add_outlined : Icons.bookmark_added));
+      await tester.pumpAndSettle();
+      for (var i = 0; i < mas; i++) {
+        await tester.tap(find.byTooltip('Media porción más'));
+      }
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Guardar'));
+      await tester.pumpAndSettle();
+    }
+
+    await guardar(0);
     expect((c.read(diaProvider).value!.single as EntradaReceta).porciones, 1);
 
-    await tester.tap(find.text('Guardar más'));
+    // Ya está hoy: propone mañana, y Mi día queda como estaba.
+    await guardar(2);
+    expect(c.read(diaProvider).value, hasLength(1));
+    expect((c.read(planProvider).value!['2026-12-31']!.single as EntradaReceta).porciones, greaterThan(1));
+    expect(find.textContaining('Guardada para mañana'), findsOneWidget);
+    await tester.tap(find.text('Deshacer'));
     await tester.pumpAndSettle();
+    expect(c.read(planProvider).value!['2026-12-31'] ?? const [], isEmpty);
+  });
+
+  testWidgets('desde Para vos se guarda para hoy, y "Otro día" la pasa', (tester) async {
+    final c = await _abrir(tester, PerfilEnMemoria(_mujer));
+    await _tocar(tester, find.text('Guardar en Mi día').first);
+    final id = (c.read(diaProvider).value!.single as EntradaReceta).recetaId;
+    await tester.tap(find.text('Otro día'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('guardar-2027-01-01')));
+    await _tocar(tester, find.byKey(const Key('comida-cena')));
     await tester.tap(find.widgetWithText(FilledButton, 'Guardar'));
     await tester.pumpAndSettle();
-    expect((c.read(diaProvider).value!.single as EntradaReceta).porciones, receta.rinde);
+    expect(c.read(diaProvider).value, isEmpty);
+    final e = c.read(planProvider).value!['2027-01-01']!.single as EntradaReceta;
+    expect((e.recetaId, e.comida), (id, TipoComida.cena));
+    await tester.tap(find.text('Deshacer'));
+    await tester.pumpAndSettle();
+    expect(c.read(diaProvider).value, hasLength(1));
+    expect(c.read(planProvider).value!['2027-01-01'] ?? const [], isEmpty);
+  });
+
+  test('una receta puede contar como otra comida', () async {
+    const e = EntradaReceta(recetaId: _bowl, comida: TipoComida.cena);
+    expect((EntradaDia.fromJson(e.toJson()) as EntradaReceta).comida, TipoComida.cena);
+    expect(e.copyWith(porciones: 2).conMetas(500, 30).comida, TipoComida.cena);
+    expect(comidasAnotadas([e], {_bowl: TipoComida.almuerzo}), {TipoComida.cena});
+    expect(comidasAnotadas([e.conComida(null)], {_bowl: TipoComida.almuerzo}), {TipoComida.almuerzo});
+  });
+
+  testWidgets('al tocar una receta anotada se cambia de comida', (tester) async {
+    final c = await _abrir(
+        tester, PerfilEnMemoria(_mujer, null, const [], {
+      _hoy: [const EntradaReceta(recetaId: _bowl)],
+    }));
+    await _miDia(tester);
+    await _tocar(tester, find.text('Bowl de pollo con arroz integral'));
+    await _tocar(tester, find.byKey(const Key('comida-cena')));
+    await tester.tap(find.widgetWithText(FilledButton, 'Listo'));
+    await tester.pumpAndSettle();
+    expect(c.read(diarioProvider).value![_hoy]!.single.comida, TipoComida.cena);
+    expect(find.textContaining('Cena'), findsWidgets);
+  });
+
+  testWidgets('si el presupuesto cambia un ingrediente, se aclara junto al nombre', (tester) async {
+    final c = await _abrir(tester, PerfilEnMemoria(_mujer.conPresupuesto(4500), null, const [
+      EntradaReceta(recetaId: _bowl),
+    ]));
+    await _miDia(tester);
+    await c.read(catalogoProvider.future);
+    await tester.pumpAndSettle();
+    expect(find.textContaining(RegExp('^Con .* en vez de ')), findsOneWidget);
   });
 
   testWidgets('"La comí" con varias porciones pregunta cuántas y deja el resto', (tester) async {

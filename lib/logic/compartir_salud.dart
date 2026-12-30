@@ -136,7 +136,7 @@ List<ComidaCompartida>? comidasCompartidas({
   final porTipo = <TipoComida?, (List<String>, List<Consumo>)>{};
   for (final (i, e) in entradas.indexed) {
     final receta = e is EntradaReceta ? recetas[e.recetaId] : null;
-    final (nombres, todo) = porTipo.putIfAbsent(e is EntradaAlimento ? e.comida : receta?.tipoComida, () => ([], []));
+    final (nombres, todo) = porTipo.putIfAbsent(e.comida ?? receta?.tipoComida, () => ([], []));
     nombres.add(receta?.titulo ?? consumos[i].first.alimento.nombre);
     todo.addAll(consumos[i]);
   }

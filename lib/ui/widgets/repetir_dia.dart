@@ -33,7 +33,9 @@ Future<void> repetirDia(BuildContext context, WidgetRef ref, List<EntradaDia> en
   final deshacer = await diario.agregarVarias(hoy, [
     for (final e in elegidas)
       // Sin las metas de ayer: se ajusta a las de hoy.
-      e is EntradaReceta ? EntradaReceta(recetaId: e.recetaId, porciones: e.porciones, paraVos: e.paraVos) : e,
+      e is EntradaReceta
+          ? EntradaReceta(recetaId: e.recetaId, porciones: e.porciones, paraVos: e.paraVos, comida: e.comida)
+          : e,
   ]);
   messenger
     ..hideCurrentSnackBar()
@@ -59,10 +61,7 @@ class _RepetirState extends ConsumerState<_Repetir> {
   };
   late final Set<int> _elegidas = _primeras();
 
-  TipoComida? _comida(EntradaDia e) => switch (e) {
-        EntradaReceta(:final recetaId) => _recetas[recetaId]?.tipoComida,
-        EntradaAlimento(:final comida) => comida,
-      };
+  TipoComida? _comida(EntradaDia e) => comidaDe(e, e is EntradaReceta ? _recetas[e.recetaId]?.tipoComida : null);
 
   Set<int> _primeras() {
     final hechas = ref.read(lugaresHechosHoyProvider).value ?? const <TipoComida>{};

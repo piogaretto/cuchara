@@ -181,9 +181,12 @@ RecetaAjustada adaptarParaPerfil(
   required Preferencias preferencias,
   required Catalogo catalogo,
   MetaComida? meta,
+  TipoComida? comida,
 }) {
   final tipo = receta.tipoComida;
-  final m = meta ?? MetaComida(metaPorComida(perfil, tipo), metaProteinaPorComida(perfil, tipo));
+  // [comida]: si se va a comer en otra, apunta a la meta de esa.
+  final va = comida ?? tipo;
+  final m = meta ?? MetaComida(metaPorComida(perfil, va), metaProteinaPorComida(perfil, va));
   final presupuesto = presupuestoPorComida(perfil, tipo);
   RecetaAjustada adaptar(double? apuntarA) {
     final p = personalizar(receta, preferencias, catalogo, presupuesto: presupuesto, apuntarA: apuntarA);

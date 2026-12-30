@@ -15,14 +15,13 @@ import '../../state/entrenamientos.dart';
 import '../../state/juego.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
+import '../widgets/cambio_precio.dart';
+import '../widgets/guardar_receta.dart';
 import '../widgets/hoja.dart';
 import '../widgets/no_va.dart';
 import '../widgets/porciones.dart';
 import 'lista_compras_page.dart';
 import 'mi_dia_page.dart';
-
-/// Cuántos días se planifican, con el de hoy.
-const diasDelPlan = 7;
 
 void abrirPlan(BuildContext context) =>
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PlanPage()));
@@ -205,12 +204,6 @@ class _Dia extends ConsumerWidget {
   /// Lo que ya se comió ese día.
   final double kcalComidas;
 
-  String get _nombre {
-    if (fecha == DateTime(hoy.year, hoy.month, hoy.day + 1)) return 'Mañana'.tr;
-    final f = fechaLegible(fecha, hoy);
-    return '${f[0].toUpperCase()}${f.substring(1)}';
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tema = Theme.of(context);
@@ -227,10 +220,7 @@ class _Dia extends ConsumerWidget {
         consumos == null || i >= consumos!.length ? 0 : _kcal([consumos![i]]) * parte(i);
     final total = [for (var i = 0; i < entradas.length; i++) kcalDe(i)].fold(kcalComidas, (s, k) => s + k);
 
-    TipoComida? comida(EntradaDia e) => switch (e) {
-          EntradaReceta(:final recetaId) => recetas[recetaId]?.tipoComida,
-          EntradaAlimento(:final comida) => comida,
-        };
+    TipoComida? comida(EntradaDia e) => comidaDe(e, e is EntradaReceta ? recetas[e.recetaId]?.tipoComida : null);
     int orden(EntradaDia e) => switch (comida(e)) {
           null => comidasPrincipales.length,
           final t => comidasPrincipales.indexOf(lugarDe(t)),
@@ -253,7 +243,7 @@ class _Dia extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(_nombre, style: tema.textTheme.titleLarge),
+                      Text(diaLegible(fecha, hoy), style: tema.textTheme.titleLarge),
                       Text(
                         total < 1
                             ? 'Nada elegido todavía'.tr
@@ -285,6 +275,7 @@ class _Dia extends ConsumerWidget {
                     ?comida(entradas[i])?.etiqueta,
                     if (entradas[i] case EntradaReceta(:final porciones) when porciones != 1) porcionesLegibles(porciones),
                   ].join(' · ')),
+                  AvisoCambioPrecio(entradas[i], guardada: editor.esHoy, fecha: editor.esHoy ? claveFecha(fecha) : null),
                   if (entradas[i] case EntradaReceta(:final recetaId)) AvisoNoVa(recetas[recetaId]),
                 ],
               ),

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../logic/analisis_dia.dart';
 import '../../logic/busqueda.dart';
 import '../../logic/frecuentes.dart';
+import '../../logic/logros.dart' show comidaDe, lugarDe;
 import '../../logic/medidas.dart';
 import '../../logic/nutrientes.dart';
 import '../../logic/texto.dart';
@@ -19,6 +20,7 @@ import '../../state/providers.dart';
 import '../tema/colores_nutrientes.dart';
 import '../tema/tema.dart';
 import '../widgets/animaciones.dart';
+import '../widgets/cambio_precio.dart';
 import '../widgets/campo_busqueda.dart';
 import '../widgets/comunes.dart';
 import '../widgets/aporte_al_dia.dart';
@@ -262,8 +264,8 @@ class _Guardadas extends ConsumerWidget {
                         Text(
                           [
                             switch (guardadas[i]) {
-                              EntradaReceta(:final porciones) =>
-                                porcionesLegibles(porciones),
+                              EntradaReceta(:final porciones, :final comida) =>
+                                [porcionesLegibles(porciones), ?comida?.etiqueta].join(' · '),
                               final EntradaAlimento e => _cantidadAnotada(e, catalogo),
                             },
                             if (consumos != null && i < consumos.length)
@@ -274,6 +276,7 @@ class _Guardadas extends ConsumerWidget {
                             fontFeatures: cifras,
                           ),
                         ),
+                        AvisoCambioPrecio(guardadas[i], guardada: true, fecha: claveFecha(ref.watch(hoyProvider))),
                         if (guardadas[i] case EntradaReceta(:final recetaId)) AvisoNoVa(recetas[recetaId]),
                       ],
                     ),
@@ -375,8 +378,9 @@ List<Widget> contenidoDelDia(
             cantidad: switch (entradas[i]) {
               final EntradaAlimento e =>
                 [_cantidadAnotada(e, catalogo), if (e.comida != null) e.comida!.etiqueta].join(' · '),
-              _ => '',
+              final EntradaReceta e => comidaDe(e, recetas[e.recetaId]?.tipoComida)?.etiqueta ?? '',
             },
+            fecha: editor is EditorDiario ? editor.fecha : null,
             kcal: consumos == null || i >= consumos.length
                 ? 0
                 : consumos[i].fold<double>(0, (s, c) => s + c.alimento.kcalPor100 * c.cantidad / 100),
@@ -629,6 +633,7 @@ void _abrirReceta(BuildContext context, Receta r, EntradaReceta e, {bool deHoy =
       builder: (_) => DetalleRecetaPage(
         receta: r,
         desdeParaVos: e.paraVos,
+        comida: e.comida,
         porciones: e.porciones.ceil(),
         deHoy: deHoy,
       ),
@@ -663,9 +668,11 @@ Future<void> editarEntrada(BuildContext context, EditorDia editor, int i, Entrad
     case EntradaReceta():
       final nueva = await mostrarHoja<EntradaReceta?>(
         context: context,
+        isScrollControlled: true,
         showDragHandle: true,
         builder: (hoja) => _EditarReceta(
           entrada: e,
+          tipo: recetas.where((r) => r.id == e.recetaId).firstOrNull?.tipoComida,
           quitarTexto: quitarDice,
           alVer: receta == null
               ? null
@@ -764,6 +771,7 @@ class _FilaEntrada extends StatelessWidget {
     required this.entrada,
     required this.nombre,
     required this.cantidad,
+    required this.fecha,
     required this.kcal,
     required this.onTap,
   });
@@ -771,8 +779,11 @@ class _FilaEntrada extends StatelessWidget {
   final EntradaDia entrada;
   final String nombre;
 
-  /// De un alimento: "2 medianos (88 g)".
+  /// De un alimento: "2 medianos (88 g) · Cena". De una receta, la comida.
   final String cantidad;
+
+  /// El día del diario.
+  final String? fecha;
   final double kcal;
   final VoidCallback onTap;
 
@@ -780,18 +791,28 @@ class _FilaEntrada extends StatelessWidget {
   Widget build(BuildContext context) {
     final detalle = switch (entrada) {
       EntradaReceta(:final porciones, :final paraVos) =>
-        '${cantidadLegible(porciones)} ${porciones == 1 ? 'porción'.tr : 'porciones'.tr} · ${paraVos ? 'versión para vos'.tr : 'receta original'.tr}',
+        '${cantidadLegible(porciones)} ${porciones == 1 ? 'porción'.tr : 'porciones'.tr} · ${paraVos ? 'versión para vos'.tr : 'receta original'.tr}'
+            '${cantidad.isEmpty ? '' : ' · $cantidad'}',
       EntradaAlimento() => cantidad,
     };
-    return FilaReceta(titulo: nombre, detalle: detalle, kcal: kcal, onTap: onTap);
+    return FilaReceta(
+      titulo: nombre,
+      detalle: detalle,
+      kcal: kcal,
+      onTap: onTap,
+      pie: AvisoCambioPrecio(entrada, fecha: fecha),
+    );
   }
 
 }
 
 class _EditarReceta extends StatefulWidget {
-  const _EditarReceta({required this.entrada, required this.quitarTexto, this.alVer});
+  const _EditarReceta({required this.entrada, required this.tipo, required this.quitarTexto, this.alVer});
 
   final EntradaReceta entrada;
+
+  /// La comida de la receta. null: ya no existe.
+  final TipoComida? tipo;
   final String quitarTexto;
 
   /// Abre la receta. null: no se ofrece.
@@ -813,6 +834,15 @@ class _EditarRecetaState extends State<_EditarReceta> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ContadorPorciones(valor: _e.porciones, alCambiar: (n) => setState(() => _e = _e.copyWith(porciones: n))),
+          if (widget.tipo case final tipo?) ...[
+            const SizedBox(height: 16),
+            Text('¿En qué comida?'.tr, style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 4),
+            ChipsComida(
+              elegida: _e.comida ?? lugarDe(tipo),
+              alElegir: (c) => setState(() => _e = _e.conComida(c == lugarDe(tipo) ? null : c)),
+            ),
+          ],
           const SizedBox(height: 16),
           SegmentedButton<bool>(
             segments: [

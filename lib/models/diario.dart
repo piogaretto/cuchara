@@ -53,6 +53,13 @@ String fechaLegible(DateTime d, DateTime hoy) {
   return '${diaCorto(f)} ${f.day} ${_meses[f.month - 1]}';
 }
 
+/// "Hoy", "Mañana" o "Vie 1 ene", para los días que vienen.
+String diaLegible(DateTime d, DateTime hoy) {
+  if (d == DateTime(hoy.year, hoy.month, hoy.day + 1)) return 'Mañana'.tr;
+  final f = fechaLegible(d, hoy);
+  return '${f[0].toUpperCase()}${f.substring(1)}';
+}
+
 /// "8 al 14 dic" o "29 dic al 4 ene".
 String semanaLegible(DateTime lunes) {
   final domingo = DateTime(lunes.year, lunes.month, lunes.day + 6);

@@ -354,7 +354,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Cuánto de tu día cubre'), findsOneWidget);
     expect(find.textContaining('en el súper'), findsOneWidget);
-    expect(find.byTooltip('Guardar en Mi día'), findsNothing);
+    expect(find.byTooltip('Guardar para un día'), findsNothing);
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.byType(SearchBar), findsOneWidget);
@@ -471,9 +471,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Yogur con granola y frutillas'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Guardar en Mi día'));
+    await tester.tap(find.byTooltip('Guardar para un día'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Una porción guardada en Mi día'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Guardar'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Guardada en Mi día.'), findsOneWidget);
   });
 
   testWidgets('las recetas con rinde muestran la receta entera al abrirlas', (tester) async {

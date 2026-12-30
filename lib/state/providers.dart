@@ -409,7 +409,7 @@ class DiarioNotifier extends AsyncNotifier<Diario> {
     // diario, que es este notifier.
     final perfil = await ref.read(perfilHoyProvider.future);
     final recetas = await ref.read(recetasDisponiblesProvider.future);
-    final tipo = recetas.where((r) => r.id == e.recetaId).firstOrNull?.tipoComida;
+    final tipo = e.comida ?? recetas.where((r) => r.id == e.recetaId).firstOrNull?.tipoComida;
     if (perfil == null || tipo == null) return e;
     final catalogo = await ref.read(catalogoProvider.future);
     final preferencias = await ref.read(preferenciasEfectivasProvider.future);
@@ -574,6 +574,12 @@ class PlanNotifier extends AsyncNotifier<Diario> {
     return ponerDias({fecha: entradas..insert(i.clamp(0, entradas.length), e)});
   }
 
+  /// Saca esa misma entrada, si todavía está.
+  Future<void> quitarEntrada(String fecha, EntradaDia e) async {
+    final i = _de(fecha).indexWhere((x) => identical(x, e));
+    if (i >= 0) await quitar(fecha, i);
+  }
+
   /// Cambia esos días y deja los demás como están.
   Future<void> ponerDias(Diario dias) async {
     final nuevo = {...state.value ?? await future, ...dias}..removeWhere((_, e) => e.isEmpty);
@@ -627,4 +633,32 @@ final recetasParaPlanificarProvider = FutureProvider.autoDispose<Map<TipoComida,
     lista.sort((a, b) => a.puntaje.compareTo(b.puntaje));
   }
   return porComida;
+});
+
+/// Lo que le cambia a una receta ya elegida al adaptarla a la persona, con la
+/// misma meta con la que se calcula su fila. Sin [fecha], un día cualquiera.
+final cambiosDeRecetaProvider = FutureProvider.autoDispose.family<
+    List<CambioPorPreferencia>,
+    ({
+      String recetaId,
+      TipoComida? comida,
+      double? metaKcal,
+      double? metaProteina,
+      String? fecha,
+      bool guardada,
+    })>((ref, e) async {
+  final receta = (await ref.watch(recetasDisponiblesProvider.future)).where((r) => r.id == e.recetaId).firstOrNull;
+  final perfil =
+      await (e.fecha == null ? ref.watch(perfilProvider.future) : ref.watch(perfilDelDiaProvider(e.fecha!).future));
+  if (receta == null || perfil == null) return const [];
+  final metas = e.guardada ? await ref.watch(metasHoyProvider.future) : null;
+  final p = adaptarParaPerfil(
+    receta,
+    perfil,
+    preferencias: await ref.watch(preferenciasEfectivasProvider.future),
+    catalogo: await ref.watch(catalogoProvider.future),
+    meta: e.metaKcal != null ? MetaComida(e.metaKcal!, e.metaProteina) : metas?[e.comida ?? receta.tipoComida],
+    comida: e.comida,
+  ).personalizacion!;
+  return p.disponible ? p.cambios : const [];
 });

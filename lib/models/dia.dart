@@ -2,7 +2,15 @@ import 'receta.dart' show TipoComida;
 
 /// Algo que la persona come en el día: una receta o un alimento suelto.
 sealed class EntradaDia {
-  const EntradaDia();
+  const EntradaDia({this.comida});
+
+  /// En qué comida del día va, dicho por la persona. En un alimento, null es
+  /// entre comidas (o anotado antes de que se pudiera decir). En una receta,
+  /// null es la comida de la receta.
+  final TipoComida? comida;
+
+  static TipoComida? _comidaDe(Map<String, dynamic> json) =>
+      TipoComida.values.where((t) => t.name == json['comida']).firstOrNull;
 
   Map<String, dynamic> toJson();
 
@@ -13,13 +21,14 @@ sealed class EntradaDia {
             paraVos: json['paraVos'] as bool? ?? true,
             metaKcal: (json['metaKcal'] as num?)?.toDouble(),
             metaProteina: (json['metaProteina'] as num?)?.toDouble(),
+            comida: _comidaDe(json),
           ),
         _ => EntradaAlimento(
             alimentoId: json['alimento'] as String,
             cantidad: (json['cantidad'] as num).toDouble(),
             medida: json['medida'] as String?,
             unidades: (json['unidades'] as num?)?.toDouble(),
-            comida: TipoComida.values.where((t) => t.name == json['comida']).firstOrNull,
+            comida: _comidaDe(json),
           ),
       };
 }
@@ -31,6 +40,7 @@ class EntradaReceta extends EntradaDia {
     this.paraVos = true,
     this.metaKcal,
     this.metaProteina,
+    super.comida,
   });
 
   final String recetaId;
@@ -52,6 +62,17 @@ class EntradaReceta extends EntradaDia {
         paraVos: paraVos ?? this.paraVos,
         metaKcal: metaKcal,
         metaProteina: metaProteina,
+        comida: comida,
+      );
+
+  /// La misma, en otra comida del día.
+  EntradaReceta conComida(TipoComida? c) => EntradaReceta(
+        recetaId: recetaId,
+        porciones: porciones,
+        paraVos: paraVos,
+        metaKcal: metaKcal,
+        metaProteina: metaProteina,
+        comida: c,
       );
 
   /// La misma entrada con las metas fijas.
@@ -61,6 +82,7 @@ class EntradaReceta extends EntradaDia {
         paraVos: paraVos,
         metaKcal: kcal,
         metaProteina: proteina,
+        comida: comida,
       );
 
   @override
@@ -71,11 +93,12 @@ class EntradaReceta extends EntradaDia {
         'paraVos': paraVos,
         if (metaKcal != null) 'metaKcal': metaKcal,
         if (metaProteina != null) 'metaProteina': metaProteina,
+        if (comida != null) 'comida': comida!.name,
       };
 }
 
 class EntradaAlimento extends EntradaDia {
-  const EntradaAlimento({required this.alimentoId, required this.cantidad, this.medida, this.unidades, this.comida});
+  const EntradaAlimento({required this.alimentoId, required this.cantidad, this.medida, this.unidades, super.comida});
 
   final String alimentoId;
 
@@ -86,10 +109,6 @@ class EntradaAlimento extends EntradaDia {
   /// ([medida]). Es solo para mostrarlo; las cuentas usan [cantidad].
   final String? medida;
   final double? unidades;
-
-  /// En qué comida del día se comió. null: entre comidas, o anotado antes de
-  /// que se pudiera decir.
-  final TipoComida? comida;
 
   EntradaAlimento conComida(TipoComida? c) =>
       EntradaAlimento(alimentoId: alimentoId, cantidad: cantidad, medida: medida, unidades: unidades, comida: c);

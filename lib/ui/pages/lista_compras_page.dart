@@ -14,6 +14,7 @@ import '../../models/diario.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import '../widgets/comunes.dart';
+import '../widgets/guardar_receta.dart';
 import '../widgets/hoja.dart';
 import 'plan_page.dart';
 

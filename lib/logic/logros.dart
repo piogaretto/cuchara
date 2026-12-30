@@ -11,14 +11,15 @@ const comidasPrincipales = [TipoComida.desayuno, TipoComida.almuerzo, TipoComida
 /// El snack ocupa el lugar de la merienda: es una cosa o la otra.
 TipoComida lugarDe(TipoComida t) => t == TipoComida.snack ? TipoComida.merienda : t;
 
+/// La comida del día en que va [e]: la que dijo la persona o, en una receta,
+/// la suya ([deLaReceta]).
+TipoComida? comidaDe(EntradaDia e, TipoComida? deLaReceta) => e.comida ?? (e is EntradaReceta ? deLaReceta : null);
+
 /// Las comidas de un día que ya se comieron: las que tienen una receta o
 /// algún alimento que la persona puso en esa comida.
 Set<TipoComida> comidasAnotadas(List<EntradaDia> entradas, Map<String, TipoComida> tipos) => {
       for (final e in entradas)
-        ?switch (e) {
-          EntradaReceta(:final recetaId) => tipos[recetaId],
-          EntradaAlimento(:final comida) => comida,
-        },
+        ?comidaDe(e, e is EntradaReceta ? tipos[e.recetaId] : null),
     };
 
 bool esDiaRedondo(List<EntradaDia> entradas, Map<String, TipoComida> tipos) =>
