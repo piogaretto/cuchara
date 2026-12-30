@@ -29770,5 +29770,2640 @@
       "Cortar {el durazno} en mitades y dorar en una plancha antiadherente, 4 minutos por lado.",
       "Servir con {el requeson}, canela y menta."
     ]
+  },
+  {
+    "id": "higado-repollo-arroz-integral",
+    "titulo": "Hígado salteado con repollo y arroz integral",
+    "descripcion": "De lo más barato de la carnicería, en tiras y con mucha verdura. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "económica",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "higado-vacuno",
+        "cantidad": 400,
+        "fijo": true
+      },
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 260,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 520
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 400
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 300
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 32,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 70
+      }
+    ],
+    "pasos": [
+      "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+      "Rehogar {el cebolla} en pluma con la mitad {del aceite-girasol}, 5 minutos. Sumar {el repollo} en tiras finas, {el zanahoria rallado} y sal, y saltear 8 minutos. Retirar.",
+      "Cortar {el higado-vacuno} en tiras, secar bien y dorar en la misma sartén, muy caliente, con el resto {del aceite-girasol}, 2 minutos por lado. Salar recién al final.",
+      "Volver las verduras a la sartén con un chorro de vinagre, mezclar y servir con {el arroz-integral}."
+    ]
+  },
+  {
+    "id": "cerdo-porotos-negros-arroz-integral",
+    "titulo": "Arroz integral con cerdo y porotos negros",
+    "descripcion": "Un poco de cerdo da el gusto y los porotos ponen el resto de la proteína. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lomo-cerdo",
+        "cantidad": 260
+      },
+      {
+        "alimento": "porotos-negros",
+        "cantidad": 160
+      },
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 180,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 420
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 400
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 60
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-negros} {porotos-negros:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-negros=60 minutos}.",
+      "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+      "{si lomo-cerdo:pieza} Cortar {el lomo-cerdo} en trozos de 3 cm y {lomo-cerdo:dorarlo} en una olla ancha con la mitad {del aceite-girasol}, 5 minutos. Retirar.",
+      "{si lomo-cerdo:picada} Dorar {el lomo-cerdo} en una olla ancha con la mitad {del aceite-girasol}, {lomo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+      "Rehogar {el cebolla picado} y {el zanahoria} en cubos chicos con el resto {del aceite-girasol}, 8 minutos.",
+      "Sumar {el porotos-negros}, {el lomo-cerdo}, comino, pimentón y media taza de agua. Cocinar 6 minutos y mezclar con {el arroz-integral}."
+    ]
+  },
+  {
+    "id": "guiso-garbanzos-soja-acelga",
+    "titulo": "Guiso de garbanzos, soja y acelga",
+    "descripcion": "Con la acelga entera: el tallo va primero y la hoja al final. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "garbanzos",
+        "cantidad": 220
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 90
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 500
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 420
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 240
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 160
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 28,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 64
+      }
+    ],
+    "pasos": [
+      "Usar {el garbanzos} {garbanzos:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo garbanzos=60 minutos}.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+      "Rehogar {el cebolla} y los tallos {del acelga} picados con {el aceite-girasol}, 6 minutos. Sumar {el soja-texturizada}, ajo, pimentón y comino y dorar 5 minutos.",
+      "Agregar {el tomate-lata} {tomate-lata:triturado}, {el garbanzos}, {el arroz-blanco} y agua hasta cubrir dos dedos por encima. Cocinar tapado a fuego bajo {tiempo arroz-blanco=15 minutos}.",
+      "Sumar las hojas {del acelga} en tiras, tapar 3 minutos y servir."
+    ]
+  },
+  {
+    "id": "fideos-lentejas-repollo-dorado",
+    "titulo": "Fideos con lentejas y repollo dorado",
+    "descripcion": "El repollo bien dorado se pone dulce y hace de salsa. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 35,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "fideos-secos",
+        "cantidad": 220,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 440
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 210
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 60
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 600
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 28,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 64
+      }
+    ],
+    "pasos": [
+      "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+      "Dorar {el cebolla} y {el repollo} en tiras finas con {el aceite-girasol} y sal en una sartén ancha, 12 minutos, revolviendo poco.",
+      "Sumar {el soja-texturizada}, ajo y pimentón y cocinar 5 minutos.",
+      "Cocinar {el fideos-secos} en agua con sal {tiempo fideos-secos=9 minutos}. Guardar media taza del agua antes de colar.",
+      "Mezclar todo con {el lentejas} y un poco del agua guardada. Servir con mucha pimienta."
+    ]
+  },
+  {
+    "id": "trigo-lentejas-remolacha-huevo",
+    "titulo": "Trigo con lentejas, remolacha y huevo duro",
+    "descripcion": "El trigo en grano se consigue en almacenes de granel y rinde como el arroz. Sirve tibio o frío. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "trigo-grano",
+        "cantidad": 180,
+        "ajustable": true,
+        "minimo": 90,
+        "maximo": 420,
+        "fijo": true
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 220
+      },
+      {
+        "alimento": "remolacha",
+        "cantidad": 480
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 160
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 56
+      }
+    ],
+    "pasos": [
+      "Remojar {el trigo-grano} desde la noche anterior y hervir en agua con sal 50 minutos, hasta que quede tierno. Colar.",
+      "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+      "Hervir {el remolacha} en cubos chicos 15 minutos. Hervir {el huevos} 10 minutos, enfriar, pelar y picar.",
+      "Mezclar {el trigo-grano}, {el lentejas}, {el remolacha} y {el zanahoria rallado} con {el aceite-girasol}, vinagre, mostaza y sal. Terminar con {el huevos}."
+    ]
+  },
+  {
+    "id": "porotos-soja-guisados-calabacin",
+    "titulo": "Porotos de soja guisados con calabacín",
+    "descripcion": "El poroto de soja cuesta como el garbanzo y tiene casi el doble de proteína. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "porotos-soja",
+        "cantidad": 220,
+        "fijo": true
+      },
+      {
+        "alimento": "calabaza",
+        "cantidad": 260
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 400
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 380
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 44
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-soja} {porotos-soja:remojado} toda la noche y {porotos-soja:hervido} 2 horas, o 40 minutos en olla a presión. Conviene hacer de más y frizar.",
+      "Rehogar {el cebolla picado} con {el aceite-girasol} y sal, 5 minutos. Sumar {el zanahoria} y {el calabaza} en cubos, ajo, pimentón y laurel.",
+      "Agregar {el tomate-lata} {tomate-lata:triturado}, {el porotos-soja}, {el arroz-integral} y un litro de agua. Cocinar tapado a fuego bajo {tiempo arroz-integral=30 minutos}, hasta que espese."
+    ]
+  },
+  {
+    "id": "polenta-pollo-lentejas-repollo",
+    "titulo": "Polenta con pollo y lentejas",
+    "descripcion": "Un cuarto de pollo alcanza para cuatro si las lentejas ayudan. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pollo-entero",
+        "cantidad": 260
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 180
+      },
+      {
+        "alimento": "polenta",
+        "cantidad": 170,
+        "ajustable": true,
+        "minimo": 70,
+        "maximo": 400,
+        "fijo": true
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 400
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 12,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 44
+      }
+    ],
+    "pasos": [
+      "{si pollo-entero:con-hueso} Trozar {el pollo-entero}, salar y dorar en una olla con {el aceite-girasol}, 4 minutos por lado. Retirar.",
+      "{si pollo-entero:pieza} Cortar {el pollo-entero} en trozos de 3 cm y {pollo-entero:dorarlo} en una olla ancha con {el aceite-girasol}, 5 minutos. Retirar.",
+      "{si pollo-entero:picada} Dorar {el pollo-entero} en una olla ancha con {el aceite-girasol}, {pollo-entero:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+      "En la misma olla, rehogar {el cebolla picado} y {el repollo} en tiras finas, 8 minutos. Sumar {el tomate-lata} {tomate-lata:triturado}, ajo, laurel y pimentón.",
+      "Agregar {el lentejas}, {el pollo-entero} y 700 ml de agua. Cocinar tapado 25 minutos y salar.",
+      "Hervir 900 ml de agua con sal, echar {el polenta} en lluvia batiendo y cocinar 5 minutos. Servir con el guiso arriba."
+    ]
+  },
+  {
+    "id": "albondigas-lentejas-avena-salsa",
+    "titulo": "Albóndigas de lentejas en salsa con arroz",
+    "descripcion": "Sin huevo: la avena las une. Se hornean y no se desarman en la salsa. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 200
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 64
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 90,
+        "fijo": true
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 400
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 400
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 380
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 56
+      }
+    ],
+    "pasos": [
+      "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+      "Pisar {el lentejas} con {el soja-texturizada}, {el avena}, un cuarto {del cebolla} {cebolla:rallado}, ajo, comino y sal. Dejar 10 minutos y formar 20 bolitas.",
+      "Precalentar el horno a 200 °C. Hornear las albóndigas en una placa con la mitad {del aceite-girasol}, 20 minutos.",
+      "Rehogar el resto {del cebolla} y {el zanahoria} rallada con el resto {del aceite-girasol}, 8 minutos. Sumar {el tomate-lata} {tomate-lata:triturado}, laurel y una taza de agua, y cocinar 15 minutos.",
+      "Cocinar {el arroz-blanco} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-blanco=15 minutos}.",
+      "Pasar las albóndigas por la salsa y servir con {el arroz-blanco}."
+    ]
+  },
+  {
+    "id": "fideos-integrales-porotos-acelga",
+    "titulo": "Fideos integrales con porotos blancos y acelga",
+    "descripcion": "Mucho ajo, un poco del agua de los fideos y ya hay salsa. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 25,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "fideos-integrales",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 440
+      },
+      {
+        "alimento": "porotos-alubia",
+        "cantidad": 200
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 40
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 640
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 28,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 64
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-alubia} {porotos-alubia:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-alubia=50 minutos}.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+      "Cocinar {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}. Guardar media taza del agua antes de colar.",
+      "Dorar 4 dientes de ajo y {el soja-texturizada} con {el aceite-girasol}, 5 minutos. Sumar {el acelga} en tiras y sal, tapar y cocinar 5 minutos.",
+      "Agregar {el porotos-alubia}, pisando algunos, {el fideos-integrales} y el agua guardada. Mezclar 2 minutos a fuego fuerte."
+    ]
+  },
+  {
+    "id": "cazuela-cerdo-garbanzos-repollo",
+    "titulo": "Cazuela de cerdo, garbanzos y repollo",
+    "descripcion": "De olla y cuchara, con 65 g de cerdo por persona. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lomo-cerdo",
+        "cantidad": 260
+      },
+      {
+        "alimento": "garbanzos",
+        "cantidad": 180
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 600
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 120
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 380
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 16,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 48
+      }
+    ],
+    "pasos": [
+      "Usar {el garbanzos} {garbanzos:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo garbanzos=60 minutos}.",
+      "{si lomo-cerdo:pieza} Cortar {el lomo-cerdo} en trozos de 3 cm y {lomo-cerdo:dorarlo} en una olla ancha con la mitad {del aceite-girasol}, 5 minutos. Retirar.",
+      "{si lomo-cerdo:picada} Dorar {el lomo-cerdo} en una olla ancha con la mitad {del aceite-girasol}, {lomo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+      "Rehogar {el cebolla picado}, {el zanahoria} en rodajas y {el repollo} en tiras con el resto {del aceite-girasol}, 10 minutos.",
+      "Sumar {el tomate-lata} {tomate-lata:triturado}, {el garbanzos}, {el arroz-blanco}, pimentón, laurel y un litro de agua. Cocinar tapado {tiempo arroz-blanco=15 minutos}.",
+      "Volver {el lomo-cerdo} a la olla 5 minutos, salar y servir."
+    ]
+  },
+  {
+    "id": "berenjenas-rellenas-soja-arroz",
+    "titulo": "Berenjenas rellenas de soja y arroz integral",
+    "descripcion": "La pulpa de la berenjena va en el relleno: no se tira nada. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 55,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "berenjena",
+        "cantidad": 800,
+        "fijo": true
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 130
+      },
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 220,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 500
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 240
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 120
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 32,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 64
+      }
+    ],
+    "pasos": [
+      "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+      "Precalentar el horno a 200 °C. Cortar {el berenjena} al medio a lo largo, salar y hornear boca abajo con un tercio {del aceite-girasol}, 25 minutos. Ahuecar y picar lo de adentro.",
+      "Rehogar {el cebolla picado} con el resto {del aceite-girasol}, 5 minutos. Sumar {el soja-texturizada}, ajo, orégano y pimentón, dorar 5 minutos, y agregar {el tomate-lata} {tomate-lata:triturado} y lo picado. Cocinar 8 minutos.",
+      "Mezclar con {el arroz-integral}, rellenar y gratinar 10 minutos."
+    ]
+  },
+  {
+    "id": "ensalada-porotos-colorados-arroz-huevo",
+    "titulo": "Ensalada de porotos colorados, arroz y repollo",
+    "descripcion": "Aguanta tres días en la heladera: sirve para llevar al trabajo. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "porotos-colorados",
+        "cantidad": 260
+      },
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 100,
+        "ajustable": true,
+        "minimo": 50,
+        "maximo": 380
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 400
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 400
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 14,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 56
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-colorados} {porotos-colorados:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-colorados=60 minutos}.",
+      "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+      "Hervir {el huevos} 10 minutos, enfriar, pelar y cortar en cuartos.",
+      "Cortar {el repollo} bien fino, masajear con sal 1 minuto para ablandar y sumar {el zanahoria rallado}.",
+      "Mezclar todo con {el porotos-colorados}, {el arroz-integral}, {el aceite-girasol}, vinagre y comino. Servir con {el huevos} arriba."
+    ]
+  },
+  {
+    "id": "fideos-bolonesa-porotos-soja",
+    "titulo": "Fideos con boloñesa de porotos de soja",
+    "descripcion": "Los porotos picados quedan con textura de carne. La salsa se congela. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "fideos-secos",
+        "cantidad": 220,
+        "ajustable": true,
+        "minimo": 90,
+        "maximo": 440
+      },
+      {
+        "alimento": "porotos-soja",
+        "cantidad": 200,
+        "fijo": true
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 400
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 320
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 10,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 48
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-soja} {porotos-soja:remojado} toda la noche y {porotos-soja:hervido} 2 horas, o 40 minutos en olla a presión. Conviene hacer de más y frizar.",
+      "Picar {el porotos-soja} con cuchillo o con unos toques de procesadora, sin hacer puré.",
+      "Rehogar {el cebolla picado} y {el zanahoria rallado} con {el aceite-girasol} y sal, 8 minutos. Sumar {el porotos-soja}, ajo y orégano y dorar 5 minutos.",
+      "Agregar {el tomate-lata} {tomate-lata:triturado}, laurel y media taza de agua, y cocinar 15 minutos.",
+      "Cocinar {el fideos-secos} en agua con sal {tiempo fideos-secos=9 minutos}. Guardar media taza del agua antes de colar.",
+      "Mezclar {el fideos-secos} con la salsa, aflojando con el agua guardada."
+    ]
+  },
+  {
+    "id": "sopa-guisera-arvejas-fideos",
+    "titulo": "Sopa guisera de arvejas partidas y fideos",
+    "descripcion": "Las arvejas se deshacen y espesan solas. No llevan remojo. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arvejas-partidas",
+        "cantidad": 240
+      },
+      {
+        "alimento": "fideos-secos",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 50,
+        "maximo": 400
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 40
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 400
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 320
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 60
+      }
+    ],
+    "pasos": [
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+      "Rehogar {el cebolla picado} y {el zanahoria} en cubos con {el aceite-girasol}, 6 minutos. Sumar {el soja-texturizada}, ajo y pimentón y dorar 4 minutos.",
+      "Agregar {el arvejas-partidas}, {el repollo} en tiras, laurel y 2 litros de agua. Cocinar tapado 40 minutos, hasta que se deshagan.",
+      "Salar, sumar {el fideos-secos} y cocinar {tiempo fideos-secos=9 minutos} más, revolviendo."
+    ]
+  },
+  {
+    "id": "croquetas-soja-zanahoria-ensalada",
+    "titulo": "Croquetas de porotos de soja con ensalada de repollo",
+    "descripcion": "Crocantes al horno, con 25 g de proteína por plato. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "porotos-soja",
+        "cantidad": 200,
+        "fijo": true
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 110,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 300,
+        "fijo": true
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 400
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 400
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 160
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 64
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-soja} {porotos-soja:remojado} toda la noche y {porotos-soja:hervido} 2 horas, o 40 minutos en olla a presión. Conviene hacer de más y frizar.",
+      "Procesar o pisar bien {el porotos-soja} con {el avena}, {el cebolla} y un tercio {del zanahoria} {zanahoria:rallado}, ajo, comino y sal. Dejar 10 minutos.",
+      "Precalentar el horno a 200 °C. Formar 16 croquetas, pincelar con la mitad {del aceite-girasol} y hornear 25 minutos, dando vuelta a la mitad.",
+      "Mezclar {el repollo} cortado fino y el resto {del zanahoria} con el resto {del aceite-girasol}, vinagre y sal, y servir al lado."
+    ]
+  },
+  {
+    "id": "crema-arvejas-acelga-pan-sarten",
+    "titulo": "Crema de arvejas partidas y acelga con pan de sartén",
+    "descripcion": "El pan se hace en la sartén mientras se cocina la sopa. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arvejas-partidas",
+        "cantidad": 280
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 400
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 220
+      },
+      {
+        "alimento": "harina-integral",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 400,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 60
+      }
+    ],
+    "pasos": [
+      "Rehogar {el cebolla picado} con la mitad {del aceite-girasol}, 5 minutos. Sumar {el arvejas-partidas}, laurel, comino y 1,5 litros de agua, y cocinar tapado 45 minutos.",
+      "Mientras, unir {el harina-integral} con sal, el resto {del aceite-girasol} y unos 100 ml de agua tibia. Descansar 15 minutos, estirar 4 discos finos y cocinar en una sartén seca, 2 minutos por lado.",
+      "Sumar {el acelga} en tiras a la olla, cocinar 5 minutos, sacar el laurel y licuar. Servir con los discos calientes."
+    ]
+  },
+  {
+    "id": "empanadas-integrales-lentejas",
+    "titulo": "Empanadas integrales de lentejas",
+    "descripcion": "Masa casera de tres cosas y relleno que se hace con lentejas de ayer. Doce empanadas, cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 240,
+        "ajustable": true,
+        "minimo": 140,
+        "maximo": 460,
+        "fijo": true
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 170
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 70
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 320
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 300
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 60
+      }
+    ],
+    "pasos": [
+      "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+      "Unir {el harina-integral} con sal, la mitad {del aceite-girasol} y unos 140 ml de agua tibia. Amasar 3 minutos y dejar descansar 20.",
+      "Rehogar {el cebolla picado} y {el zanahoria rallado} con el resto {del aceite-girasol}, 10 minutos. Sumar {el soja-texturizada}, comino, pimentón y ají molido, dorar 5 minutos y mezclar con {el lentejas}. Enfriar.",
+      "Precalentar el horno a 210 °C. Estirar la masa, cortar 12 discos, rellenar, cerrar y hornear 20 minutos."
+    ]
+  },
+  {
+    "id": "higado-criolla-porotos-repollo",
+    "titulo": "Hígado a la criolla con porotos",
+    "descripcion": "Tiras de hígado con cebolla, vinagre y porotos: hierro de sobra por poca plata. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 35,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "económica",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "higado-vacuno",
+        "cantidad": 360,
+        "fijo": true
+      },
+      {
+        "alimento": "porotos-colorados",
+        "cantidad": 170
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 480
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 300
+      },
+      {
+        "alimento": "arroz-blanco",
+        "cantidad": 110,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 400
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 64
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-colorados} {porotos-colorados:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-colorados=60 minutos}.",
+      "Cocinar {el arroz-blanco} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-blanco=15 minutos}.",
+      "Dorar {el cebolla} en pluma y {el repollo} en tiras con la mitad {del aceite-girasol} y sal, 10 minutos. Sumar {el porotos-colorados} y un chorro de vinagre, calentar y retirar.",
+      "Cortar {el higado-vacuno} en tiras, secar bien y dorar con el resto {del aceite-girasol} a fuego fuerte, 2 minutos por lado. Salar, mezclar todo y servir con {el arroz-blanco}."
+    ]
+  },
+  {
+    "id": "minestrone-porotos-repollo",
+    "titulo": "Minestrone de porotos y repollo",
+    "descripcion": "Sopa que es plato único. Al otro día está mejor. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "porotos-alubia",
+        "cantidad": 200
+      },
+      {
+        "alimento": "fideos-integrales",
+        "cantidad": 100,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 360
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 40
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 520
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 220
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 120
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 64
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-alubia} {porotos-alubia:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-alubia=50 minutos}.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+      "Rehogar {el zanahoria} en cubos y {el repollo} en tiras con {el aceite-girasol}, 8 minutos. Sumar {el soja-texturizada}, ajo y orégano y dorar 4 minutos.",
+      "Agregar {el tomate-lata} {tomate-lata:triturado}, {el porotos-alubia} y 1,5 litros de agua. Cocinar 15 minutos.",
+      "Salar, sumar {el fideos-integrales} y cocinar {tiempo fideos-integrales=10 minutos}."
+    ]
+  },
+  {
+    "id": "arroz-integral-cerdo-repollo-huevo",
+    "titulo": "Arroz integral salteado con cerdo y repollo",
+    "descripcion": "Arroz de ayer, fuego fuerte y un par de huevos. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "económica",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lomo-cerdo",
+        "cantidad": 220
+      },
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 90,
+        "maximo": 480
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 560
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 160
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 60
+      }
+    ],
+    "pasos": [
+      "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+      "{si lomo-cerdo:pieza} Cortar {el lomo-cerdo} en tiras finas y {lomo-cerdo:dorarlo} en una sartén ancha con la mitad {del aceite-girasol}, 5 minutos. Retirar.",
+      "{si lomo-cerdo:picada} Dorar {el lomo-cerdo} en una olla ancha con la mitad {del aceite-girasol}, {lomo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+      "Saltear {el repollo} en tiras finas y {el zanahoria rallado} con el resto {del aceite-girasol} y jengibre a fuego fuerte, 6 minutos.",
+      "Hacer un hueco, echar {el huevos batido} y revolver hasta que cuajen. Sumar {el arroz-integral} y {el lomo-cerdo}, sal y pimienta, y saltear 3 minutos."
+    ]
+  },
+  {
+    "id": "budin-lentejas-zanahoria-repollo",
+    "titulo": "Budín salado de lentejas y zanahoria",
+    "descripcion": "Se corta en rebanadas y al otro día va frío en un sándwich. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 190
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 80,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 260,
+        "fijo": true
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 440
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 100
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 16,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 64
+      }
+    ],
+    "pasos": [
+      "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+      "Rehogar {el cebolla picado}, {el zanahoria rallado} y {el repollo picado} con dos tercios {del aceite-girasol}, 10 minutos.",
+      "Pisar la mitad {del lentejas} y mezclar con el resto, las verduras, {el avena}, {el huevos}, ajo, comino, mostaza y sal.",
+      "Precalentar el horno a 190 °C. Poner en un molde aceitado con lo que queda {del aceite-girasol}, aplastar bien y hornear 35 minutos. Dejar reposar 10 antes de cortar."
+    ]
+  },
+  {
+    "id": "polenta-plancha-porotos-acelga",
+    "titulo": "Polenta dorada con porotos blancos y acelga",
+    "descripcion": "La polenta que sobró, en tajadas crocantes. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "polenta",
+        "cantidad": 180,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 460,
+        "fijo": true
+      },
+      {
+        "alimento": "porotos-alubia",
+        "cantidad": 200
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 60
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 600
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 16,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 60
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-alubia} {porotos-alubia:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-alubia=50 minutos}.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+      "Hervir 700 ml de agua con sal, echar {el polenta} en lluvia batiendo y cocinar 5 minutos. Extender en una fuente, enfriar y cortar en tajadas.",
+      "Dorar {el soja-texturizada} con ajo, romero y la mitad {del aceite-girasol}, 5 minutos. Sumar {el tomate-lata} {tomate-lata:triturado}, {el porotos-alubia} y media taza de agua, y cocinar 10 minutos. Agregar {el acelga} en tiras y tapar 5 minutos.",
+      "Dorar las tajadas en una sartén con el resto {del aceite-girasol}, 4 minutos por lado, y servir con el guiso arriba."
+    ]
+  },
+  {
+    "id": "croquetas-garbanzos-ensalada-remolacha",
+    "titulo": "Croquetas de garbanzos con ensalada de remolacha",
+    "descripcion": "Los garbanzos van remojados y sin hervir: así quedan firmes y secas. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "garbanzos",
+        "cantidad": 260,
+        "ajustable": true,
+        "minimo": 150,
+        "maximo": 420,
+        "fijo": true
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 60,
+        "fijo": true
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 300
+      },
+      {
+        "alimento": "remolacha",
+        "cantidad": 300
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 100
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 28,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 80
+      }
+    ],
+    "pasos": [
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+      "Remojar {el garbanzos} 12 horas, colar y secar bien. No hervir.",
+      "Procesar {el garbanzos} con {el soja-texturizada}, {el cebolla}, ajo, perejil, comino y sal, hasta que se pueda apretar. Formar 16 croquetas y aplastarlas un poco.",
+      "Precalentar el horno a 200 °C. Pincelar con dos tercios {del aceite-girasol} y hornear 25 minutos, dando vuelta a la mitad.",
+      "Rallar {el zanahoria} y {el remolacha}, condimentar con limón, sal y el resto {del aceite-girasol}, y servir al lado."
+    ]
+  },
+  {
+    "id": "sopa-pollo-arroz-integral-repollo",
+    "titulo": "Sopa de pollo con arroz integral y repollo",
+    "descripcion": "Los huesos hacen el caldo, no hace falta cubito. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pollo-entero",
+        "cantidad": 300
+      },
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 130,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 460
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 260
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 500
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 160
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 5,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 56
+      }
+    ],
+    "pasos": [
+      "{si pollo-entero:con-hueso} Trozar {el pollo-entero}, sacar la piel y dorar en una olla con {el aceite-girasol}, 4 minutos por lado. Retirar.",
+      "{si pollo-entero:pieza} Cortar {el pollo-entero} en trozos de 3 cm y {pollo-entero:dorarlo} en una olla ancha con {el aceite-girasol}, 5 minutos. Retirar.",
+      "{si pollo-entero:picada} Dorar {el pollo-entero} en una olla ancha con {el aceite-girasol}, {pollo-entero:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+      "En la misma olla, ablandar {el cebolla picado} y {el zanahoria} en rodajas, 5 minutos. Sumar 2 litros de agua, laurel, sal, {el pollo-entero} y {el arroz-integral}, y cocinar tapado {tiempo arroz-integral=30 minutos}.",
+      "Agregar {el repollo} en tiras y cocinar 8 minutos más.",
+      "{si pollo-entero:con-hueso} Sacar las presas, desmenuzar, tirar los huesos y volver lo desmenuzado a la olla.",
+      "Servir con limón y pimienta."
+    ]
+  },
+  {
+    "id": "pastel-polenta-lentejas",
+    "titulo": "Pastel de polenta relleno de lentejas",
+    "descripcion": "Dos capas de polenta con el relleno en el medio, al horno. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 55,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "polenta",
+        "cantidad": 180,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 420,
+        "fijo": true
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 180
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 80
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 320
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 300
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 160
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 56
+      }
+    ],
+    "pasos": [
+      "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+      "Rehogar {el cebolla picado} y {el zanahoria rallado} con dos tercios {del aceite-girasol}, 8 minutos. Sumar {el soja-texturizada}, ajo, comino y pimentón y dorar 5 minutos. Agregar {el tomate-lata} {tomate-lata:triturado} y {el lentejas} y cocinar 8 minutos.",
+      "Hervir 800 ml de agua con sal, echar {el polenta} en lluvia batiendo y cocinar 5 minutos.",
+      "Precalentar el horno a 210 °C. Extender la mitad en una fuente aceitada con el resto {del aceite-girasol}, cubrir con el relleno, tapar con lo que queda y hornear 20 minutos. Reposar 5 antes de cortar."
+    ]
+  },
+  {
+    "id": "fideos-crema-zanahoria-garbanzos",
+    "titulo": "Fideos con crema de zanahoria y garbanzos",
+    "descripcion": "La mitad de los garbanzos se licúa y queda cremosa sin crema. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 35,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "fideos-secos",
+        "cantidad": 180,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 420
+      },
+      {
+        "alimento": "garbanzos",
+        "cantidad": 200
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 70
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 400
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 64
+      }
+    ],
+    "pasos": [
+      "Usar {el garbanzos} {garbanzos:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo garbanzos=60 minutos}.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+      "Hervir {el zanahoria} en rodajas 15 minutos. Rehogar {el cebolla picado} con {el aceite-girasol}, 6 minutos, sumar {el soja-texturizada}, ajo y pimentón y dorar 5 minutos.",
+      "Licuar {el zanahoria} con la mitad {del garbanzos}, sal y una taza del agua de cocción.",
+      "Cocinar {el fideos-secos} en agua con sal {tiempo fideos-secos=9 minutos}. Guardar media taza del agua antes de colar.",
+      "Mezclar {el fideos-secos} con la crema, lo rehogado y el resto {del garbanzos}. Aflojar con el agua guardada."
+    ]
+  },
+  {
+    "id": "tarta-integral-repollo-cebolla",
+    "titulo": "Tarta integral de repollo y cebolla",
+    "descripcion": "Con una masa que no se estira: se aprieta con los dedos en la tartera. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 240,
+        "ajustable": true,
+        "minimo": 140,
+        "maximo": 460,
+        "fijo": true
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 600
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165,
+        "fijo": true
+      },
+      {
+        "alimento": "harina-soja",
+        "cantidad": 76,
+        "fijo": true
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 120
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 28,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 64
+      }
+    ],
+    "pasos": [
+      "Unir {el harina-integral} con sal, dos tercios {del aceite-girasol} y unos 110 ml de agua. Forrar una tartera apretando con los dedos y pinchar.",
+      "Rehogar {el cebolla} y {el repollo} en tiras finas con el resto {del aceite-girasol} y sal, 15 minutos, hasta que se doren.",
+      "Batir {el huevos} con {el harina-soja}, {el leche-descremada}, nuez moscada y pimienta, y mezclar con las verduras.",
+      "Precalentar el horno a 190 °C. Hornear la base sola 10 minutos, rellenar y hornear 30 más."
+    ]
+  },
+  {
+    "id": "tortillas-caseras-cerdo-repollo",
+    "titulo": "Tortillas caseras con cerdo y repollo",
+    "descripcion": "Tortillas de harina integral, agua y sal. Dos por persona. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 240,
+        "ajustable": true,
+        "minimo": 140,
+        "maximo": 440,
+        "fijo": true
+      },
+      {
+        "alimento": "lomo-cerdo",
+        "cantidad": 260
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 600
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 28,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 64
+      }
+    ],
+    "pasos": [
+      "Unir {el harina-integral} con sal, un tercio {del aceite-girasol} y unos 140 ml de agua tibia. Descansar 15 minutos, estirar 8 discos finos y cocinar en una sartén seca, 1 minuto por lado. Tapar con un trapo.",
+      "{si lomo-cerdo:pieza} Cortar {el lomo-cerdo} en tiras finas y {lomo-cerdo:dorarlo} en una sartén ancha con un tercio {del aceite-girasol}, comino y pimentón, 5 minutos. Retirar.",
+      "{si lomo-cerdo:picada} Dorar {el lomo-cerdo} en una olla ancha con un tercio {del aceite-girasol}, {lomo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+      "Saltear {el repollo} en tiras y {el zanahoria rallado} con el resto {del aceite-girasol} y sal, 6 minutos.",
+      "Mezclar con {el lomo-cerdo}, limón y ají molido, y repartir en los discos."
+    ]
+  },
+  {
+    "id": "avena-leche-naranja",
+    "titulo": "Avena cremosa con naranja y canela",
+    "descripcion": "La naranja es de las frutas que menos cuestan.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "económica",
+      "pocos ingredientes",
+      "vegetariana",
+      "rápido",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 55,
+        "ajustable": true,
+        "minimo": 35,
+        "maximo": 100
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 180
+      },
+      {
+        "alimento": "naranja",
+        "cantidad": 150
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 12,
+        "ajustable": true,
+        "minimo": 5,
+        "maximo": 25
+      }
+    ],
+    "pasos": [
+      "Disolver {el proteina-soja-50} en {el leche-descremada} fría. Sumar {el avena}, media taza de agua, canela y una pizca de sal.",
+      "Cocinar a fuego bajo 6 minutos, revolviendo.",
+      "Servir con {el naranja} en cubos."
+    ]
+  },
+  {
+    "id": "pan-sarten-integral-huevo",
+    "titulo": "Pan de sartén integral con huevo revuelto",
+    "descripcion": "Sin horno ni levado: de la harina a la mesa en 20 minutos. Dos porciones.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 20,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 260,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 120
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 14,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 5,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 14
+      }
+    ],
+    "pasos": [
+      "Mezclar {el harina-integral}, {el proteina-soja-50}, una cucharadita de polvo de hornear y sal con {el leche-descremada}, hasta unir. Si queda seca, sumar un chorrito de agua.",
+      "Formar 4 discos de 1 cm y cocinar tapados en una sartén a fuego bajo con la mitad {del aceite-girasol}, 4 minutos por lado.",
+      "Revolver {el huevos batido} en la misma sartén con el resto {del aceite-girasol}, 2 minutos, y servir encima."
+    ]
+  },
+  {
+    "id": "polenta-leche-mandarina-lino",
+    "titulo": "Polenta dulce con mandarina y lino",
+    "descripcion": "Cremosa y sin azúcar: endulza la mandarina.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 12,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "rápido",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "polenta",
+        "cantidad": 48,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 90,
+        "fijo": true
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 220
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 18,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 30
+      },
+      {
+        "alimento": "mandarina",
+        "cantidad": 130
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 10
+      }
+    ],
+    "pasos": [
+      "Disolver {el proteina-soja-50} en {el leche-descremada} fría con media taza de agua y calentar.",
+      "Cuando esté por hervir, echar {el polenta} en lluvia, batiendo, y cocinar 5 minutos a fuego bajo con vainilla.",
+      "Servir con {el mandarina} en gajos y {el semillas-lino} {semillas-lino:molido}."
+    ]
+  },
+  {
+    "id": "panqueques-integrales-zanahoria",
+    "titulo": "Panqueques integrales de zanahoria",
+    "descripcion": "Con gusto a torta de zanahoria por la canela y la vainilla. Ocho panqueques, dos porciones.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 20,
+    "rinde": 2,
+    "etiquetas": [
+      "nutritiva",
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 150,
+        "ajustable": true,
+        "minimo": 90,
+        "maximo": 260,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55,
+        "fijo": true
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 260
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 100
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 24,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 6,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 16
+      }
+    ],
+    "pasos": [
+      "Batir {el huevos=huevo/m} con {el leche-descremada} y vainilla. Sumar {el harina-integral}, {el proteina-soja-50}, una cucharadita de polvo de hornear, canela y {el zanahoria rallado} bien fina.",
+      "Cocinar de a cucharones en una sartén con {el aceite-girasol}, 2 minutos por lado."
+    ]
+  },
+  {
+    "id": "arroz-integral-leche-manzana",
+    "titulo": "Arroz con leche integral y manzana",
+    "descripcion": "Se hace la noche anterior y se come frío o tibio. Endulza la manzana. Dos porciones.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 45,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 110,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 210
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 500
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 32,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 50
+      },
+      {
+        "alimento": "manzana",
+        "cantidad": 90
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 10
+      }
+    ],
+    "pasos": [
+      "Hervir {el arroz-integral} en el doble de agua, tapado, {tiempo arroz-integral=25 minutos}.",
+      "Disolver {el proteina-soja-50} en {el leche-descremada} fría y sumar a la olla con {el manzana rallado}, canela y cáscara de limón. Cocinar 15 minutos a fuego bajo, revolviendo.",
+      "Servir con {el semillas-lino} {semillas-lino:molido}."
+    ]
+  },
+  {
+    "id": "pan-integral-pate-lentejas",
+    "titulo": "Pan de sartén con paté de lentejas",
+    "descripcion": "El paté dura cuatro días en la heladera y la masa se puede dejar lista. Cuatro porciones.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 270,
+        "ajustable": true,
+        "minimo": 160,
+        "maximo": 460,
+        "fijo": true
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 120
+      },
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 32,
+        "fijo": true
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 160
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 80
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 16,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 44
+      }
+    ],
+    "pasos": [
+      "Unir {el harina-integral}, {el gluten-trigo}, sal, una cucharadita de polvo de hornear y unos 190 ml de agua tibia. Amasar 3 minutos y descansar 15.",
+      "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+      "Rehogar {el cebolla} y {el zanahoria} rallados con {el aceite-girasol}, 8 minutos. Procesar con {el lentejas}, ajo, limón, pimentón y sal.",
+      "Estirar 8 discos y cocinar en una sartén seca, 2 minutos por lado. Servir con el paté."
+    ]
+  },
+  {
+    "id": "muffins-integrales-acelga-huevo",
+    "titulo": "Muffins salados integrales de acelga",
+    "descripcion": "Ocho muffins: dos por desayuno. Se congelan y van directo al horno.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 35,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 240,
+        "ajustable": true,
+        "minimo": 140,
+        "maximo": 440,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165,
+        "fijo": true
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 200
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 200
+      },
+      {
+        "alimento": "harina-soja",
+        "cantidad": 48,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 16,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 40
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 190 °C. Picar {el acelga} bien chica y saltear con un tercio {del aceite-girasol}, 4 minutos.",
+      "Batir {el huevos} con {el leche-descremada} y el resto {del aceite-girasol}. Sumar {el harina-integral}, {el harina-soja}, 2 cucharaditas de polvo de hornear, sal y nuez moscada, y mezclar con {el acelga}.",
+      "Repartir en 8 moldes y hornear 20 minutos."
+    ]
+  },
+  {
+    "id": "bollitos-integrales-naranja",
+    "titulo": "Bollitos integrales de naranja y pasas",
+    "descripcion": "Una tanda para toda la semana: dieciséis bollitos, dos por porción. Se congelan bien.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 90,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 600,
+        "ajustable": true,
+        "minimo": 380,
+        "maximo": 940,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 120,
+        "fijo": true
+      },
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 40,
+        "fijo": true
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 400
+      },
+      {
+        "alimento": "naranja",
+        "cantidad": 500,
+        "fijo": true
+      },
+      {
+        "alimento": "pasas-uva",
+        "cantidad": 80
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 40,
+        "ajustable": true,
+        "minimo": 20,
+        "maximo": 90
+      }
+    ],
+    "pasos": [
+      "Rallar la cáscara {del naranja} y picar los gajos. Mezclar con {el harina-integral}, {el proteina-soja-50}, {el gluten-trigo}, {el pasas-uva}, 10 g de levadura seca, canela y sal.",
+      "Sumar {el leche-descremada} tibia y {el aceite-girasol}, amasar 8 minutos y dejar levar tapado 45 minutos.",
+      "Formar 16 bollitos, dejar levar 15 minutos y hornear 18 minutos a 190 °C."
+    ]
+  },
+  {
+    "id": "porotos-tomate-huevo-pan-sarten",
+    "titulo": "Porotos al tomate con huevo y pan de sartén",
+    "descripcion": "Desayuno de cuchara para días de frío, con porotos del freezer. Cuatro porciones.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 35,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "porotos-colorados",
+        "cantidad": 130
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 200
+      },
+      {
+        "alimento": "harina-integral",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 420,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 16,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 16,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 44
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-colorados} {porotos-colorados:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-colorados=60 minutos}.",
+      "Unir {el harina-integral}, {el gluten-trigo}, sal, la mitad {del aceite-girasol} y unos 130 ml de agua tibia. Descansar 15 minutos, estirar 4 discos y cocinar en una sartén seca, 2 minutos por lado.",
+      "Calentar {el tomate-lata} {tomate-lata:triturado} con el resto {del aceite-girasol}, ajo y pimentón, 5 minutos. Sumar {el porotos-colorados} y cocinar 5 más.",
+      "Volcar {el huevos batido}, revolver hasta que cuajen y servir con los discos."
+    ]
+  },
+  {
+    "id": "granola-girasol-leche",
+    "titulo": "Granola casera de girasol con leche",
+    "descripcion": "Endulzada con banana. Un frasco alcanza para ocho desayunos.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 30,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 440,
+        "ajustable": true,
+        "minimo": 260,
+        "maximo": 760
+      },
+      {
+        "alimento": "semillas-girasol",
+        "cantidad": 64
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 40
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 112,
+        "fijo": true
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 160,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 16,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 40
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 1600
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 160 °C. Pisar {el banana} con {el aceite-girasol}, canela y una pizca de sal. Mezclar con {el avena}, {el proteina-soja-50}, {el semillas-girasol} y {el semillas-lino}.",
+      "Extender en una placa y hornear 25 minutos, revolviendo cada 8. Se pone crocante al enfriar.",
+      "Guardar en un frasco. Servir cada porción con un vaso de 200 ml {del leche-descremada}."
+    ]
+  },
+  {
+    "id": "trigo-leche-pasas-canela",
+    "titulo": "Trigo con leche, pasas y canela",
+    "descripcion": "Como un arroz con leche, pero con mucha más fibra. Se cocina una vez y alcanza para cuatro desayunos.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 60,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "trigo-grano",
+        "cantidad": 270,
+        "ajustable": true,
+        "minimo": 160,
+        "maximo": 440,
+        "fijo": true
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 1000
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 50,
+        "fijo": true
+      },
+      {
+        "alimento": "pasas-uva",
+        "cantidad": 60,
+        "fijo": true
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 20
+      }
+    ],
+    "pasos": [
+      "Remojar {el trigo-grano} toda la noche, hervir en agua nueva 45 minutos y colar.",
+      "Disolver {el proteina-soja-50} en {el leche-descremada} fría. Sumar {el trigo-grano}, {el pasas-uva} y canela y cocinar 12 minutos a fuego bajo, revolviendo.",
+      "Servir con {el semillas-lino} {semillas-lino:molido}. Dura tres días en la heladera."
+    ]
+  },
+  {
+    "id": "torta-sarten-manzana-integral",
+    "titulo": "Torta de manzana a la sartén",
+    "descripcion": "Integral, sin azúcar ni huevo, y sin prender el horno. Dos porciones.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 25,
+    "rinde": 2,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 140,
+        "ajustable": true,
+        "minimo": 90,
+        "maximo": 240,
+        "fijo": true
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 220
+      },
+      {
+        "alimento": "manzana",
+        "cantidad": 140,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 34,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 6,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 16
+      }
+    ],
+    "pasos": [
+      "Mezclar {el harina-integral}, {el proteina-soja-50}, 1 cucharadita de polvo de hornear y canela con {el leche-descremada} y vainilla.",
+      "Dorar {el manzana} en láminas con {el aceite-girasol} en una sartén chica, 3 minutos. Volcar la mezcla encima.",
+      "Tapar y cocinar a fuego mínimo 10 minutos. Dar vuelta con un plato y cocinar 4 minutos más."
+    ]
+  },
+  {
+    "id": "budin-integral-naranja-soja",
+    "titulo": "Budín integral de naranja",
+    "descripcion": "La naranja va entera, licuada con cáscara. Doce rebanadas.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 50,
+    "rinde": 12,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 320,
+        "ajustable": true,
+        "minimo": 210,
+        "maximo": 460,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 120,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "naranja",
+        "cantidad": 500,
+        "fijo": true
+      },
+      {
+        "alimento": "pasas-uva",
+        "cantidad": 40,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 30,
+        "ajustable": true,
+        "minimo": 14,
+        "maximo": 54
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 180 °C. Lavar {el naranja}, sacar las semillas y licuar con cáscara junto con {el huevos}, {el aceite-girasol} y {el pasas-uva}.",
+      "Mezclar con {el harina-integral}, {el proteina-soja-50} y 3 cucharaditas de polvo de hornear. Si queda muy espeso, sumar un chorro de agua.",
+      "Hornear en un molde de budín 40 minutos. Se congela en rebanadas."
+    ]
+  },
+  {
+    "id": "galletas-avena-zanahoria-lino",
+    "titulo": "Galletas de avena, zanahoria y lino",
+    "descripcion": "El lino molido con agua hace de huevo. Dos por porción, dieciséis galletas.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 30,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 210,
+        "ajustable": true,
+        "minimo": 150,
+        "maximo": 300,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 100,
+        "fijo": true
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 40,
+        "fijo": true
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 150,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 14,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 30
+      }
+    ],
+    "pasos": [
+      "Mezclar {el semillas-lino} {semillas-lino:molido} con 6 cucharadas de agua y dejar 10 minutos, hasta que se haga un gel.",
+      "Precalentar el horno a 180 °C. Pisar {el banana} y mezclar con {el zanahoria rallado}, {el avena}, {el proteina-soja-50}, {el aceite-girasol}, canela y el gel.",
+      "Formar 16 galletas, aplastarlas y hornear 18 minutos."
+    ]
+  },
+  {
+    "id": "scons-integrales-calabacin",
+    "titulo": "Scons integrales de calabacín",
+    "descripcion": "Salados y húmedos, para comer recién horneados. Ocho scons.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 35,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "pocos ingredientes",
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 270,
+        "ajustable": true,
+        "minimo": 200,
+        "maximo": 380,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 84,
+        "fijo": true
+      },
+      {
+        "alimento": "calabaza",
+        "cantidad": 320,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 26,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 50
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 200 °C. Hervir {el calabaza} en cubos 12 minutos, colar muy bien y pisar con {el aceite-girasol}.",
+      "Unir con {el harina-integral}, {el proteina-soja-50}, 3 cucharaditas de polvo de hornear, sal y romero, sin amasar de más.",
+      "Aplastar a 2 cm, cortar 8 scons y hornear 18 minutos."
+    ]
+  },
+  {
+    "id": "pan-molde-integral-pasta-porotos",
+    "titulo": "Pan integral con pasta de porotos blancos",
+    "descripcion": "El pan y el untable, los dos caseros. Diez rebanadas.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 100,
+    "rinde": 10,
+    "etiquetas": [
+      "económica",
+      "pocos ingredientes",
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 330,
+        "ajustable": true,
+        "minimo": 250,
+        "maximo": 450,
+        "fijo": true
+      },
+      {
+        "alimento": "gluten-trigo",
+        "cantidad": 40,
+        "fijo": true
+      },
+      {
+        "alimento": "porotos-alubia",
+        "cantidad": 160,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 34,
+        "ajustable": true,
+        "minimo": 16,
+        "maximo": 60
+      }
+    ],
+    "pasos": [
+      "Mezclar {el harina-integral}, {el gluten-trigo}, 7 g de levadura seca y sal con 260 ml de agua tibia y un tercio {del aceite-girasol}. Amasar 8 minutos y dejar levar 45 minutos.",
+      "Pasar a un molde, levar 20 minutos más y hornear 30 minutos a 200 °C.",
+      "Procesar {el porotos-alubia}, {porotos-alubia:remojado} y {porotos-alubia:hervido} 50 minutos, con el resto {del aceite-girasol}, ajo, limón, comino y sal. Untar cada rebanada."
+    ]
+  },
+  {
+    "id": "barritas-avena-mani-banana",
+    "titulo": "Barritas de avena, maní y banana",
+    "descripcion": "Para la mochila, sin azúcar y con 11 g de proteína. Ocho barritas.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 35,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "pocos ingredientes",
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 140,
+        "maximo": 290,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 96,
+        "fijo": true
+      },
+      {
+        "alimento": "mani",
+        "cantidad": 48
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 220,
+        "fijo": true
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 170 °C. Pisar {el banana} bien {banana:maduro} con 4 cucharadas de agua, vainilla y sal. Sumar {el avena}, {el proteina-soja-50} y {el mani picado=maní}.",
+      "Aplastar fuerte en una fuente con papel, de 1,5 cm de alto, y hornear 22 minutos.",
+      "Enfriar del todo antes de cortar en 8."
+    ]
+  },
+  {
+    "id": "arvejas-partidas-crocantes",
+    "titulo": "Arvejas partidas crocantes",
+    "descripcion": "Reemplazan a las papas chip. Ocho puñados; duran una semana en un frasco.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 45,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "pocos ingredientes",
+      "vegana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arvejas-partidas",
+        "cantidad": 360,
+        "ajustable": true,
+        "minimo": 300,
+        "maximo": 440,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 30,
+        "ajustable": true,
+        "minimo": 16,
+        "maximo": 48
+      }
+    ],
+    "pasos": [
+      "Remojar {el arvejas-partidas} 4 horas, colar y secar muy bien con un repasador.",
+      "Precalentar el horno a 190 °C. Mezclar con {el aceite-girasol}, sal, pimentón y ajo en polvo, extender en una sola capa y hornear 35 minutos, sacudiendo la placa cada 10."
+    ]
+  },
+  {
+    "id": "faina-cebolla",
+    "titulo": "Fainá con cebolla",
+    "descripcion": "Harina de garbanzo, agua y una cebolla bien dorada. Ocho porciones.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 50,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "pocos ingredientes",
+      "vegana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-garbanzo",
+        "cantidad": 340,
+        "ajustable": true,
+        "minimo": 290,
+        "maximo": 420,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 30,
+        "fijo": true
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 300
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 32,
+        "ajustable": true,
+        "minimo": 16,
+        "maximo": 52
+      }
+    ],
+    "pasos": [
+      "Batir {el harina-garbanzo} y {el proteina-soja-50} con 900 ml de agua, sal y pimienta. Dejar reposar 30 minutos.",
+      "Dorar {el cebolla} en pluma con un tercio {del aceite-girasol}, 10 minutos.",
+      "Precalentar el horno a 240 °C. Calentar una pizzera con el resto {del aceite-girasol} 5 minutos en el horno, volcar la mezcla, repartir {el cebolla} arriba y hornear 20 minutos, hasta que se dore."
+    ]
+  },
+  {
+    "id": "bastones-zanahoria-dip-lentejas",
+    "titulo": "Bastones de zanahoria con dip de lentejas",
+    "descripcion": "Como un hummus, pero sin remojo y más barato. Cuatro porciones.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 30,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "pocos ingredientes",
+      "vegana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 150,
+        "fijo": true
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 220
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 14,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 32
+      }
+    ],
+    "pasos": [
+      "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+      "Procesar {el lentejas} con {el aceite-girasol}, ajo, limón, comino y sal, sumando agua de a cucharadas hasta que quede cremoso.",
+      "Servir con {el zanahoria} en bastones."
+    ]
+  },
+  {
+    "id": "bunuelos-horno-acelga-integral",
+    "titulo": "Buñuelos de acelga al horno",
+    "descripcion": "Los de siempre, sin fritura. Dieciocho buñuelos, tres por porción.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 35,
+    "rinde": 6,
+    "etiquetas": [
+      "nutritiva",
+      "económica",
+      "vegetariana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 170,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 250,
+        "fijo": true
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 260
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 44,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 18,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 38
+      }
+    ],
+    "pasos": [
+      "Hervir {el acelga} 3 minutos, escurrir apretando y picar.",
+      "Precalentar el horno a 200 °C. Mezclar con {el huevos=huevo/m}, {el harina-integral}, {el proteina-soja-50}, una cucharadita de polvo de hornear, ajo, sal y unos 120 ml de agua.",
+      "Pincelar una placa con la mitad {del aceite-girasol}, poner cucharadas de mezcla, rociar con el resto y hornear 20 minutos, dando vuelta a la mitad."
+    ]
+  },
+  {
+    "id": "chips-tortilla-integral-garbanzos",
+    "titulo": "Triángulos integrales con hummus sencillo",
+    "descripcion": "El hummus va sin tahini, que es lo caro. Ocho porciones.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 35,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "pocos ingredientes",
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 150,
+        "maximo": 290,
+        "fijo": true
+      },
+      {
+        "alimento": "garbanzos",
+        "cantidad": 160,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 52,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 28,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 50
+      }
+    ],
+    "pasos": [
+      "Usar {el garbanzos} {garbanzos:remojado} toda la noche y {garbanzos:hervido} 60 minutos. Guardar una taza del agua.",
+      "Precalentar el horno a 200 °C. Unir {el harina-integral} y {el proteina-soja-50} con sal, orégano, un tercio {del aceite-girasol} y unos 130 ml de agua. Estirar bien fino, cortar en triángulos y hornear 12 minutos.",
+      "Procesar {el garbanzos} con el resto {del aceite-girasol}, ajo, limón, comino, sal y agua guardada hasta que quede liso. Servir con los triángulos."
+    ]
   }
 ]

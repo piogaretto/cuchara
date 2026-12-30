@@ -116,6 +116,24 @@ void main() {
       'fideos-lentejas-bolognesa', 'avena-manzana-lino', 'budin-banana-avena', 'garbanzos-tostados', 'torta-zapallitos',
       'tarta-soja-zapallo', 'chili-soja-porotos', 'hamburguesas-soja-arroz', 'estofado-soja-papas',
       'seitan-arroz-primavera', 'tortitas-avena-zanahoria', 'lentejas-guisadas-arroz',
+      // Las 50 de 2026-12-30.
+      'higado-repollo-arroz-integral', 'cerdo-porotos-negros-arroz-integral', 'guiso-garbanzos-soja-acelga',
+      'fideos-lentejas-repollo-dorado', 'trigo-lentejas-remolacha-huevo', 'porotos-soja-guisados-calabacin',
+      'polenta-pollo-lentejas-repollo', 'albondigas-lentejas-avena-salsa', 'fideos-integrales-porotos-acelga',
+      'cazuela-cerdo-garbanzos-repollo', 'berenjenas-rellenas-soja-arroz', 'ensalada-porotos-colorados-arroz-huevo',
+      'fideos-bolonesa-porotos-soja', 'sopa-guisera-arvejas-fideos', 'croquetas-soja-zanahoria-ensalada',
+      'crema-arvejas-acelga-pan-sarten', 'empanadas-integrales-lentejas', 'higado-criolla-porotos-repollo',
+      'minestrone-porotos-repollo', 'arroz-integral-cerdo-repollo-huevo', 'budin-lentejas-zanahoria-repollo',
+      'polenta-plancha-porotos-acelga', 'croquetas-garbanzos-ensalada-remolacha', 'sopa-pollo-arroz-integral-repollo',
+      'pastel-polenta-lentejas', 'fideos-crema-zanahoria-garbanzos', 'tarta-integral-repollo-cebolla',
+      'tortillas-caseras-cerdo-repollo', 'avena-leche-naranja', 'pan-sarten-integral-huevo',
+      'polenta-leche-mandarina-lino', 'panqueques-integrales-zanahoria', 'arroz-integral-leche-manzana',
+      'pan-integral-pate-lentejas', 'muffins-integrales-acelga-huevo', 'bollitos-integrales-naranja',
+      'porotos-tomate-huevo-pan-sarten', 'granola-girasol-leche', 'trigo-leche-pasas-canela',
+      'torta-sarten-manzana-integral', 'budin-integral-naranja-soja', 'galletas-avena-zanahoria-lino',
+      'scons-integrales-calabacin', 'pan-molde-integral-pasta-porotos', 'barritas-avena-mani-banana',
+      'arvejas-partidas-crocantes', 'faina-cebolla', 'bastones-zanahoria-dip-lentejas',
+      'bunuelos-horno-acelga-integral', 'chips-tortilla-integral-garbanzos',
     ];
     for (final base in [1800.0, 2200.0]) {
       final perfil = Perfil(gastoBase: base, presupuestoMensual: 4000);

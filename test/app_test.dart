@@ -423,11 +423,12 @@ void main() {
     expect(find.text('Más barata'), findsNothing);
     await tester.tap(find.text('Sin límite de presupuesto'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('\$\u00A04.000'));
+    // Con $ 4.000 no hace falta abaratar: ya hay recetas que entran tal como están.
+    await tester.tap(find.text('\$\u00A06.000'));
     await tester.pumpAndSettle();
     Navigator.of(tester.element(find.text('Otro monto'))).pop();
     await tester.pumpAndSettle();
-    expect(find.textContaining('\$\u00A04.000 al mes'), findsOneWidget);
+    expect(find.textContaining('\$\u00A06.000 al mes'), findsOneWidget);
     expect(find.text('Más barata'), findsWidgets);
   });
 
@@ -437,12 +438,12 @@ void main() {
     await tester.pumpAndSettle();
     final campo = find.widgetWithText(TextFormField, 'Para comida, por mes (opcional)');
     await tester.scrollUntilVisible(campo, 200, scrollable: find.byType(Scrollable).first);
-    await tester.enterText(campo, '4000');
+    await tester.enterText(campo, '6000');
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Para vos'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('\$\u00A04.000 al mes'), findsOneWidget);
+    expect(find.textContaining('\$\u00A06.000 al mes'), findsOneWidget);
     expect(find.text('Más barata'), findsWidgets);
   });
 
