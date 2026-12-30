@@ -6,8 +6,10 @@ import 'package:recetas/data/comunidad.dart';
 import 'package:recetas/l10n/pt.dart';
 import 'package:recetas/l10n/traducir.dart';
 import 'package:recetas/logic/logros.dart';
+import 'package:recetas/logic/necesidades.dart';
 import 'package:recetas/logic/nutrientes.dart';
 import 'package:recetas/logic/presupuesto.dart';
+import 'package:recetas/models/necesidad.dart';
 import 'package:recetas/models/pais.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/preferencias.dart';
@@ -160,6 +162,10 @@ void main() {
       for (final v in Motivo.values) v.etiqueta,
       for (final v in MotivoReporte.values) v.etiqueta,
       for (final v in Objetivo.values) v.etiqueta,
+      for (final v in Ritmo.values) v.etiqueta,
+      for (final v in GrupoNecesidad.values) v.etiqueta,
+      for (final v in FiltroReceta.values) v.etiqueta,
+      for (final v in Necesidad.values) ...[v.etiqueta, v.descripcion],
       for (final v in Actividad.values) ...[v.etiqueta, v.descripcion],
       for (final v in Sexo.values) v.etiqueta,
       for (final v in Seccion.values) v.etiqueta,

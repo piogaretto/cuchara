@@ -6,6 +6,7 @@ import '../../logic/medidas.dart';
 import '../../logic/ajustador_receta.dart';
 import '../../logic/analisis_dia.dart';
 import '../../logic/pasos.dart';
+import '../../logic/necesidades.dart';
 import '../../logic/personalizador.dart';
 import '../../logic/presupuesto.dart';
 import '../../logic/receta_como_texto.dart';
@@ -13,6 +14,7 @@ import '../../logic/texto.dart';
 import '../../models/dia.dart';
 import '../../models/pais.dart';
 import '../../models/ingrediente.dart';
+import '../../models/necesidad.dart';
 import '../../models/preferencias.dart';
 import '../../models/receta.dart';
 import '../../state/entrenamientos.dart';
@@ -93,7 +95,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
     final catalogo = ref.watch(catalogoProvider).value;
     // Con el catálogo de ahora: si la persona cambió un precio, se ve acá.
     final receta = catalogo == null ? widget.receta : widget.receta.segun(catalogo);
-    final preferencias = ref.watch(preferenciasProvider).value ?? const <String, PreferenciaAlimento>{};
+    final preferencias = ref.watch(preferenciasEfectivasProvider).value ?? const <String, PreferenciaAlimento>{};
     // Con Health Connect, la meta de hoy suma lo entrenado.
     final perfil = ref.watch(perfilHoyProvider).value ?? ref.watch(perfilProvider).value;
 
@@ -118,6 +120,13 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
     final pasos = receta.ingredientes.any(esRefuerzo) && !usaRefuerzo ? receta.pasos.skip(1).toList() : receta.pasos;
 
     final filas = paraVos ? _filasParaVos(ajustada, ajustada.personalizacion!) : _filasOriginales(receta);
+    final ayuda = perfil == null
+        ? const <Necesidad>[]
+        : necesidadesQueAyuda(
+            receta,
+            [for (final f in filas) if (f.mostrado != null) (f.mostrado!.alimento, f.cantidad)],
+            perfil,
+          );
     double suma(double Function(_Fila) f) => filas.fold<double>(0, (s, i) => s + f(i)) * _porciones;
 
     final contexto = [
@@ -204,8 +213,26 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                 if (pers != null && !pers.disponible) ...[
                   const SizedBox(height: 20),
                   _Aviso(
-                    'Lleva ${enumerar([for (final i in pers.bloqueantes) minuscula(i.nombre)])}, '
-                    'que no comés. Por eso no aparece en Para vos. Si elegís un reemplazo, vuelve.'.tr,
+                    pers.bloqueadaPorNecesidad
+                        ? 'Lleva ${enumerar([for (final i in pers.bloqueantes) minuscula(i.nombre)])}, '
+                            'que no va con lo que necesitás. Por eso no aparece en Para vos.'.tr
+                        : 'Lleva ${enumerar([for (final i in pers.bloqueantes) minuscula(i.nombre)])}, '
+                            'que no comés. Por eso no aparece en Para vos. Si elegís un reemplazo, vuelve.'.tr,
+                  ),
+                ],
+                if (ayuda.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Icon(Icons.check_circle_outline, size: 18, color: esquema.primary),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Va bien con: ${enumerar([for (final n in ayuda) minuscula(n.etiqueta)])}'.tr,
+                          style: secundario?.copyWith(color: esquema.primary),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
                 if (hayVersionParaVos) ...[

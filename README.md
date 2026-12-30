@@ -91,6 +91,10 @@ Los valores de las recetas y del catálogo son aproximados, de ejemplo.
 
 ## Alimentos que no te gustan o te caen mal
 
+Lo que la persona necesita (vegetariana, celíaca, presión alta, embarazo…) está
+en `docs/necesidades.md`. Todo alimento nuevo se clasifica en
+`tool/generar_contiene.py`.
+
 Tocando un ingrediente en una receta, o desde **Perfil → Alimentos que no
 comés**, se marca un alimento como "no me gusta" o "me cae mal" y se elige
 qué hacer con él:

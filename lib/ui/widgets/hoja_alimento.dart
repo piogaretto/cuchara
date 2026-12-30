@@ -33,7 +33,7 @@ Future<Alimento?> elegirAlimento(BuildContext context, {bool ocultarEvitados = f
     builder: (_) => Consumer(
       builder: (context, ref, _) => BuscadorAlimentos(
         pregunta: '¿Qué alimento?'.tr,
-        excluir: ocultarEvitados ? (ref.watch(preferenciasProvider).value ?? const {}).keys.toSet() : const {},
+        excluir: ocultarEvitados ? (ref.watch(preferenciasEfectivasProvider).value ?? const {}).keys.toSet() : const {},
       ),
     ),
   );
@@ -73,6 +73,7 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
     final esquema = tema.colorScheme;
     final catalogo = ref.watch(catalogoProvider).value;
     final preferencias = ref.watch(preferenciasProvider).value ?? const {};
+    final efectivas = ref.watch(preferenciasEfectivasProvider).value ?? preferencias;
     if (catalogo == null) return const SizedBox(height: 200);
 
     final actual = preferencias[widget.alimento.id];
@@ -87,7 +88,7 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
     // Solo se ofrecen alimentos del mismo grupo que la persona no evite.
     final alternativas = catalogo
         .alternativas(widget.alimento.id, cualquierForma: true)
-        .where((a) => !preferencias.containsKey(a.id))
+        .where((a) => !efectivas.containsKey(a.id))
         .toList();
     final nombre = minuscula(widget.alimento.nombre);
 
@@ -109,7 +110,7 @@ class _HojaAlimentoState extends ConsumerState<HojaAlimento> {
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: SegmentedButton<Motivo>(
               showSelectedIcon: false,
-              segments: [for (final m in Motivo.values) ButtonSegment(value: m, label: Text(m.etiqueta))],
+              segments: [for (final m in Motivo.elegibles) ButtonSegment(value: m, label: Text(m.etiqueta))],
               selected: {_motivo},
               onSelectionChanged: (s) => setState(() => _motivo = s.first),
             ),

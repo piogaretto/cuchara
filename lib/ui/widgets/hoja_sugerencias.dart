@@ -66,7 +66,7 @@ class _HojaSugerenciasState extends ConsumerState<HojaSugerencias> {
     final esquema = tema.colorScheme;
     final n = widget.r.nutriente;
     final catalogo = ref.watch(catalogoProvider).value;
-    final evitados = {...?ref.watch(preferenciasProvider).value?.keys};
+    final evitados = {...?ref.watch(preferenciasEfectivasProvider).value?.keys};
     final meta = _cuidado ? null : widget.r.meta.valor;
     final conOrden = !_cuidado && widget.r.meta.tipo == TipoMeta.alcanzar;
     final buscando = _q.isNotEmpty;
