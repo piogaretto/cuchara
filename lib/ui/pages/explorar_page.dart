@@ -99,7 +99,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
   }
 
   void _abrir(Receta r) =>
-      Navigator.of(context).push(MaterialPageRoute(builder: (_) => DetalleRecetaPage(receta: r)));
+      Navigator.of(context).push(MaterialPageRoute(builder: (_) => DetalleRecetaPage(receta: r, desdeParaVos: true)));
 
   @override
   Widget build(BuildContext context) {
@@ -218,7 +218,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
                   child: FilledButton.tonalIcon(
                     onPressed: _subir,
                     icon: const Icon(Icons.add),
-                    label: Text('Compartir'.tr),
+                    label: Text('Subir receta'.tr),
                   ),
                 ),
             ],

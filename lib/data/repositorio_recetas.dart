@@ -94,6 +94,7 @@ List<Receta> parsearRecetas(String texto, Catalogo catalogo, [String? contenido]
           ...json,
           for (final campo in const ['titulo', 'descripcion', 'pasos'])
             if (t[campo] != null) campo: t[campo],
+          if (t['pasos'] != null) 'pasosEscritos': json['pasos'],
           'etiquetas': [for (final x in json['etiquetas'] as List? ?? const []) etiquetas[x] ?? x],
         }, catalogo);
       })

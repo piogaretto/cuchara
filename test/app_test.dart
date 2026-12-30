@@ -26,19 +26,31 @@ Future<void> _iniciar(WidgetTester tester, Perfil? perfil, [Preferencias? prefs,
   await tester.pumpAndSettle();
 }
 
+/// En Mi día las vitaminas, minerales y demás vienen plegados.
+Future<void> _buscarNutriente(WidgetTester tester, String seccion, String nombre) async {
+  await tester.scrollUntilVisible(find.text(seccion), 200, scrollable: find.byType(Scrollable).first);
+  await tester.ensureVisible(find.text(seccion));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(seccion));
+  await tester.pumpAndSettle();
+  await tester.ensureVisible(find.text(nombre));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   setUp(() => eleccionesDePrueba = {});
 
   testWidgets('sin perfil, Para vos invita a completarlo', (tester) async {
     await _iniciar(tester, null);
-    expect(find.text('Cargar mis datos'), findsOneWidget);
+    expect(find.text('Empezar'), findsOneWidget);
   });
 
   testWidgets('con perfil, Para vos muestra recetas ajustadas', (tester) async {
     await _iniciar(tester, perfilEjemplo);
     expect(find.text('2000 kcal'), findsOneWidget);
     expect(find.textContaining('meta 500 kcal'), findsOneWidget); // desayuno
-    expect(find.text('Ajustada'), findsWidgets);
+    // Que están ajustadas lo dice la guía, no cada fila.
+    expect(find.text('Ajustada'), findsNothing);
     // La explicación de la primera vez se cierra y no vuelve.
     expect(find.textContaining('Cada receta ya viene'), findsOneWidget);
     await tester.tap(find.byTooltip('Entendido'));
@@ -238,9 +250,9 @@ void main() {
     expect(find.text('La comí'), findsOneWidget);
     expect(find.text('Pechuga de pollo'), findsOneWidget);
     expect(find.text('200 g'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Magnesio'), 300);
+    await _buscarNutriente(tester, 'Minerales', 'Magnesio');
     expect(find.text('Magnesio'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Leucina'), 300);
+    await _buscarNutriente(tester, 'Aminoácidos esenciales', 'Leucina');
     expect(find.text('Leucina'), findsOneWidget);
   });
 
@@ -248,7 +260,7 @@ void main() {
     await _iniciar(tester, perfilEjemplo, const {'leche-descremada': PreferenciaAlimento(motivo: Motivo.meCaeMal)});
     await tester.tap(find.text('Mi día'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Calcio'), 200);
+    await _buscarNutriente(tester, 'Minerales', 'Calcio');
     await tester.tap(find.text('Calcio'));
     await tester.pumpAndSettle();
     expect(find.text('Te faltan 1000 mg para llegar a 1000.'), findsOneWidget);
@@ -270,7 +282,7 @@ void main() {
     await _iniciar(tester, perfilEjemplo);
     await tester.tap(find.text('Mi día'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Calcio'), 200);
+    await _buscarNutriente(tester, 'Minerales', 'Calcio');
     await tester.tap(find.text('Calcio'));
     await tester.pumpAndSettle();
     Future<void> elegirLeche() async {
@@ -311,7 +323,7 @@ void main() {
     await _iniciar(tester, perfilEjemplo);
     await tester.tap(find.text('Mi día'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Sodio'), 200);
+    await _buscarNutriente(tester, 'Minerales', 'Sodio');
     await tester.tap(find.text('Sodio'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Conviene no pasar de 2300 mg'), findsOneWidget);
@@ -482,7 +494,7 @@ void main() {
   testWidgets('cambiar el presupuesto desde Para vos cambia las recetas al momento', (tester) async {
     await _iniciar(tester, perfilEjemplo);
     expect(find.text('Más barata'), findsNothing);
-    await tester.tap(find.text('Sin límite de presupuesto'));
+    await tester.tap(find.text('Presupuesto'));
     await tester.pumpAndSettle();
     // Con $ 4.000 no hace falta abaratar: ya hay recetas que entran tal como están.
     await tester.tap(find.text('\$\u00A06.000'));
@@ -542,11 +554,12 @@ void main() {
     expect(find.text('Avena cocida con manzana'), findsNothing);
 
     // La lista muestra todas las opciones del desayuno y se elige una.
-    final lista = find.byWidgetPredicate((w) => w is Tooltip && (w.message ?? '').startsWith('Ver las')).first;
+    final lista = find.textContaining('Ver las ').first;
     await tester.tap(lista);
     await tester.pumpAndSettle();
     expect(find.text('Opciones para desayuno'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Avena cocida con manzana'), 200, scrollable: find.byType(Scrollable).last);
+    await tester.enterText(find.byType(SearchBar).last, 'avena manzana');
+    await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Avena cocida con manzana'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Avena cocida con manzana'));
@@ -555,7 +568,7 @@ void main() {
     expect(find.text('Avena con banana y mantequilla de maní'), findsNothing);
 
     // Los dados siempre traen otra.
-    await tester.tap(find.byTooltip('Otra opción').first);
+    await tester.tap(find.text('Otra').first);
     await tester.pumpAndSettle();
     expect(find.text('Avena cocida con manzana'), findsNothing);
   });
@@ -567,7 +580,7 @@ void main() {
     final alto = tester.view.physicalSize.height / tester.view.devicePixelRatio;
     const botones = 126 / 2.625;
 
-    await tester.tap(find.text('Sin límite de presupuesto'));
+    await tester.tap(find.text('Presupuesto'));
     await tester.pumpAndSettle();
     final campo = tester.getRect(find.ancestor(of: find.text('Otro monto'), matching: find.byType(TextField)));
     expect(campo.bottom, lessThanOrEqualTo(alto - botones));
@@ -575,7 +588,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Una página abierta encima: lo último de la lista sube por encima de los botones.
-    await tester.tap(find.byTooltip('Logros').first);
+    await tester.tap(find.byTooltip('Racha y logros').first);
     await tester.pumpAndSettle();
     await tester.drag(find.byType(Scrollable).last, const Offset(0, -5000));
     await tester.pumpAndSettle();

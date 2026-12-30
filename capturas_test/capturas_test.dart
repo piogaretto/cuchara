@@ -11,7 +11,7 @@ import 'package:recetas/models/peso.dart';
 import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/diario.dart';
 import 'package:recetas/models/preferencias.dart';
-import 'package:material_ui/material_ui.dart' show CustomScrollView, Image, Key, OutlinedButton, precacheImage, SearchBar, Scrollable, TextField, TextFormField, TextInputAction, Tooltip;
+import 'package:material_ui/material_ui.dart' show CustomScrollView, Image, Key, OutlinedButton, precacheImage, SearchBar, Scrollable, TextField, TextFormField, TextInputAction;
 
 import 'package:recetas/main.dart';
 import 'package:recetas/data/comunidad.dart';
@@ -123,7 +123,7 @@ ComunidadEnMemoria _comunidad({Cuenta? cuenta, bool conGoogle = false}) {
 const _perfil = perfilEjemplo;
 const _conPresupuesto = Perfil(
   gastoBase: 2000,
-  gastoExtra: 500,
+  gastoExtraPuesto: 500,
   objetivo: Objetivo.bajar,
   sexo: Sexo.hombre,
   edad: 30,
@@ -133,7 +133,7 @@ const _conPresupuesto = Perfil(
 );
 Perfil _presupuesto(double mensual) => Perfil(
       gastoBase: 2000,
-      gastoExtra: 500,
+      gastoExtraPuesto: 500,
       objetivo: Objetivo.bajar,
       sexo: Sexo.hombre,
       edad: 30,
@@ -181,7 +181,7 @@ void main() {
     testWidgets('para vos $n', (t) async {
       await _app(t, _perfil, b);
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/1_para_vos_$n.png'));
-      await t.tap(find.byWidgetPredicate((w) => w is Tooltip && (w.message ?? '').startsWith('Ver las')).first);
+      await t.tap(find.textContaining('Ver las ').first);
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/1b_para_vos_opciones_$n.png'));
     });
@@ -209,7 +209,7 @@ void main() {
     });
     testWidgets('perfil actividad $n', (t) async {
       await _app(t, const Perfil(
-          gastoBase: 2200, gastoExtra: 400, sexo: Sexo.hombre, edad: 25, pesoKg: 65, alturaCm: 175,
+          gastoBase: 2200, gastoExtraPuesto: 400, sexo: Sexo.hombre, edad: 25, pesoKg: 65, alturaCm: 175,
           actividad: Actividad.fuerza), b);
       await t.tap(find.text('Perfil'));
       await t.pumpAndSettle();
@@ -284,7 +284,7 @@ void main() {
       await _app(t, _perfil, b, null, null, _comunidad(cuenta: const Cuenta(id: 'yo', nombre: 'Juan')));
       await t.tap(find.text('Explorar'));
       await t.pumpAndSettle();
-      await t.tap(find.text('Compartir'));
+      await t.tap(find.text('Subir receta'));
       await t.pumpAndSettle();
       await t.enterText(find.byType(TextFormField).first, 'Wok de pollo y chauchas');
       await t.testTextInput.receiveAction(TextInputAction.done);
@@ -305,7 +305,7 @@ void main() {
       await _app(t, _perfil, b, null, null, _comunidad(conGoogle: true));
       await t.tap(find.text('Explorar'));
       await t.pumpAndSettle();
-      await t.tap(find.text('Compartir').first);
+      await t.tap(find.text('Subir receta').first);
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/17_entrar_$n.png'));
     });
@@ -334,6 +334,9 @@ void main() {
     testWidgets('sugerencias por nutriente $n', (t) async {
       await _app(t, _perfil, b, null, _guardadas, null, {'2026-12-17': _dia});
       await t.tap(find.text('Mi día'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Vitaminas'));
+      await t.tap(find.text('Vitaminas'));
       await t.pumpAndSettle();
       await _ir(t, find.text('Vitamina C'));
       await t.tap(find.text('Vitamina C'));
@@ -428,7 +431,7 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.byTooltip('Lista de compras'));
       await t.pumpAndSettle();
-      await t.tap(find.text('Banana'));
+      await t.tap(find.text('Pechuga de pollo'));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/25_lista_compras_$n.png'));
       await t.tap(find.text('Semana'));
@@ -621,7 +624,7 @@ void main() {
       };
       await _app(t, _perfil, b, _prefs, null, null, diario);
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/19_para_vos_racha_$n.png'));
-      await t.tap(find.byTooltip('Logros').first);
+      await t.tap(find.byTooltip('Racha y logros').first);
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/20_logros_$n.png'));
     });

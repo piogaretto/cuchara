@@ -113,10 +113,19 @@ class _InicioState extends State<Inicio> {
       ),
     );
 
+    // Atrás vuelve a Para vos antes de salir de la app.
+    Widget conAtras(Widget pantalla) => PopScope(
+      canPop: _indice == 0,
+      onPopInvokedWithResult: (salio, _) {
+        if (!salio) _irA(0);
+      },
+      child: pantalla,
+    );
+
     // Teléfono: barra inferior. Tablet o pantalla ancha: riel lateral.
     final ancho = MediaQuery.sizeOf(context).width >= 600;
     if (ancho) {
-      return Scaffold(
+      return conAtras(Scaffold(
         body: Row(
           children: [
             SafeArea(
@@ -134,9 +143,9 @@ class _InicioState extends State<Inicio> {
             Expanded(child: contenido),
           ],
         ),
-      );
+      ));
     }
-    return Scaffold(
+    return conAtras(Scaffold(
       body: contenido,
       bottomNavigationBar: NavigationBar(
         selectedIndex: _indice,
@@ -145,7 +154,7 @@ class _InicioState extends State<Inicio> {
           for (final d in _destinos) NavigationDestination(icon: Icon(d.$1), selectedIcon: Icon(d.$2), label: d.$3),
         ],
       ),
-    );
+    ));
   }
 }
 

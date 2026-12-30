@@ -11,8 +11,9 @@ import '../tema/tema.dart';
 import '../widgets/comunes.dart';
 import '../widgets/hoja.dart';
 
-/// Lo que hay que comprar para comer lo que la persona puso en el día (lo
-/// guardado y lo ya anotado), para uno o varios días iguales. Junta cada
+/// Lo que hay que comprar para comer lo que la persona guardó para el día,
+/// para uno o varios días iguales. Lo que ya comió hoy no se compra para hoy,
+/// pero sí para los días que siguen. Junta cada
 /// alimento de todas las recetas, lo ordena por pasillo y dice cuánto sale.
 /// Lo que ya está en casa se tilda y deja de sumar.
 class ListaComprasPage extends ConsumerStatefulWidget {
@@ -34,7 +35,7 @@ class _ListaComprasPageState extends ConsumerState<ListaComprasPage> {
     final tema = Theme.of(context);
     final consumos = ref.watch(consumosParaComprarProvider);
     final tengo = ref.watch(tengoProvider).value ?? const <String>{};
-    final items = consumos.whenData((c) => armarListaCompras(c, dias: _dias)).value;
+    final items = consumos.whenData((c) => armarListaCompras(c.guardadas, yaComidas: c.comidas, dias: _dias)).value;
     final faltan = items?.where((i) => !tengo.contains(i.alimento.id)).toList() ?? const [];
     final total = faltan.fold<double>(0, (s, i) => s + i.costo);
     final secundario = tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant);
@@ -72,7 +73,9 @@ class _ListaComprasPageState extends ConsumerState<ListaComprasPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Todo lo que lleva lo que guardaste y anotaste hoy en Mi día, junto y por pasillo.'.tr,
+                    _dias == 1
+                        ? 'Todo lo que llevan las recetas que guardaste, junto y por pasillo. Lo que ya comiste no se suma.'.tr
+                        : 'Todo lo que lleva tu día, junto y por pasillo. Lo que ya comiste hoy se suma solo para los días que siguen.'.tr,
                     style: secundario,
                   ),
                   const SizedBox(height: 16),
@@ -116,8 +119,8 @@ class _ListaComprasPageState extends ConsumerState<ListaComprasPage> {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 32, 20, 0),
                 child: Text(
-                  'Todavía no hay nada para comprar. Guardá recetas desde Para vos o anotá lo que '
-                          'vas a comer en Mi día, y acá aparece lo que hace falta.'
+                  'Todavía no hay nada para comprar. Guardá recetas desde Para vos y acá aparece '
+                          'lo que hace falta.'
                       .tr,
                   style: secundario,
                 ),

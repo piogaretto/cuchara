@@ -54,6 +54,10 @@ void main() {
     expect(nivelDe(160).nombre, 'Pinche');
     expect(nivelDe(160).avance(160), closeTo(100 / 120, 1e-9));
     expect(nivelDe(99999).hasta, isNull);
+    // El snack ocupa el lugar de la merienda.
+    expect(esDiaRedondo(_recetas(['a', 'b', 's', 'd']), const {
+      'a': TipoComida.desayuno, 'b': TipoComida.almuerzo, 's': TipoComida.snack, 'd': TipoComida.cena, //
+    }), isTrue);
     // No se inflan los puntos anotando de más.
     expect(calcularPuntos({'2026-12-14': _recetas(List.filled(20, 'a'))}, _tipos, 0), 60);
   });
@@ -73,7 +77,9 @@ void main() {
     final botones = find.text('Guardar en Mi día');
     final n = botones.evaluate().length;
     expect(n, greaterThan(1));
-    expect(find.text('0/$n'), findsOneWidget);
+    // El snack va en lugar de la merienda: son cinco bloques y cuatro comidas.
+    expect(n, 5);
+    expect(find.text('0/4'), findsOneWidget);
 
     // Guardar y volver a tocar la saca.
     await tester.tap(botones.first);
@@ -88,7 +94,7 @@ void main() {
       await tester.pumpAndSettle();
     }
     // Guardar no cuenta como comido.
-    expect(find.text('0/$n'), findsOneWidget);
+    expect(find.text('0/4'), findsOneWidget);
 
     await tester.tap(find.text('Mi día'));
     await tester.pumpAndSettle();
@@ -98,17 +104,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('La comí'), findsNWidgets(n - 1));
     expect(find.text('Comido hoy'), findsOneWidget);
+
+    // Sin querer: se deshace y vuelve a estar guardada, sin nada comido.
+    await tester.tap(find.text('Deshacer'));
+    await tester.pumpAndSettle();
+    expect(find.text('La comí'), findsNWidgets(n));
+    expect(find.textContaining('Todavía no anotaste nada hoy'), findsOneWidget);
+    await tester.tap(find.text('La comí').first);
+    await tester.pumpAndSettle();
+    // Festeja una sola vez: con la que completa el día, no con la que sobra.
+    var redondos = 0;
     for (var i = 1; i < n; i++) {
       await tester.tap(find.text('La comí').first);
       await tester.pumpAndSettle();
+      if (find.textContaining('¡Día redondo!').evaluate().isNotEmpty) redondos++;
     }
     expect(find.text('Guardadas'), findsNothing);
-    expect(find.textContaining('¡Día redondo!'), findsOneWidget);
+    expect(redondos, 1);
 
     await tester.tap(find.text('Para vos'));
     await tester.pumpAndSettle();
     expect(find.text('¡Listo!'), findsOneWidget);
-    expect(find.text('1 día'), findsOneWidget);
-    expect(find.text('Nivel 2'), findsOneWidget);
+    expect(find.text('1 día · Nivel 2'), findsOneWidget);
   });
 }

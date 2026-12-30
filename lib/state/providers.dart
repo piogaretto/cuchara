@@ -269,13 +269,23 @@ class DiaNotifier extends AsyncNotifier<List<EntradaDia>> {
 
   Future<void> quitar(int i) => _guardar([...?state.value]..removeAt(i));
 
+  /// La vuelve a poner donde estaba (al deshacer "La comí").
+  Future<void> insertar(int i, EntradaDia e) {
+    final actual = [...?state.value];
+    return _guardar(actual..insert(i.clamp(0, actual.length), e));
+  }
+
+  /// Saca la receta de las guardadas, esté las veces que esté.
+  Future<void> quitarReceta(String recetaId) =>
+      _guardar([for (final e in state.value ?? const <EntradaDia>[]) if (e is! EntradaReceta || e.recetaId != recetaId) e]);
+
   Future<void> vaciar() => _guardar([]);
 
   /// Guarda la receta o, si ya estaba guardada, la saca.
   Future<void> alternarReceta(String recetaId) async {
     final actual = state.value ?? await future;
-    final i = actual.indexWhere((e) => e is EntradaReceta && e.recetaId == recetaId);
-    return i >= 0 ? quitar(i) : agregar(EntradaReceta(recetaId: recetaId));
+    final guardada = actual.any((e) => e is EntradaReceta && e.recetaId == recetaId);
+    return guardada ? quitarReceta(recetaId) : agregar(EntradaReceta(recetaId: recetaId));
   }
 
   Future<void> _guardar(List<EntradaDia> nuevo) async {
@@ -340,7 +350,12 @@ class DiarioNotifier extends AsyncNotifier<Diario> {
 
   List<EntradaDia> _de(String fecha) => [...?state.value?[fecha]];
 
-  Future<void> agregar(String fecha, EntradaDia e) async => _poner(fecha, _de(fecha)..add(await _fijar(fecha, e)));
+  /// Devuelve la entrada como quedó anotada, con sus metas.
+  Future<EntradaDia> agregar(String fecha, EntradaDia e) async {
+    final fijada = await _fijar(fecha, e);
+    await _poner(fecha, _de(fecha)..add(fijada));
+    return fijada;
+  }
 
   Future<void> agregarVarias(String fecha, List<EntradaDia> es) async =>
       _poner(fecha, _de(fecha)..addAll([for (final e in es) await _fijar(fecha, e)]));
@@ -371,6 +386,12 @@ class DiarioNotifier extends AsyncNotifier<Diario> {
   Future<void> reemplazar(String fecha, int i, EntradaDia e) => _poner(fecha, _de(fecha)..[i] = e);
 
   Future<void> quitar(String fecha, int i) => _poner(fecha, _de(fecha)..removeAt(i));
+
+  /// Saca esa misma entrada, si todavía está.
+  Future<void> quitarEntrada(String fecha, EntradaDia e) async {
+    final i = _de(fecha).indexWhere((x) => identical(x, e));
+    if (i >= 0) await quitar(fecha, i);
+  }
 
   Future<void> _poner(String fecha, List<EntradaDia> entradas) async {
     final nuevo = {...?state.value, fecha: entradas};
@@ -438,12 +459,14 @@ class TengoNotifier extends AsyncNotifier<Set<String>> {
 
 final tengoProvider = AsyncNotifierProvider<TengoNotifier, Set<String>>(TengoNotifier.new);
 
-/// Todo lo del día para comprar: lo guardado para comer y lo ya anotado hoy,
-/// resuelto a alimentos (con las cantidades ajustadas de cada receta).
-final consumosParaComprarProvider = FutureProvider<List<List<Consumo>>>((ref) async {
+/// Lo del día para comprar, resuelto a alimentos (con las cantidades
+/// ajustadas de cada receta): lo guardado para comer y, aparte, lo que ya se
+/// comió hoy, que solo hace falta para los días que siguen.
+final consumosParaComprarProvider =
+    FutureProvider<({List<List<Consumo>> guardadas, List<List<Consumo>> comidas})>((ref) async {
   final hoy = claveFecha(ref.watch(hoyProvider));
-  return [
-    ...await ref.watch(consumosGuardadasProvider.future),
-    ...await ref.watch(consumosDelDiarioProvider(hoy).future),
-  ];
+  return (
+    guardadas: await ref.watch(consumosGuardadasProvider.future),
+    comidas: await ref.watch(consumosDelDiarioProvider(hoy).future),
+  );
 });

@@ -28,6 +28,11 @@ class Juego {
   Nivel get nivel => nivelDe(puntos);
 }
 
+/// Lo mismo, contando el snack como la merienda: para el anillo del día.
+final lugaresHechosHoyProvider = FutureProvider<Set<TipoComida>>(
+  (ref) async => {for (final t in await ref.watch(comidasHechasHoyProvider.future)) lugarDe(t)},
+);
+
 final juegoProvider = FutureProvider<Juego>((ref) async {
   final diario = await ref.watch(diarioProvider.future);
   final tipos = await ref.watch(tiposDeRecetaProvider.future);
@@ -45,20 +50,29 @@ final juegoProvider = FutureProvider<Juego>((ref) async {
 });
 
 /// Pasa una receta guardada al diario de hoy: "La comí", en Mi día.
-Future<void> comerGuardada(WidgetRef ref, int i) async {
+/// Devuelve cómo deshacerlo; null si no había nada que pasar.
+Future<Future<void> Function()?> comerGuardada(WidgetRef ref, int i) async {
   final guardadas = await ref.read(diaProvider.future);
-  if (i < 0 || i >= guardadas.length) return;
+  if (i < 0 || i >= guardadas.length) return null;
   final entrada = guardadas[i];
-  await ref.read(diarioProvider.notifier).agregar(claveFecha(ref.read(hoyProvider)), entrada);
-  await ref.read(diaProvider.notifier).quitar(i);
+  final hoy = claveFecha(ref.read(hoyProvider));
+  final diario = ref.read(diarioProvider.notifier);
+  final dia = ref.read(diaProvider.notifier);
+  final anotada = await diario.agregar(hoy, entrada);
+  await dia.quitar(i);
+  return () async {
+    await diario.quitarEntrada(hoy, anotada);
+    await dia.insertar(i, entrada);
+  };
 }
 
-/// Las comidas que arma Para vos hoy: cuando todas tienen una receta en el
+/// Las comidas que arma Para vos hoy, con el snack en el lugar de la
+/// merienda: cuando todas tienen una receta en el
 /// diario, el día está redondo.
 final comidasDelDiaProvider = FutureProvider<Set<TipoComida>>((ref) async {
   final r = await ref.watch(paraVosProvider.future);
   if (r == null) return {};
-  return {for (final a in r.recetas) a.receta.tipoComida};
+  return {for (final a in r.recetas) lugarDe(a.receta.tipoComida)};
 });
 
 class LogrosVistosNotifier extends AsyncNotifier<Set<String>?> {

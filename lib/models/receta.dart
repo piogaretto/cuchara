@@ -40,6 +40,7 @@ class Receta {
     required this.tipoComida,
     required this.ingredientes,
     required this.pasos,
+    this._pasosEscritos,
     this.etiquetas = const [],
     this.tiempoMinutos,
     this.rinde = 1,
@@ -58,6 +59,12 @@ class Receta {
   /// Ingredientes con cantidades para UNA porción.
   final List<Ingrediente> ingredientes;
   final List<String> pasos;
+
+  /// Los pasos antes de pasarlos a las palabras de otro país; null si son
+  /// los mismos.
+  final List<String>? _pasosEscritos;
+  List<String> get pasosEscritos => _pasosEscritos ?? pasos;
+
   final List<String> etiquetas;
   final int? tiempoMinutos;
 
@@ -92,6 +99,7 @@ class Receta {
         tipoComida: tipoComida,
         ingredientes: nuevos,
         pasos: pasos,
+        pasosEscritos: _pasosEscritos,
         etiquetas: etiquetas,
         tiempoMinutos: tiempoMinutos,
         rinde: rinde,
@@ -117,6 +125,7 @@ class Receta {
             .map((e) => Ingrediente.fromJson(e as Map<String, dynamic>, catalogo, rinde: rinde))
             .toList(),
         pasos: (json['pasos'] as List? ?? []).cast<String>(),
+        pasosEscritos: (json['pasosEscritos'] as List?)?.cast<String>(),
         etiquetas: (json['etiquetas'] as List? ?? []).cast<String>(),
         tiempoMinutos: json['tiempoMinutos'] as int?,
         rinde: rinde,
