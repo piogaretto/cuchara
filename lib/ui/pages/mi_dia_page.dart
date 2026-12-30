@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../logic/analisis_dia.dart';
 import '../../logic/busqueda.dart';
+import '../../logic/frecuentes.dart';
 import '../../logic/medidas.dart';
 import '../../logic/nutrientes.dart';
 import '../../logic/texto.dart';
@@ -24,11 +25,15 @@ import '../widgets/aporte_al_dia.dart';
 import '../widgets/buscador_alimentos.dart';
 import '../widgets/hoja_sugerencias.dart';
 import 'bienvenida_page.dart';
+import 'cargar_alimento_page.dart';
 import 'detalle_alimento_page.dart';
 import 'detalle_receta_page.dart';
 import 'diario_page.dart';
 import 'lista_compras_page.dart';
+import 'plan_page.dart';
 import '../widgets/hoja.dart';
+import '../widgets/porciones.dart';
+import '../widgets/repetir_dia.dart';
 import '../widgets/selector_cantidad.dart';
 import '../../l10n/traducir.dart';
 
@@ -38,12 +43,15 @@ abstract interface class EditorDia {
   Future<void> reemplazar(int i, EntradaDia e);
   Future<void> quitar(int i);
 
+  /// Vuelve a poner una entrada en su lugar (al deshacer).
+  Future<void> insertar(int i, EntradaDia e);
+
   /// Si lo que se agrega es para hoy.
   bool get esHoy;
 }
 
-class _EditorGuardadas implements EditorDia {
-  const _EditorGuardadas(this.n);
+class EditorGuardadas implements EditorDia {
+  const EditorGuardadas(this.n);
 
   final DiaNotifier n;
 
@@ -58,6 +66,9 @@ class _EditorGuardadas implements EditorDia {
 
   @override
   Future<void> quitar(int i) => n.quitar(i);
+
+  @override
+  Future<void> insertar(int i, EntradaDia e) => n.insertar(i, e);
 }
 
 /// Edita un día del diario (`aaaa-mm-dd`).
@@ -78,6 +89,32 @@ class EditorDiario implements EditorDia {
 
   @override
   Future<void> quitar(int i) => n.quitar(fecha, i);
+
+  @override
+  Future<void> insertar(int i, EntradaDia e) => n.insertar(fecha, i, e);
+}
+
+/// Edita un día de la semana planificada.
+class EditorPlan implements EditorDia {
+  const EditorPlan(this.n, this.fecha);
+
+  final PlanNotifier n;
+  final String fecha;
+
+  @override
+  bool get esHoy => false;
+
+  @override
+  Future<void> agregar(EntradaDia e) => n.agregar(fecha, e);
+
+  @override
+  Future<void> reemplazar(int i, EntradaDia e) => n.reemplazar(fecha, i, e);
+
+  @override
+  Future<void> quitar(int i) => n.quitar(fecha, i);
+
+  @override
+  Future<void> insertar(int i, EntradaDia e) => n.insertar(fecha, i, e);
 }
 
 /// Lo que la persona comió hoy y cuánto cubre de cada nutriente. Arriba,
@@ -90,7 +127,9 @@ class MiDiaPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final hoy = claveFecha(ref.watch(hoyProvider));
+    final fecha = ref.watch(hoyProvider);
+    final hoy = claveFecha(fecha);
+    final ayer = DateTime(fecha.year, fecha.month, fecha.day - 1);
     final comido = ref.watch(diarioProvider).value?[hoy] ?? const <EntradaDia>[];
     return CustomScrollView(
       slivers: [
@@ -112,6 +151,7 @@ class MiDiaPage extends ConsumerWidget {
           ],
         ),
         const _Guardadas(),
+        const SliverToBoxAdapter(child: _TuSemana()),
         if (comido.isNotEmpty || (ref.watch(diaProvider).value?.isNotEmpty ?? false))
           SliverToBoxAdapter(child: EncabezadoSeccion('Comido hoy'.tr)),
         ...contenidoDelDia(
@@ -125,6 +165,14 @@ class MiDiaPage extends ConsumerWidget {
           textoVacio: 'Todavía no anotaste nada hoy. Guardá recetas desde Para vos y marcalas '
               'acá cuando las comas, o sumá lo que comiste con los botones de abajo. '
               'Cada comida anotada suma a tu racha.'.tr,
+          masBotones: [
+            if (ref.watch(diarioProvider).value?[claveFecha(ayer)] case final deAyer? when deAyer.isNotEmpty)
+              TextButton.icon(
+                onPressed: () => repetirDia(context, ref, deAyer),
+                icon: const Icon(Icons.replay),
+                label: Text('Repetir lo de ayer'.tr),
+              ),
+          ],
         ),
         const SliverPadding(padding: EdgeInsets.only(bottom: 32)),
         const FinSeguro(),
@@ -149,15 +197,29 @@ class _Guardadas extends ConsumerWidget {
     final recetas = {for (final r in ref.watch(recetasDisponiblesProvider).value ?? const <Receta>[]) r.id: r};
     final catalogo = ref.watch(catalogoProvider).value;
     final consumos = ref.watch(consumosGuardadasProvider).value;
-    final editor = _EditorGuardadas(ref.read(diaProvider.notifier));
+    final editor = EditorGuardadas(ref.read(diaProvider.notifier));
     final tema = Theme.of(context);
 
     Future<void> comer(BuildContext boton, int i) async {
+      // Con varias porciones guardadas (se cocinó de más), cuántas comió.
+      double? porciones;
+      if (guardadas[i] case EntradaReceta(porciones: final hay) when hay > 1) {
+        porciones = await pedirPorciones(
+          context,
+          titulo: '¿Cuánto comiste?'.tr,
+          boton: 'Anotar'.tr,
+          maximo: hay,
+          detalle: (n) => n < hay
+              ? 'Quedan guardadas ${porcionesLegibles(hay - n)} para otro momento.'.tr
+              : 'No queda nada guardado.'.tr,
+        );
+        if (porciones == null || !context.mounted) return;
+      }
       HapticFeedback.lightImpact();
-      mostrarPuntos(boton, 10);
+      if (boton.mounted) mostrarPuntos(boton, 10);
       final messenger = ScaffoldMessenger.of(context);
       final antes = await ref.read(lugaresHechosHoyProvider.future);
-      final deshacer = await comerGuardada(ref, i);
+      final deshacer = await comerGuardada(ref, i, porciones: porciones);
       if (deshacer == null) return;
       final todas = await ref.read(comidasDelDiaProvider.future);
       final despues = await ref.read(lugaresHechosHoyProvider.future);
@@ -175,7 +237,7 @@ class _Guardadas extends ConsumerWidget {
     }
 
     void editar(int i) =>
-        _editar(context, editor, i, guardadas[i], catalogo, quitarTexto: 'Sacar de guardadas'.tr);
+        editarEntrada(context, editor, i, guardadas[i], catalogo, quitarTexto: 'Sacar de guardadas'.tr);
 
     return SliverList.list(
       children: [
@@ -194,7 +256,7 @@ class _Guardadas extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(_nombre(guardadas[i], recetas, catalogo), style: tema.textTheme.titleMedium),
+                        Text(nombreDeEntrada(guardadas[i], recetas, catalogo), style: tema.textTheme.titleMedium),
                         const SizedBox(height: 2),
                         Text(
                           [
@@ -247,6 +309,36 @@ class _Guardadas extends ConsumerWidget {
   }
 }
 
+/// La entrada a la semana planificada, con cuánto hay elegido.
+class _TuSemana extends ConsumerWidget {
+  const _TuSemana();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final hoy = claveFecha(ref.watch(hoyProvider));
+    final plan = ref.watch(planProvider).value ?? const {};
+    final n = plan.entries.where((e) => e.key.compareTo(hoy) > 0).fold<int>(0, (s, e) => s + e.value.length);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+      child: Card.filled(
+        margin: EdgeInsets.zero,
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          leading: const Icon(Icons.calendar_month_outlined),
+          title: Text('Tu semana'.tr),
+          subtitle: Text(switch (n) {
+            0 => 'Elegí de antemano qué comer cada día.'.tr,
+            1 => '1 comida planificada para los próximos días.'.tr,
+            _ => '$n comidas planificadas para los próximos días.'.tr,
+          }),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => abrirPlan(context),
+        ),
+      ),
+    );
+  }
+}
+
 /// Las entradas de un día, los botones para sumar y las barras de cada
 /// nutriente. Lo comparten Mi día y el diario.
 List<Widget> contenidoDelDia(
@@ -258,6 +350,7 @@ List<Widget> contenidoDelDia(
   required EditorDia editor,
   required VoidCallback alIrAPerfil,
   required String textoVacio,
+  List<Widget> masBotones = const [],
 }) {
   final tema = Theme.of(context);
   final recetas = {for (final r in ref.watch(recetasDisponiblesProvider).value ?? const <Receta>[]) r.id: r};
@@ -276,15 +369,16 @@ List<Widget> contenidoDelDia(
         for (var i = 0; i < entradas.length; i++)
           _FilaEntrada(
             entrada: entradas[i],
-            nombre: _nombre(entradas[i], recetas, catalogo),
+            nombre: nombreDeEntrada(entradas[i], recetas, catalogo),
             cantidad: switch (entradas[i]) {
-              final EntradaAlimento e => _cantidadAnotada(e, catalogo),
+              final EntradaAlimento e =>
+                [_cantidadAnotada(e, catalogo), if (e.comida != null) e.comida!.etiqueta].join(' · '),
               _ => '',
             },
             kcal: consumos == null || i >= consumos.length
                 ? 0
                 : consumos[i].fold<double>(0, (s, c) => s + c.alimento.kcalPor100 * c.cantidad / 100),
-            onTap: () => _editar(
+            onTap: () => editarEntrada(
               context,
               editor,
               i,
@@ -303,7 +397,7 @@ List<Widget> contenidoDelDia(
             runSpacing: 8,
             children: [
               FilledButton.tonalIcon(
-                onPressed: () => _agregarReceta(context, editor),
+                onPressed: () => agregarRecetaAlDia(context, editor),
                 icon: const Icon(Icons.restaurant_menu),
                 label: Text('Agregar receta'.tr),
               ),
@@ -312,6 +406,7 @@ List<Widget> contenidoDelDia(
                 icon: const Icon(Icons.add),
                 label: Text('Agregar alimento'.tr),
               ),
+              ...masBotones,
             ],
           ),
         ),
@@ -442,7 +537,7 @@ List<Widget> seccionesDeNutrientes(
   ];
 }
 
-String _nombre(EntradaDia e, Map<String, Receta> recetas, Catalogo? catalogo) => switch (e) {
+String nombreDeEntrada(EntradaDia e, Map<String, Receta> recetas, Catalogo? catalogo) => switch (e) {
       EntradaReceta(:final recetaId) => recetas[recetaId]?.titulo ?? 'Receta que ya no existe'.tr,
       EntradaAlimento(:final alimentoId) => catalogo?.buscar(alimentoId)?.nombre ?? 'Alimento que ya no existe'.tr,
     };
@@ -455,7 +550,7 @@ String _cantidadAnotada(EntradaAlimento e, Catalogo? catalogo) => switch (catalo
 
 /// Tocar una receta del buscador abre su detalle, con todo lo que se ve en
 /// Para vos; de ahí se agrega o se vuelve a la búsqueda.
-Future<void> _agregarReceta(BuildContext context, EditorDia editor) async {
+Future<void> agregarRecetaAlDia(BuildContext context, EditorDia editor) async {
   final entrada = await mostrarHoja<EntradaReceta>(
     context: context,
     isScrollControlled: true,
@@ -466,27 +561,46 @@ Future<void> _agregarReceta(BuildContext context, EditorDia editor) async {
   if (entrada != null) await editor.agregar(entrada);
 }
 
+/// La comida que se propone al anotar un alimento: la de la hora, si es hoy.
+TipoComida? _comidaSugerida(BuildContext context, EditorDia editor) =>
+    editor.esHoy ? comidaDeLaHora(ProviderScope.containerOf(context).read(relojProvider)()) : null;
+
 /// Igual que con las recetas: tocar un alimento muestra sus macros, precio y
-/// nutrientes antes de agregarlo.
+/// nutrientes antes de agregarlo. Arriba, los que más se anotan.
 Future<void> _agregarAlimento(BuildContext context, EditorDia editor) async {
+  final c = ProviderScope.containerOf(context);
+  final comida = _comidaSugerida(context, editor);
   final entrada = await mostrarHoja<EntradaAlimento>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
     useSafeArea: true,
-    builder: (hoja) => BuscadorAlimentos(
-      pregunta: '¿Qué alimento?'.tr,
-      alTocar: (a) async {
+    builder: (hoja) {
+      Future<void> ver(Alimento a, [EntradaAlimento? inicial]) async {
         final e = await Navigator.of(hoja).push<EntradaAlimento>(
-          MaterialPageRoute(builder: (_) => DetalleAlimentoPage(alimento: a)),
+          MaterialPageRoute(builder: (_) => DetalleAlimentoPage(alimento: a, inicial: inicial, comida: comida)),
         );
         if (e != null && hoja.mounted) Navigator.of(hoja).pop(e);
-      },
-      alSumar: (a) async {
-        final e = await _pedirCantidad(hoja, ControlCantidad(a));
-        if (e != null && hoja.mounted) Navigator.of(hoja).pop(e);
-      },
-    ),
+      }
+
+      return BuscadorAlimentos(
+        pregunta: '¿Qué alimento?'.tr,
+        frecuentes: alimentosFrecuentes(c.read(diarioProvider).value ?? const {}, c.read(hoyProvider)),
+        alTocar: ver,
+        alSumar: (a) async {
+          final e = await _pedirCantidad(hoja, ControlCantidad(a)..comida = comida);
+          if (e != null && hoja.mounted) Navigator.of(hoja).pop(e);
+        },
+        alTocarFrecuente: ver,
+        alSumarFrecuente: (e) => Navigator.of(hoja).pop(e.conComida(comida)),
+        alCargar: (nombre) async {
+          final a = await Navigator.of(hoja).push<Alimento>(
+            MaterialPageRoute(builder: (_) => CargarAlimentoPage(nombre: nombre)),
+          );
+          if (a != null && hoja.mounted) await ver(a);
+        },
+      );
+    },
   );
   if (entrada != null) await editor.agregar(entrada);
 }
@@ -497,7 +611,7 @@ Future<void> _sumarDeSugerencia(BuildContext context, EditorDia editor, Resultad
   final s = await mostrarSugerencias(context, r, delDia: true);
   if (s == null || !context.mounted) return;
   final a = s.alimento;
-  final e = await _pedirCantidad(context, ControlCantidad.aproximado(a, s.porcion), sumaA: r);
+  final e = await _pedirCantidad(context, ControlCantidad.aproximado(a, s.porcion)..comida = _comidaSugerida(context, editor), sumaA: r);
   if (e == null) return;
   await editor.agregar(e);
   final cantidad = cantidadDeAlimento(a, e.cantidad, medida: e.medida, unidades: e.unidades);
@@ -519,23 +633,38 @@ void _abrirReceta(BuildContext context, Receta r, EntradaReceta e, {bool deHoy =
     ));
 
 /// Con [receta], la hoja de porciones también la puede abrir.
-Future<void> _editar(BuildContext context, EditorDia editor, int i, EntradaDia e, Catalogo? catalogo,
+Future<void> editarEntrada(BuildContext context, EditorDia editor, int i, EntradaDia e, Catalogo? catalogo,
     {String? quitarTexto, Receta? receta}) async {
-  final quitar = quitarTexto ?? 'Quitar del día'.tr;
+  final quitarDice = quitarTexto ?? 'Quitar del día'.tr;
+  final messenger = ScaffoldMessenger.of(context);
+  final recetas = ProviderScope.containerOf(context).read(recetasDisponiblesProvider).value ?? const <Receta>[];
+  final nombre = nombreDeEntrada(e, {for (final r in recetas) r.id: r}, catalogo);
+
+  Future<void> quitar() async {
+    await editor.quitar(i);
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: Text('Quitaste ${minuscula(nombre)}.'.tr),
+        action: SnackBarAction(label: 'Deshacer'.tr, onPressed: () => editor.insertar(i, e)),
+        persist: false,
+      ));
+  }
+
   switch (e) {
     case EntradaAlimento(:final alimentoId):
       final alimento = catalogo?.buscar(alimentoId);
-      if (alimento == null) return editor.quitar(i);
-      final nueva = await _pedirCantidad(context, ControlCantidad.de(alimento, e), quitarTexto: quitar);
+      if (alimento == null) return quitar();
+      final nueva = await _pedirCantidad(context, ControlCantidad.de(alimento, e), quitarTexto: quitarDice);
       if (nueva == null) return;
-      return nueva.cantidad == 0 ? editor.quitar(i) : editor.reemplazar(i, nueva);
+      return nueva.cantidad == 0 ? quitar() : editor.reemplazar(i, nueva);
     case EntradaReceta():
       final nueva = await mostrarHoja<EntradaReceta?>(
         context: context,
         showDragHandle: true,
         builder: (hoja) => _EditarReceta(
           entrada: e,
-          quitarTexto: quitar,
+          quitarTexto: quitarDice,
           alVer: receta == null
               ? null
               : () {
@@ -545,7 +674,7 @@ Future<void> _editar(BuildContext context, EditorDia editor, int i, EntradaDia e
         ),
       );
       if (nueva == null) return;
-      return nueva.porciones == 0 ? editor.quitar(i) : editor.reemplazar(i, nueva);
+      return nueva.porciones == 0 ? quitar() : editor.reemplazar(i, nueva);
   }
 }
 
@@ -592,6 +721,10 @@ Future<EntradaAlimento?> _pedirCantidad(
                 ),
               ),
             ],
+            const SizedBox(height: 16),
+            Text('¿En qué comida?'.tr, style: Theme.of(context).textTheme.titleSmall),
+            const SizedBox(height: 4),
+            FilaComidas(control: control),
             if (sumaA != null) ...[
               const SizedBox(height: 16),
               // En un teléfono chico con el teclado abierto se desplaza esto,
@@ -671,36 +804,13 @@ class _EditarRecetaState extends State<_EditarReceta> {
 
   @override
   Widget build(BuildContext context) {
-    final tema = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(child: Text('Porciones'.tr, style: tema.textTheme.titleMedium)),
-              IconButton.outlined(
-                tooltip: 'Media porción menos'.tr,
-                onPressed: _e.porciones > 0.5 ? () => setState(() => _e = _e.copyWith(porciones: _e.porciones - 0.5)) : null,
-                icon: const Icon(Icons.remove),
-              ),
-              SizedBox(
-                width: 56,
-                child: Text(
-                  cantidadLegible(_e.porciones),
-                  textAlign: TextAlign.center,
-                  style: tema.textTheme.titleMedium?.copyWith(fontFeatures: cifras),
-                ),
-              ),
-              IconButton.outlined(
-                tooltip: 'Media porción más'.tr,
-                onPressed: _e.porciones < 10 ? () => setState(() => _e = _e.copyWith(porciones: _e.porciones + 0.5)) : null,
-                icon: const Icon(Icons.add),
-              ),
-            ],
-          ),
+          ContadorPorciones(valor: _e.porciones, alCambiar: (n) => setState(() => _e = _e.copyWith(porciones: n))),
           const SizedBox(height: 16),
           SegmentedButton<bool>(
             segments: [
@@ -761,6 +871,12 @@ class _ElegirRecetaState extends ConsumerState<_ElegirReceta> {
   Widget build(BuildContext context) {
     final todas = ref.watch(recetasDisponiblesProvider).value ?? const <Receta>[];
     final recetas = buscarRecetas(todas, _q);
+    final favoritas = ref.watch(favoritasProvider).value ?? const <String>{};
+    final porId = {for (final r in todas) r.id: r};
+    final frecuentes = [
+      for (final e in recetasFrecuentes(ref.watch(diarioProvider).value ?? const {}, ref.watch(hoyProvider)))
+        if (!favoritas.contains(e.recetaId)) ?porId[e.recetaId],
+    ];
     Widget fila(Receta r, String detalle) => FilaReceta(
           titulo: r.titulo,
           detalle: detalle,
@@ -797,6 +913,14 @@ class _ElegirRecetaState extends ConsumerState<_ElegirReceta> {
                     keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                     children: _q.isEmpty
                         ? [
+                            for (final (titulo, propias) in [
+                              ('Tus favoritas'.tr, [for (final r in recetas) if (favoritas.contains(r.id)) r]),
+                              ('Las que más comés'.tr, frecuentes),
+                            ])
+                              if (propias.isNotEmpty) ...[
+                                EncabezadoSeccion(titulo),
+                                for (final r in propias) fila(r, r.descripcion),
+                              ],
                             for (final t in TipoComida.values)
                               if (recetas.any((r) => r.tipoComida == t)) ...[
                                 EncabezadoSeccion(t.etiqueta),

@@ -20,6 +20,7 @@ import '../models/pais.dart';
 import '../models/perfil.dart';
 import '../models/preferencias.dart';
 import '../models/receta.dart';
+import 'alimentos_propios.dart';
 import 'comunidad.dart';
 import 'entrenamientos.dart';
 import '../l10n/traducir.dart';
@@ -92,9 +93,10 @@ String get fuenteMiPrecio => 'tu precio'.tr;
 final catalogoProvider = FutureProvider<Catalogo>((ref) async {
   final base = await ref.watch(catalogoBaseProvider.future);
   final mios = await ref.watch(misPreciosProvider.future);
-  if (mios.isEmpty) return base;
+  final propios = await ref.watch(alimentosPropiosProvider.future);
+  if (mios.isEmpty && propios.isEmpty) return base;
   return Catalogo([
-    for (final a in base.todos) mios[a.id] == null ? a : a.conPrecio(mios[a.id], fuenteMiPrecio),
+    for (final a in base.todos.followedBy([for (final p in propios) p.alimento])) mios[a.id] == null ? a : a.conPrecio(mios[a.id], fuenteMiPrecio),
   ]);
 });
 
@@ -269,23 +271,49 @@ class DiaNotifier extends AsyncNotifier<List<EntradaDia>> {
 
   Future<void> quitar(int i) => _guardar([...?state.value]..removeAt(i));
 
+  /// Cambia esa misma entrada, si todavía está.
+  Future<void> reemplazarEntrada(EntradaDia vieja, EntradaDia nueva) async {
+    final i = (state.value ?? const <EntradaDia>[]).indexWhere((x) => identical(x, vieja));
+    await (i >= 0 ? reemplazar(i, nueva) : agregar(nueva));
+  }
+
+  /// Saca esa misma entrada, si todavía está.
+  Future<void> quitarEntrada(EntradaDia e) async {
+    final i = (state.value ?? const <EntradaDia>[]).indexWhere((x) => identical(x, e));
+    if (i >= 0) await quitar(i);
+  }
+
   /// La vuelve a poner donde estaba (al deshacer "La comí").
   Future<void> insertar(int i, EntradaDia e) {
     final actual = [...?state.value];
     return _guardar(actual..insert(i.clamp(0, actual.length), e));
   }
 
-  /// Saca la receta de las guardadas, esté las veces que esté.
-  Future<void> quitarReceta(String recetaId) =>
-      _guardar([for (final e in state.value ?? const <EntradaDia>[]) if (e is! EntradaReceta || e.recetaId != recetaId) e]);
+  /// Saca la receta de las guardadas, esté las veces que esté. Devuelve cómo
+  /// deshacerlo.
+  Future<Future<void> Function()> quitarReceta(String recetaId) async {
+    final sacadas = [
+      for (final (i, e) in (state.value ?? const <EntradaDia>[]).indexed)
+        if (e is EntradaReceta && e.recetaId == recetaId) (i, e),
+    ];
+    await _guardar([for (final e in state.value ?? const <EntradaDia>[]) if (!sacadas.any((s) => identical(s.$2, e))) e]);
+    return () async {
+      for (final (i, e) in sacadas) {
+        await insertar(i, e);
+      }
+    };
+  }
 
   Future<void> vaciar() => _guardar([]);
 
-  /// Guarda la receta o, si ya estaba guardada, la saca.
-  Future<void> alternarReceta(String recetaId) async {
+  /// Guarda la receta o, si ya estaba guardada, la saca. Devuelve cómo
+  /// deshacer lo segundo.
+  Future<Future<void> Function()?> alternarReceta(String recetaId) async {
     final actual = state.value ?? await future;
     final guardada = actual.any((e) => e is EntradaReceta && e.recetaId == recetaId);
-    return guardada ? quitarReceta(recetaId) : agregar(EntradaReceta(recetaId: recetaId));
+    if (guardada) return quitarReceta(recetaId);
+    await agregar(EntradaReceta(recetaId: recetaId));
+    return null;
   }
 
   Future<void> _guardar(List<EntradaDia> nuevo) async {
@@ -299,11 +327,11 @@ final diaProvider = AsyncNotifierProvider<DiaNotifier, List<EntradaDia>>(DiaNoti
 /// Resuelve las entradas de un día a alimentos y cantidades.
 /// Las recetas "para vos" se ajustan a la meta de [fecha].
 Future<List<List<Consumo>>> _resolver(Ref ref, List<EntradaDia> entradas, String fecha,
-    {Map<TipoComida, MetaComida>? metas}) async {
+    {Map<TipoComida, MetaComida>? metas, Perfil? conPerfil}) async {
   final catalogo = await ref.watch(catalogoProvider.future);
   final recetas = await ref.watch(recetasDisponiblesProvider.future);
   final preferencias = await ref.watch(preferenciasEfectivasProvider.future);
-  final perfil = await ref.watch(perfilDelDiaProvider(fecha).future);
+  final perfil = conPerfil ?? await ref.watch(perfilDelDiaProvider(fecha).future);
   final porId = {for (final r in recetas) r.id: r};
   return [
     for (final e in entradas)
@@ -340,7 +368,12 @@ Map<TipoComida, MetaComida> _metas(Perfil perfil, List<EntradaDia> entradas, Lis
     );
 
 /// La fecha de hoy. Se reemplaza en las pruebas para que no dependan del reloj.
-final hoyProvider = Provider<DateTime>((ref) => soloFecha(DateTime.now()));
+///
+/// Con la app abierta de un día para el otro la renueva `RefrescarAlVolver`.
+final hoyProvider = Provider<DateTime>((ref) => soloFecha(ref.watch(relojProvider)()));
+
+/// Qué hora es. Se reemplaza en las pruebas.
+final relojProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
 /// El diario: lo que la persona anotó que comió cada día. Mi día es el
 /// diario de hoy; de acá salen los nutrientes, la racha y los puntos.
@@ -357,8 +390,15 @@ class DiarioNotifier extends AsyncNotifier<Diario> {
     return fijada;
   }
 
-  Future<void> agregarVarias(String fecha, List<EntradaDia> es) async =>
-      _poner(fecha, _de(fecha)..addAll([for (final e in es) await _fijar(fecha, e)]));
+  /// Devuelve cómo deshacerlo.
+  Future<Future<void> Function()> agregarVarias(String fecha, List<EntradaDia> es) async {
+    final anotadas = [for (final e in es) await agregar(fecha, e)];
+    return () async {
+      for (final e in anotadas) {
+        await quitarEntrada(fecha, e);
+      }
+    };
+  }
 
   /// Una receta para vos que se anota hoy queda con las metas de este
   /// momento: lo comido no cambia si después se entrena o se toca el perfil.
@@ -384,6 +424,12 @@ class DiarioNotifier extends AsyncNotifier<Diario> {
   }
 
   Future<void> reemplazar(String fecha, int i, EntradaDia e) => _poner(fecha, _de(fecha)..[i] = e);
+
+  /// Vuelve a poner una entrada donde estaba (al deshacer).
+  Future<void> insertar(String fecha, int i, EntradaDia e) {
+    final entradas = _de(fecha);
+    return _poner(fecha, entradas..insert(i.clamp(0, entradas.length), e));
+  }
 
   Future<void> quitar(String fecha, int i) => _poner(fecha, _de(fecha)..removeAt(i));
 
@@ -440,8 +486,18 @@ final informeSemanalProvider = FutureProvider.family<InformeSemanal?, String>((r
 
 /// Lo que la persona tildó en la lista de compras porque ya lo tiene.
 class TengoNotifier extends AsyncNotifier<Set<String>> {
+  /// Una compra nueva empieza de cero: lo tildado vale una semana desde la
+  /// última vez que se tildó algo.
+  static const duraDias = 7;
+
   @override
-  Future<Set<String>> build() => ref.read(repositorioPerfilProvider).cargarTengo();
+  Future<Set<String>> build() async {
+    final repo = ref.read(repositorioPerfilProvider);
+    final hoy = ref.watch(hoyProvider);
+    final fecha = await repo.cargarFechaTengo();
+    if (fecha == null || fechaDeClave(fecha).isBefore(DateTime(hoy.year, hoy.month, hoy.day - duraDias + 1))) return {};
+    return repo.cargarTengo();
+  }
 
   Future<void> alternar(String alimentoId) {
     final actual = {...?state.value};
@@ -453,7 +509,9 @@ class TengoNotifier extends AsyncNotifier<Set<String>> {
 
   Future<void> _guardar(Set<String> nuevo) async {
     state = AsyncData(nuevo);
-    await ref.read(repositorioPerfilProvider).guardarTengo(nuevo);
+    final repo = ref.read(repositorioPerfilProvider);
+    await repo.guardarTengo(nuevo);
+    await repo.guardarFechaTengo(claveFecha(ref.read(hoyProvider)));
   }
 }
 
@@ -469,4 +527,104 @@ final consumosParaComprarProvider =
     guardadas: await ref.watch(consumosGuardadasProvider.future),
     comidas: await ref.watch(consumosDelDiarioProvider(hoy).future),
   );
+});
+
+/// Las kcal y la proteína de lo que ya se comió hoy.
+final comidoHoyProvider = FutureProvider<({double kcal, double proteina})>((ref) async {
+  final hoy = claveFecha(ref.watch(hoyProvider));
+  final consumos = (await ref.watch(consumosDelDiarioProvider(hoy).future)).expand((c) => c);
+  return (
+    kcal: consumos.fold<double>(0, (s, c) => s + c.alimento.kcalPor100 * c.cantidad / 100),
+    proteina: consumos.fold<double>(0, (s, c) => s + c.alimento.proteinaPor100 * c.cantidad / 100),
+  );
+});
+
+/// Las recetas favoritas, por id. Quedan en el teléfono.
+class FavoritasNotifier extends AsyncNotifier<Set<String>> {
+  @override
+  Future<Set<String>> build() => ref.read(repositorioPerfilProvider).cargarFavoritas();
+
+  Future<void> alternar(String recetaId) async {
+    final nuevas = {...state.value ?? await future};
+    if (!nuevas.remove(recetaId)) nuevas.add(recetaId);
+    state = AsyncData(nuevas);
+    await ref.read(repositorioPerfilProvider).guardarFavoritas(nuevas);
+  }
+}
+
+final favoritasProvider = AsyncNotifierProvider<FavoritasNotifier, Set<String>>(FavoritasNotifier.new);
+
+/// Las recetas elegidas para los días que vienen, por fecha. Lo de hoy vive en
+/// las guardadas de Mi día ([diaProvider]): cuando llega el día, [traerHoy]
+/// lo pasa ahí.
+class PlanNotifier extends AsyncNotifier<Diario> {
+  @override
+  Future<Diario> build() => ref.read(repositorioPerfilProvider).cargarPlan();
+
+  List<EntradaDia> _de(String fecha) => [...?state.value?[fecha]];
+
+  Future<void> agregar(String fecha, EntradaDia e) => ponerDias({fecha: _de(fecha)..add(e)});
+
+  Future<void> reemplazar(String fecha, int i, EntradaDia e) => ponerDias({fecha: _de(fecha)..[i] = e});
+
+  Future<void> quitar(String fecha, int i) => ponerDias({fecha: _de(fecha)..removeAt(i)});
+
+  Future<void> insertar(String fecha, int i, EntradaDia e) {
+    final entradas = _de(fecha);
+    return ponerDias({fecha: entradas..insert(i.clamp(0, entradas.length), e)});
+  }
+
+  /// Cambia esos días y deja los demás como están.
+  Future<void> ponerDias(Diario dias) async {
+    final nuevo = {...state.value ?? await future, ...dias}..removeWhere((_, e) => e.isEmpty);
+    state = AsyncData(nuevo);
+    await ref.read(repositorioPerfilProvider).guardarPlan(nuevo);
+  }
+
+  /// Pasa lo planificado para hoy a las guardadas de Mi día y olvida lo de
+  /// los días que ya pasaron. Lo que ya estaba guardado no se repite.
+  Future<void> traerHoy() async {
+    final plan = await future;
+    final hoy = claveFecha(ref.read(hoyProvider));
+    final vencidos = [for (final f in plan.keys) if (f.compareTo(hoy) <= 0) f];
+    if (vencidos.isEmpty) return;
+    final guardadas = await ref.read(diaProvider.future);
+    final ya = {for (final e in guardadas) if (e is EntradaReceta) e.recetaId};
+    for (final e in plan[hoy] ?? const <EntradaDia>[]) {
+      if (e is! EntradaReceta || ya.add(e.recetaId)) await ref.read(diaProvider.notifier).agregar(e);
+    }
+    await ponerDias({for (final f in vencidos) f: const []});
+  }
+}
+
+final planProvider = AsyncNotifierProvider<PlanNotifier, Diario>(PlanNotifier.new);
+
+/// Lo planificado, resuelto a alimentos: por fecha, cada receta. Los días que
+/// vienen van con la meta de un día cualquiera.
+final consumosDelPlanProvider = FutureProvider<Map<String, List<List<Consumo>>>>((ref) async {
+  final plan = await ref.watch(planProvider.future);
+  final perfil = await ref.watch(perfilProvider.future);
+  return {
+    for (final e in plan.entries) e.key: await _resolver(ref, e.value, e.key, conPerfil: perfil),
+  };
+});
+
+/// Por comida, las recetas que mejor van con la persona un día cualquiera,
+/// de la mejor a la peor: con ellas se arma la semana.
+final recetasParaPlanificarProvider = FutureProvider.autoDispose<Map<TipoComida, List<RecetaAjustada>>>((ref) async {
+  final perfil = await ref.watch(perfilProvider.future);
+  if (perfil == null) return const {};
+  final catalogo = await ref.watch(catalogoProvider.future);
+  final preferencias = await ref.watch(preferenciasEfectivasProvider.future);
+  final porComida = <TipoComida, List<RecetaAjustada>>{};
+  for (final p in await ref.watch(recetasPersonalizadasProvider.future)) {
+    if (!p.disponible) continue;
+    porComida
+        .putIfAbsent(p.original.tipoComida, () => [])
+        .add(adaptarParaPerfil(p.original, perfil, preferencias: preferencias, catalogo: catalogo));
+  }
+  for (final lista in porComida.values) {
+    lista.sort((a, b) => a.puntaje.compareTo(b.puntaje));
+  }
+  return porComida;
 });

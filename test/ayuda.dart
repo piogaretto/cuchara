@@ -118,6 +118,39 @@ class PerfilEnMemoria extends RepositorioPerfil {
   Future<void> guardarLogrosVistos(Set<String> ids) async => logrosVistos = ids;
   Set<String> tengo = {};
 
+  /// Tildado hoy, salvo que la prueba diga otra cosa.
+  String? fechaTengo = claveFecha(DateTime.now());
+
+  @override
+  Future<String?> cargarFechaTengo() async => fechaTengo;
+
+  @override
+  Future<void> guardarFechaTengo(String fecha) async => fechaTengo = fecha;
+
+  Set<String> favoritas = {};
+
+  @override
+  Future<Set<String>> cargarFavoritas() async => favoritas;
+
+  @override
+  Future<void> guardarFavoritas(Set<String> ids) async => favoritas = ids;
+
+  Diario plan = {};
+
+  @override
+  Future<Diario> cargarPlan() async => plan;
+
+  @override
+  Future<void> guardarPlan(Diario p) async => plan = p;
+
+  List<Map<String, dynamic>> alimentosPropios = [];
+
+  @override
+  Future<List<Map<String, dynamic>>> cargarAlimentosPropios() async => alimentosPropios;
+
+  @override
+  Future<void> guardarAlimentosPropios(List<Map<String, dynamic>> a) async => alimentosPropios = a;
+
   @override
   Future<Set<String>> cargarTengo() async => tengo;
 

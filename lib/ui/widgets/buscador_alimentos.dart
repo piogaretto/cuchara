@@ -3,15 +3,20 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/traducir.dart';
 import '../../logic/buscar_alimentos.dart';
+import '../../logic/medidas.dart';
 import '../../models/alimento.dart';
+import '../../models/dia.dart';
+import '../../state/alimentos_propios.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import 'campo_busqueda.dart';
+import 'comunes.dart';
 
 /// Buscador del catálogo, por nombre o por tipo de alimento. Al tocar uno,
 /// cierra la hoja y lo devuelve, salvo que se diga otra cosa con [alTocar].
 class BuscadorAlimentos extends ConsumerStatefulWidget {
-  const BuscadorAlimentos({super.key, required this.pregunta, this.excluir = const {}, this.pie, this.alTocar, this.alSumar});
+  const BuscadorAlimentos({super.key, required this.pregunta, this.excluir = const {}, this.pie, this.alTocar, this.alSumar,
+      this.frecuentes = const [], this.alTocarFrecuente, this.alSumarFrecuente, this.alCargar});
 
   final String pregunta;
 
@@ -26,6 +31,17 @@ class BuscadorAlimentos extends ConsumerStatefulWidget {
 
   /// Si está, cada fila lleva un "+" para sumarlo sin abrirlo.
   final void Function(Alimento)? alSumar;
+
+  /// Lo que la persona más anota: va arriba de todo, sin buscar nada.
+  final List<EntradaAlimento> frecuentes;
+  final void Function(Alimento, EntradaAlimento)? alTocarFrecuente;
+
+  /// Sumar uno de los [frecuentes] con la misma cantidad que la última vez.
+  final void Function(EntradaAlimento)? alSumarFrecuente;
+
+  /// Cargar a mano un alimento que no está, con lo que se buscó. Si está, la
+  /// lista incluye los que ya cargó la persona.
+  final void Function(String)? alCargar;
 
   @override
   ConsumerState<BuscadorAlimentos> createState() => _BuscadorAlimentosState();
@@ -51,8 +67,11 @@ class _BuscadorAlimentosState extends ConsumerState<BuscadorAlimentos> {
   @override
   Widget build(BuildContext context) {
     final catalogo = ref.watch(catalogoProvider).value;
+    final ocultos = ref.watch(propiosOcultosProvider);
     final lista = buscarAlimentos(
-      (catalogo?.todos ?? const <Alimento>[]).where((a) => !widget.excluir.contains(a.id)),
+      (catalogo?.todos ?? const <Alimento>[]).where((a) =>
+          !widget.excluir.contains(a.id) &&
+          (!a.esPropio || (widget.alCargar != null && !ocultos.contains(a.id)))),
       _q,
       categoria: _categoria,
     );
@@ -65,6 +84,38 @@ class _BuscadorAlimentosState extends ConsumerState<BuscadorAlimentos> {
         : _categoria == null
             ? 'No encontramos ese alimento.'.tr
             : 'No está en ${_categoria!.etiqueta}. Tocá de nuevo ese filtro para buscar en todos.'.tr;
+
+    final frecuentes = <(Alimento, EntradaAlimento)>[
+      if (_q.isEmpty && _categoria == null)
+        for (final e in widget.frecuentes)
+          if (catalogo?.buscar(e.alimentoId) case final a? when !ocultos.contains(a.id)) (a, e),
+    ];
+    final arriba = [
+      if (frecuentes.isNotEmpty) ...[
+        EncabezadoSeccion('Lo que más anotás'.tr),
+        for (final (a, e) in frecuentes)
+          ListTile(
+            key: Key('frecuente-${a.id}'),
+            title: Text(a.nombre),
+            subtitle: Text(cantidadDeAlimento(a, e.cantidad, medida: e.medida, unidades: e.unidades), style: secundario),
+            contentPadding: const EdgeInsets.only(left: 16, right: 8),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('${(a.kcalPor100 * e.cantidad / 100).round()} kcal', style: secundario),
+                IconButton(
+                  tooltip: 'Agregar lo mismo que la última vez'.tr,
+                  icon: const Icon(Icons.add_circle),
+                  color: Theme.of(context).colorScheme.primary,
+                  onPressed: () => widget.alSumarFrecuente?.call(e),
+                ),
+              ],
+            ),
+            onTap: () => widget.alTocarFrecuente?.call(a, e),
+          ),
+        EncabezadoSeccion('Todos los alimentos'.tr),
+      ],
+    ];
 
     return SizedBox(
       height: MediaQuery.sizeOf(context).height * 0.8,
@@ -100,11 +151,29 @@ class _BuscadorAlimentosState extends ConsumerState<BuscadorAlimentos> {
             child: ListView.builder(
               controller: _scroll,
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-              itemCount: lista.length + 1,
-              itemBuilder: (context, i) {
+              itemCount: arriba.length + lista.length + 1,
+              itemBuilder: (context, n) {
+                if (n < arriba.length) return arriba[n];
+                final i = n - arriba.length;
                 if (i == lista.length) {
                   final texto = [?pie, ?widget.pie].join('\n\n');
-                  return Padding(padding: const EdgeInsets.all(20), child: Text(texto, style: secundario));
+                  return Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (texto.isNotEmpty) Text(texto, style: secundario),
+                        if (widget.alCargar case final cargar?) ...[
+                          const SizedBox(height: 8),
+                          OutlinedButton.icon(
+                            onPressed: () => cargar(_q.trim()),
+                            icon: const Icon(Icons.edit_note),
+                            label: Text('¿No está? Cargalo vos'.tr),
+                          ),
+                        ],
+                      ],
+                    ),
+                  );
                 }
                 final a = lista[i];
                 return ListTile(

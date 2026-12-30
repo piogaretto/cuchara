@@ -1,3 +1,5 @@
+import 'receta.dart' show TipoComida;
+
 /// Algo que la persona come en el día: una receta o un alimento suelto.
 sealed class EntradaDia {
   const EntradaDia();
@@ -17,6 +19,7 @@ sealed class EntradaDia {
             cantidad: (json['cantidad'] as num).toDouble(),
             medida: json['medida'] as String?,
             unidades: (json['unidades'] as num?)?.toDouble(),
+            comida: TipoComida.values.where((t) => t.name == json['comida']).firstOrNull,
           ),
       };
 }
@@ -72,7 +75,7 @@ class EntradaReceta extends EntradaDia {
 }
 
 class EntradaAlimento extends EntradaDia {
-  const EntradaAlimento({required this.alimentoId, required this.cantidad, this.medida, this.unidades});
+  const EntradaAlimento({required this.alimentoId, required this.cantidad, this.medida, this.unidades, this.comida});
 
   final String alimentoId;
 
@@ -84,6 +87,13 @@ class EntradaAlimento extends EntradaDia {
   final String? medida;
   final double? unidades;
 
+  /// En qué comida del día se comió. null: entre comidas, o anotado antes de
+  /// que se pudiera decir.
+  final TipoComida? comida;
+
+  EntradaAlimento conComida(TipoComida? c) =>
+      EntradaAlimento(alimentoId: alimentoId, cantidad: cantidad, medida: medida, unidades: unidades, comida: c);
+
   @override
   Map<String, dynamic> toJson() => {
         'tipo': 'alimento',
@@ -91,5 +101,6 @@ class EntradaAlimento extends EntradaDia {
         'cantidad': cantidad,
         if (medida != null) 'medida': medida,
         if (unidades != null) 'unidades': unidades,
+        if (comida != null) 'comida': comida!.name,
       };
 }

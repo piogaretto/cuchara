@@ -61,13 +61,15 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
   /// Solo las que van con las necesidades del perfil. Prendido de entrada:
   /// a una persona celíaca no se le muestra gluten salvo que lo pida.
   bool _vaConmigo = true;
+  bool _soloFavoritas = false;
   OrdenExplorar _orden = OrdenExplorar.valoradas;
 
-  bool get _filtrando => _busqueda.isNotEmpty || _tipo != null || _origen != Origen.todas || !_filtros.vacio;
+  bool get _filtrando => _busqueda.isNotEmpty || _tipo != null || _origen != Origen.todas || _soloFavoritas || !_filtros.vacio;
 
   bool _coincide(Receta r) => _coincideCon(r, _filtros);
 
   bool _coincideCon(Receta r, FiltrosReceta filtros) {
+    if (_soloFavoritas && !(ref.read(favoritasProvider).value ?? const {}).contains(r.id)) return false;
     if (_tipo != null && r.tipoComida != _tipo) return false;
     if (_origen == Origen.gente && !r.esDeComunidad) return false;
     if (_origen == Origen.cuchara && r.esDeComunidad) return false;
@@ -109,6 +111,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
     final comunidad = hayComunidad ? ref.watch(comunidadProvider) : const AsyncData(<Receta>[]);
     final puntajes = hayComunidad ? ref.watch(puntajesProvider) : const <String, Puntaje>{};
     final preferencias = ref.watch(preferenciasEfectivasProvider).value ?? const {};
+    final favoritas = ref.watch(favoritasProvider).value ?? const <String>{};
     final vaConmigo = ref.watch(vaConmigoProvider).value;
 
     var todas = <Receta>[];
@@ -175,6 +178,7 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
                 child: _FilaExplorar(
                   receta: r,
                   puntaje: puntajes[r.ref],
+                  favorita: favoritas.contains(r.id),
                   aviso: evitados.isEmpty
                       ? null
                       : !porNecesidad
@@ -268,6 +272,16 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
                       ),
                     ),
                   ),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: FilterChip(
+                      avatar: Icon(_soloFavoritas ? Icons.favorite : Icons.favorite_border, size: 18),
+                      showCheckmark: false,
+                      label: Text('Favoritas'.tr),
+                      selected: _soloFavoritas,
+                      onSelected: (si) => setState(() => _soloFavoritas = si),
+                    ),
+                  ),
                   if (vaConmigo != null)
                     Padding(
                       padding: const EdgeInsets.only(right: 8),
@@ -300,6 +314,22 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
 
   Widget _vacio() {
     final tema = Theme.of(context);
+    if (_soloFavoritas && (ref.read(favoritasProvider).value ?? const {}).isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Todavía no tenés favoritas.'.tr, style: tema.textTheme.titleMedium),
+            const SizedBox(height: 4),
+            Text(
+              'Abrí una receta y tocá el corazón para tenerla siempre a mano acá.'.tr,
+              style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant),
+            ),
+          ],
+        ),
+      );
+    }
     final soloGente = _origen == Origen.gente && _tipo == null && _busqueda.isEmpty && _filtros.vacio;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
@@ -392,6 +422,7 @@ class _FilaExplorar extends StatelessWidget {
     required this.puntaje,
     required this.onTap,
     required this.conAutor,
+    this.favorita = false,
     this.aviso,
   });
 
@@ -399,6 +430,7 @@ class _FilaExplorar extends StatelessWidget {
   final Puntaje? puntaje;
   final VoidCallback onTap;
   final bool conAutor;
+  final bool favorita;
   final String? aviso;
 
   @override
@@ -424,7 +456,19 @@ class _FilaExplorar extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(receta.titulo, style: tema.textTheme.titleMedium),
+                  Text.rich(
+                    TextSpan(children: [
+                      TextSpan(text: receta.titulo),
+                      if (favorita) ...[
+                        const TextSpan(text: '  '),
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: Icon(Icons.favorite, size: 16, color: esquema.primary, semanticLabel: 'Favorita'.tr),
+                        ),
+                      ],
+                    ]),
+                    style: tema.textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 2),
                   if (aviso != null)
                     Text(aviso!, style: secundario?.copyWith(color: esquema.primary))
