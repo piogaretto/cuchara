@@ -4,8 +4,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/pantalla.dart';
 import '../../l10n/traducir.dart';
+import '../../models/receta.dart';
 import '../tema/tema.dart';
 import '../widgets/hoja.dart';
+import '../widgets/no_va.dart';
 
 /// Lo tildado al cocinar cada receta, mientras la app está abierta: salir a
 /// mirar otra cosa no lo pierde.
@@ -14,7 +16,7 @@ final _tildadoProvider = Provider((ref) => <String, Set<String>>{});
 /// La receta para tener al lado de la cocina: letra grande, pantalla siempre
 /// prendida y todo para ir tildando.
 class CocinaPage extends ConsumerStatefulWidget {
-  const CocinaPage({super.key, required this.id, required this.titulo, required this.porciones, required this.ingredientes, required this.pasos});
+  const CocinaPage({super.key, required this.id, required this.titulo, required this.porciones, required this.ingredientes, required this.pasos, this.receta});
 
   /// Lo tildado se recuerda por receta y porciones.
   final String id;
@@ -22,6 +24,9 @@ class CocinaPage extends ConsumerStatefulWidget {
   final int porciones;
   final List<({String cantidad, String nombre})> ingredientes;
   final List<String> pasos;
+
+  /// Para avisar si no va con lo que la persona necesita.
+  final Receta? receta;
 
   @override
   ConsumerState<CocinaPage> createState() => _CocinaPageState();
@@ -105,10 +110,14 @@ class _CocinaPageState extends ConsumerState<CocinaPage> {
             sliver: SliverList.list(
               children: [
                 Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: AvisoNoVa(widget.receta),
+                ),
+                Padding(
                   padding: const EdgeInsets.fromLTRB(8, 0, 8, 16),
                   child: Text(
                     [
-                      widget.porciones == 1 ? 'Por porción'.tr : 'Para ${widget.porciones} porciones'.tr,
+                      widget.porciones == 1 ? 'Para 1 porción'.tr : 'Para ${widget.porciones} porciones'.tr,
                       'La pantalla no se apaga mientras cocinás.'.tr,
                     ].join('. '),
                     style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant),

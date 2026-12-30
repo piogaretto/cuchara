@@ -16,6 +16,7 @@ import '../../state/juego.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import '../widgets/hoja.dart';
+import '../widgets/no_va.dart';
 import '../widgets/porciones.dart';
 import 'lista_compras_page.dart';
 import 'mi_dia_page.dart';
@@ -217,9 +218,9 @@ class _Dia extends ConsumerWidget {
     final catalogo = ref.watch(catalogoProvider).value;
     final recetas = {for (final r in ref.watch(recetasDisponiblesProvider).value ?? const <Receta>[]) r.id: r};
     final secundario = tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant, fontFeatures: cifras);
-    // De una olla guardada para hoy se come una porción: el resto es para otro día.
+    // De una olla se come una porción por día: el resto queda guardado.
     double parte(int i) => switch (entradas[i]) {
-          EntradaReceta(:final porciones) when editor.esHoy && porciones > 1 => 1 / porciones,
+          EntradaReceta(:final porciones) when porciones > 1 => 1 / porciones,
           _ => 1,
         };
     double kcalDe(int i) =>
@@ -277,11 +278,15 @@ class _Dia extends ConsumerWidget {
             ListTile(
               contentPadding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
               title: Text(nombreDeEntrada(entradas[i], recetas, catalogo)),
-              subtitle: Text(
-                [
-                  ?comida(entradas[i])?.etiqueta,
-                  if (entradas[i] case EntradaReceta(:final porciones) when porciones != 1) porcionesLegibles(porciones),
-                ].join(' · '),
+              subtitle: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text([
+                    ?comida(entradas[i])?.etiqueta,
+                    if (entradas[i] case EntradaReceta(:final porciones) when porciones != 1) porcionesLegibles(porciones),
+                  ].join(' · ')),
+                  if (entradas[i] case EntradaReceta(:final recetaId)) AvisoNoVa(recetas[recetaId]),
+                ],
               ),
               trailing: consumos == null || i >= consumos!.length
                   ? null

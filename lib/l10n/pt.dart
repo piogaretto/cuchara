@@ -182,6 +182,7 @@ const traduccionesPt = <String, String>{
   'Una porción, contra lo que necesitás en todo el día.': 'Uma porção, comparada com o que você precisa no dia todo.',
   'Completá tu perfil con sexo, edad y peso para ver qué parte de lo que necesitás te da esta receta.': 'Complete seu perfil com sexo, idade e peso para ver quanto do que você precisa esta receita oferece.',
   'Falta tu sexo, edad o peso en el perfil. Con eso calculamos qué parte de lo que necesitás te da esta receta.': 'Falta seu sexo, idade ou peso no perfil. Com isso calculamos quanto do que você precisa esta receita oferece.',
+  'Para 1 porción': 'Para 1 porção',
   'Por porción': 'Por porção',
   'La receta entera: {} porciones': 'A receita inteira: {} porções',
   'Para {} porciones': 'Para {} porções',

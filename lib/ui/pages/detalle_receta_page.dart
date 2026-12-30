@@ -198,6 +198,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
           builder: (_) => CocinaPage(
             id: '${receta.id}-$_porciones-$paraVos',
             titulo: receta.titulo,
+            receta: receta,
             porciones: _porciones,
             ingredientes: [
               for (final f in filas)

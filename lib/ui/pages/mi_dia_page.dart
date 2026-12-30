@@ -32,6 +32,7 @@ import 'diario_page.dart';
 import 'lista_compras_page.dart';
 import 'plan_page.dart';
 import '../widgets/hoja.dart';
+import '../widgets/no_va.dart';
 import '../widgets/porciones.dart';
 import '../widgets/repetir_dia.dart';
 import '../widgets/selector_cantidad.dart';
@@ -262,7 +263,7 @@ class _Guardadas extends ConsumerWidget {
                           [
                             switch (guardadas[i]) {
                               EntradaReceta(:final porciones) =>
-                                '${cantidadLegible(porciones)} ${porciones == 1 ? 'porción' : 'porciones'}',
+                                porcionesLegibles(porciones),
                               final EntradaAlimento e => _cantidadAnotada(e, catalogo),
                             },
                             if (consumos != null && i < consumos.length)
@@ -273,6 +274,7 @@ class _Guardadas extends ConsumerWidget {
                             fontFeatures: cifras,
                           ),
                         ),
+                        if (guardadas[i] case EntradaReceta(:final recetaId)) AvisoNoVa(recetas[recetaId]),
                       ],
                     ),
                   ),
@@ -881,6 +883,7 @@ class _ElegirRecetaState extends ConsumerState<_ElegirReceta> {
           titulo: r.titulo,
           detalle: detalle,
           kcal: r.kcal,
+          pie: AvisoNoVa(r),
           onTap: () => _ver(r),
           accion: IconButton(
             tooltip: 'Agregar sin abrir'.tr,

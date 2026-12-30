@@ -11,6 +11,7 @@ import 'package:recetas/logic/logros.dart';
 import 'package:recetas/logic/plan.dart';
 import 'package:recetas/main.dart';
 import 'package:recetas/models/dia.dart';
+import 'package:recetas/models/necesidad.dart';
 import 'package:recetas/models/pais.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/receta.dart';
@@ -344,6 +345,25 @@ void main() {
       final consumos = (await c.read(consumosDelPlanProvider.future))[_manana]!;
       expect(find.textContaining('${consumos.single.where((x) => x.cantidad > 0 && x.alimento.grupo != 'agua').length} cosas'), findsOneWidget);
     });
+  });
+
+  testWidgets('avisa si algo ya elegido no va con una alergia', (tester) async {
+    await _abrir(
+      tester,
+      PerfilEnMemoria(
+        const Perfil(gastoBase: 1668, sexo: Sexo.mujer, edad: 32, pesoKg: 68, necesidades: {Necesidad.sinHuevo}),
+        null,
+        [const EntradaReceta(recetaId: 'tortilla-espinaca'), const EntradaReceta(recetaId: _bowl)],
+      )..plan = {
+          _manana: [const EntradaReceta(recetaId: 'tortilla-espinaca', porciones: 2)],
+        },
+    );
+    await _miDia(tester);
+    final aviso = find.text('No va con lo que necesitás');
+    expect(aviso, findsOneWidget);
+    await tester.tap(find.text('Tu semana'));
+    await tester.pumpAndSettle();
+    expect(aviso, findsNWidgets(2));
   });
 
   testWidgets('las favoritas se marcan en la receta y se filtran en Explorar', (tester) async {
