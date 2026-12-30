@@ -51,10 +51,10 @@ const _otrosSentidos = {'redondo', 'tapa'};
 /// usan solas.
 Set<String> _palabrasDeAlimentos(Catalogo catalogo, List<Receta> recetas, String idioma) {
   // 'punta trasera', 'pulpa negra', 'chile dulce'… en Venezuela, Panamá y Costa Rica.
-  // 'mezcla de verduras congeladas': "incorporar a la mezcla" es otra cosa.
+  // 'mezcla de verduras congeladas': "incorporar a la mezcla" es otra cosa. Y 'filete de cerdo' en Chile y México: "en filetes finos".
   const genericas = {
     'punta', 'pulpa', 'vuelta', 'mano', 'chile', 'centro', 'tortitas', 'crema', //
-    'galletas', 'bebida', 'copos', 'semillas', 'pasta', 'mezcla', 'mistura', 'biscoitos', 'flocos', 'sementes', //
+    'galletas', 'bebida', 'copos', 'semillas', 'pasta', 'mezcla', 'mistura', 'filete', 'biscoitos', 'flocos', 'sementes', //
   };
   final usados = {for (final r in recetas) for (final i in r.ingredientes) i.alimento.id};
   return {

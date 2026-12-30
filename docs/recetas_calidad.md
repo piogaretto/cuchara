@@ -76,6 +76,7 @@ Las 43 de 2026-12-30 (508 en total) son fáciles: de 2 a 4 ingredientes, contand
 y sin contar agua, sal, limón y condimentos. 30 son almuerzos y cenas, que casi no había
 con tan pocos. Para llegar a la vara usan legumbres en lata, verdura congelada y pescado en
 lata; por eso 120 g de legumbre ya cocida cuentan como 40 g de seca. La etiqueta
-`pocos ingredientes` va en toda receta con cuatro o menos (102 hoy) y el test lo controla.
+`pocos ingredientes` va en toda receta con cuatro o menos y el test lo controla. Otras 70 del mismo tipo el mismo
+día (47 almuerzos y cenas, 11 desayunos, 12 snacks) llevan el total a 578.
 
 `sin gluten` no va si los pasos piden salsa de soja, que casi siempre lleva trigo.
