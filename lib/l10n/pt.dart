@@ -977,7 +977,7 @@ const traduccionesPt = <String, String>{
   'salsa de soja': 'molho de soja',
   'mostaza': 'mostarda',
   'vinagre': 'vinagre',
-  'caldo': 'caldo',
+  'caldo (o agua con sal)': 'caldo (ou água com sal)',
   'polvo de hornear': 'fermento em pó',
   'levadura': 'fermento biológico',
   'esencia de vainilla': 'essência de baunilha',

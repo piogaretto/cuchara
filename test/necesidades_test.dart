@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:recetas/data/repositorio_recetas.dart';
+import 'package:recetas/logic/a_gusto.dart';
 import 'package:recetas/logic/ajustador_receta.dart';
 import 'package:recetas/logic/calculo_calorico.dart';
 import 'package:recetas/logic/necesidades.dart';
@@ -94,6 +95,46 @@ void main() {
             reason: '${r.id} dice "$e"');
       }
     }
+  });
+
+  group('la salsa de soja que solo está en los pasos', () {
+    final receta = recetas.firstWhere((r) => r.id == 'arroz-salteado-huevo');
+
+    test('lleva lo que dice el catálogo, y ningún otro condimento suelto esconde algo', () {
+      expect(rasgosAGusto(receta), catalogo.obtener('salsa-soja').contiene);
+      const sueltos = ['mostaza', 'polvo-hornear', 'levadura-seca', 'curry', 'nuez-moscada', 'vinagre-vino'];
+      for (final id in sueltos) {
+        expect(catalogo.obtener(id).contiene, isEmpty, reason: id);
+      }
+    });
+
+    test('no se ofrece a quien no puede comer gluten o soja, y dice por qué', () {
+      for (final n in [Necesidad.sinGluten, Necesidad.sinSoja]) {
+        final p = personalizar(receta, preferenciasCon(const {}, {n}, catalogo), catalogo);
+        expect(p.disponible, isFalse, reason: n.name);
+        expect(p.bloqueadaPorNecesidad, isTrue);
+        expect(p.bloqueantes.single.alimento.id, 'salsa-soja');
+        expect(FiltrosReceta(necesidades: {n}).admite(receta), isFalse);
+      }
+      expect(personalizar(receta, preferenciasCon(const {}, {Necesidad.vegetariana}, catalogo), catalogo).disponible, isTrue);
+    });
+
+    test('ninguna receta que la pide pasa, y son las que esperamos', () {
+      final piden = recetas.where(nombraAlergenoAGusto).toList();
+      expect(piden, hasLength(17));
+      final prefs = preferenciasCon(const {}, {Necesidad.sinSoja}, catalogo);
+      for (final r in piden) {
+        expect(personalizar(r, prefs, catalogo).disponible, isFalse, reason: r.id);
+        expect(r.etiquetas, isNot(contains('sin gluten')), reason: r.id);
+      }
+      // "Salsa de soja o sal": se puede hacer sin ella.
+      expect(piden.map((r) => r.id), isNot(contains('arroz-integral-lentejas-repollo-huevo')));
+    });
+
+    test('a quien solo no le gusta no le saca la receta', () {
+      const prefs = {'salsa-soja': PreferenciaAlimento(motivo: Motivo.noMeGusta)};
+      expect(personalizar(receta, prefs, catalogo).disponible, isTrue);
+    });
   });
 
   group('lo que evita', () {

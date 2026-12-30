@@ -15,6 +15,10 @@ class _AGusto {
   final List<String> alimentos;
 }
 
+/// "Salsa de soja o sal" se puede hacer sin ella. Con los nombres de otros
+/// países, por las recetas que escribe la gente.
+const _salsaDeSoja = r'(?:salsa de so[jy]a|sillao|shoyu|molho de soja)(?! o sal(?!\p{L}))';
+
 final _todos = [
   _AGusto('ajos?', () => 'ajo'.tr, ['ajo']),
   _AGusto('lim[oó]n(?:es)?', () => 'limón'.tr, ['limon', 'jugo-limon', 'ralladura-limon']),
@@ -26,11 +30,11 @@ final _todos = [
   _AGusto('ciboulette', () => 'ciboulette'.tr, ['ciboulette']),
   _AGusto('verdeo', () => 'cebolla de verdeo'.tr, ['cebolla-verdeo']),
   _AGusto('jengibre', () => 'jengibre'.tr, ['jengibre']),
-  _AGusto('salsa de soja', () => 'salsa de soja'.tr, ['salsa-soja']),
+  _AGusto(_salsaDeSoja, () => 'salsa de soja'.tr, ['salsa-soja']),
   _AGusto('mostaza', () => 'mostaza'.tr, ['mostaza']),
   _AGusto('vinagre', () => 'vinagre'.tr, ['vinagre']),
   // "Agua o caldo" se puede hacer con agua, y "el caldo espesa" es el plato.
-  _AGusto('(?:en|de|con) caldo', () => 'caldo'.tr, ['caldo']),
+  _AGusto('(?:en|de|con) caldo', () => 'caldo (o agua con sal)'.tr, ['caldo']),
   _AGusto('polvo de hornear', () => 'polvo de hornear'.tr, ['polvo-hornear']),
   _AGusto('levadura', () => 'levadura'.tr, ['levadura']),
   _AGusto('vainilla', () => 'esencia de vainilla'.tr, ['esencia-vainilla']),
@@ -57,6 +61,23 @@ final _todos = [
 
 /// Una referencia a un ingrediente ("{el arroz-blanco}"): no está suelto.
 final _referencia = RegExp(r'\{[^}]*\}');
+
+/// El único de los que van a gusto que esconde un alérgeno, según el
+/// catálogo, y lo que lleva (`assets/contiene.json`; lo controla un test). El
+/// caldo en cubos también, pero se cambia por agua con sal.
+const alergenoAGusto = 'salsa-soja';
+const _rasgosAlergeno = {'gluten', 'soja'};
+final _patronAlergeno = RegExp('(?<!\\p{L})$_salsaDeSoja(?!\\p{L})', caseSensitive: false, unicode: true);
+final _nombraAlergeno = Expando<bool>();
+
+/// Si los pasos piden salsa de soja y no está entre los ingredientes: hay que
+/// tenerla en cuenta igual para quien no puede comerla.
+bool nombraAlergenoAGusto(Receta receta) => _nombraAlergeno[receta] ??=
+    !receta.ingredientes.any((i) => i.alimento.id == alergenoAGusto) &&
+        receta.pasosEscritos.any((p) => _patronAlergeno.hasMatch(p.replaceAll(_referencia, '·')));
+
+/// Los rasgos (gluten, soja…) que la receta suma por lo que va a gusto.
+Set<String> rasgosAGusto(Receta receta) => nombraAlergenoAGusto(receta) ? _rasgosAlergeno : const {};
 
 /// Lo que hay que tener a mano además de los ingredientes: "ajo", "limón",
 /// "sal". Sale de los pasos tal como se escribieron, en español, y se

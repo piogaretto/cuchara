@@ -1,6 +1,7 @@
 import '../models/alimento.dart';
 import '../models/ingrediente.dart';
 import '../models/preferencias.dart';
+import 'a_gusto.dart';
 import 'necesidades.dart';
 import '../models/receta.dart';
 import 'pasos.dart';
@@ -142,6 +143,13 @@ RecetaPersonalizada personalizar(
       ingredientes.add(ing);
       bloqueantes.add(ing);
     }
+  }
+
+  // Lo que los pasos piden sin que esté en la lista también cuenta para quien
+  // no puede comerlo. Si solo no le gusta, no se pierde la receta.
+  final aGusto = preferencias[alergenoAGusto];
+  if (aGusto != null && aGusto.motivo != Motivo.noMeGusta && aGusto.reemplazoId == null && nombraAlergenoAGusto(receta)) {
+    bloqueantes.add(Ingrediente(alimento: catalogo.obtener(alergenoAGusto), cantidad: 0));
   }
 
   if (presupuesto != null && bloqueantes.isEmpty) {
