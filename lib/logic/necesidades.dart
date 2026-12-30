@@ -5,6 +5,7 @@ import '../models/necesidad.dart';
 import '../models/perfil.dart';
 import '../models/preferencias.dart';
 import '../models/receta.dart';
+import 'a_gusto.dart';
 import 'calculo_calorico.dart';
 
 /// Lo que hay que evitar por las [necesidades], como si la persona hubiera
@@ -200,6 +201,7 @@ bool _cumpleObjetivo(FiltroReceta o, Receta r, _Medida m) => switch (o) {
 bool _cumple(Necesidad n, Receta r, _Medida m) {
   // Los ingredientes en 0 son refuerzos que se suman aparte: no cuentan.
   if (m.items.any((i) => i.$2 > 0 && i.$1.contiene.any(n.evita.contains))) return false;
+  if (rasgosAGusto(r).any(n.evita.contains)) return false;
   if (n.grupo == GrupoNecesidad.etapa) return true;
   return _lejos(n, m, m.kcal / 2000, 18) <= 0.05;
 }

@@ -5,8 +5,11 @@ import '../models/diario.dart';
 import '../models/receta.dart';
 import '../l10n/traducir.dart';
 
-/// Las cuatro comidas que hacen un "día redondo". El snack es aparte.
+/// Las cuatro comidas que hacen un "día redondo".
 const comidasPrincipales = [TipoComida.desayuno, TipoComida.almuerzo, TipoComida.merienda, TipoComida.cena];
+
+/// El snack ocupa el lugar de la merienda: es una cosa o la otra.
+TipoComida lugarDe(TipoComida t) => t == TipoComida.snack ? TipoComida.merienda : t;
 
 /// Las comidas de un día que tienen al menos una receta anotada.
 Set<TipoComida> comidasAnotadas(List<EntradaDia> entradas, Map<String, TipoComida> tipos) => {
@@ -15,7 +18,7 @@ Set<TipoComida> comidasAnotadas(List<EntradaDia> entradas, Map<String, TipoComid
     };
 
 bool esDiaRedondo(List<EntradaDia> entradas, Map<String, TipoComida> tipos) =>
-    comidasAnotadas(entradas, tipos).containsAll(comidasPrincipales);
+    comidasAnotadas(entradas, tipos).map(lugarDe).toSet().containsAll(comidasPrincipales);
 
 /// Lo que se cuenta del diario para la racha, los puntos y los logros.
 class Estadisticas {
