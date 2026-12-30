@@ -2843,6 +2843,111 @@
     "Sumar {el datiles}, {el proteina-soja}, una pizca de sal y 2 cucharadas de agua, y procesar hasta que al apretar se una.",
     "Prensar en 10 moldes chicos, o en una placa y cortar. Dura dos semanas en la refrigeradora."
    ]
+  },
+  "arroz-integral-pollo-verduras-congeladas": {
+   "descripcion": "Todo en una olla y sin picar nada: la verdura sale del congelador.",
+   "pasos": [
+    "{si muslo-pollo:pieza} Cortar {el muslo-pollo} en trozos, salar y dorar en una olla con {el aceite-girasol}, 5 minutos.",
+    "{si muslo-pollo:picada} Dorar {el muslo-pollo} en una olla con {el aceite-girasol} y sal, {muslo-pollo:desgranándolo} con una cuchara de madera, 5 minutos.",
+    "Sumar {el arroz-integral}, paprika y dos tazas de agua caliente. Tapar y cocinar a fuego bajo {tiempo arroz-integral=30 minutos}.",
+    "Agregar {el verduras-congeladas} sin descongelar, tapar y cocinar 6 minutos más."
+   ]
+  },
+  "carne-picada-porotos-negros-morron": {
+   "titulo": "Carne molida con fréjoles negros y pimiento",
+   "pasos": [
+    "Dorar {el carne-picada-especial} en una sartén antiadherente bien caliente, {carne-picada-especial:desgranándolo} con una cuchara de madera, 5 minutos.",
+    "Sumar {el morron-rojo} en tiras, comino, paprika y sal, y cocinar 6 minutos.",
+    "Agregar {el porotos-negros-lata} {porotos-negros-lata:enjuagado} y media taza de agua. Cocinar 5 minutos, pisando algunos para que espese."
+   ]
+  },
+  "merluza-papas-chauchas": {
+   "titulo": "Merluza con papas y vainitas"
+  },
+  "cerdo-repollo-porotos": {
+   "titulo": "Cerdo salteado con col y fréjoles",
+   "descripcion": "La col se dora y toma un gusto dulce. Una sartén y 20 minutos."
+  },
+  "bife-porotos-blancos-tomate": {
+   "titulo": "Bistec con ensalada de fréjoles y tomate",
+   "descripcion": "El bistec de siempre, con fréjoles en lugar de papas fritas.",
+   "pasos": [
+    "Mezclar {el porotos-blancos-lata} {porotos-blancos-lata:enjuagado} con {el tomate} en cubos, {el aceite-oliva}, vinagre, orégano y sal.",
+    "Secar {el nalga} en un bistec fino, salar y cocinar en una plancha muy caliente, 2 minutos por lado.",
+    "Dejar reposar 2 minutos y servir con la ensalada."
+   ]
+  },
+  "fideos-integrales-requeson-espinaca": {
+   "titulo": "Fideos integrales con espinaca y queso cottage"
+  },
+  "arvejas-tomate-huevo": {
+   "descripcion": "Los huevos se cocinan en la salsa. Una sartén, del congelador a la mesa.",
+   "pasos": [
+    "Cocinar {el tomate} en cubos con {el aceite-oliva}, ajo, paprika y sal, 6 minutos.",
+    "Sumar {el arvejas-congeladas} y media taza de agua, y cocinar 5 minutos.",
+    "Hacer dos huecos, cascar {el huevos} adentro, tapar y cocinar 5 minutos, hasta que la clara esté firme."
+   ]
+  },
+  "tilapia-horno-zapallitos-papa": {
+   "titulo": "Tilapia al horno con zucchinis y papa"
+  },
+  "ensalada-caballa-porotos-lechuga": {
+   "titulo": "Ensalada de caballa, fréjoles y lechuga"
+  },
+  "revuelto-zapallitos-garbanzos": {
+   "titulo": "Revuelto de zucchinis y garbanzos"
+  },
+  "pollo-berenjena-porotos-asadera": {
+   "titulo": "Pollo con berenjenas y fréjoles a la bandeja",
+   "pasos": [
+    "Precalentar el horno a 210 °C. Mezclar {el berenjena} en cubos con {el aceite-oliva}, paprika, ajo y sal en una bandeja.",
+    "Sumar {el muslo-pollo} en trozos grandes, salar y hornear 25 minutos.",
+    "Agregar {el porotos-lata} {porotos-lata:enjuagado}, mezclar con el jugo y hornear 8 minutos más. Servir con limón."
+   ]
+  },
+  "higado-cebolla-porotos": {
+   "titulo": "Hígado con cebolla y fréjoles"
+  },
+  "pita-pollo-morrones": {
+   "titulo": "Pita con pollo y pimientos",
+   "pasos": [
+    "Saltear {el morron-rojo} en tiras con la mitad {del aceite-oliva} y sal a fuego fuerte, 6 minutos. Retirar.",
+    "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en tiras finas y dorar en la misma sartén con el resto {del aceite-oliva}, comino, paprika y sal, 5 minutos.",
+    "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en la misma sartén con el resto {del aceite-oliva}, comino, paprika y sal, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos.",
+    "Calentar {el pan-pita-integral} y rellenar con {el pechuga-pollo}, {el morron-rojo} y limón."
+   ]
+  },
+  "panqueques-banana-huevo-avena": {
+   "titulo": "Panqueques de guineo, huevo y avena"
+  },
+  "avena-esponjosa-claras-banana": {
+   "titulo": "Avena esponjosa con claras y guineo"
+  },
+  "tostadas-requeson-durazno": {
+   "titulo": "Tostadas con queso cottage y durazno"
+  },
+  "tostadas-palta-requeson": {
+   "titulo": "Tostadas con aguacate y queso cottage",
+   "descripcion": "El queso cottage pone la proteína que al aguacate le falta."
+  },
+  "manzana-requeson-canela": {
+   "titulo": "Manzana con queso cottage y canela"
+  },
+  "palta-rellena-atun": {
+   "titulo": "Aguacate relleno de atún"
+  },
+  "mandarinas-yogur-griego": {
+   "descripcion": "El refrigerio más corta del invierno."
+  },
+  "zanahoria-dip-requeson": {
+   "titulo": "Bastones de zanahoria con dip de queso cottage"
+  },
+  "arvejas-crocantes-horno": {
+   "pasos": [
+    "Precalentar el horno a 200 °C. Descongelar {el arvejas-congeladas} y secar muy bien con un limpión.",
+    "Mezclar con {el aceite-oliva}, paprika y sal, y extender en una placa en una sola capa.",
+    "Hornear 28 minutos, moviendo la placa cada 10. Dejar enfriar: ahí terminan de ponerse crocantes."
+   ]
   }
  }
 }

@@ -7,7 +7,8 @@
     "tiempoMinutos": 35,
     "etiquetas": [
       "alto en proteína",
-      "sin lactosa"
+      "sin lactosa",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -49,7 +50,8 @@
     "tiempoMinutos": 10,
     "etiquetas": [
       "vegetariano",
-      "rápido"
+      "rápido",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -150,7 +152,8 @@
     "tiempoMinutos": 2,
     "etiquetas": [
       "vegetariano",
-      "rápido"
+      "rápido",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -246,7 +249,8 @@
       "alto en proteína",
       "postre",
       "sin cocción",
-      "vegetariano"
+      "vegetariano",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -339,7 +343,8 @@
     "etiquetas": [
       "alto en proteína",
       "postre",
-      "vegetariano"
+      "vegetariano",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -531,7 +536,8 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 10,
     "etiquetas": [
-      "económica"
+      "económica",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -1247,7 +1253,8 @@
     "rinde": 4,
     "etiquetas": [
       "económica",
-      "vegana"
+      "vegana",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -1516,7 +1523,8 @@
     "etiquetas": [
       "económica",
       "vegetariana",
-      "sin gluten"
+      "sin gluten",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -1563,7 +1571,8 @@
     "tiempoMinutos": 10,
     "etiquetas": [
       "económica",
-      "vegetariana"
+      "vegetariana",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -1609,7 +1618,8 @@
     "rinde": 10,
     "etiquetas": [
       "económica",
-      "vegana"
+      "vegana",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -2619,7 +2629,8 @@
     "rinde": 2,
     "etiquetas": [
       "vegana",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -2903,7 +2914,8 @@
     "tiempoMinutos": 10,
     "etiquetas": [
       "económica",
-      "vegetariana"
+      "vegetariana",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -3002,7 +3014,8 @@
     "etiquetas": [
       "económica",
       "vegana",
-      "sin gluten"
+      "sin gluten",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -3796,7 +3809,8 @@
     "tiempoMinutos": 10,
     "etiquetas": [
       "vegetariana",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -3844,7 +3858,8 @@
     "rinde": 4,
     "etiquetas": [
       "económica",
-      "vegetariana"
+      "vegetariana",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -3890,7 +3905,8 @@
     "etiquetas": [
       "vegetariana",
       "sin cocción",
-      "rápido"
+      "rápido",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -4457,7 +4473,8 @@
     "etiquetas": [
       "alto en proteína",
       "vegetariana",
-      "rápido"
+      "rápido",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -4654,7 +4671,8 @@
     "etiquetas": [
       "alto en proteína",
       "postre",
-      "vegetariano"
+      "vegetariano",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -4750,7 +4768,8 @@
       "alto en proteína",
       "vegetariana",
       "sin cocción",
-      "rápido"
+      "rápido",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -4786,7 +4805,8 @@
     "etiquetas": [
       "alto en proteína",
       "vegetariana",
-      "rápido"
+      "rápido",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -4825,7 +4845,8 @@
       "alto en proteína",
       "vegetariana",
       "sin gluten",
-      "económica"
+      "económica",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -4912,7 +4933,8 @@
     "etiquetas": [
       "vegetariana",
       "sin gluten",
-      "rápido"
+      "rápido",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -5625,7 +5647,8 @@
       "económica",
       "vegetariana",
       "sin gluten",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -5665,7 +5688,8 @@
       "vegetariana",
       "alto en proteína",
       "rápido",
-      "sin cocción"
+      "sin cocción",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -6674,7 +6698,8 @@
     "etiquetas": [
       "económica",
       "vegetariana",
-      "sin gluten"
+      "sin gluten",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -6718,7 +6743,8 @@
     "etiquetas": [
       "económica",
       "vegetariana",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -7557,7 +7583,8 @@
       "económica",
       "vegetariana",
       "sin gluten",
-      "postre"
+      "postre",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -7599,7 +7626,8 @@
       "vegetariana",
       "alto en proteína",
       "sin cocción",
-      "rápido"
+      "rápido",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -7686,7 +7714,8 @@
     "etiquetas": [
       "económica",
       "vegetariana",
-      "postre"
+      "postre",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -8436,7 +8465,8 @@
       "económica",
       "vegetariana",
       "sin gluten",
-      "postre"
+      "postre",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -8641,7 +8671,8 @@
       "vegetariana",
       "alto en proteína",
       "sin cocción",
-      "rápido"
+      "rápido",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -8676,7 +8707,8 @@
     "rinde": 2,
     "etiquetas": [
       "económica",
-      "vegetariana"
+      "vegetariana",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -8888,7 +8920,8 @@
       "económica",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -9293,7 +9326,8 @@
     "etiquetas": [
       "económica",
       "vegana",
-      "sin lactosa"
+      "sin lactosa",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -9862,7 +9896,8 @@
       "económica",
       "vegana",
       "sin gluten",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -9897,7 +9932,8 @@
       "alto en proteína",
       "sin gluten",
       "sin cocción",
-      "rápido"
+      "rápido",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -10724,7 +10760,8 @@
     "etiquetas": [
       "vegetariana",
       "sin gluten",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -15777,7 +15814,8 @@
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -15820,7 +15858,8 @@
       "sin gluten",
       "sin lactosa",
       "rápido",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -16082,7 +16121,8 @@
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -16275,7 +16315,8 @@
       "nutritiva",
       "sin lactosa",
       "rápido",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -16509,7 +16550,8 @@
       "vegetariana",
       "sin lactosa",
       "rápido",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -16829,7 +16871,8 @@
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -19516,7 +19559,8 @@
     "etiquetas": [
       "sin gluten",
       "rápido",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -19552,7 +19596,8 @@
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -19636,7 +19681,8 @@
       "vegana",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -19673,7 +19719,8 @@
       "vegana",
       "sin lactosa",
       "rápido",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -19718,7 +19765,8 @@
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -19801,7 +19849,8 @@
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -20008,7 +20057,8 @@
       "vegetariana",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -20047,7 +20097,8 @@
     "etiquetas": [
       "vegetariana",
       "sin gluten",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -20085,7 +20136,8 @@
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -20121,7 +20173,8 @@
       "vegana",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -20157,7 +20210,8 @@
       "vegetariana",
       "sin cocción",
       "rápido",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -20252,7 +20306,8 @@
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -21713,7 +21768,8 @@
       "sin cocción",
       "rápido",
       "postre",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -22247,7 +22303,8 @@
       "sin gluten",
       "postre",
       "alto en proteína",
-      "típica de Brasil"
+      "típica de Brasil",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -22539,7 +22596,8 @@
       "económica",
       "vegetariana",
       "típica de Uruguay",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -25171,7 +25229,8 @@
       "sin cocción",
       "rápido",
       "postre",
-      "alto en proteína"
+      "alto en proteína",
+      "pocos ingredientes"
     ],
     "ingredientes": [
       {
@@ -25199,6 +25258,1745 @@
       "Procesar {el mani} con {el avena} hasta que parezca arena, sin llegar a pasta.",
       "Sumar {el datiles}, {el proteina-soja}, una pizca de sal y 2 cucharadas de agua, y procesar hasta que al apretar se una.",
       "Prensar en 10 moldes chicos, o en una placa y cortar. Dura dos semanas en la heladera."
+    ]
+  },
+  {
+    "id": "ensalada-atun-garbanzos-tomate",
+    "titulo": "Ensalada de atún, garbanzos y tomate",
+    "descripcion": "Dos latas y un tomate. Sin prender la cocina.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "sin gluten",
+      "sin lactosa",
+      "sin cocción",
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "atun-al-agua",
+        "cantidad": 120,
+        "fijo": true
+      },
+      {
+        "alimento": "garbanzos-lata",
+        "cantidad": 150,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 300
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 250
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 18
+      }
+    ],
+    "pasos": [
+      "Escurrir {el atun-al-agua}. Escurrir y enjuagar {el garbanzos-lata}.",
+      "Cortar {el tomate} en cubos, salar y dejar 5 minutos: el jugo que suelta es parte del aderezo.",
+      "Mezclar todo con {el aceite-oliva}, limón y pimienta."
+    ]
+  },
+  {
+    "id": "fideos-integrales-pollo-brocoli",
+    "titulo": "Fideos integrales con pollo y brócoli",
+    "descripcion": "El brócoli se hierve con los fideos: una olla, una sartén y listo.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 20,
+    "etiquetas": [
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "fideos-integrales",
+        "cantidad": 75,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 130
+      },
+      {
+        "alimento": "pechuga-pollo",
+        "cantidad": 120
+      },
+      {
+        "alimento": "brocoli",
+        "cantidad": 250
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 18
+      }
+    ],
+    "pasos": [
+      "Hervir {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}. Sumar {el brocoli} en ramitos los últimos 4 minutos. Guardar media taza del agua y colar.",
+      "{si pechuga-pollo:pieza} Mientras, cortar {el pechuga-pollo} en cubos, salar y dorar en una sartén ancha con {el aceite-oliva}, 7 minutos.",
+      "{si pechuga-pollo:picada} Mientras, dorar {el pechuga-pollo} en una sartén ancha con {el aceite-oliva} y sal, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos.",
+      "Mezclar todo en la sartén con un chorrito del agua, limón y pimienta."
+    ]
+  },
+  {
+    "id": "fideos-integrales-sardinas-tomate",
+    "titulo": "Fideos integrales con sardinas y tomate",
+    "descripcion": "Tres ingredientes. El aceite de la lata alcanza para la salsa.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 15,
+    "etiquetas": [
+      "nutritiva",
+      "sin lactosa",
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "fideos-integrales",
+        "cantidad": 75,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 150
+      },
+      {
+        "alimento": "sardinas-lata",
+        "cantidad": 90,
+        "fijo": true
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 300
+      }
+    ],
+    "pasos": [
+      "Hervir {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}.",
+      "Mientras, cocinar {el tomate} en cubos en una sartén, con un poco de lo que trae la lata, ajo y sal, 8 minutos a fuego fuerte.",
+      "Escurrir {el sardinas-lata}, partir en trozos grandes y calentar 1 minuto en la salsa. Mezclar con {el fideos-integrales} {fideos-integrales:colado}."
+    ]
+  },
+  {
+    "id": "arroz-integral-pollo-verduras-congeladas",
+    "titulo": "Arroz integral con pollo y verduras congeladas",
+    "descripcion": "Todo en una olla y sin picar nada: la verdura sale del freezer.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 40,
+    "etiquetas": [
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "muslo-pollo",
+        "cantidad": 140
+      },
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 55,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 110
+      },
+      {
+        "alimento": "verduras-congeladas",
+        "cantidad": 250
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 5,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 16
+      }
+    ],
+    "pasos": [
+      "{si muslo-pollo:pieza} Cortar {el muslo-pollo} en trozos, salar y dorar en una olla con {el aceite-girasol}, 5 minutos.",
+      "{si muslo-pollo:picada} Dorar {el muslo-pollo} en una olla con {el aceite-girasol} y sal, {muslo-pollo:desgranándolo} con una cuchara de madera, 5 minutos.",
+      "Sumar {el arroz-integral}, pimentón y dos tazas de agua caliente. Tapar y cocinar a fuego bajo {tiempo arroz-integral=30 minutos}.",
+      "Agregar {el verduras-congeladas} sin descongelar, tapar y cocinar 6 minutos más."
+    ]
+  },
+  {
+    "id": "lentejas-rojas-espinaca-congelada",
+    "titulo": "Lentejas rojas con espinaca",
+    "descripcion": "No llevan remojo y están en un cuarto de hora. Una sola olla.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 25,
+    "etiquetas": [
+      "vegana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas-rojas",
+        "cantidad": 90,
+        "ajustable": true,
+        "minimo": 50,
+        "maximo": 150
+      },
+      {
+        "alimento": "espinaca-congelada",
+        "cantidad": 250
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 150
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 7,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 18
+      }
+    ],
+    "pasos": [
+      "Rehogar {el tomate} en cubos con la mitad {del aceite-oliva}, ajo y comino, 4 minutos.",
+      "Sumar {el lentejas-rojas} y dos tazas y media de agua. Cocinar a fuego medio {tiempo lentejas-rojas=15 minutos}, revolviendo, hasta que quede cremoso.",
+      "Agregar {el espinaca-congelada} y cocinar 4 minutos. Salar y servir con el resto {del aceite-oliva} y limón."
+    ]
+  },
+  {
+    "id": "lentejas-zanahoria-huevo",
+    "titulo": "Lentejas con zanahoria y huevo duro",
+    "descripcion": "De lo más barato y completo. El huevo se hace en la misma olla.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 35,
+    "etiquetas": [
+      "nutritiva",
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 75,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 130
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 4,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 16
+      }
+    ],
+    "pasos": [
+      "Hervir {el lentejas} y {el zanahoria} en rodajas, en agua sin sal, {tiempo lentejas=25 minutos}.",
+      "Los últimos 10 minutos, sumar {el huevos} enteros y lavados a la misma olla.",
+      "Pasar {el huevos} por agua fría, pelar y cortar. Colar el resto y condimentar con {el aceite-oliva}, vinagre, sal y pimienta."
+    ]
+  },
+  {
+    "id": "carne-picada-porotos-negros-morron",
+    "titulo": "Carne picada con porotos negros y morrón",
+    "descripcion": "Un chili de tres ingredientes, en una sartén y sin aceite.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 20,
+    "etiquetas": [
+      "nutritiva",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "carne-picada-especial",
+        "cantidad": 120
+      },
+      {
+        "alimento": "porotos-negros-lata",
+        "cantidad": 180,
+        "ajustable": true,
+        "minimo": 90,
+        "maximo": 360
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 200
+      }
+    ],
+    "pasos": [
+      "Dorar {el carne-picada-especial} en una sartén antiadherente bien caliente, {carne-picada-especial:desgranándolo} con una cuchara de madera, 5 minutos.",
+      "Sumar {el morron-rojo} en tiras, comino, pimentón y sal, y cocinar 6 minutos.",
+      "Agregar {el porotos-negros-lata} {porotos-negros-lata:enjuagado} y media taza de agua. Cocinar 5 minutos, pisando algunos para que espese."
+    ]
+  },
+  {
+    "id": "merluza-papas-chauchas",
+    "titulo": "Merluza con papas y chauchas",
+    "descripcion": "Todo se cocina en la misma olla, el pescado al vapor arriba de la verdura.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 30,
+    "etiquetas": [
+      "nutritiva",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "merluza",
+        "cantidad": 180,
+        "fijo": true
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 250,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 420
+      },
+      {
+        "alimento": "chauchas",
+        "cantidad": 250
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 10,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 20
+      }
+    ],
+    "pasos": [
+      "Hervir {el papa} en cubos de 2 cm, apenas {papa:cubierto} de agua con sal, 8 minutos.",
+      "Sumar {el chauchas} en trozos y cocinar 6 minutos más.",
+      "Apoyar {el merluza} encima, salar, tapar y dejar 6 minutos a fuego bajo, hasta que se separe en láminas.",
+      "Colar con cuidado y servir con {el aceite-oliva}, limón y perejil."
+    ]
+  },
+  {
+    "id": "cerdo-repollo-porotos",
+    "titulo": "Cerdo salteado con repollo y porotos",
+    "descripcion": "El repollo se dora y toma un gusto dulce. Una sartén y 20 minutos.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 20,
+    "etiquetas": [
+      "nutritiva",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lomo-cerdo",
+        "cantidad": 140
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 300
+      },
+      {
+        "alimento": "porotos-lata",
+        "cantidad": 130,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 260
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 5,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 16
+      }
+    ],
+    "pasos": [
+      "{si lomo-cerdo:pieza} Cortar {el lomo-cerdo} en tiras, salar y dorar en una sartén bien caliente con la mitad {del aceite-girasol}, 4 minutos. Retirar.",
+      "{si lomo-cerdo:picada} Dorar {el lomo-cerdo} en una sartén bien caliente con la mitad {del aceite-girasol} y sal, {lomo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+      "En la misma sartén, saltear {el repollo} en tiras finas con el resto {del aceite-girasol} y sal, 7 minutos, hasta que se dore en los bordes.",
+      "Sumar {el porotos-lata} {porotos-lata:enjuagado} y {el lomo-cerdo}, un chorro de vinagre y pimienta, y calentar 2 minutos."
+    ]
+  },
+  {
+    "id": "burgol-pollo-tomate",
+    "titulo": "Burgol con pollo y tomate",
+    "descripcion": "El burgol se hace solo mientras se dora el pollo.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 20,
+    "etiquetas": [
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "burgol",
+        "cantidad": 65,
+        "ajustable": true,
+        "minimo": 35,
+        "maximo": 120
+      },
+      {
+        "alimento": "pechuga-pollo",
+        "cantidad": 130
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 250
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 18
+      }
+    ],
+    "pasos": [
+      "Cocinar {el burgol} en el doble de agua con sal, tapado, {tiempo burgol=12 minutos}.",
+      "{si pechuga-pollo:pieza} Mientras, salar {el pechuga-pollo} y {pechuga-pollo:cocinarlo} en una plancha bien caliente con la mitad {del aceite-oliva}, 5 minutos por lado. Cortar en tiras.",
+      "{si pechuga-pollo:picada} Mientras, dorar {el pechuga-pollo} en una sartén con la mitad {del aceite-oliva} y sal, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos.",
+      "Mezclar {el burgol} con {el tomate} en cubos, el resto {del aceite-oliva}, limón y perejil. Servir con {el pechuga-pollo}."
+    ]
+  },
+  {
+    "id": "quinoa-huevo-brocoli",
+    "titulo": "Quinoa con brócoli y huevo a la plancha",
+    "descripcion": "Una olla para la quinoa y el brócoli, y el huevo arriba.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 20,
+    "etiquetas": [
+      "nutritiva",
+      "vegetariana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "quinoa",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 110
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "brocoli",
+        "cantidad": 250
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 3,
+        "ajustable": true,
+        "minimo": 1,
+        "maximo": 14
+      }
+    ],
+    "pasos": [
+      "Lavar {el quinoa} y {quinoa:cocinarlo} en el doble de agua con sal, con tapa, {tiempo quinoa=15 minutos}.",
+      "Los últimos 5 minutos, apoyar {el brocoli} en ramitos chicos encima y volver a tapar.",
+      "Cocinar {el huevos} a la plancha con {el aceite-oliva}. Servir encima, con sal, limón y pimienta."
+    ]
+  },
+  {
+    "id": "bife-porotos-blancos-tomate",
+    "titulo": "Bife con ensalada de porotos y tomate",
+    "descripcion": "El bife de siempre, con porotos en lugar de papas fritas.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 15,
+    "etiquetas": [
+      "sin gluten",
+      "sin lactosa",
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "nalga",
+        "cantidad": 140,
+        "fijo": true
+      },
+      {
+        "alimento": "porotos-blancos-lata",
+        "cantidad": 170,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 300
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 250
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 6,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 18
+      }
+    ],
+    "pasos": [
+      "Mezclar {el porotos-blancos-lata} {porotos-blancos-lata:enjuagado} con {el tomate} en cubos, {el aceite-oliva}, vinagre, orégano y sal.",
+      "Secar {el nalga} en un bife fino, salar y cocinar en una plancha muy caliente, 2 minutos por lado.",
+      "Dejar reposar 2 minutos y servir con la ensalada."
+    ]
+  },
+  {
+    "id": "bowl-edamame-zanahoria-arroz",
+    "titulo": "Arroz integral con edamame y zanahoria",
+    "descripcion": "Vegano, con tres ingredientes y proteína completa.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 35,
+    "etiquetas": [
+      "vegana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "edamame",
+        "cantidad": 180
+      },
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 130
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      }
+    ],
+    "pasos": [
+      "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+      "Los últimos 5 minutos, sumar {el edamame} arriba y volver a tapar.",
+      "Rallar {el zanahoria} y mezclar con limón y sal. Servir todo junto, con jengibre rallado."
+    ]
+  },
+  {
+    "id": "fideos-integrales-requeson-espinaca",
+    "titulo": "Fideos integrales con espinaca y requesón",
+    "descripcion": "Salsa cremosa sin crema, con tres ingredientes.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 15,
+    "etiquetas": [
+      "nutritiva",
+      "vegetariana",
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "fideos-integrales",
+        "cantidad": 75,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 160
+      },
+      {
+        "alimento": "requeson",
+        "cantidad": 150
+      },
+      {
+        "alimento": "espinaca-congelada",
+        "cantidad": 250
+      }
+    ],
+    "pasos": [
+      "Hervir {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}. Sumar {el espinaca-congelada} los últimos 3 minutos.",
+      "Licuar {el requeson} con medio pocillo del agua de cocción, nuez moscada, sal y pimienta.",
+      "Colar, volver a la olla fuera del fuego y mezclar con la crema."
+    ]
+  },
+  {
+    "id": "arroz-integral-espinaca-huevo",
+    "titulo": "Arroz integral con espinaca y huevo",
+    "descripcion": "La espinaca se cocina con el calor del arroz.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 35,
+    "etiquetas": [
+      "nutritiva",
+      "vegetariana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 110
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 250
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 3,
+        "ajustable": true,
+        "minimo": 1,
+        "maximo": 14
+      }
+    ],
+    "pasos": [
+      "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+      "Apagar el fuego, sumar {el espinaca} en tiras, tapar 3 minutos y mezclar.",
+      "Hacer {el huevos} a la plancha con {el aceite-oliva} y servir encima, con sal y pimienta."
+    ]
+  },
+  {
+    "id": "arvejas-tomate-huevo",
+    "titulo": "Arvejas con tomate y huevo",
+    "descripcion": "Los huevos se cocinan en la salsa. Una sartén, del freezer a la mesa.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 20,
+    "etiquetas": [
+      "nutritiva",
+      "vegetariana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arvejas-congeladas",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 330
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 250
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 4,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 16
+      }
+    ],
+    "pasos": [
+      "Cocinar {el tomate} en cubos con {el aceite-oliva}, ajo, pimentón y sal, 6 minutos.",
+      "Sumar {el arvejas-congeladas} y media taza de agua, y cocinar 5 minutos.",
+      "Hacer dos huecos, cascar {el huevos} adentro, tapar y cocinar 5 minutos, hasta que la clara esté firme."
+    ]
+  },
+  {
+    "id": "sopa-zapallo-lentejas-rojas-yogur",
+    "titulo": "Sopa crema de zapallo y lentejas rojas",
+    "descripcion": "Las lentejas la espesan y la vuelven una cena. Sin crema ni aceite.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 25,
+    "etiquetas": [
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "zapallo",
+        "cantidad": 350,
+        "fijo": true
+      },
+      {
+        "alimento": "lentejas-rojas",
+        "cantidad": 65,
+        "ajustable": true,
+        "minimo": 35,
+        "maximo": 120
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 120
+      },
+      {
+        "alimento": "yogur-griego",
+        "cantidad": 100
+      }
+    ],
+    "pasos": [
+      "Hervir {el zapallo} en cubos, {el cebolla} en cuartos y {el lentejas-rojas} en tres tazas de agua con sal, {tiempo lentejas-rojas=18 minutos}.",
+      "Licuar con comino hasta que quede liso.",
+      "Servir con {el yogur-griego} por encima y pimienta."
+    ]
+  },
+  {
+    "id": "tilapia-horno-zapallitos-papa",
+    "titulo": "Tilapia al horno con zapallitos y papa",
+    "descripcion": "Una placa y diez minutos de trabajo. El horno hace el resto.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 40,
+    "etiquetas": [
+      "nutritiva",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "tilapia",
+        "cantidad": 180,
+        "fijo": true
+      },
+      {
+        "alimento": "zapallito",
+        "cantidad": 350
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 380
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 7,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 18
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 210 °C. Cortar {el papa} con cáscara y {el zapallito} en rodajas finas, y mezclar en una placa con {el aceite-oliva}, orégano y sal.",
+      "Hornear 20 minutos.",
+      "Apoyar {el tilapia} encima, salar y hornear 10 minutos más. Servir con limón."
+    ]
+  },
+  {
+    "id": "crema-arvejas-partidas-zanahoria",
+    "titulo": "Crema de arvejas partidas y zanahoria",
+    "descripcion": "Tres ingredientes, un hervor y la licuadora. Barata y se congela bien.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 50,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arvejas-partidas",
+        "cantidad": 80,
+        "ajustable": true,
+        "minimo": 45,
+        "maximo": 140
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 100
+      }
+    ],
+    "pasos": [
+      "Hervir {el arvejas-partidas} {arvejas-partidas:enjuagado} con {el zanahoria} en rodajas, {el cebolla} en cuartos y laurel en un litro de agua, {tiempo arvejas-partidas=40 minutos}.",
+      "Sacar el laurel, salar y licuar.",
+      "Servir con pimienta y limón. Si espesa al enfriarse, aflojar con agua."
+    ]
+  },
+  {
+    "id": "pizzetas-pita-atun-tomate",
+    "titulo": "Pizzetas de pita con atún",
+    "descripcion": "Pizza en un cuarto de hora, con la pita como masa.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 15,
+    "etiquetas": [
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pan-pita-integral",
+        "cantidad": 65,
+        "ajustable": true,
+        "minimo": 35,
+        "maximo": 170
+      },
+      {
+        "alimento": "atun-al-agua",
+        "cantidad": 90,
+        "fijo": true
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 200
+      },
+      {
+        "alimento": "muzzarella",
+        "cantidad": 22
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 220 °C. Abrir {el pan-pita-integral} en dos discos.",
+      "Cubrir con {el tomate} en rodajas finas, {el atun-al-agua} {atun-al-agua:escurrido}, {el muzzarella} en trocitos y orégano.",
+      "Hornear 8 minutos, hasta que el borde esté crocante."
+    ]
+  },
+  {
+    "id": "ensalada-caballa-porotos-lechuga",
+    "titulo": "Ensalada de caballa, porotos y lechuga",
+    "descripcion": "Mucho omega 3 por poca plata, sin cocinar.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "nutritiva",
+      "sin gluten",
+      "sin lactosa",
+      "sin cocción",
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "caballa-lata",
+        "cantidad": 100,
+        "fijo": true
+      },
+      {
+        "alimento": "porotos-lata",
+        "cantidad": 150,
+        "ajustable": true,
+        "minimo": 70,
+        "maximo": 340
+      },
+      {
+        "alimento": "lechuga",
+        "cantidad": 120
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 150
+      }
+    ],
+    "pasos": [
+      "Escurrir y enjuagar {el porotos-lata}. Escurrir {el caballa-lata} y partir en trozos.",
+      "Cortar {el lechuga} en tiras y {el tomate} en gajos.",
+      "Mezclar todo con limón, mostaza, sal y pimienta."
+    ]
+  },
+  {
+    "id": "revuelto-zapallitos-garbanzos",
+    "titulo": "Revuelto de zapallitos y garbanzos",
+    "descripcion": "El revuelto de siempre, con garbanzos para que llene.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 15,
+    "etiquetas": [
+      "vegetariana",
+      "sin gluten",
+      "sin lactosa",
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "zapallito",
+        "cantidad": 300
+      },
+      {
+        "alimento": "garbanzos-lata",
+        "cantidad": 130,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 250
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 4,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 16
+      }
+    ],
+    "pasos": [
+      "Saltear {el zapallito} en cubos con {el aceite-girasol} y sal a fuego fuerte, 6 minutos.",
+      "Sumar {el garbanzos-lata} {garbanzos-lata:enjuagado} y cocinar 3 minutos.",
+      "Bajar el fuego, volcar {el huevos} {huevos:batido} y revolver 2 minutos, hasta que cuaje. Pimienta y listo."
+    ]
+  },
+  {
+    "id": "pollo-berenjena-porotos-asadera",
+    "titulo": "Pollo con berenjenas y porotos a la asadera",
+    "descripcion": "Se corta, se mezcla y va al horno. Un solo recipiente.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 45,
+    "etiquetas": [
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "muslo-pollo",
+        "cantidad": 150,
+        "fijo": true
+      },
+      {
+        "alimento": "berenjena",
+        "cantidad": 300
+      },
+      {
+        "alimento": "porotos-lata",
+        "cantidad": 130,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 260
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 18
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 210 °C. Mezclar {el berenjena} en cubos con {el aceite-oliva}, pimentón, ajo y sal en una asadera.",
+      "Sumar {el muslo-pollo} en trozos grandes, salar y hornear 25 minutos.",
+      "Agregar {el porotos-lata} {porotos-lata:enjuagado}, mezclar con el jugo y hornear 8 minutos más. Servir con limón."
+    ]
+  },
+  {
+    "id": "corvina-tomate-pan-integral",
+    "titulo": "Corvina al horno con tomates y pan tostado",
+    "descripcion": "El jugo de los tomates es la salsa, y el pan está para eso.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 25,
+    "etiquetas": [
+      "nutritiva",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "corvina",
+        "cantidad": 180,
+        "fijo": true
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 350
+      },
+      {
+        "alimento": "pan-integral",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 120
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 5,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 16
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 220 °C. Hornear {el tomate} en gajos con {el aceite-oliva}, ajo, orégano y sal, 10 minutos.",
+      "Apoyar {el corvina} encima, salar y hornear 12 minutos.",
+      "Tostar {el pan-integral} y servir para juntar el jugo."
+    ]
+  },
+  {
+    "id": "sopa-pollo-verduras-congeladas-fideos",
+    "titulo": "Sopa de pollo con verduras congeladas",
+    "descripcion": "Tres ingredientes y nada que picar, salvo el pollo.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 20,
+    "etiquetas": [
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pechuga-pollo",
+        "cantidad": 120
+      },
+      {
+        "alimento": "verduras-congeladas",
+        "cantidad": 250
+      },
+      {
+        "alimento": "fideos-integrales",
+        "cantidad": 40,
+        "ajustable": true,
+        "minimo": 20,
+        "maximo": 90
+      }
+    ],
+    "pasos": [
+      "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en cubitos y {pechuga-pollo:ponerlo} en una olla con un litro de agua fría, laurel y sal. Llevar a hervor.",
+      "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una olla, {pechuga-pollo:desgranándolo} con una cuchara de madera, 5 minutos. Sumar un litro de agua, laurel y sal, y llevar a hervor.",
+      "Agregar {el fideos-integrales} y {el verduras-congeladas}, y cocinar {tiempo fideos-integrales=10 minutos}. Servir con limón y pimienta."
+    ]
+  },
+  {
+    "id": "tortilla-atun-acelga",
+    "titulo": "Tortilla de atún y acelga",
+    "descripcion": "Una lata, un atado de acelga y dos huevos, con pan tostado.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 20,
+    "etiquetas": [
+      "nutritiva",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "atun-al-agua",
+        "cantidad": 100,
+        "fijo": true
+      },
+      {
+        "alimento": "acelga",
+        "cantidad": 300
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "pan-integral",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 140
+      }
+    ],
+    "pasos": [
+      "Cocinar {el acelga} en tiras en una sartén antiadherente con 2 cucharadas de agua, 5 minutos. Escurrir bien.",
+      "Batir {el huevos} con sal y nuez moscada, y mezclar con {el acelga} y {el atun-al-agua} {atun-al-agua:escurrido}.",
+      "Volcar en la sartén, tapar y cocinar a fuego bajo 7 minutos. Dar vuelta y cocinar 2 más. Servir con {el pan-integral} tostado."
+    ]
+  },
+  {
+    "id": "higado-cebolla-porotos",
+    "titulo": "Hígado con cebolla y porotos",
+    "descripcion": "Mucho hierro y muy barato. El secreto es sacarlo a tiempo.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 25,
+    "etiquetas": [
+      "nutritiva",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "higado-vacuno",
+        "cantidad": 130,
+        "fijo": true
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 250,
+        "fijo": true
+      },
+      {
+        "alimento": "porotos-lata",
+        "cantidad": 130,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 260
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 6,
+        "ajustable": true,
+        "minimo": 3,
+        "maximo": 18
+      }
+    ],
+    "pasos": [
+      "Cocinar {el cebolla} en pluma con la mitad {del aceite-girasol} y sal a fuego medio, 12 minutos. Sumar un chorro de vinagre y {el porotos-lata} {porotos-lata:enjuagado}, calentar y retirar.",
+      "Cortar {el higado-vacuno} en tiras, secar bien y dorar en la sartén muy caliente con el resto {del aceite-girasol}, 2 minutos por lado.",
+      "Salar recién ahora, y servir sobre {el cebolla} y {el porotos-lata}."
+    ]
+  },
+  {
+    "id": "pita-pollo-morrones",
+    "titulo": "Pita con pollo y morrones",
+    "descripcion": "Como unas fajitas, con pan integral. Una sartén.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 20,
+    "etiquetas": [
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pan-pita-integral",
+        "cantidad": 65,
+        "ajustable": true,
+        "minimo": 35,
+        "maximo": 130
+      },
+      {
+        "alimento": "pechuga-pollo",
+        "cantidad": 120
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 5,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 16
+      }
+    ],
+    "pasos": [
+      "Saltear {el morron-rojo} en tiras con la mitad {del aceite-oliva} y sal a fuego fuerte, 6 minutos. Retirar.",
+      "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en tiras finas y dorar en la misma sartén con el resto {del aceite-oliva}, comino, pimentón y sal, 5 minutos.",
+      "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en la misma sartén con el resto {del aceite-oliva}, comino, pimentón y sal, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos.",
+      "Calentar {el pan-pita-integral} y rellenar con {el pechuga-pollo}, {el morron-rojo} y limón."
+    ]
+  },
+  {
+    "id": "coliflor-garbanzos-yogur-curry",
+    "titulo": "Coliflor y garbanzos al curry con yogur",
+    "descripcion": "Todo a la placa. La coliflor se dora y los garbanzos quedan crocantes.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 35,
+    "etiquetas": [
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "coliflor",
+        "cantidad": 350,
+        "fijo": true
+      },
+      {
+        "alimento": "garbanzos-lata",
+        "cantidad": 150,
+        "ajustable": true,
+        "minimo": 70,
+        "maximo": 280
+      },
+      {
+        "alimento": "yogur-griego",
+        "cantidad": 150
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 6,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 18
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 220 °C. Mezclar en una placa {el coliflor} en ramitos y {el garbanzos-lata} {garbanzos-lata:enjuagado} con {el aceite-oliva}, curry y sal.",
+      "Hornear 25 minutos, moviendo a la mitad.",
+      "Servir sobre {el yogur-griego} con limón y sal."
+    ]
+  },
+  {
+    "id": "papas-rellenas-atun-brocoli",
+    "titulo": "Papas rellenas de atún y brócoli",
+    "descripcion": "La papa va con cáscara: es donde está buena parte de la fibra.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 30,
+    "etiquetas": [
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "papa",
+        "cantidad": 280,
+        "ajustable": true,
+        "minimo": 140,
+        "maximo": 480
+      },
+      {
+        "alimento": "atun-al-agua",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "brocoli",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 6,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 18
+      }
+    ],
+    "pasos": [
+      "Hervir {el papa} con cáscara, en mitades, 15 minutos. Sumar {el brocoli} en ramitos y cocinar 5 minutos más. Colar.",
+      "Picar {el brocoli} y mezclar con {el atun-al-agua} {atun-al-agua:escurrido}, la mitad {del aceite-oliva}, limón, sal y pimienta.",
+      "Aplastar un poco {el papa} con un tenedor, cubrir con la mezcla y terminar con el resto {del aceite-oliva}."
+    ]
+  },
+  {
+    "id": "panqueques-banana-huevo-avena",
+    "titulo": "Panqueques de banana, huevo y avena",
+    "descripcion": "Se licúan y van a la sartén. Sin harina ni azúcar.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 12,
+    "etiquetas": [
+      "vegetariana",
+      "sin lactosa",
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "banana",
+        "cantidad": 120,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55,
+        "fijo": true
+      },
+      {
+        "alimento": "claras",
+        "cantidad": 100,
+        "fijo": true
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 45,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 90,
+        "fijo": true
+      }
+    ],
+    "pasos": [
+      "Licuar {el banana}, {el huevos}, {el claras} y {el avena} con canela. Dejar reposar 3 minutos.",
+      "Volcar de a cucharones chicos en una sartén antiadherente a fuego medio.",
+      "Dar vuelta cuando salgan burbujas, a los 2 minutos, y cocinar 1 minuto más."
+    ]
+  },
+  {
+    "id": "avena-esponjosa-claras-banana",
+    "titulo": "Avena esponjosa con claras y banana",
+    "descripcion": "Las claras la inflan y suman proteína sin cambiarle el gusto.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 8,
+    "etiquetas": [
+      "vegetariana",
+      "sin lactosa",
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 45,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 90,
+        "fijo": true
+      },
+      {
+        "alimento": "claras",
+        "cantidad": 120,
+        "fijo": true
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 120
+      }
+    ],
+    "pasos": [
+      "Cocinar {el avena} en una taza y media de agua con una pizca de sal, 4 minutos.",
+      "Bajar el fuego, sumar {el claras} de a poco y batir sin parar 2 minutos, hasta que quede espumosa.",
+      "Servir con {el banana} en rodajas y canela."
+    ]
+  },
+  {
+    "id": "tostadas-requeson-durazno",
+    "titulo": "Tostadas con requesón y durazno",
+    "descripcion": "Dulces, frescas y listas en cinco minutos.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "vegetariana",
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pan-integral",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 120
+      },
+      {
+        "alimento": "requeson",
+        "cantidad": 120
+      },
+      {
+        "alimento": "durazno",
+        "cantidad": 150
+      },
+      {
+        "alimento": "nueces",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 26
+      }
+    ],
+    "pasos": [
+      "Tostar {el pan-integral} y cubrir con {el requeson}.",
+      "Terminar con {el durazno} en láminas, {el nueces} {nueces:picado} y canela."
+    ]
+  },
+  {
+    "id": "tostadas-palta-requeson",
+    "titulo": "Tostadas con palta y requesón",
+    "descripcion": "El requesón pone la proteína que a la palta le falta.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "vegetariana",
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pan-integral",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 110
+      },
+      {
+        "alimento": "palta",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 90
+      },
+      {
+        "alimento": "requeson",
+        "cantidad": 130
+      }
+    ],
+    "pasos": [
+      "Tostar {el pan-integral}. Pisar {el palta} con limón y sal.",
+      "Untar las tostadas, cubrir con {el requeson} y terminar con pimienta."
+    ]
+  },
+  {
+    "id": "pan-atun-tomate",
+    "titulo": "Pan integral con atún y tomate",
+    "descripcion": "Desayuno salado que aguanta hasta el almuerzo.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "sin lactosa",
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pan-integral",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 130
+      },
+      {
+        "alimento": "atun-al-agua",
+        "cantidad": 80,
+        "fijo": true
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 150
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 4,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 16
+      }
+    ],
+    "pasos": [
+      "Tostar {el pan-integral} y rallar encima la mitad {del tomate}.",
+      "Cubrir con {el atun-al-agua} {atun-al-agua:escurrido} y el resto {del tomate} en rodajas. Terminar con {el aceite-oliva}, limón y pimienta."
+    ]
+  },
+  {
+    "id": "huevos-taza-espinaca",
+    "titulo": "Huevos en taza con espinaca",
+    "descripcion": "Al microondas y sin ensuciar una sartén.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 6,
+    "etiquetas": [
+      "nutritiva",
+      "vegetariana",
+      "sin lactosa",
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "huevos",
+        "cantidad": 55,
+        "fijo": true
+      },
+      {
+        "alimento": "claras",
+        "cantidad": 100,
+        "fijo": true
+      },
+      {
+        "alimento": "espinaca-congelada",
+        "cantidad": 120
+      },
+      {
+        "alimento": "pan-integral",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 140
+      }
+    ],
+    "pasos": [
+      "Poner {el espinaca-congelada} en una taza grande y calentar 2 minutos en el microondas. Escurrir.",
+      "Sumar {el huevos} y {el claras} con sal y pimienta, y batir con un tenedor.",
+      "Cocinar de a 40 segundos, revolviendo cada vez, hasta que cuaje. Servir con {el pan-integral} tostado."
+    ]
+  },
+  {
+    "id": "yogur-pera-salvado",
+    "titulo": "Yogur griego con pera y salvado de avena",
+    "descripcion": "Un desayuno de tres minutos con un tercio de la fibra del día.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 3,
+    "etiquetas": [
+      "vegetariana",
+      "sin cocción",
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "yogur-griego",
+        "cantidad": 200
+      },
+      {
+        "alimento": "pera",
+        "cantidad": 180
+      },
+      {
+        "alimento": "salvado-avena",
+        "cantidad": 25,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 50
+      },
+      {
+        "alimento": "nueces",
+        "cantidad": 10,
+        "ajustable": true,
+        "minimo": 5,
+        "maximo": 32
+      }
+    ],
+    "pasos": [
+      "Cortar {el pera} en cubos, con cáscara.",
+      "Mezclar {el yogur-griego} con {el salvado-avena} y canela, y servir con {el pera} y {el nueces} {nueces:picado} encima."
+    ]
+  },
+  {
+    "id": "manzana-requeson-canela",
+    "titulo": "Manzana con requesón y canela",
+    "descripcion": "Dos ingredientes. Dulce, fresca y con proteína.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 3,
+    "etiquetas": [
+      "vegetariana",
+      "sin gluten",
+      "sin cocción",
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "manzana",
+        "cantidad": 180
+      },
+      {
+        "alimento": "requeson",
+        "cantidad": 120
+      }
+    ],
+    "pasos": [
+      "Cortar {el manzana} en gajos, con cáscara.",
+      "Servir con {el requeson} mezclado con canela."
+    ]
+  },
+  {
+    "id": "palta-rellena-atun",
+    "titulo": "Palta rellena de atún",
+    "descripcion": "Dos ingredientes, cinco minutos y grasa de la buena.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "sin gluten",
+      "sin lactosa",
+      "sin cocción",
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "palta",
+        "cantidad": 70,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 130
+      },
+      {
+        "alimento": "atun-al-agua",
+        "cantidad": 80,
+        "fijo": true
+      }
+    ],
+    "pasos": [
+      "Escurrir {el atun-al-agua} y mezclar con limón, sal y pimienta.",
+      "Rellenar {el palta} con {el atun-al-agua} y comer con cuchara."
+    ]
+  },
+  {
+    "id": "mandarinas-yogur-griego",
+    "titulo": "Mandarinas con yogur griego",
+    "descripcion": "La merienda más corta del invierno.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 3,
+    "etiquetas": [
+      "vegetariana",
+      "sin gluten",
+      "sin cocción",
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "mandarina",
+        "cantidad": 220
+      },
+      {
+        "alimento": "yogur-griego",
+        "cantidad": 150
+      }
+    ],
+    "pasos": [
+      "Pelar {el mandarina} y separar en gajos.",
+      "Servir sobre {el yogur-griego} con canela o ralladura de la cáscara."
+    ]
+  },
+  {
+    "id": "zanahoria-dip-requeson",
+    "titulo": "Bastones de zanahoria con dip de requesón",
+    "descripcion": "Para picar mientras se hace la cena.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 8,
+    "etiquetas": [
+      "nutritiva",
+      "vegetariana",
+      "sin gluten",
+      "sin cocción",
+      "rápido",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "requeson",
+        "cantidad": 120
+      },
+      {
+        "alimento": "semillas-sesamo",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 20
+      }
+    ],
+    "pasos": [
+      "Licuar o pisar {el requeson} con limón, ajo y sal, y cubrir con {el semillas-sesamo}.",
+      "Cortar {el zanahoria} en bastones y servir con el dip."
+    ]
+  },
+  {
+    "id": "arvejas-crocantes-horno",
+    "titulo": "Arvejas crocantes al horno",
+    "descripcion": "Dos ingredientes en lugar de papas chips.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 35,
+    "etiquetas": [
+      "vegana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arvejas-congeladas",
+        "cantidad": 220,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 5,
+        "ajustable": true,
+        "minimo": 2,
+        "maximo": 14
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 200 °C. Descongelar {el arvejas-congeladas} y secar muy bien con un repasador.",
+      "Mezclar con {el aceite-oliva}, pimentón y sal, y extender en una placa en una sola capa.",
+      "Hornear 28 minutos, moviendo la placa cada 10. Dejar enfriar: ahí terminan de ponerse crocantes."
+    ]
+  },
+  {
+    "id": "frutillas-yogur-cacao",
+    "titulo": "Frutillas con yogur de cacao",
+    "descripcion": "Un postre de tres ingredientes, sin azúcar agregada.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "vegetariana",
+      "sin gluten",
+      "sin cocción",
+      "rápido",
+      "postre",
+      "alto en proteína",
+      "pocos ingredientes"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "frutillas",
+        "cantidad": 200
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 6,
+        "fijo": true
+      }
+    ],
+    "pasos": [
+      "Mezclar {el yogur-descremado} con {el cacao-amargo} hasta que no queden grumos.",
+      "Servir sobre {el frutillas} en mitades."
     ]
   }
 ]

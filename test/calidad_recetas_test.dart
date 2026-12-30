@@ -297,6 +297,49 @@ const _conVara = [
   'bolo-fuba-integral',
   'curau-choclo-canela',
   'pacoca-mani-avena',
+  'ensalada-atun-garbanzos-tomate',
+  'fideos-integrales-pollo-brocoli',
+  'fideos-integrales-sardinas-tomate',
+  'arroz-integral-pollo-verduras-congeladas',
+  'lentejas-rojas-espinaca-congelada',
+  'lentejas-zanahoria-huevo',
+  'carne-picada-porotos-negros-morron',
+  'merluza-papas-chauchas',
+  'cerdo-repollo-porotos',
+  'burgol-pollo-tomate',
+  'quinoa-huevo-brocoli',
+  'bife-porotos-blancos-tomate',
+  'bowl-edamame-zanahoria-arroz',
+  'fideos-integrales-requeson-espinaca',
+  'arroz-integral-espinaca-huevo',
+  'arvejas-tomate-huevo',
+  'sopa-zapallo-lentejas-rojas-yogur',
+  'tilapia-horno-zapallitos-papa',
+  'crema-arvejas-partidas-zanahoria',
+  'pizzetas-pita-atun-tomate',
+  'ensalada-caballa-porotos-lechuga',
+  'revuelto-zapallitos-garbanzos',
+  'pollo-berenjena-porotos-asadera',
+  'corvina-tomate-pan-integral',
+  'sopa-pollo-verduras-congeladas-fideos',
+  'tortilla-atun-acelga',
+  'higado-cebolla-porotos',
+  'pita-pollo-morrones',
+  'coliflor-garbanzos-yogur-curry',
+  'papas-rellenas-atun-brocoli',
+  'panqueques-banana-huevo-avena',
+  'avena-esponjosa-claras-banana',
+  'tostadas-requeson-durazno',
+  'tostadas-palta-requeson',
+  'pan-atun-tomate',
+  'huevos-taza-espinaca',
+  'yogur-pera-salvado',
+  'manzana-requeson-canela',
+  'palta-rellena-atun',
+  'mandarinas-yogur-griego',
+  'zanahoria-dip-requeson',
+  'arvejas-crocantes-horno',
+  'frutillas-yogur-cacao',
 ];
 
 const _verduras = {'verdura-acompanamiento', 'verdura-cruda', 'hoja-verde'};
@@ -313,6 +356,15 @@ const _integrales = {
   'pan-pita-integral',
   'cebada-integral',
   'trigo-grano',
+};
+/// Legumbres ya cocidas, en lata o congeladas: 120 g equivalen a unos 40 g secos.
+const _legumbresCocidas = {
+  'garbanzos-lata',
+  'porotos-lata',
+  'porotos-negros-lata',
+  'porotos-blancos-lata',
+  'arvejas-congeladas',
+  'edamame',
 };
 const _pescados = {
   'merluza',
@@ -351,7 +403,8 @@ void main() {
         expect(
           r.ingredientes.map((i) => i.alimento.id).toSet().intersection(_pescados).isNotEmpty ||
               gramos(r, (id, g) => _integrales.contains(id)) >= 25 ||
-              gramos(r, (id, g) => g == 'legumbre') >= 40,
+              gramos(r, (id, g) => g == 'legumbre') >= 40 ||
+              gramos(r, (id, g) => _legumbresCocidas.contains(id)) >= 120,
           isTrue,
           reason: '$id: integral, legumbre o pescado',
         );
@@ -363,4 +416,11 @@ void main() {
       }
     });
   }
+
+  test('`pocos ingredientes` va en todas las que llevan cuatro o menos, y solo en esas', () {
+    for (final r in recetas.values) {
+      final cuantos = r.ingredientes.where((i) => i.cantidad > 0 && i.alimento.id != 'agua').length;
+      expect(r.etiquetas.contains('pocos ingredientes'), cuantos <= 4, reason: '${r.id}: $cuantos ingredientes');
+    }
+  });
 }

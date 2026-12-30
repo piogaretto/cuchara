@@ -368,6 +368,31 @@
   "pan-queso-boniato-avena": {
    "titulo": "Pan de queso de batata",
    "descripcion": "El pão de queijo de Minas con batata y avena: tierno, con queso y con fibra. Dieciséis bolitas, dos por porción."
+  },
+  "carne-picada-porotos-negros-morron": {
+   "titulo": "Carne molida con porotos negros y locote"
+  },
+  "fideos-integrales-requeson-espinaca": {
+   "titulo": "Fideos integrales con espinaca y queso cottage"
+  },
+  "pita-pollo-morrones": {
+   "titulo": "Pita con pollo y locotes"
+  },
+  "tostadas-requeson-durazno": {
+   "titulo": "Tostadas con queso cottage y durazno"
+  },
+  "tostadas-palta-requeson": {
+   "titulo": "Tostadas con aguacate y queso cottage",
+   "descripcion": "El queso cottage pone la proteína que al aguacate le falta."
+  },
+  "manzana-requeson-canela": {
+   "titulo": "Manzana con queso cottage y canela"
+  },
+  "palta-rellena-atun": {
+   "titulo": "Aguacate relleno de atún"
+  },
+  "zanahoria-dip-requeson": {
+   "titulo": "Bastones de zanahoria con dip de queso cottage"
   }
  }
 }
