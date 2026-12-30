@@ -42,12 +42,12 @@ List<Consumo> consumosDe(
           // meta de hoy de esa comida o, sin eso, la normal del perfil.
           final meta = metaKcal != null
               ? MetaComida(metaKcal, metaProteina)
-              : metas?[receta.tipoComida];
+              : metas?[entrada.comida ?? receta.tipoComida];
           final ajustada = meta != null && perfil == null
               ? ajustarReceta(p.receta, meta.kcal, metaProteina: meta.proteina)
               : perfil == null
                   ? null
-                  : adaptarParaPerfil(receta, perfil, preferencias: preferencias, catalogo: catalogo, meta: meta);
+                  : adaptarParaPerfil(receta, perfil, preferencias: preferencias, catalogo: catalogo, meta: meta, comida: entrada.comida);
           final ingredientes = ajustada == null
               ? [for (final i in p.receta.ingredientes) Consumo(i.alimento, i.cantidad)]
               : [for (final i in ajustada.ingredientes) Consumo(i.ingrediente.alimento, i.cantidad)];

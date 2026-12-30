@@ -166,6 +166,7 @@ const _sinRecomendarPorNutriente = {
 };
 
 bool _recomendable(Alimento a, Nutriente n) =>
+    !a.esPropio &&
     !_gruposSinRecomendar.contains(a.grupo) &&
     !_idsSinRecomendar.contains(a.id) &&
     !(_sinRecomendarPorNutriente[n.clave]?.contains(a.id) ?? false);

@@ -136,7 +136,7 @@ void main() {
     expect(c.read(perfilProvider).value!.gastoBase, 2000);
   });
 
-  testWidgets('desde Mi día se abre la receta, y guardarla de nuevo no la repite', (tester) async {
+  testWidgets('desde Mi día se abre la receta, y desde ahí se saca o se vuelve a guardar', (tester) async {
     final c = await _abrir(tester, _mujer, dia: [const EntradaReceta(recetaId: 'bowl-pollo-arroz', porciones: 2)]);
     await tester.tap(find.text('Mi día'));
     await tester.pumpAndSettle();
@@ -146,13 +146,17 @@ void main() {
     expect(find.text('2 porciones'), findsOneWidget);
 
     // Ya está guardada: el botón lo muestra, y tocarlo la saca.
-    await tester.tap(find.byTooltip('Sacar de Mi día'));
+    await tester.tap(find.byTooltip('Guardada en Mi día'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sacar de Mi día'));
     await tester.pumpAndSettle();
     expect(c.read(diaProvider).value, isEmpty);
-    await tester.tap(find.byTooltip('Guardar en Mi día'));
+    await tester.tap(find.byTooltip('Guardar para un día'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Guardar'));
     await tester.pumpAndSettle();
     expect(c.read(diaProvider).value, hasLength(1));
-    expect(find.byTooltip('Guardar en Mi día'), findsNothing);
+    expect(find.byTooltip('Guardar para un día'), findsNothing);
   });
 
   testWidgets('en Explorar la receta se abre ajustada al perfil', (tester) async {

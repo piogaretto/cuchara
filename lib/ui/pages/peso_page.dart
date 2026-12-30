@@ -147,10 +147,7 @@ class _PesoPageState extends ConsumerState<PesoPage> {
                               ? IconButton(
                                   tooltip: 'Borrar'.tr,
                                   icon: const Icon(Icons.delete_outline),
-                                  onPressed: () async {
-                                    await ref.read(pesosManualesProvider.notifier).borrar(r.fecha);
-                                    await revisarPeso(ref);
-                                  },
+                                  onPressed: () => borrarPeso(context, ref, r),
                                 )
                               : null,
                         ),

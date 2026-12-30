@@ -7,6 +7,7 @@ import '../../logic/medidas.dart';
 import '../../logic/ajustador_receta.dart';
 import '../../logic/analisis_dia.dart';
 import '../../logic/pasos.dart';
+import '../../logic/logros.dart' show lugarDe;
 import '../../logic/necesidades.dart';
 import '../../logic/personalizador.dart';
 import '../../logic/presupuesto.dart';
@@ -25,7 +26,11 @@ import '../widgets/barra_agregar.dart';
 import '../widgets/franja_nutrientes.dart';
 import '../widgets/hoja_alimento.dart';
 import '../widgets/hoja_nutricion_receta.dart';
+import '../widgets/cambio_precio.dart';
+import '../widgets/guardar_receta.dart';
+import '../widgets/selector_cantidad.dart';
 import '../widgets/estrellas.dart';
+import 'cocina_page.dart';
 import 'comunidad/acciones_comunidad.dart';
 import '../widgets/hoja.dart';
 import '../../l10n/traducir.dart';
@@ -40,6 +45,7 @@ class DetalleRecetaPage extends ConsumerStatefulWidget {
     this.paraAgregar = false,
     this.deHoy = true,
     this.porciones,
+    this.comida,
   });
 
   /// La receta original, tal cual la escribió el autor.
@@ -59,6 +65,9 @@ class DetalleRecetaPage extends ConsumerStatefulWidget {
 
   /// Con cuántas porciones arranca. null: las que rinde la receta.
   final int? porciones;
+
+  /// En qué comida va, si no es la de la receta.
+  final TipoComida? comida;
 
   @override
   ConsumerState<DetalleRecetaPage> createState() => _DetalleRecetaPageState();
@@ -89,6 +98,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
   /// Arranca en lo que rinde la receta: lo que se cocina de una vez. Para
   /// anotarla en un día, en lo que se come: una porción.
   late int _porciones = widget.porciones ?? (widget.paraAgregar ? 1 : widget.receta.rinde);
+  late TipoComida? _comida = widget.comida;
   late bool _verParaVos = widget.desdeParaVos;
 
   @override
@@ -113,7 +123,8 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
         ? adaptarParaPerfil(receta, perfil,
             preferencias: preferencias,
             catalogo: catalogo!,
-            meta: widget.deHoy ? (ref.watch(metasHoyProvider).value?[receta.tipoComida]) : null)
+            meta: widget.deHoy ? (ref.watch(metasHoyProvider).value?[_comida ?? receta.tipoComida]) : null,
+            comida: _comida)
         : null;
     final hayVersionParaVos =
         ajustada != null && (ajustada.fueAjustada || ajustada.personalizacion!.fuePersonalizada);
@@ -140,39 +151,56 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
       ...receta.etiquetas,
     ].join(' · ');
 
+    final cambioPrecio = paraVos ? textoCambioPorPrecio(ajustada.personalizacion?.cambios) : null;
     final secundario = tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant);
     final aGusto = aGustoDe(receta);
+    final favorita = (ref.watch(favoritasProvider).value ?? const {}).contains(receta.id);
     final guardada = (ref.watch(diaProvider).value ?? const <EntradaDia>[])
         .any((e) => e is EntradaReceta && e.recetaId == receta.id);
 
-    // El mismo ida y vuelta que en Para vos: guardarla dos veces no suma otra.
-    Future<void> alternarGuardada() async {
-      final messenger = ScaffoldMessenger.of(context);
-      final dia = ref.read(diaProvider.notifier);
-      await (guardada
-          ? dia.quitarReceta(receta.id)
-          : dia.agregar(EntradaReceta(recetaId: receta.id, porciones: _porciones.toDouble(), paraVos: paraVos)));
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(
-          content: Text(
-            guardada
-                ? 'La sacaste de Mi día.'.tr
-                : '${_porciones == 1 ? 'Una porción guardada'.tr : '$_porciones porciones guardadas'.tr} en Mi día. '
-                    'Marcala ahí cuando la comas.'.tr,
-          ),
-        ));
-    }
-
     EntradaReceta entrada() {
-      final e = EntradaReceta(recetaId: receta.id, porciones: _porciones.toDouble(), paraVos: _verParaVos);
+      final e = EntradaReceta(recetaId: receta.id, porciones: _porciones.toDouble(), paraVos: _verParaVos, comida: _comida);
       // Con las metas de ahora, para que se anote lo mismo que se está viendo.
       return _verParaVos && ajustada != null ? e.conMetas(ajustada.meta, ajustada.metaProteina) : e;
     }
 
+    void cocinar() => Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => CocinaPage(
+            id: '${receta.id}-$_porciones-$paraVos',
+            titulo: receta.titulo,
+            receta: receta,
+            cambio: cambioPrecio,
+            porciones: _porciones,
+            ingredientes: [
+              for (final f in filas)
+                if (f.mostrado != null && f.cantidad > 0)
+                  (cantidad: _cantidadParaCocinar(f), nombre: f.mostrado!.nombre),
+              for (final a in aGusto) (cantidad: '', nombre: '${a[0].toUpperCase()}${a.substring(1)}'),
+            ],
+            pasos: [
+              for (final paso in _pasos(paraVos ? filas : null, receta, pasos))
+                [for (final t in paso) if (t.estado != EstadoTramo.quitado) t.texto].join(),
+            ],
+          ),
+        ));
+
     return Scaffold(
+      floatingActionButton: widget.paraAgregar
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: cocinar,
+              icon: const Icon(Icons.soup_kitchen_outlined),
+              label: Text('Cocinar'.tr),
+            ),
       bottomNavigationBar: widget.paraAgregar
-          ? BarraAgregar(alAgregar: () => Navigator.of(context).pop(entrada()))
+          ? BarraAgregar(
+              alAgregar: () => Navigator.of(context).pop(entrada()),
+              arriba: ChipsComida(
+                elegida: _comida ?? lugarDe(receta.tipoComida),
+                margen: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                alElegir: (c) => setState(() => _comida = c == lugarDe(receta.tipoComida) ? null : c),
+              ),
+            )
           : null,
       body: CustomScrollView(
         slivers: [
@@ -205,21 +233,33 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                   asunto: receta.titulo,
                 ),
               ),
+              IconButton(
+                tooltip: favorita ? 'Sacar de favoritas'.tr : 'Marcar como favorita'.tr,
+                isSelected: favorita,
+                icon: const Icon(Icons.favorite_border),
+                selectedIcon: const Icon(Icons.favorite),
+                onPressed: () => ref.read(favoritasProvider.notifier).alternar(receta.id),
+              ),
               if (!widget.paraAgregar)
                 IconButton(
-                  tooltip: guardada ? 'Sacar de Mi día'.tr : 'Guardar en Mi día'.tr,
+                  tooltip: guardada ? 'Guardada en Mi día'.tr : 'Guardar para un día'.tr,
                   isSelected: guardada,
                   icon: const Icon(Icons.bookmark_add_outlined),
                   selectedIcon: const Icon(Icons.bookmark_added),
-                  onPressed: alternarGuardada,
+                  onPressed: () => guardarReceta(context, ref, receta, paraVos: paraVos),
                 ),
             ],
           ),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+            // Abajo, lugar para el botón de cocinar.
+            padding: EdgeInsets.fromLTRB(20, 0, 20, widget.paraAgregar ? 32 : 96),
             sliver: SliverList.list(
               children: [
                 Text(contexto, style: tema.textTheme.labelLarge?.copyWith(color: esquema.onSurfaceVariant)),
+                if (cambioPrecio != null) ...[
+                  const SizedBox(height: 8),
+                  Text(cambioPrecio, style: tema.textTheme.titleMedium?.copyWith(color: esquema.primary)),
+                ],
                 if (receta.descripcion.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   Text(receta.descripcion, style: tema.textTheme.bodyLarge),
@@ -407,6 +447,15 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
         ],
       ),
     );
+  }
+
+  /// "360 g (2 pechugas)".
+  String _cantidadParaCocinar(_Fila f) {
+    final cantidad = f.cantidad * _porciones;
+    final alimento = f.mostrado!.alimento;
+    final m = enMedidas(alimento, cantidad);
+    return '${cantidadLegible(cantidad)} ${f.mostrado!.unidad}'
+        '${m == null ? '' : ' (${unidadesDe(alimento, m.medida, m.unidades)})'}';
   }
 
   List<_Fila> _filasOriginales(Receta r) => [

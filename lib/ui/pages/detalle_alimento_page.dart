@@ -7,6 +7,8 @@ import '../../logic/nutrientes.dart';
 import '../../logic/presupuesto.dart';
 import '../../models/alimento.dart';
 import '../../models/dia.dart';
+import '../../models/receta.dart' show TipoComida;
+import '../../state/alimentos_propios.dart';
 import '../../state/entrenamientos.dart';
 import '../../state/providers.dart';
 import '../tema/colores_nutrientes.dart';
@@ -16,22 +18,52 @@ import '../widgets/franja_nutrientes.dart';
 import '../widgets/hoja.dart';
 import '../widgets/mi_precio.dart';
 import '../widgets/selector_cantidad.dart';
+import 'cargar_alimento_page.dart';
 import 'mi_dia_page.dart';
 
 /// Un alimento antes de sumarlo a un día: macros, precio y todos los
 /// nutrientes de la cantidad elegida. "Agregar al día" cierra la página y
 /// devuelve la [EntradaAlimento].
 class DetalleAlimentoPage extends ConsumerStatefulWidget {
-  const DetalleAlimentoPage({super.key, required this.alimento});
+  const DetalleAlimentoPage({super.key, required this.alimento, this.inicial, this.comida});
 
   final Alimento alimento;
+
+  /// Con qué cantidad arranca. null: la habitual del alimento.
+  final EntradaAlimento? inicial;
+
+  /// La comida del día que se propone.
+  final TipoComida? comida;
 
   @override
   ConsumerState<DetalleAlimentoPage> createState() => _DetalleAlimentoPageState();
 }
 
 class _DetalleAlimentoPageState extends ConsumerState<DetalleAlimentoPage> {
-  late final _control = ControlCantidad(widget.alimento)..addListener(() => setState(() {}));
+  late ControlCantidad _control = _nuevoControl(widget.alimento, widget.inicial, widget.comida);
+
+  ControlCantidad _nuevoControl(Alimento a, EntradaAlimento? inicial, TipoComida? comida) =>
+      (inicial == null ? ControlCantidad(a) : ControlCantidad.de(a, inicial))
+        ..comida = comida
+        ..addListener(() => setState(() {}));
+
+  Future<void> _editar(AlimentoPropio propio) async {
+    final quedo = await Navigator.of(context).push<Alimento>(
+      MaterialPageRoute(builder: (_) => CargarAlimentoPage(propio: propio)),
+    );
+    if (!mounted) return;
+    if (quedo != null) {
+      // Puede haber cambiado lo que pesa la porción.
+      final viejo = _control;
+      setState(() => _control = _nuevoControl(quedo, null, viejo.comida));
+      WidgetsBinding.instance.addPostFrameCallback((_) => viejo.dispose());
+      return;
+    }
+    // Se borró: no hay nada más que ver acá.
+    if (ref.read(propiosOcultosProvider).contains(widget.alimento.id)) {
+      Navigator.of(context).pop();
+    }
+  }
 
   @override
   void dispose() {
@@ -53,6 +85,9 @@ class _DetalleAlimentoPageState extends ConsumerState<DetalleAlimentoPage> {
     final secundario = tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant);
     // Con el catálogo de ahora: si la persona cambia el precio, se ve acá.
     final a = ref.watch(catalogoProvider).value?.buscar(widget.alimento.id) ?? widget.alimento;
+    final propio = (ref.watch(alimentosPropiosProvider).value ?? const <AlimentoPropio>[])
+        .where((p) => p.alimento.id == a.id)
+        .firstOrNull;
     final perfil = ref.watch(perfilHoyProvider).value ?? ref.watch(perfilProvider).value;
     final conMetas = perfil != null && perfil.tieneDatosCorporales;
     final resultados = analizarDia([Consumo(a, _cantidad)], conMetas ? perfil : null);
@@ -62,12 +97,29 @@ class _DetalleAlimentoPageState extends ConsumerState<DetalleAlimentoPage> {
     return Scaffold(
       bottomNavigationBar: BarraAgregar(
         alAgregar: _cantidad == 0 ? null : _agregar,
-        arriba: FilaMedidas(control: _control, margen: const EdgeInsets.fromLTRB(20, 8, 20, 0)),
+        arriba: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            FilaComidas(control: _control, margen: const EdgeInsets.fromLTRB(20, 8, 20, 0)),
+            FilaMedidas(control: _control, margen: const EdgeInsets.fromLTRB(20, 8, 20, 0)),
+          ],
+        ),
         campo: CampoCantidad(control: _control, alEnviar: _agregar),
       ),
       body: CustomScrollView(
         slivers: [
-          SliverAppBar.large(title: Text(a.nombre)),
+          SliverAppBar.large(
+            title: Text(a.nombre),
+            actions: [
+              if (propio != null)
+                IconButton(
+                  tooltip: 'Corregir los datos'.tr,
+                  icon: const Icon(Icons.edit_outlined),
+                  onPressed: () => _editar(propio),
+                ),
+            ],
+          ),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
             sliver: SliverList.list(

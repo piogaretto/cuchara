@@ -1,15 +1,22 @@
+import 'dart:math';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/compartir.dart';
 import '../../l10n/traducir.dart';
+import '../../logic/analisis_dia.dart';
 import '../../logic/lista_compras.dart';
+import '../../logic/plan.dart';
 import '../../logic/presupuesto.dart';
+import '../../models/diario.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import '../widgets/comunes.dart';
+import '../widgets/guardar_receta.dart';
 import '../widgets/hoja.dart';
+import 'plan_page.dart';
 
 /// Lo que hay que comprar para comer lo que la persona guardó para el día,
 /// para uno o varios días iguales. Lo que ya comió hoy no se compra para hoy,
@@ -35,7 +42,25 @@ class _ListaComprasPageState extends ConsumerState<ListaComprasPage> {
     final tema = Theme.of(context);
     final consumos = ref.watch(consumosParaComprarProvider);
     final tengo = ref.watch(tengoProvider).value ?? const <String>{};
-    final items = consumos.whenData((c) => armarListaCompras(c.guardadas, yaComidas: c.comidas, dias: _dias)).value;
+    final hoy = ref.watch(hoyProvider);
+    final plan = ref.watch(consumosDelPlanProvider).value ?? const {};
+    // Los días de la compra, sin hoy: el plan llega a una semana.
+    final dias = [for (final d in diasDesde(hoy, min(_dias, diasDelPlan)).skip(1)) claveFecha(d)];
+    final conPlan = dias.any((d) => plan[d]?.isNotEmpty ?? false);
+    final sinPlanificar = dias.where((d) => plan[d]?.isEmpty ?? true).length;
+    final items = consumos.whenData((c) {
+      if (!conPlan) return armarListaCompras(c.guardadas, yaComidas: c.comidas, dias: _dias);
+      // Para un mes, la semana planificada las veces que entra.
+      final veces = _dias > diasDelPlan ? _dias / diasDelPlan : 1.0;
+      return armarListaCompras(
+        [
+          for (final comida in [...c.guardadas, for (final d in dias) ...?plan[d]])
+            [for (final x in comida) Consumo(x.alimento, x.cantidad * veces)],
+        ],
+        dias: _dias,
+        planificados: true,
+      );
+    }).value;
     final faltan = items?.where((i) => !tengo.contains(i.alimento.id)).toList() ?? const [];
     final total = faltan.fold<double>(0, (s, i) => s + i.costo);
     final secundario = tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant);
@@ -73,7 +98,9 @@ class _ListaComprasPageState extends ConsumerState<ListaComprasPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    _dias == 1
+                    conPlan
+                        ? 'Todo lo que lleva tu semana planificada, junto y por pasillo.'.tr
+                        : _dias == 1
                         ? 'Todo lo que llevan las recetas que guardaste, junto y por pasillo. Lo que ya comiste no se suma.'.tr
                         : 'Todo lo que lleva tu día, junto y por pasillo. Lo que ya comiste hoy se suma solo para los días que siguen.'.tr,
                     style: secundario,
@@ -99,9 +126,22 @@ class _ListaComprasPageState extends ConsumerState<ListaComprasPage> {
                   if (_dias > 1) ...[
                     const SizedBox(height: 8),
                     Text(
-                      'Para comer lo mismo $_dias días.'.tr,
+                      !conPlan
+                          ? 'Para comer lo mismo $_dias días.'.tr
+                          : [
+                              if (_dias > diasDelPlan) 'Repitiendo tu semana todo el mes.'.tr,
+                              if (sinPlanificar == 1) 'Hay 1 día sin nada elegido.'.tr,
+                              if (sinPlanificar > 1) 'Hay $sinPlanificar días sin nada elegido.'.tr,
+                              if (_dias <= diasDelPlan && sinPlanificar == 0) 'Con lo que elegiste para cada día.'.tr,
+                            ].join(' '),
                       style: tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.onSurfaceVariant),
                     ),
+                    if (!conPlan || sinPlanificar > 0)
+                      TextButton.icon(
+                        onPressed: () => abrirPlan(context),
+                        icon: const Icon(Icons.calendar_month_outlined),
+                        label: Text(conPlan ? 'Completar tu semana'.tr : 'Elegir algo distinto para cada día'.tr),
+                      ),
                   ],
                 ],
               ),
@@ -166,7 +206,11 @@ class _ListaComprasPageState extends ConsumerState<ListaComprasPage> {
                       TextButton.icon(
                         onPressed: () => ref.read(tengoProvider.notifier).vaciar(),
                         icon: const Icon(Icons.restart_alt),
-                        label: Text('Destildar todo'.tr),
+                        label: Text('Empezar otra compra'.tr),
+                      ),
+                      Text(
+                        'Destilda todo. Si pasa una semana sin que tildes nada, empieza de cero sola.'.tr,
+                        style: tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.onSurfaceVariant),
                       ),
                     ],
                   ],

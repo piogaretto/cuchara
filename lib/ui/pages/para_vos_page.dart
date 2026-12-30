@@ -21,8 +21,10 @@ import '../../state/entrenamientos.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import '../widgets/animaciones.dart';
+import '../widgets/cambio_precio.dart';
 import '../widgets/campo_busqueda.dart';
 import '../widgets/comunes.dart';
+import '../widgets/guardar_receta.dart';
 import '../widgets/hoja_presupuesto.dart';
 import '../widgets/necesidades.dart';
 import '../widgets/pasos_hoy.dart';
@@ -193,6 +195,12 @@ class _ResumenDia extends ConsumerWidget {
     final perfilHoy = ref.watch(perfilHoyProvider).value ?? perfil;
     // Sin peso no hay meta de proteína.
     final macrosHoy = perfilHoy.pesoKg == null ? null : macrosDe(perfilHoy);
+    // Lo que queda del día, una vez que se anotó algo.
+    final comido = ref.watch(comidoHoyProvider).value ?? (kcal: 0.0, proteina: 0.0);
+    final empezo = comido.kcal >= 1;
+    final meta = metaDiaria(perfilHoy).round();
+    final quedan = meta - comido.kcal.round();
+    final proteinaQueda = macrosHoy == null ? 0 : max(0, (macrosHoy.proteina - comido.proteina).round());
     final entrenado = ref.watch(entrenamientosProvider(claveFecha(ref.watch(hoyProvider)))).value;
 
     void verLogros() => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LogrosPage()));
@@ -229,10 +237,15 @@ class _ResumenDia extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Tu meta de hoy'.tr,
+                    Text(
+                        !empezo
+                            ? 'Tu meta de hoy'.tr
+                            : quedan >= 0
+                                ? 'Te quedan'.tr
+                                : 'Pasaste tu meta por'.tr,
                         style: tema.textTheme.labelLarge?.copyWith(color: esquema.onSurfaceVariant)),
                     NumeroAnimado(
-                      metaDiaria(perfilHoy).round(),
+                      quedan.abs(),
                       sufijo: ' kcal',
                       style: tema.textTheme.headlineMedium!.copyWith(
                         fontWeight: FontWeight.w700,
@@ -242,11 +255,16 @@ class _ResumenDia extends ConsumerWidget {
                     ),
                     if (macrosHoy != null)
                       Text(
-                        'y ${macrosHoy.proteina.round()} g de proteína'.tr,
+                        proteinaQueda == 0
+                            ? 'y llegaste a tu proteína'.tr
+                            : quedan >= 0
+                                ? 'y $proteinaQueda g de proteína'.tr
+                                : 'y te faltan $proteinaQueda g de proteína'.tr,
                         style: tema.textTheme.titleSmall?.copyWith(color: esquema.primary, fontFeatures: cifras),
                       ),
                     Text(
                       [
+                        if (empezo) 'meta $meta kcal'.tr,
                         if (perfil.embarazo)
                           'Embarazo'.tr
                         else if (perfil.lactancia)
@@ -391,16 +409,30 @@ class _BloqueComida extends ConsumerWidget {
     final guardada = (ref.watch(diaProvider).value ?? const <EntradaDia>[])
         .any((e) => e is EntradaReceta && e.recetaId == recetaId);
 
+    // Pasa la que se acaba de guardar a otro día u otra comida.
+    Future<void> otroDia() async {
+      final e = (ref.read(diaProvider).value ?? const <EntradaDia>[])
+          .whereType<EntradaReceta>()
+          .where((e) => e.recetaId == recetaId)
+          .firstOrNull;
+      if (e == null || !context.mounted) return;
+      await guardarReceta(context, ref, elegida.personalizacion?.original ?? elegida.receta, paraVos: true, mover: e);
+    }
+
     Future<void> guardar() async {
       HapticFeedback.selectionClick();
       final messenger = ScaffoldMessenger.of(context);
-      await ref.read(diaProvider.notifier).alternarReceta(recetaId);
+      final deshacer = await ref.read(diaProvider.notifier).alternarReceta(recetaId);
       messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(
           content: Text(guardada
               ? 'La sacaste de Mi día.'.tr
               : 'Guardada en Mi día. Cuando la comas, marcala ahí y suma a tu racha.'.tr),
+          action: deshacer != null
+              ? SnackBarAction(label: 'Deshacer'.tr, onPressed: deshacer)
+              : SnackBarAction(label: 'Otro día'.tr, onPressed: otroDia),
+          persist: false,
         ));
     }
 
@@ -583,7 +615,7 @@ class _BotonGuardar extends StatelessWidget {
 }
 
 /// Todas las recetas que encajan en una comida, para elegir una.
-class _Opciones extends StatefulWidget {
+class _Opciones extends ConsumerStatefulWidget {
   const _Opciones({required this.comida, required this.recetas, required this.elegida});
 
   final TipoComida comida;
@@ -591,17 +623,21 @@ class _Opciones extends StatefulWidget {
   final RecetaAjustada elegida;
 
   @override
-  State<_Opciones> createState() => _OpcionesState();
+  ConsumerState<_Opciones> createState() => _OpcionesState();
 }
 
-class _OpcionesState extends State<_Opciones> {
+class _OpcionesState extends ConsumerState<_Opciones> {
   String _q = '';
 
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     final porReceta = {for (final a in widget.recetas) a.receta: a};
-    final lista = [for (final r in buscarRecetas(porReceta.keys, _q)) porReceta[r]!];
+    final favoritas = ref.watch(favoritasProvider).value ?? const <String>{};
+    bool favorita(RecetaAjustada a) => favoritas.contains((a.personalizacion?.original ?? a.receta).id);
+    final halladas = [for (final r in buscarRecetas(porReceta.keys, _q)) porReceta[r]!];
+    // Las favoritas primero; en cada parte, el orden de siempre.
+    final lista = [...halladas.where(favorita), ...halladas.where((a) => !favorita(a))];
     return SizedBox(
       height: MediaQuery.sizeOf(context).height * 0.8,
       child: Column(
@@ -633,6 +669,7 @@ class _OpcionesState extends State<_Opciones> {
                     itemBuilder: (context, i) => _FilaParaVos(
                       lista[i],
                       seleccionada: lista[i] == widget.elegida,
+                      favorita: favorita(lista[i]),
                       onTap: () => Navigator.of(context).pop(lista[i].receta.id),
                     ),
                   ),
@@ -646,7 +683,7 @@ class _OpcionesState extends State<_Opciones> {
 /// Nombre, minutos, una marca corta si algún ingrediente cambió y las kcal.
 /// Que las cantidades están ajustadas lo dicen todas: se cuenta en el detalle.
 class _FilaParaVos extends StatelessWidget {
-  const _FilaParaVos(this.a, {super.key, this.onTap, this.seleccionada = false});
+  const _FilaParaVos(this.a, {super.key, this.onTap, this.seleccionada = false, this.favorita = false});
 
   final RecetaAjustada a;
 
@@ -655,6 +692,7 @@ class _FilaParaVos extends StatelessWidget {
 
   /// Marca la opción que se está mostrando, en la lista de opciones.
   final bool seleccionada;
+  final bool favorita;
 
   @override
   Widget build(BuildContext context) {
@@ -687,6 +725,8 @@ class _FilaParaVos extends StatelessWidget {
                     runSpacing: 4,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
+                      if (favorita)
+                        Icon(Icons.favorite, size: 16, color: esquema.primary, semanticLabel: 'Favorita'.tr),
                       for (final m in marcas) _Marca(m),
                       if (a.receta.tiempoMinutos case final min?)
                         Text(
@@ -713,6 +753,10 @@ class _FilaParaVos extends StatelessWidget {
                       ),
                     ],
                   ),
+                  if (textoCambioPorPrecio(a.personalizacion?.cambios) case final cambio?) ...[
+                    const SizedBox(height: 4),
+                    Text(cambio, style: tema.textTheme.bodyMedium?.copyWith(color: esquema.primary)),
+                  ],
                 ],
               ),
             ),

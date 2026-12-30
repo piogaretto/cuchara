@@ -34,6 +34,14 @@ List<String> get _dias => paisActual.idioma == 'pt'
     ? const ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom']
     : const ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
 
+/// "diciembre", o "Diciembre 2026" con [conAnio].
+String mesLegible(DateTime d, {bool conAnio = false}) {
+  final m = (paisActual.idioma == 'pt'
+      ? const ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+      : const ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'])[d.month - 1];
+  return conAnio ? '${m[0].toUpperCase()}${m.substring(1)} ${d.year}' : m;
+}
+
 String diaCorto(DateTime d) => _dias[d.weekday - 1];
 
 /// "Hoy", "Ayer" o "mié 10 dic".
@@ -43,6 +51,13 @@ String fechaLegible(DateTime d, DateTime hoy) {
   if (f == h) return 'Hoy'.tr;
   if (f == DateTime(h.year, h.month, h.day - 1)) return 'Ayer'.tr;
   return '${diaCorto(f)} ${f.day} ${_meses[f.month - 1]}';
+}
+
+/// "Hoy", "Mañana" o "Vie 1 ene", para los días que vienen.
+String diaLegible(DateTime d, DateTime hoy) {
+  if (d == DateTime(hoy.year, hoy.month, hoy.day + 1)) return 'Mañana'.tr;
+  final f = fechaLegible(d, hoy);
+  return '${f[0].toUpperCase()}${f.substring(1)}';
 }
 
 /// "8 al 14 dic" o "29 dic al 4 ene".

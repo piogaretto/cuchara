@@ -354,7 +354,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Cuánto de tu día cubre'), findsOneWidget);
     expect(find.textContaining('en el súper'), findsOneWidget);
-    expect(find.byTooltip('Guardar en Mi día'), findsNothing);
+    expect(find.byTooltip('Guardar para un día'), findsNothing);
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.byType(SearchBar), findsOneWidget);
@@ -411,7 +411,7 @@ void main() {
     await tester.tap(find.text('Agregar al día'));
     await tester.pumpAndSettle();
     expect(find.byType(SearchBar), findsNothing);
-    expect(find.text('250 g'), findsOneWidget);
+    expect(find.textContaining('250 g'), findsOneWidget);
   });
 
   testWidgets('Mi día: se anotan 2 huevos medianos sin pesar y se cambian después', (tester) async {
@@ -432,13 +432,13 @@ void main() {
         closeTo(huevos.kcalPor100 * 0.88, 0.001));
     await tester.tap(find.text('Agregar al día'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('2 medianos (88 g)'));
+    await tester.tap(find.textContaining('2 medianos (88 g)'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('medida-grande')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Listo'));
     await tester.pumpAndSettle();
-    expect(find.text('2 grandes (100 g)'), findsOneWidget);
+    expect(find.textContaining('2 grandes (100 g)'), findsOneWidget);
   });
 
   testWidgets('Mi día: sin perfil, el alimento muestra igual todos los nutrientes', (tester) async {
@@ -471,9 +471,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Yogur con granola y frutillas'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Guardar en Mi día'));
+    await tester.tap(find.byTooltip('Guardar para un día'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Una porción guardada en Mi día'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Guardar'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Guardada en Mi día.'), findsOneWidget);
   });
 
   testWidgets('las recetas con rinde muestran la receta entera al abrirlas', (tester) async {
