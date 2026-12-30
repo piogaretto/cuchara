@@ -3382,6 +3382,362 @@
     "Sumar {el datiles}, {el proteina-soja}, una pizca de sal y 2 cucharadas de agua, y procesar hasta que al apretar se una.",
     "Prensar en 10 moldes chicos, o en una bandeja y cortar. Dura dos semanas en la refrigeradora."
    ]
+  },
+  "fideos-integrales-pollo-brocoli": {
+   "titulo": "Pasta integral con pollo y brócoli",
+   "descripcion": "El brócoli se hierve con la pasta: una olla, una sartén y listo."
+  },
+  "fideos-integrales-sardinas-tomate": {
+   "titulo": "Pasta integral con sardinas y tomate"
+  },
+  "arroz-integral-pollo-verduras-congeladas": {
+   "descripcion": "Todo en una olla y sin picar nada: la verdura sale del congelador.",
+   "pasos": [
+    "{si muslo-pollo:pieza} Cortar {el muslo-pollo} en trozos, salar y dorar en una olla con {el aceite-girasol}, 5 minutos.",
+    "{si muslo-pollo:picada} Dorar {el muslo-pollo} en una olla con {el aceite-girasol} y sal, {muslo-pollo:desgranándolo} con una cuchara de madera, 5 minutos.",
+    "Sumar {el arroz-integral}, paprika y dos tazas de agua caliente. Tapar y cocinar a fuego bajo {tiempo arroz-integral=30 minutos}.",
+    "Agregar {el verduras-congeladas} sin descongelar, tapar y cocinar 6 minutos más."
+   ]
+  },
+  "carne-picada-porotos-negros-morron": {
+   "titulo": "Carne molida con frijoles negros y chile dulce",
+   "pasos": [
+    "Dorar {el carne-picada-especial} en una sartén antiadherente bien caliente, {carne-picada-especial:desgranándolo} con una cuchara de madera, 5 minutos.",
+    "Sumar {el morron-rojo} en tiras, comino, paprika y sal, y cocinar 6 minutos.",
+    "Agregar {el porotos-negros-lata} {porotos-negros-lata:enjuagado} y media taza de agua. Cocinar 5 minutos, pisando algunos para que espese."
+   ]
+  },
+  "merluza-papas-chauchas": {
+   "titulo": "Merluza con papas y vainicas"
+  },
+  "cerdo-repollo-porotos": {
+   "titulo": "Cerdo salteado con repollo y frijoles"
+  },
+  "bife-porotos-blancos-tomate": {
+   "titulo": "Bistec con ensalada de frijoles y tomate",
+   "descripcion": "El bistec de siempre, con frijoles en lugar de papas fritas.",
+   "pasos": [
+    "Mezclar {el porotos-blancos-lata} {porotos-blancos-lata:enjuagado} con {el tomate} en cubos, {el aceite-oliva}, vinagre, orégano y sal.",
+    "Secar {el nalga} en un bistec fino, salar y cocinar en una plancha muy caliente, 2 minutos por lado.",
+    "Dejar reposar 2 minutos y servir con la ensalada."
+   ]
+  },
+  "fideos-integrales-requeson-espinaca": {
+   "titulo": "Pasta integral con espinaca y queso cottage"
+  },
+  "arvejas-tomate-huevo": {
+   "descripcion": "Los huevos se cocinan en la salsa. Una sartén, del congelador a la mesa.",
+   "pasos": [
+    "Cocinar {el tomate} en cubos con {el aceite-oliva}, ajo, paprika y sal, 6 minutos.",
+    "Sumar {el arvejas-congeladas} y media taza de agua, y cocinar 5 minutos.",
+    "Hacer dos huecos, cascar {el huevos} adentro, tapar y cocinar 5 minutos, hasta que la clara esté firme."
+   ]
+  },
+  "sopa-zapallo-lentejas-rojas-yogur": {
+   "titulo": "Sopa crema de ayote y lentejas rojas"
+  },
+  "tilapia-horno-zapallitos-papa": {
+   "titulo": "Tilapia al horno con zucchinis y papa",
+   "descripcion": "Una bandeja y diez minutos de trabajo. El horno hace el resto.",
+   "pasos": [
+    "Precalentar el horno a 210 °C. Cortar {el papa} con cáscara y {el zapallito} en rodajas finas, y mezclar en una bandeja con {el aceite-oliva}, orégano y sal.",
+    "Hornear 20 minutos.",
+    "Apoyar {el tilapia} encima, salar y hornear 10 minutos más. Servir con limón."
+   ]
+  },
+  "ensalada-caballa-porotos-lechuga": {
+   "titulo": "Ensalada de caballa, frijoles y lechuga"
+  },
+  "revuelto-zapallitos-garbanzos": {
+   "titulo": "Revuelto de zucchinis y garbanzos"
+  },
+  "pollo-berenjena-porotos-asadera": {
+   "titulo": "Pollo con berenjenas y frijoles a la bandeja",
+   "pasos": [
+    "Precalentar el horno a 210 °C. Mezclar {el berenjena} en cubos con {el aceite-oliva}, paprika, ajo y sal en una bandeja.",
+    "Sumar {el muslo-pollo} en trozos grandes, salar y hornear 25 minutos.",
+    "Agregar {el porotos-lata} {porotos-lata:enjuagado}, mezclar con el jugo y hornear 8 minutos más. Servir con limón."
+   ]
+  },
+  "higado-cebolla-porotos": {
+   "titulo": "Hígado con cebolla y frijoles"
+  },
+  "pita-pollo-morrones": {
+   "titulo": "Pita con pollo y chiles dulces",
+   "pasos": [
+    "Saltear {el morron-rojo} en tiras con la mitad {del aceite-oliva} y sal a fuego fuerte, 6 minutos. Retirar.",
+    "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en tiras finas y dorar en la misma sartén con el resto {del aceite-oliva}, comino, paprika y sal, 5 minutos.",
+    "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en la misma sartén con el resto {del aceite-oliva}, comino, paprika y sal, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos.",
+    "Calentar {el pan-pita-integral} y rellenar con {el pechuga-pollo}, {el morron-rojo} y limón."
+   ]
+  },
+  "coliflor-garbanzos-yogur-curry": {
+   "descripcion": "Todo a la bandeja. La coliflor se dora y los garbanzos quedan crocantes.",
+   "pasos": [
+    "Precalentar el horno a 220 °C. Mezclar en una bandeja {el coliflor} en ramitos y {el garbanzos-lata} {garbanzos-lata:enjuagado} con {el aceite-oliva}, curry y sal.",
+    "Hornear 25 minutos, moviendo a la mitad.",
+    "Servir sobre {el yogur-griego} con limón y sal."
+   ]
+  },
+  "panqueques-banana-huevo-avena": {
+   "titulo": "Panqueques de banano, huevo y avena"
+  },
+  "avena-esponjosa-claras-banana": {
+   "titulo": "Avena esponjosa con claras y banano"
+  },
+  "tostadas-requeson-durazno": {
+   "titulo": "Tostadas con queso cottage y melocotón"
+  },
+  "tostadas-palta-requeson": {
+   "titulo": "Tostadas con aguacate y queso cottage",
+   "descripcion": "El queso cottage pone la proteína que al aguacate le falta."
+  },
+  "manzana-requeson-canela": {
+   "titulo": "Manzana con queso cottage y canela"
+  },
+  "palta-rellena-atun": {
+   "titulo": "Aguacate relleno de atún"
+  },
+  "zanahoria-dip-requeson": {
+   "titulo": "Bastones de zanahoria con dip de queso cottage"
+  },
+  "arvejas-crocantes-horno": {
+   "pasos": [
+    "Precalentar el horno a 200 °C. Descongelar {el arvejas-congeladas} y secar muy bien con un limpión.",
+    "Mezclar con {el aceite-oliva}, paprika y sal, y extender en una bandeja en una sola capa.",
+    "Hornear 28 minutos, moviendo la bandeja cada 10. Dejar enfriar: ahí terminan de ponerse crocantes."
+   ]
+  },
+  "frutillas-yogur-cacao": {
+   "titulo": "Fresas con yogur de cacao"
+  },
+  "pollo-zapallitos-garbanzos": {
+   "titulo": "Pollo salteado con zucchinis y garbanzos"
+  },
+  "cerdo-chauchas-porotos-blancos": {
+   "titulo": "Cerdo con vainicas y frijoles blancos"
+  },
+  "carne-picada-repollo-arroz": {
+   "titulo": "Carne molida con repollo y arroz integral",
+   "pasos": [
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "Dorar {el carne-picada-especial} en una sartén ancha con {el aceite-girasol}, {carne-picada-especial:desgranándolo} con una cuchara de madera, 5 minutos.",
+    "Sumar {el repollo} en tiras finas, paprika y sal, y cocinar 8 minutos. Servir con {el arroz-integral}."
+   ]
+  },
+  "fideos-integrales-tofu-chauchas": {
+   "titulo": "Pasta integral con tofu y vainicas",
+   "pasos": [
+    "Hervir {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}. Sumar {el chauchas} en trozos los últimos 6 minutos. Guardar un poco del agua y colar.",
+    "Mientras, secar {el tofu-firme}, cortar en cubos y dorar en una sartén antiadherente, 8 minutos.",
+    "Mezclar con un poco del agua, limón, ajo y chile molido."
+   ]
+  },
+  "pollo-espinaca-garbanzos": {
+   "pasos": [
+    "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en trozos chicos, salar y dorar en una sartén ancha con {el aceite-oliva}, 6 minutos. Sumar ajo y paprika.",
+    "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una sartén ancha con {el aceite-oliva} y sal, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Sumar ajo y paprika.",
+    "Agregar {el garbanzos-lata} {garbanzos-lata:enjuagado} y cocinar 3 minutos.",
+    "Sumar {el espinaca} de a puñados y revolver hasta que baje. Salar y terminar con limón."
+   ]
+  },
+  "cuadril-espinaca-garbanzos": {
+   "titulo": "Vuelta de lomo con garbanzos y espinaca"
+  },
+  "cerdo-berza-porotos-negros": {
+   "titulo": "Cerdo con frijoles negros y berza"
+  },
+  "pollo-zapallo-porotos-negros": {
+   "titulo": "Pollo al horno con ayote y frijoles negros",
+   "pasos": [
+    "Precalentar el horno a 210 °C. Mezclar {el zapallo} en cubos y {el muslo-pollo} en trozos grandes con {el aceite-oliva}, paprika y sal en una bandeja.",
+    "Hornear 28 minutos.",
+    "Sumar {el porotos-negros-lata} {porotos-negros-lata:enjuagado}, hornear 5 minutos más y terminar con limón."
+   ]
+  },
+  "merluza-brocoli-papa-horno": {
+   "descripcion": "Todo en una bandeja, y el brócoli queda tostado."
+  },
+  "pescadilla-morrones-papa": {
+   "titulo": "Pescadilla al horno con chiles dulces y papa",
+   "descripcion": "Los chiles dulces asados hacen de salsa.",
+   "pasos": [
+    "Precalentar el horno a 210 °C. Mezclar {el papa} en rodajas finas y {el morron-rojo} en tiras con {el aceite-oliva}, ajo y sal en una bandeja.",
+    "Hornear 22 minutos, moviendo a la mitad.",
+    "Apoyar {el pescadilla} encima, salar y hornear 9 minutos más."
+   ]
+  },
+  "cerdo-zanahoria-garbanzos-asadera": {
+   "titulo": "Cerdo a la bandeja con zanahorias y garbanzos",
+   "pasos": [
+    "Precalentar el horno a 210 °C. Mezclar {el zanahoria} en bastones y {el garbanzos-lata} {garbanzos-lata:enjuagado} con {el aceite-girasol}, comino y sal en una bandeja.",
+    "Hornear 15 minutos. Sumar {el lomo-cerdo} en medallones de 2 cm con mostaza y sal.",
+    "Hornear 16 minutos más y dejar reposar 3 antes de servir."
+   ]
+  },
+  "salmon-chauchas-papa": {
+   "titulo": "Salmón con vainicas y papa"
+  },
+  "berenjenas-rellenas-atun-requeson": {
+   "titulo": "Berenjenas rellenas de atún y queso cottage"
+  },
+  "zapallitos-rellenos-carne-arroz": {
+   "titulo": "Zucchinis rellenos de carne y arroz"
+  },
+  "tilapia-espinaca-garbanzos": {
+   "pasos": [
+    "Secar {el tilapia}, salar y dorar con la mitad {del aceite-oliva}, 3 minutos por lado. Retirar.",
+    "Saltear {el garbanzos-lata} {garbanzos-lata:enjuagado} con el resto {del aceite-oliva}, ajo y paprika, 3 minutos.",
+    "Sumar {el espinaca}, revolver hasta que baje y servir con {el tilapia} y limón."
+   ]
+  },
+  "fideos-integrales-atun-brocoli": {
+   "titulo": "Pasta integral con atún y brócoli"
+  },
+  "fideos-integrales-pollo-champinones": {
+   "titulo": "Pasta integral con pollo y champiñones",
+   "descripcion": "Sin crema: el agua de la pasta liga la salsa."
+  },
+  "fideos-integrales-carne-tomate": {
+   "titulo": "Pasta integral con salsa rápido de carne",
+   "descripcion": "La salsa de todos los días con tres ingredientes."
+  },
+  "fideos-integrales-caballa-acelga": {
+   "titulo": "Pasta integral con caballa y acelga",
+   "pasos": [
+    "Hervir {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}. Sumar {el acelga} en tiras los últimos 4 minutos. Guardar un poco del agua y colar.",
+    "Mientras, escurrir {el caballa-lata} y calentar en una sartén con ajo y chile molido, 2 minutos.",
+    "Sumar lo colado y un chorro del agua, mezclar y terminar con limón."
+   ]
+  },
+  "fideos-integrales-zapallitos-requeson": {
+   "titulo": "Pasta integral con zucchinis y queso cottage",
+   "descripcion": "El queso cottage se derrite apenas y hace la salsa."
+  },
+  "fideos-integrales-cerdo-morron": {
+   "titulo": "Pasta integral con cerdo y chile dulce",
+   "descripcion": "Salteado, con el chile dulce apenas crocante."
+  },
+  "fideos-integrales-mejillones-tomate": {
+   "titulo": "Pasta integral con mejillones y tomate"
+  },
+  "fideos-integrales-edamame-brocoli": {
+   "titulo": "Pasta integral con edamame y brócoli"
+  },
+  "quinoa-pollo-morron": {
+   "titulo": "Quinoa con pollo y chiles dulces"
+  },
+  "ensalada-arroz-atun-chauchas": {
+   "titulo": "Ensalada de arroz integral, atún y vainicas"
+  },
+  "porotos-negros-huevo-tomate": {
+   "titulo": "Frijoles negros con huevo y tomate",
+   "pasos": [
+    "Calentar {el porotos-negros-lata} {porotos-negros-lata:enjuagado} con comino, ajo y un chorro de agua, 5 minutos, pisando algunos.",
+    "Cortar {el tomate} en cubos y condimentar con limón, culantro y sal.",
+    "Hacer {el huevos} a la plancha con {el aceite-girasol} y servir todo junto."
+   ]
+  },
+  "garbanzos-kale-huevo": {
+   "pasos": [
+    "Dorar {el garbanzos-lata} {garbanzos-lata:enjuagado} con {el aceite-oliva}, ajo, comino y paprika, 4 minutos.",
+    "Sumar {el kale} en tiras y un chorro de agua, tapar 3 minutos y salar.",
+    "Hacer dos huecos, cascar {el huevos} adentro, tapar y cocinar 4 minutos."
+   ]
+  },
+  "crema-arvejas-brocoli-yogur": {
+   "descripcion": "Del congelador al plato en un cuarto de hora, sin papa ni crema."
+  },
+  "ensalada-lentejas-remolacha-requeson": {
+   "titulo": "Ensalada de lentejas, remolacha y queso cottage"
+  },
+  "pan-sardinas-morrones": {
+   "titulo": "Pan integral con sardinas y chiles dulces asados"
+  },
+  "pita-carne-tomate": {
+   "pasos": [
+    "Dorar {el carne-picada-especial} en una sartén bien caliente con comino, paprika, canela y sal, {carne-picada-especial:desgranándolo} con una cuchara de madera, 6 minutos.",
+    "Cortar {el tomate} en cubos y condimentar con limón, perejil y sal.",
+    "Calentar {el pan-pita-integral} y rellenar con todo."
+   ]
+  },
+  "avena-remojada-kiwi": {
+   "pasos": [
+    "Mezclar {el avena} con {el yogur-griego} y media taza de agua. Tapar y dejar en la refrigeradora toda la noche.",
+    "Servir con {el kiwi} en cubos y canela."
+   ]
+  },
+  "avena-leche-frutillas": {
+   "titulo": "Avena cremosa con fresas"
+  },
+  "tostadas-porotos-blancos-huevo": {
+   "titulo": "Tostadas con frijoles blancos y huevo",
+   "descripcion": "Desayuno inglés sin tocineta, y con fibra para toda la mañana.",
+   "pasos": [
+    "Calentar {el porotos-blancos-lata} {porotos-blancos-lata:enjuagado} con {el tomate} rallado, paprika y sal, 5 minutos.",
+    "Hacer {el huevos=huevo/m} a la plancha en una sartén antiadherente.",
+    "Servir todo sobre {el pan-integral} tostado, con pimienta."
+   ]
+  },
+  "licuado-kefir-banana-espinaca": {
+   "titulo": "Batido verde de kéfir y banano"
+  },
+  "licuado-soja-cacao-banana": {
+   "titulo": "Chocolatada vegana de banano",
+   "descripcion": "Sin azúcar: endulza el banano."
+  },
+  "requeson-mango-chia": {
+   "titulo": "Queso cottage con mango y chía"
+  },
+  "avena-horno-manzana-huevo": {
+   "titulo": "Queque individual de avena y manzana"
+  },
+  "crepes-claras-avena-frutillas": {
+   "titulo": "Crepes de claras y avena con fresas"
+  },
+  "tostadas-requeson-pepino": {
+   "titulo": "Tostadas con queso cottage y pepino"
+  },
+  "morrones-rellenos-atun": {
+   "titulo": "Barquitos de chile dulce con atún",
+   "descripcion": "Dos ingredientes: el chile dulce hace de tostada."
+  },
+  "banana-helada-yogur": {
+   "titulo": "Bocados helados de banano y yogur",
+   "descripcion": "Se hacen en cinco minutos y se guardan en el congelador.",
+   "pasos": [
+    "Cortar {el banana} en rodajas y bañar con {el yogur-griego} mezclado con canela.",
+    "Extender sobre papel para hornear y congelar 2 horas."
+   ]
+  },
+  "coliflor-crocante-claras": {
+   "pasos": [
+    "Precalentar el horno a 220 °C. Cortar {el coliflor} en ramitos chicos y secar bien.",
+    "Batir {el claras} con {el aceite-oliva}, paprika, ajo en polvo y sal, y mezclar con {el coliflor}.",
+    "Hornear 25 minutos en una bandeja, dando vuelta a la mitad."
+   ]
+  },
+  "rollitos-lechuga-atun-palta": {
+   "titulo": "Rollitos de lechuga con atún y aguacate",
+   "descripcion": "El aguacate hace de mayonesa."
+  },
+  "batido-frutillas-yogur": {
+   "titulo": "Batido de fresas y yogur",
+   "descripcion": "Dos ingredientes, con fresas frescas o del congelador.",
+   "pasos": [
+    "Licuar {el frutillas} con {el yogur-descremado} y hielo.",
+    "Si las frutas son del congelador, no hace falta hielo."
+   ]
+  },
+  "helado-banana-cacao-yogur": {
+   "titulo": "Helado de cacao y banano",
+   "descripcion": "Textura de helado sin máquina. El banano tiene que estar congelada."
+  },
+  "dip-espinaca-requeson": {
+   "titulo": "Dip de espinaca y queso cottage"
+  },
+  "duraznos-asados-requeson": {
+   "titulo": "Melocotones a la plancha con queso cottage"
   }
  }
 }
