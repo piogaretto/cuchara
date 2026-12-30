@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -155,18 +158,19 @@ void main() {
   });
 
   testWidgets('Explorar: los filtros se combinan y se limpian', (tester) async {
+    final total = (jsonDecode(File('assets/recetas.json').readAsStringSync()) as List).length;
     await _iniciar(tester, perfilEjemplo);
     await tester.tap(find.text('Explorar'));
     await tester.pumpAndSettle();
     expect(find.text('Va conmigo'), findsNothing); // sin necesidades en el perfil
     await tester.tap(find.text('Filtros'));
     await tester.pumpAndSettle();
-    expect(find.text('Ver 465 recetas'), findsOneWidget);
+    expect(find.text('Ver $total recetas'), findsOneWidget);
     await tester.tap(find.text('Para subir de peso'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sin gluten'));
     await tester.pumpAndSettle();
-    expect(find.text('Ver 465 recetas'), findsNothing);
+    expect(find.text('Ver $total recetas'), findsNothing);
     await tester.tap(find.textContaining(RegExp(r'^Ver \d+ recetas$')));
     await tester.pumpAndSettle();
     expect(find.text('Filtros (2)'), findsOneWidget);
@@ -174,7 +178,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Limpiar'));
     await tester.pumpAndSettle();
-    expect(find.text('Ver 465 recetas'), findsOneWidget);
+    expect(find.text('Ver $total recetas'), findsOneWidget);
   });
 
   testWidgets('evitar un ingrediente necesario esconde la receta', (tester) async {
