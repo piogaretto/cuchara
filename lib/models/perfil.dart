@@ -1,4 +1,6 @@
 import '../l10n/traducir.dart';
+import 'necesidad.dart';
+
 enum Objetivo {
   bajar('Bajar de peso', 0.80),
   mantener('Mantener', 1.00),
@@ -10,6 +12,27 @@ enum Objetivo {
 
   /// Multiplicador sobre el gasto total del día.
   final double factor;
+
+  /// El multiplicador para ir a ese [ritmo]. Subir: entre unas 150 y 500 kcal
+  /// más por día (el NHS recomienda de 300 a 500, de a poco).
+  double factorCon(Ritmo ritmo) => switch ((this, ritmo)) {
+        (bajar, Ritmo.tranquilo) => 0.90,
+        (bajar, Ritmo.rapido) => 0.75,
+        (subir, Ritmo.tranquilo) => 1.06,
+        (subir, Ritmo.rapido) => 1.20,
+        _ => factor,
+      };
+}
+
+/// Qué tan rápido se quiere bajar o subir. No cambia nada al mantener.
+enum Ritmo {
+  tranquilo('Tranquilo'),
+  normal('Normal'),
+  rapido('Rápido');
+
+  const Ritmo(this._etiqueta);
+  final String _etiqueta;
+  String get etiqueta => _etiqueta.tr;
 }
 
 /// Cuánto y cómo entrena la persona. No cambia las calorías (eso es el
@@ -63,6 +86,8 @@ class Perfil {
     this.actividad = Actividad.sedentaria,
     this.proteinaPorKg,
     this.ajusteKcal = 0,
+    this.ritmo = Ritmo.normal,
+    this.necesidades = const {},
   });
 
   /// Lo que la persona gasta en un día normal (metabolismo + vida diaria), en kcal.
@@ -91,8 +116,50 @@ class Perfil {
   /// (ver logic/peso.dart). Negativa si se baja más lento de lo buscado.
   final double ajusteKcal;
 
+  /// Qué tan rápido quiere bajar o subir.
+  final Ritmo ritmo;
+
+  /// Cómo come, sus alergias, su salud: lo que la app tiene en cuenta
+  /// además del peso (ver `models/necesidad.dart`).
+  final Set<Necesidad> necesidades;
+
+  bool get embarazo => necesidades.any((n) => n.esEmbarazo);
+  bool get lactancia => necesidades.contains(Necesidad.lactancia);
+
+  /// Durante el embarazo y la lactancia no se busca bajar ni subir: la meta
+  /// es el gasto más lo que pide la etapa, y la balanza no la corrige.
+  bool get gestante => embarazo || lactancia;
+
+  /// kcal por día que suma la etapa (DRI, IOM 2005): nada en el primer
+  /// trimestre, 340 en el segundo, 452 en el tercero y 330 dando el pecho.
+  double get kcalEtapa => necesidades.contains(Necesidad.embarazo2)
+      ? 340
+      : necesidades.contains(Necesidad.embarazo3)
+          ? 452
+          : lactancia
+              ? 330
+              : 0;
+
+  /// Multiplicador sobre el gasto del día.
+  double get factor => gestante ? 1 : objetivo.factorCon(ritmo);
+
+  /// Índice de masa corporal; null sin peso o altura.
+  double? get imc => pesoKg == null || alturaCm == null ? null : pesoKg! / (alturaCm! * alturaCm! / 10000);
+
+  /// Quiere bajar aunque ya está por debajo de un peso saludable (IMC menor
+  /// a 18,5 en adultos, OMS).
+  bool get noConvieneBajar => objetivo == Objetivo.bajar && (edad ?? 18) >= 18 && (imc ?? 99) < 18.5;
+
+  /// La proteína que se sugiere, por kilo: la de la actividad, y al menos la
+  /// de la etapa (DRI: 1,1 en el embarazo, 1,3 dando el pecho).
+  double get proteinaSugerida {
+    final a = actividad.proteinaSugerida(gestante ? Objetivo.mantener : objetivo);
+    final minimo = embarazo ? 1.1 : lactancia ? 1.3 : 0.0;
+    return a < minimo ? minimo : a;
+  }
+
   /// La proteína por kilo que se usa para las metas.
-  double get proteinaGPorKg => proteinaPorKg ?? actividad.proteinaSugerida(objetivo);
+  double get proteinaGPorKg => proteinaPorKg ?? proteinaSugerida;
 
   Perfil _copiar({double? gastoExtra, double? pesoKg, double? ajusteKcal, double? Function()? presupuesto}) => Perfil(
         gastoBase: gastoBase,
@@ -106,6 +173,8 @@ class Perfil {
         actividad: actividad,
         proteinaPorKg: proteinaPorKg,
         ajusteKcal: ajusteKcal ?? this.ajusteKcal,
+        ritmo: ritmo,
+        necesidades: necesidades,
       );
 
   /// El mismo perfil con otro presupuesto (null: sin límite).
@@ -151,6 +220,10 @@ class Perfil {
         actividad: Actividad.values.asNameMap()[json['actividad']] ?? Actividad.sedentaria,
         proteinaPorKg: (json['proteinaPorKg'] as num?)?.toDouble(),
         ajusteKcal: (json['ajusteKcal'] as num?)?.toDouble() ?? 0,
+        ritmo: Ritmo.values.asNameMap()[json['ritmo']] ?? Ritmo.normal,
+        necesidades: {
+          for (final n in json['necesidades'] as List? ?? const []) ?Necesidad.values.asNameMap()[n],
+        },
       );
 
   Map<String, dynamic> toJson() => {
@@ -165,5 +238,8 @@ class Perfil {
         'actividad': actividad.name,
         if (proteinaPorKg != null) 'proteinaPorKg': proteinaPorKg,
         if (ajusteKcal != 0) 'ajusteKcal': ajusteKcal,
+        if (ritmo != Ritmo.normal) 'ritmo': ritmo.name,
+        // Siempre en el mismo orden, para poder comparar dos perfiles.
+        if (necesidades.isNotEmpty) 'necesidades': [for (final n in Necesidad.values) if (necesidades.contains(n)) n.name],
       };
 }

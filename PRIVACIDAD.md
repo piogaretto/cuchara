@@ -6,7 +6,8 @@ Cuchara es una app de recetas saludables. Esta página explica qué datos usa y 
 
 ## Lo que queda solo en tu teléfono
 
-Tu perfil (edad, peso, altura, actividad, objetivo, presupuesto), tus preferencias
+Tu perfil (edad, peso, altura, actividad, objetivo, presupuesto), lo que marcás en
+**Lo que necesitás** (dieta, alergias, salud, embarazo), tus preferencias
 de alimentos y lo que anotás en Mi día se guardan en el teléfono. No se mandan a
 ningún servidor.
 

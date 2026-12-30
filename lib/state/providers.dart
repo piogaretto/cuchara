@@ -10,6 +10,7 @@ import '../logic/calculo_calorico.dart';
 import '../logic/informe_semanal.dart';
 import '../logic/logros.dart';
 import '../logic/macros.dart';
+import '../logic/necesidades.dart';
 import '../logic/personalizador.dart';
 import '../logic/presupuesto.dart';
 import '../models/alimento.dart';
@@ -175,6 +176,26 @@ class PreferenciasNotifier extends AsyncNotifier<Preferencias> {
 final preferenciasProvider =
     AsyncNotifierProvider<PreferenciasNotifier, Preferencias>(PreferenciasNotifier.new);
 
+/// Lo que marcó la persona más lo que hay que evitar por sus necesidades
+/// (celíaca, vegana, embarazada…). Es lo que usan las recetas y las
+/// sugerencias; la lista del perfil muestra solo lo que marcó ella.
+final preferenciasEfectivasProvider = FutureProvider<Preferencias>((ref) async {
+  final propias = await ref.watch(preferenciasProvider.future);
+  final necesidades = (await ref.watch(perfilProvider.future))?.necesidades ?? const {};
+  if (necesidades.isEmpty) return propias;
+  return preferenciasCon(propias, necesidades, await ref.watch(catalogoProvider.future));
+});
+
+/// Las recetas que la persona puede comer según sus necesidades y lo que
+/// marcó, tal cual o con un reemplazo. null sin necesidades: van todas.
+final vaConmigoProvider = FutureProvider<bool Function(Receta)?>((ref) async {
+  final perfil = await ref.watch(perfilProvider.future);
+  if (perfil == null || perfil.necesidades.isEmpty) return null;
+  final preferencias = await ref.watch(preferenciasEfectivasProvider.future);
+  final catalogo = await ref.watch(catalogoProvider.future);
+  return (r) => personalizar(r, preferencias, catalogo).disponible;
+});
+
 /// Recetas personalizadas (sin lo que la persona evita y, si cargó un
 /// presupuesto, con lo caro cambiado por algo más barato), sin ajustar:
 /// las oficiales, las propias y las guardadas de la comunidad.
@@ -182,7 +203,7 @@ final recetasPersonalizadasProvider = FutureProvider<List<RecetaPersonalizada>>(
   final catalogo = await ref.watch(catalogoProvider.future);
   // Las propias y las que guardó de la comunidad también se adaptan a ella.
   final recetas = await ref.watch(recetasDisponiblesProvider.future);
-  final preferencias = await ref.watch(preferenciasProvider.future);
+  final preferencias = await ref.watch(preferenciasEfectivasProvider.future);
   final perfil = await ref.watch(perfilProvider.future);
   return [
     for (final r in recetas)
@@ -209,7 +230,7 @@ final paraVosProvider = FutureProvider<ResultadoParaVos?>((ref) async {
   if (perfil == null) return null;
   final personalizadas = await ref.watch(recetasPersonalizadasProvider.future);
   final catalogo = await ref.watch(catalogoProvider.future);
-  final preferencias = await ref.watch(preferenciasProvider.future);
+  final preferencias = await ref.watch(preferenciasEfectivasProvider.future);
   // Lo que falta del día, repartido entre lo que todavía no se comió.
   final metas = await ref.watch(metasHoyProvider.future) ?? metasDeHoy(perfil);
   final recetas = [
@@ -271,7 +292,7 @@ Future<List<List<Consumo>>> _resolver(Ref ref, List<EntradaDia> entradas, String
     {Map<TipoComida, MetaComida>? metas}) async {
   final catalogo = await ref.watch(catalogoProvider.future);
   final recetas = await ref.watch(recetasDisponiblesProvider.future);
-  final preferencias = await ref.watch(preferenciasProvider.future);
+  final preferencias = await ref.watch(preferenciasEfectivasProvider.future);
   final perfil = await ref.watch(perfilDelDiaProvider(fecha).future);
   final porId = {for (final r in recetas) r.id: r};
   return [
@@ -336,7 +357,7 @@ class DiarioNotifier extends AsyncNotifier<Diario> {
     final tipo = recetas.where((r) => r.id == e.recetaId).firstOrNull?.tipoComida;
     if (perfil == null || tipo == null) return e;
     final catalogo = await ref.read(catalogoProvider.future);
-    final preferencias = await ref.read(preferenciasProvider.future);
+    final preferencias = await ref.read(preferenciasEfectivasProvider.future);
     final porId = {for (final r in recetas) r.id: r};
     final entradas = _de(fecha);
     final consumos = [

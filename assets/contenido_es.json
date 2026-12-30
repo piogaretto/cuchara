@@ -4740,6 +4740,1023 @@
     "Sumar {el datiles}, {el proteina-soja}, una pizca de sal y 2 cucharadas de agua, y procesar hasta que al apretar se una.",
     "Prensar en 10 moldes pequeños, o en una bandeja y cortar. Dura dos semanas en la nevera."
    ]
+  },
+  "ensalada-atun-garbanzos-tomate": {
+   "descripcion": "Dos latas y un tomate. Sin encender la cocina.",
+   "pasos": [
+    "Escurrir {el atun-al-agua}. Escurrir y enjuagar {el garbanzos-lata}.",
+    "Cortar {el tomate} en cubos, salar y dejar 5 minutos: el zumo que suelta es parte del aliño.",
+    "Mezclar todo con {el aceite-oliva}, limón y pimienta."
+   ]
+  },
+  "fideos-integrales-pollo-brocoli": {
+   "titulo": "Pasta integral con pollo y brócoli",
+   "descripcion": "El brócoli se hierve con la pasta: una olla, una sartén y listo."
+  },
+  "fideos-integrales-sardinas-tomate": {
+   "titulo": "Pasta integral con sardinas y tomate"
+  },
+  "arroz-integral-pollo-verduras-congeladas": {
+   "descripcion": "Todo en una olla y sin picar nada: la verdura sale del congelador.",
+   "pasos": [
+    "{si muslo-pollo:pieza} Cortar {el muslo-pollo} en trozos, salar y dorar en una olla con {el aceite-girasol}, 5 minutos.",
+    "{si muslo-pollo:picada} Dorar {el muslo-pollo} en una olla con {el aceite-girasol} y sal, {muslo-pollo:desgranándolo} con una cuchara de madera, 5 minutos.",
+    "Sumar {el arroz-integral}, pimentón y dos tazas de agua caliente. Tapar y cocinar a fuego bajo {tiempo arroz-integral=30 minutos}.",
+    "Añadir {el verduras-congeladas} sin descongelar, tapar y cocinar 6 minutos más."
+   ]
+  },
+  "lentejas-rojas-espinaca-congelada": {
+   "pasos": [
+    "Rehogar {el tomate} en cubos con la mitad {del aceite-oliva}, ajo y comino, 4 minutos.",
+    "Sumar {el lentejas-rojas} y dos tazas y media de agua. Cocinar a fuego medio {tiempo lentejas-rojas=15 minutos}, revolviendo, hasta que quede cremoso.",
+    "Añadir {el espinaca-congelada} y cocinar 4 minutos. Salar y servir con el resto {del aceite-oliva} y limón."
+   ]
+  },
+  "carne-picada-porotos-negros-morron": {
+   "titulo": "Carne picada con alubias negras y pimiento",
+   "pasos": [
+    "Dorar {el carne-picada-especial} en una sartén antiadherente bien caliente, {carne-picada-especial:desgranándolo} con una cuchara de madera, 5 minutos.",
+    "Sumar {el morron-rojo} en tiras, comino, pimentón y sal, y cocinar 6 minutos.",
+    "Añadir {el porotos-negros-lata} {porotos-negros-lata:enjuagado} y media taza de agua. Cocinar 5 minutos, aplastando algunos para que espese."
+   ]
+  },
+  "merluza-papas-chauchas": {
+   "titulo": "Merluza con patatas y judías verdes"
+  },
+  "cerdo-repollo-porotos": {
+   "titulo": "Cerdo salteado con repollo y alubias"
+  },
+  "burgol-pollo-tomate": {
+   "titulo": "Bulgur con pollo y tomate",
+   "descripcion": "El bulgur se hace solo mientras se dora el pollo."
+  },
+  "quinoa-huevo-brocoli": {
+   "pasos": [
+    "Lavar {el quinoa} y {quinoa:cocinarlo} en el doble de agua con sal, con tapa, {tiempo quinoa=15 minutos}.",
+    "Los últimos 5 minutos, apoyar {el brocoli} en ramitos pequeños encima y volver a tapar.",
+    "Cocinar {el huevos} a la plancha con {el aceite-oliva}. Servir encima, con sal, limón y pimienta."
+   ]
+  },
+  "bife-porotos-blancos-tomate": {
+   "titulo": "Filete con ensalada de alubias y tomate",
+   "descripcion": "El filete de siempre, con alubias en lugar de patatas fritas.",
+   "pasos": [
+    "Mezclar {el porotos-blancos-lata} {porotos-blancos-lata:enjuagado} con {el tomate} en cubos, {el aceite-oliva}, vinagre, orégano y sal.",
+    "Secar {el nalga} en un filete fino, salar y cocinar en una plancha muy caliente, 2 minutos por lado.",
+    "Dejar reposar 2 minutos y servir con la ensalada."
+   ]
+  },
+  "fideos-integrales-requeson-espinaca": {
+   "titulo": "Pasta integral con espinaca y queso cottage",
+   "descripcion": "Salsa cremosa sin nata, con tres ingredientes.",
+   "pasos": [
+    "Hervir {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}. Sumar {el espinaca-congelada} los últimos 3 minutos.",
+    "Batir {el requeson} con medio pocillo del agua de cocción, nuez moscada, sal y pimienta.",
+    "Colar, volver a la olla fuera del fuego y mezclar con la crema."
+   ]
+  },
+  "arvejas-tomate-huevo": {
+   "titulo": "Guisantes con tomate y huevo",
+   "descripcion": "Los huevos se cocinan en la salsa. Una sartén, del congelador a la mesa."
+  },
+  "sopa-zapallo-lentejas-rojas-yogur": {
+   "titulo": "Sopa crema de calabaza y lentejas rojas",
+   "pasos": [
+    "Hervir {el zapallo} en cubos, {el cebolla} en cuartos y {el lentejas-rojas} en tres tazas de agua con sal, {tiempo lentejas-rojas=18 minutos}.",
+    "Batir con comino hasta que quede liso.",
+    "Servir con {el yogur-griego} por encima y pimienta."
+   ]
+  },
+  "tilapia-horno-zapallitos-papa": {
+   "titulo": "Tilapia al horno con calabacines y patata",
+   "descripcion": "Una bandeja y diez minutos de trabajo. El horno hace el resto.",
+   "pasos": [
+    "Precalentar el horno a 210 °C. Cortar {el papa} con cáscara y {el zapallito} en rodajas finas, y mezclar en una bandeja con {el aceite-oliva}, orégano y sal.",
+    "Hornear 20 minutos.",
+    "Apoyar {el tilapia} encima, salar y hornear 10 minutos más. Servir con limón."
+   ]
+  },
+  "crema-arvejas-partidas-zanahoria": {
+   "titulo": "Crema de guisantes partidos y zanahoria",
+   "descripcion": "Tres ingredientes, un hervor y la batidora. Barata y se congela bien.",
+   "pasos": [
+    "Hervir {el arvejas-partidas} {arvejas-partidas:enjuagado} con {el zanahoria} en rodajas, {el cebolla} en cuartos y laurel en un litro de agua, {tiempo arvejas-partidas=40 minutos}.",
+    "Sacar el laurel, salar y batir.",
+    "Servir con pimienta y limón. Si espesa al enfriarse, aflojar con agua."
+   ]
+  },
+  "pizzetas-pita-atun-tomate": {
+   "pasos": [
+    "Precalentar el horno a 220 °C. Abrir {el pan-pita-integral} en dos discos.",
+    "Cubrir con {el tomate} en rodajas finas, {el atun-al-agua} {atun-al-agua:escurrido}, {el muzzarella} en trocitos y orégano.",
+    "Hornear 8 minutos, hasta que el borde esté crujiente."
+   ]
+  },
+  "ensalada-caballa-porotos-lechuga": {
+   "titulo": "Ensalada de caballa, alubias y lechuga",
+   "descripcion": "Mucho omega 3 por poco dinero, sin cocinar."
+  },
+  "revuelto-zapallitos-garbanzos": {
+   "titulo": "Revuelto de calabacines y garbanzos"
+  },
+  "pollo-berenjena-porotos-asadera": {
+   "titulo": "Pollo con berenjenas y alubias a la bandeja de horno",
+   "pasos": [
+    "Precalentar el horno a 210 °C. Mezclar {el berenjena} en cubos con {el aceite-oliva}, pimentón, ajo y sal en una bandeja de horno.",
+    "Sumar {el muslo-pollo} en trozos grandes, salar y hornear 25 minutos.",
+    "Añadir {el porotos-lata} {porotos-lata:enjuagado}, mezclar con el zumo y hornear 8 minutos más. Servir con limón."
+   ]
+  },
+  "corvina-tomate-pan-integral": {
+   "descripcion": "El zumo de los tomates es la salsa, y el pan está para eso.",
+   "pasos": [
+    "Precalentar el horno a 220 °C. Hornear {el tomate} en gajos con {el aceite-oliva}, ajo, orégano y sal, 10 minutos.",
+    "Apoyar {el corvina} encima, salar y hornear 12 minutos.",
+    "Tostar {el pan-integral} y servir para mojar en la salsa."
+   ]
+  },
+  "sopa-pollo-verduras-congeladas-fideos": {
+   "pasos": [
+    "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en cubitos y {pechuga-pollo:ponerlo} en una olla con un litro de agua fría, laurel y sal. Llevar a hervor.",
+    "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una olla, {pechuga-pollo:desgranándolo} con una cuchara de madera, 5 minutos. Sumar un litro de agua, laurel y sal, y llevar a hervor.",
+    "Añadir {el fideos-integrales} y {el verduras-congeladas}, y cocinar {tiempo fideos-integrales=10 minutos}. Servir con limón y pimienta."
+   ]
+  },
+  "tortilla-atun-acelga": {
+   "pasos": [
+    "Cocinar {el acelga} en tiras en una sartén antiadherente con 2 cucharadas de agua, 5 minutos. Escurrir bien.",
+    "Batir {el huevos} con sal y nuez moscada, y mezclar con {el acelga} y {el atun-al-agua} {atun-al-agua:escurrido}.",
+    "Volcar en la sartén, tapar y cocinar a fuego bajo 7 minutos. Dar la vuelta y cocinar 2 más. Servir con {el pan-integral} tostado."
+   ]
+  },
+  "higado-cebolla-porotos": {
+   "titulo": "Hígado con cebolla y alubias",
+   "pasos": [
+    "Cocinar {el cebolla} en juliana con la mitad {del aceite-girasol} y sal a fuego medio, 12 minutos. Sumar un chorro de vinagre y {el porotos-lata} {porotos-lata:enjuagado}, calentar y retirar.",
+    "Cortar {el higado-vacuno} en tiras, secar bien y dorar en la sartén muy caliente con el resto {del aceite-girasol}, 2 minutos por lado.",
+    "Salar recién ahora, y servir sobre {el cebolla} y {el porotos-lata}."
+   ]
+  },
+  "pita-pollo-morrones": {
+   "titulo": "Pita con pollo y pimientos"
+  },
+  "coliflor-garbanzos-yogur-curry": {
+   "descripcion": "Todo a la bandeja. La coliflor se dora y los garbanzos quedan crujientes.",
+   "pasos": [
+    "Precalentar el horno a 220 °C. Mezclar en una bandeja {el coliflor} en ramitos y {el garbanzos-lata} {garbanzos-lata:enjuagado} con {el aceite-oliva}, curry y sal.",
+    "Hornear 25 minutos, moviendo a la mitad.",
+    "Servir sobre {el yogur-griego} con limón y sal."
+   ]
+  },
+  "papas-rellenas-atun-brocoli": {
+   "titulo": "Patatas rellenas de atún y brócoli",
+   "descripcion": "La patata va con cáscara: es donde está buena parte de la fibra."
+  },
+  "panqueques-banana-huevo-avena": {
+   "titulo": "Tortitas de plátano, huevo y avena",
+   "pasos": [
+    "Batir {el banana}, {el huevos}, {el claras} y {el avena} con canela. Dejar reposar 3 minutos.",
+    "Volcar a cucharones pequeños en una sartén antiadherente a fuego medio.",
+    "Dar la vuelta cuando salgan burbujas, a los 2 minutos, y cocinar 1 minuto más."
+   ]
+  },
+  "avena-esponjosa-claras-banana": {
+   "titulo": "Avena esponjosa con claras y plátano",
+   "pasos": [
+    "Cocinar {el avena} en una taza y media de agua con una pizca de sal, 4 minutos.",
+    "Bajar el fuego, sumar {el claras} poco a poco y batir sin parar 2 minutos, hasta que quede espumosa.",
+    "Servir con {el banana} en rodajas y canela."
+   ]
+  },
+  "tostadas-requeson-durazno": {
+   "titulo": "Tostadas con queso cottage y melocotón"
+  },
+  "tostadas-palta-requeson": {
+   "titulo": "Tostadas con aguacate y queso cottage",
+   "descripcion": "El queso cottage pone la proteína que al aguacate le falta.",
+   "pasos": [
+    "Tostar {el pan-integral}. Aplastar {el palta} con limón y sal.",
+    "Untar las tostadas, cubrir con {el requeson} y terminar con pimienta."
+   ]
+  },
+  "manzana-requeson-canela": {
+   "titulo": "Manzana con queso cottage y canela"
+  },
+  "palta-rellena-atun": {
+   "titulo": "Aguacate relleno de atún"
+  },
+  "zanahoria-dip-requeson": {
+   "titulo": "Bastones de zanahoria con dip de queso cottage",
+   "pasos": [
+    "Batir o aplastar {el requeson} con limón, ajo y sal, y cubrir con {el semillas-sesamo}.",
+    "Cortar {el zanahoria} en bastones y servir con el dip."
+   ]
+  },
+  "arvejas-crocantes-horno": {
+   "titulo": "Guisantes crujientes al horno",
+   "descripcion": "Dos ingredientes en lugar de patatas fritas de bolsa.",
+   "pasos": [
+    "Precalentar el horno a 200 °C. Descongelar {el arvejas-congeladas} y secar muy bien con un paño de cocina.",
+    "Mezclar con {el aceite-oliva}, pimentón y sal, y extender en una bandeja en una sola capa.",
+    "Hornear 28 minutos, moviendo la bandeja cada 10. Dejar enfriar: ahí terminan de ponerse crujientes."
+   ]
+  },
+  "frutillas-yogur-cacao": {
+   "titulo": "Fresas con yogur de cacao",
+   "descripcion": "Un postre de tres ingredientes, sin azúcar añadida."
+  },
+  "pollo-zapallitos-garbanzos": {
+   "titulo": "Pollo salteado con calabacines y garbanzos",
+   "pasos": [
+    "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en trozos pequeños, salar y dorar en una sartén ancha con la mitad {del aceite-oliva}, 6 minutos. Retirar.",
+    "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una sartén ancha con la mitad {del aceite-oliva} y sal, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "Saltear {el zapallito} en cubos con el resto {del aceite-oliva}, orégano y sal, 6 minutos.",
+    "Sumar {el garbanzos-lata} {garbanzos-lata:enjuagado} y {el pechuga-pollo}, calentar 2 minutos y terminar con limón."
+   ]
+  },
+  "pollo-champinones-arvejas": {
+   "titulo": "Pollo con champiñones y guisantes",
+   "descripcion": "Los champiñones sueltan el zumo que hace de salsa.",
+   "pasos": [
+    "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en trozos pequeños, salar y dorar en una sartén ancha con la mitad {del aceite-oliva}, 6 minutos. Retirar.",
+    "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una sartén ancha con la mitad {del aceite-oliva} y sal, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "Cocinar {el champinones} en láminas con el resto {del aceite-oliva}, ajo y sal, 6 minutos.",
+    "Sumar {el arvejas-congeladas}, {el pechuga-pollo} y un chorro de agua. Tapar y cocinar 5 minutos. Pimienta y listo."
+   ]
+  },
+  "cerdo-chauchas-porotos-blancos": {
+   "titulo": "Cerdo con judías verdes y alubias blancas",
+   "pasos": [
+    "{si lomo-cerdo:pieza} Cortar {el lomo-cerdo} en trozos pequeños, salar y dorar en una sartén ancha con la mitad {del aceite-girasol}, 6 minutos. Retirar.",
+    "{si lomo-cerdo:picada} Dorar {el lomo-cerdo} en una sartén ancha con la mitad {del aceite-girasol} y sal, {lomo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "Saltear {el chauchas} en trozos con el resto {del aceite-girasol}, tapar con 3 cucharadas de agua y cocinar 6 minutos.",
+    "Sumar {el porotos-blancos-lata} {porotos-blancos-lata:enjuagado}, {el lomo-cerdo}, mostaza y pimienta, y calentar 2 minutos."
+   ]
+  },
+  "carne-picada-repollo-arroz": {
+   "descripcion": "El sabor de los niños envueltos sin envolver nada."
+  },
+  "camarones-brocoli-arroz": {
+   "titulo": "Gambas con brócoli y arroz integral",
+   "descripcion": "Las gambas se hacen en tres minutos, al final.",
+   "pasos": [
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "Saltear {el brocoli} en ramitos pequeños con la mitad {del aceite-oliva} y 3 cucharadas de agua, tapado, 5 minutos. Retirar.",
+    "Dorar {el camarones} con el resto {del aceite-oliva} y ajo, 3 minutos. Mezclar todo con limón."
+   ]
+  },
+  "tofu-brocoli-arroz-integral": {
+   "descripcion": "El truco es secar bien el tofu para que quede crujiente."
+  },
+  "fideos-integrales-tofu-chauchas": {
+   "titulo": "Pasta integral con tofu y judías verdes",
+   "pasos": [
+    "Hervir {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}. Sumar {el chauchas} en trozos los últimos 6 minutos. Guardar un poco del agua y colar.",
+    "Mientras, secar {el tofu-firme}, cortar en cubos y dorar en una sartén antiadherente, 8 minutos.",
+    "Mezclar con un poco del agua, limón, ajo y guindilla molida."
+   ]
+  },
+  "pollo-brocoli-quinoa": {
+   "pasos": [
+    "Cocinar {el quinoa} en el doble de agua con sal, tapado, {tiempo quinoa=15 minutos}.",
+    "Los últimos 5 minutos, apoyar {el brocoli} en ramitos encima y volver a tapar.",
+    "{si muslo-pollo:pieza} Cortar {el muslo-pollo} en trozos pequeños, salar y dorar en una sartén ancha con {el aceite-oliva}, 6 minutos. Servir todo junto, con limón.",
+    "{si muslo-pollo:picada} Dorar {el muslo-pollo} en una sartén ancha con {el aceite-oliva} y sal, {muslo-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Servir todo junto, con limón."
+   ]
+  },
+  "pollo-espinaca-garbanzos": {
+   "pasos": [
+    "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en trozos pequeños, salar y dorar en una sartén ancha con {el aceite-oliva}, 6 minutos. Sumar ajo y pimentón.",
+    "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una sartén ancha con {el aceite-oliva} y sal, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Sumar ajo y pimentón.",
+    "Añadir {el garbanzos-lata} {garbanzos-lata:enjuagado} y cocinar 3 minutos.",
+    "Sumar {el espinaca} de a puñados y revolver hasta que baje. Salar y terminar con limón."
+   ]
+  },
+  "cuadril-espinaca-garbanzos": {
+   "titulo": "Cadera con garbanzos y espinaca"
+  },
+  "cerdo-berza-porotos-negros": {
+   "titulo": "Cerdo con alubias negras y berza",
+   "pasos": [
+    "{si solomillo-cerdo:pieza} Cortar {el solomillo-cerdo} en trozos pequeños, salar y dorar en una sartén ancha con la mitad {del aceite-girasol}, 6 minutos. Retirar.",
+    "{si solomillo-cerdo:picada} Dorar {el solomillo-cerdo} en una sartén ancha con la mitad {del aceite-girasol} y sal, {solomillo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "Calentar {el porotos-negros-lata} {porotos-negros-lata:enjuagado} con ajo, laurel y media taza de agua, 6 minutos, aplastando algunas.",
+    "Saltear {el berza} en tiras muy finas con el resto {del aceite-girasol} y sal, 4 minutos. Servir todo junto, con {el solomillo-cerdo} encima."
+   ]
+  },
+  "pollo-zapallo-porotos-negros": {
+   "titulo": "Pollo al horno con calabaza y alubias negras",
+   "pasos": [
+    "Precalentar el horno a 210 °C. Mezclar {el zapallo} en cubos y {el muslo-pollo} en trozos grandes con {el aceite-oliva}, pimentón y sal en una bandeja de horno.",
+    "Hornear 28 minutos.",
+    "Sumar {el porotos-negros-lata} {porotos-negros-lata:enjuagado}, hornear 5 minutos más y terminar con limón."
+   ]
+  },
+  "merluza-brocoli-papa-horno": {
+   "titulo": "Merluza al horno con brócoli y patata",
+   "descripcion": "Todo en una bandeja, y el brócoli queda tostado."
+  },
+  "pescadilla-morrones-papa": {
+   "titulo": "Pescadilla al horno con pimientos y patata",
+   "descripcion": "Los pimientos asados hacen de salsa.",
+   "pasos": [
+    "Precalentar el horno a 210 °C. Mezclar {el papa} en rodajas finas y {el morron-rojo} en tiras con {el aceite-oliva}, ajo y sal en una bandeja.",
+    "Hornear 22 minutos, moviendo a la mitad.",
+    "Apoyar {el pescadilla} encima, salar y hornear 9 minutos más."
+   ]
+  },
+  "cerdo-zanahoria-garbanzos-asadera": {
+   "titulo": "Cerdo a la bandeja de horno con zanahorias y garbanzos",
+   "descripcion": "Las zanahorias quedan dulces y los garbanzos, crujientes.",
+   "pasos": [
+    "Precalentar el horno a 210 °C. Mezclar {el zanahoria} en bastones y {el garbanzos-lata} {garbanzos-lata:enjuagado} con {el aceite-girasol}, comino y sal en una bandeja de horno.",
+    "Hornear 15 minutos. Sumar {el lomo-cerdo} en medallones de 2 cm con mostaza y sal.",
+    "Hornear 16 minutos más y dejar reposar 3 antes de servir."
+   ]
+  },
+  "salmon-chauchas-papa": {
+   "titulo": "Salmón con judías verdes y patata"
+  },
+  "berenjenas-rellenas-atun-requeson": {
+   "titulo": "Berenjenas rellenas de atún y queso cottage",
+   "pasos": [
+    "Precalentar el horno a 220 °C. Cortar {el berenjena} en el centro, marcar la pulpa, untar con {el aceite-oliva} y sal, y hornear 25 minutos.",
+    "Sacar parte de la pulpa, picarla y mezclar con {el atun-al-agua} {atun-al-agua:escurrido}, {el requeson}, ajo y orégano.",
+    "Rellenar y hornear 8 minutos más."
+   ]
+  },
+  "zapallitos-rellenos-carne-arroz": {
+   "titulo": "Calabacines rellenos de carne y arroz",
+   "descripcion": "Tres ingredientes y sin aceite: el zumo de la carne alcanza.",
+   "pasos": [
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "Cortar {el zapallito} en el centro, ahuecar y hervir las mitades 4 minutos. Picar lo que se sacó.",
+    "Dorar {el carne-picada-especial} en una sartén, {carne-picada-especial:desgranándolo} con una cuchara de madera, 5 minutos. Sumar lo picado, orégano y sal, 3 minutos más, y mezclar con {el arroz-integral}.",
+    "Rellenar y gratinar 6 minutos con el horno bien fuerte."
+   ]
+  },
+  "merluza-puerro-arvejas": {
+   "titulo": "Merluza con puerro y guisantes"
+  },
+  "fideos-integrales-atun-brocoli": {
+   "titulo": "Pasta integral con atún y brócoli",
+   "pasos": [
+    "Hervir {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}. Sumar {el brocoli} en ramitos los últimos 4 minutos. Guardar un poco del agua y colar.",
+    "Volver a la olla con {el aceite-oliva}, ajo rallado y un chorro del agua, y aplastar un poco {el brocoli}.",
+    "Sumar {el atun-al-agua} {atun-al-agua:escurrido}, limón y pimienta, y mezclar fuera del fuego."
+   ]
+  },
+  "fideos-integrales-pollo-champinones": {
+   "titulo": "Pasta integral con pollo y champiñones",
+   "descripcion": "Sin crema: el agua de la pasta liga la salsa.",
+   "pasos": [
+    "Hervir {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}. Guardar un poco del agua y colar.",
+    "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en trozos pequeños, salar y dorar en una sartén ancha con la mitad {del aceite-oliva}, 6 minutos. Retirar.",
+    "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una sartén ancha con la mitad {del aceite-oliva} y sal, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "Dorar {el champinones} en láminas con el resto {del aceite-oliva}, ajo y sal, 7 minutos.",
+    "Sumar {el pechuga-pollo}, {el fideos-integrales} y un chorro del agua, y revolver 1 minuto."
+   ]
+  },
+  "fideos-integrales-carne-tomate": {
+   "titulo": "Pasta integral con salsa rápido de carne",
+   "descripcion": "La salsa de todos los días con tres ingredientes."
+  },
+  "fideos-integrales-caballa-acelga": {
+   "titulo": "Pasta integral con caballa y acelga",
+   "pasos": [
+    "Hervir {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}. Sumar {el acelga} en tiras los últimos 4 minutos. Guardar un poco del agua y colar.",
+    "Mientras, escurrir {el caballa-lata} y calentar en una sartén con ajo y guindilla molida, 2 minutos.",
+    "Sumar lo colado y un chorro del agua, mezclar y terminar con limón."
+   ]
+  },
+  "fideos-integrales-zapallitos-requeson": {
+   "titulo": "Pasta integral con calabacines y queso cottage",
+   "descripcion": "El queso cottage se derrite apenas y hace la salsa."
+  },
+  "fideos-integrales-cerdo-morron": {
+   "titulo": "Pasta integral con cerdo y pimiento",
+   "descripcion": "Salteado, con el pimiento apenas crujiente.",
+   "pasos": [
+    "Hervir {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}. Guardar un poco del agua y colar.",
+    "{si lomo-cerdo:pieza} Cortar {el lomo-cerdo} en trozos pequeños, salar y dorar en una sartén ancha con la mitad {del aceite-girasol}, 6 minutos. Retirar.",
+    "{si lomo-cerdo:picada} Dorar {el lomo-cerdo} en una sartén ancha con la mitad {del aceite-girasol} y sal, {lomo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "Saltear {el morron-rojo} en tiras con el resto {del aceite-girasol}, ajo y sal, 5 minutos.",
+    "Sumar {el lomo-cerdo}, {el fideos-integrales} y un chorro del agua, y mezclar."
+   ]
+  },
+  "fideos-integrales-mejillones-tomate": {
+   "titulo": "Pasta integral con mejillones y tomate"
+  },
+  "fideos-integrales-edamame-brocoli": {
+   "titulo": "Pasta integral con edamame y brócoli"
+  },
+  "burgol-atun-pepino": {
+   "titulo": "Ensalada de bulgur, atún y pepino",
+   "descripcion": "Fresca, y al día siguiente está mejor."
+  },
+  "quinoa-pollo-morron": {
+   "titulo": "Quinoa con pollo y pimientos",
+   "descripcion": "Se come templada o fría, buena para llevar.",
+   "pasos": [
+    "Cocinar {el quinoa} en el doble de agua con sal, tapado, {tiempo quinoa=15 minutos}.",
+    "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en trozos pequeños, salar y dorar en una sartén ancha con la mitad {del aceite-oliva}, 6 minutos. Retirar.",
+    "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una sartén ancha con la mitad {del aceite-oliva} y sal, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "Saltear {el morron-rojo} en tiras con el resto {del aceite-oliva} y sal, 6 minutos.",
+    "Mezclar todo con {el quinoa}, limón y perejil."
+   ]
+  },
+  "cebada-pollo-zanahoria": {
+   "pasos": [
+    "{si muslo-pollo:pieza} Cortar {el muslo-pollo} en trozos pequeños, salar y dorar en una sartén ancha con {el aceite-girasol}, 6 minutos.",
+    "{si muslo-pollo:picada} Dorar {el muslo-pollo} en una sartén ancha con {el aceite-girasol} y sal, {muslo-pollo:desgranándolo} con una cuchara de madera, 6 minutos.",
+    "Pasar a una olla con {el zanahoria} en rodajas, {el cebada-integral}, laurel, sal y un litro de agua.",
+    "Cocinar tapado a fuego bajo {tiempo cebada-integral=45 minutos}, hasta que quede espeso. Pimienta y listo."
+   ]
+  },
+  "ensalada-arroz-atun-chauchas": {
+   "titulo": "Ensalada de arroz integral, atún y judías verdes"
+  },
+  "porotos-negros-huevo-tomate": {
+   "titulo": "Alubias negras con huevo y tomate",
+   "pasos": [
+    "Calentar {el porotos-negros-lata} {porotos-negros-lata:enjuagado} con comino, ajo y un chorro de agua, 5 minutos, aplastando algunas.",
+    "Cortar {el tomate} en cubos y condimentar con limón, cilantro y sal.",
+    "Hacer {el huevos} a la plancha con {el aceite-girasol} y servir todo junto."
+   ]
+  },
+  "sopa-lentejas-rojas-tomate": {
+   "descripcion": "Espesa, vegana y de despensa.",
+   "pasos": [
+    "Rehogar {el cebolla} picada con {el aceite-oliva} y comino, 5 minutos.",
+    "Sumar {el tomate} en cubos, {el lentejas-rojas} y tres tazas de agua. Salar y cocinar {tiempo lentejas-rojas=16 minutos}.",
+    "Batir la mitad y volver a la olla. Servir con limón."
+   ]
+  },
+  "lentejas-rojas-coliflor": {
+   "pasos": [
+    "Dorar {el coliflor} en ramitos pequeños en una olla con {el aceite-oliva}, curry, ajo y sal, 5 minutos.",
+    "Sumar {el lentejas-rojas} y dos tazas y media de agua. Tapar y cocinar {tiempo lentejas-rojas=16 minutos}, revolviendo dos veces.",
+    "Terminar con limón y pimienta."
+   ]
+  },
+  "crema-arvejas-brocoli-yogur": {
+   "titulo": "Crema verde de guisantes y brócoli",
+   "descripcion": "Del congelador al plato en un cuarto de hora, sin patata ni nata.",
+   "pasos": [
+    "Hervir {el brocoli} en ramitos y {el arvejas-congeladas} en dos tazas y media de agua con sal, 7 minutos.",
+    "Batir con menta y dos tercios {del yogur-griego}.",
+    "Servir con el resto {del yogur-griego}, limón y pimienta."
+   ]
+  },
+  "ensalada-lentejas-remolacha-requeson": {
+   "titulo": "Ensalada de lentejas, remolacha y queso cottage"
+  },
+  "pan-sardinas-morrones": {
+   "titulo": "Pan integral con sardinas y pimientos asados"
+  },
+  "avena-remojada-kiwi": {
+   "descripcion": "Se deja hecha por la noche. Un kiwi y medio cubre la vitamina C del día.",
+   "pasos": [
+    "Mezclar {el avena} con {el yogur-griego} y media taza de agua. Tapar y dejar en la nevera toda la noche.",
+    "Servir con {el kiwi} en cubos y canela."
+   ]
+  },
+  "avena-leche-frutillas": {
+   "titulo": "Avena cremosa con fresas"
+  },
+  "tostadas-porotos-blancos-huevo": {
+   "titulo": "Tostadas con alubias blancas y huevo",
+   "descripcion": "Desayuno inglés sin bacon, y con fibra para toda la mañana."
+  },
+  "licuado-kefir-banana-espinaca": {
+   "titulo": "Batido verde de kéfir y plátano",
+   "pasos": [
+    "Batir {el kefir}, {el banana} y {el espinaca} con hielo hasta que quede liso.",
+    "Tomar enseguida."
+   ]
+  },
+  "licuado-soja-cacao-banana": {
+   "titulo": "Chocolatada vegana de plátano",
+   "descripcion": "Sin azúcar: endulza el plátano.",
+   "pasos": [
+    "Batir {el bebida-soja}, {el banana} y {el cacao-amargo} hasta que haga espuma.",
+    "Tomar fría, o templar sin que hierva."
+   ]
+  },
+  "requeson-mango-chia": {
+   "titulo": "Queso cottage con mango y chía"
+  },
+  "yogur-naranja-almendras": {
+   "descripcion": "La naranja va en gajos y no en zumo, para no perder la fibra."
+  },
+  "avena-horno-manzana-huevo": {
+   "titulo": "Bizcocho individual de avena y manzana",
+   "pasos": [
+    "Precalentar el horno a 190 °C. Batir {el huevos} con {el claras}, canela y una cucharadita de levadura química.",
+    "Sumar {el avena} y {el manzana} rallada con cáscara, y volcar en una fuente pequeña antiadherente.",
+    "Hornear 25 minutos, hasta que esté firme."
+   ]
+  },
+  "crepes-claras-avena-frutillas": {
+   "titulo": "Crepes de claras y avena con fresas",
+   "pasos": [
+    "Batir {el claras} con {el avena} y canela. Dejar reposar 3 minutos.",
+    "Hacer crepes finos en una sartén antiadherente, 1 minuto por lado.",
+    "Rellenar con {el frutillas} {frutillas:aplastado}."
+   ]
+  },
+  "tostadas-requeson-pepino": {
+   "titulo": "Tostadas con queso cottage y pepino"
+  },
+  "brocoli-dip-yogur": {
+   "descripcion": "Apenas cocido, para que siga crujiente."
+  },
+  "morrones-rellenos-atun": {
+   "titulo": "Barquitos de pimiento con atún",
+   "descripcion": "Dos ingredientes: el pimiento hace de tostada."
+  },
+  "banana-helada-yogur": {
+   "titulo": "Bocados helados de plátano y yogur",
+   "descripcion": "Se hacen en cinco minutos y se guardan en el congelador.",
+   "pasos": [
+    "Cortar {el banana} en rodajas y bañar con {el yogur-griego} mezclado con canela.",
+    "Extender sobre papel de horno y congelar 2 horas."
+   ]
+  },
+  "manzana-microondas-yogur": {
+   "titulo": "Manzana templada con yogur",
+   "descripcion": "Sabor a tarta de manzana, en el microondas."
+  },
+  "coliflor-crocante-claras": {
+   "titulo": "Bocados crujientes de coliflor",
+   "pasos": [
+    "Precalentar el horno a 220 °C. Cortar {el coliflor} en ramitos pequeños y secar bien.",
+    "Batir {el claras} con {el aceite-oliva}, pimentón, ajo en polvo y sal, y mezclar con {el coliflor}.",
+    "Hornear 25 minutos en una bandeja, dando la vuelta a la mitad."
+   ]
+  },
+  "rollitos-lechuga-atun-palta": {
+   "titulo": "Rollitos de lechuga con atún y aguacate",
+   "descripcion": "El aguacate hace de mayonesa.",
+   "pasos": [
+    "Aplastar {el palta} con limón y sal, y mezclar con {el atun-al-agua} {atun-al-agua:escurrido}.",
+    "Repartir sobre {el lechuga} en hojas enteras y enrollar."
+   ]
+  },
+  "dip-arvejas-zanahoria": {
+   "titulo": "Dip de guisantes con bastones de zanahoria"
+  },
+  "batido-frutillas-yogur": {
+   "titulo": "Batido de fresas y yogur",
+   "descripcion": "Dos ingredientes, con fresas frescas o del congelador.",
+   "pasos": [
+    "Batir {el frutillas} con {el yogur-descremado} y hielo.",
+    "Si las frutas son del congelador, no hace falta hielo."
+   ]
+  },
+  "helado-banana-cacao-yogur": {
+   "titulo": "Helado de cacao y plátano",
+   "descripcion": "Textura de helado sin máquina. El plátano tiene que estar congelada."
+  },
+  "dip-espinaca-requeson": {
+   "titulo": "Dip de espinaca y queso cottage",
+   "descripcion": "El de los cumpleaños, sin nata ni mayonesa."
+  },
+  "crema-berenjena-yogur-pita": {
+   "descripcion": "Ahumada y ligera, para untar.",
+   "pasos": [
+    "Precalentar el horno a 230 °C. Hornear {el berenjena} entera y pinchada 28 minutos, hasta que se hunda.",
+    "Sacar la pulpa, escurrir y aplastar con {el yogur-griego}, ajo, limón y sal.",
+    "Servir con {el pan-pita-integral} tostado en triángulos."
+   ]
+  },
+  "duraznos-asados-requeson": {
+   "titulo": "Melocotones a la plancha con queso cottage"
+  },
+  "higado-repollo-arroz-integral": {
+   "descripcion": "De lo más barato de la carnicería, en tiras y con mucha verdura. Cuatro raciones.",
+   "pasos": [
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "Rehogar {el cebolla} en juliana con la mitad {del aceite-girasol}, 5 minutos. Sumar {el repollo} en tiras finas, {el zanahoria rallado} y sal, y saltear 8 minutos. Retirar.",
+    "Cortar {el higado-vacuno} en tiras, secar bien y dorar en la misma sartén, muy caliente, con el resto {del aceite-girasol}, 2 minutos por lado. Salar recién al final.",
+    "Volver las verduras a la sartén con un chorro de vinagre, mezclar y servir con {el arroz-integral}."
+   ]
+  },
+  "cerdo-porotos-negros-arroz-integral": {
+   "titulo": "Arroz integral con cerdo y alubias negras",
+   "descripcion": "Un poco de cerdo da el gusto y las alubias ponen el resto de la proteína. Cuatro raciones.",
+   "pasos": [
+    "Usar {el porotos-negros} {porotos-negros:hervido}: de una tanda del congelador, o remojadas la noche anterior y hervidas {tiempo porotos-negros=60 minutos}.",
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "{si lomo-cerdo:pieza} Cortar {el lomo-cerdo} en trozos de 3 cm y {lomo-cerdo:dorarlo} en una olla ancha con la mitad {del aceite-girasol}, 5 minutos. Retirar.",
+    "{si lomo-cerdo:picada} Dorar {el lomo-cerdo} en una olla ancha con la mitad {del aceite-girasol}, {lomo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "Rehogar {el cebolla picado} y {el zanahoria} en cubos pequeños con el resto {del aceite-girasol}, 8 minutos.",
+    "Sumar {el porotos-negros}, {el lomo-cerdo}, comino, pimentón y media taza de agua. Cocinar 6 minutos y mezclar con {el arroz-integral}."
+   ]
+  },
+  "guiso-garbanzos-soja-acelga": {
+   "descripcion": "Con la acelga entera: el tallo va primero y la hoja al final. Cuatro raciones.",
+   "pasos": [
+    "Usar {el garbanzos} {garbanzos:hervido}: de una tanda del congelador, o remojados la noche anterior y hervidos {tiempo garbanzos=60 minutos}.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla} y los tallos {del acelga} picados con {el aceite-girasol}, 6 minutos. Sumar {el soja-texturizada}, ajo, pimentón y comino y dorar 5 minutos.",
+    "Añadir {el tomate-lata} {tomate-lata:triturado}, {el garbanzos}, {el arroz-blanco} y agua hasta cubrir dos dedos por encima. Cocinar tapado a fuego bajo {tiempo arroz-blanco=15 minutos}.",
+    "Sumar las hojas {del acelga} en tiras, tapar 3 minutos y servir."
+   ]
+  },
+  "fideos-lentejas-repollo-dorado": {
+   "titulo": "Pasta con lentejas y repollo dorado",
+   "descripcion": "El repollo bien dorado se pone dulce y hace de salsa. Cuatro raciones."
+  },
+  "trigo-lentejas-remolacha-huevo": {
+   "descripcion": "El trigo en grano se consigue en almacenes de granel y rinde como el arroz. Sirve templado o frío. Cuatro raciones.",
+   "pasos": [
+    "Remojar {el trigo-grano} desde la noche anterior y hervir en agua con sal 50 minutos, hasta que quede tierno. Colar.",
+    "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+    "Hervir {el remolacha} en cubos pequeños 15 minutos. Hervir {el huevos} 10 minutos, enfriar, pelar y picar.",
+    "Mezclar {el trigo-grano}, {el lentejas}, {el remolacha} y {el zanahoria rallado} con {el aceite-girasol}, vinagre, mostaza y sal. Terminar con {el huevos}."
+   ]
+  },
+  "porotos-soja-guisados-calabacin": {
+   "titulo": "Habas de soja guisadas con calabaza",
+   "descripcion": "La alubia de soja cuesta como el garbanzo y tiene casi el doble de proteína. Cuatro raciones.",
+   "pasos": [
+    "Usar {el porotos-soja} {porotos-soja:remojado} toda la noche y {porotos-soja:hervido} 2 horas, o 40 minutos en olla a presión. Conviene hacer de más y frizar.",
+    "Rehogar {el cebolla picado} con {el aceite-girasol} y sal, 5 minutos. Sumar {el zanahoria} y {el calabaza} en cubos, ajo, pimentón y laurel.",
+    "Añadir {el tomate-lata} {tomate-lata:triturado}, {el porotos-soja}, {el arroz-integral} y un litro de agua. Cocinar tapado a fuego bajo {tiempo arroz-integral=30 minutos}, hasta que espese."
+   ]
+  },
+  "polenta-pollo-lentejas-repollo": {
+   "descripcion": "Un cuarto de pollo alcanza para cuatro si las lentejas ayudan. Cuatro raciones.",
+   "pasos": [
+    "{si pollo-entero:con-hueso} Trocear {el pollo-entero}, salar y dorar en una olla con {el aceite-girasol}, 4 minutos por lado. Retirar.",
+    "{si pollo-entero:pieza} Cortar {el pollo-entero} en trozos de 3 cm y {pollo-entero:dorarlo} en una olla ancha con {el aceite-girasol}, 5 minutos. Retirar.",
+    "{si pollo-entero:picada} Dorar {el pollo-entero} en una olla ancha con {el aceite-girasol}, {pollo-entero:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "En la misma olla, rehogar {el cebolla picado} y {el repollo} en tiras finas, 8 minutos. Sumar {el tomate-lata} {tomate-lata:triturado}, ajo, laurel y pimentón.",
+    "Añadir {el lentejas}, {el pollo-entero} y 700 ml de agua. Cocinar tapado 25 minutos y salar.",
+    "Hervir 900 ml de agua con sal, echar {el polenta} en lluvia batiendo y cocinar 5 minutos. Servir con el guiso arriba."
+   ]
+  },
+  "albondigas-lentejas-avena-salsa": {
+   "descripcion": "Sin huevo: la avena las une. Se hornean y no se desarman en la salsa. Cuatro raciones.",
+   "pasos": [
+    "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Aplastar {el lentejas} con {el soja-texturizada}, {el avena}, un cuarto {del cebolla} {cebolla:rallado}, ajo, comino y sal. Dejar 10 minutos y formar 20 bolitas.",
+    "Precalentar el horno a 200 °C. Hornear las albóndigas en una bandeja con la mitad {del aceite-girasol}, 20 minutos.",
+    "Rehogar el resto {del cebolla} y {el zanahoria} rallada con el resto {del aceite-girasol}, 8 minutos. Sumar {el tomate-lata} {tomate-lata:triturado}, laurel y una taza de agua, y cocinar 15 minutos.",
+    "Cocinar {el arroz-blanco} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-blanco=15 minutos}.",
+    "Pasar las albóndigas por la salsa y servir con {el arroz-blanco}."
+   ]
+  },
+  "fideos-integrales-porotos-acelga": {
+   "titulo": "Pasta integral con alubias blancas y acelga",
+   "descripcion": "Mucho ajo, un poco del agua de la pasta y ya hay salsa. Cuatro raciones.",
+   "pasos": [
+    "Usar {el porotos-alubia} {porotos-alubia:hervido}: de una tanda del congelador, o remojadas la noche anterior y hervidas {tiempo porotos-alubia=50 minutos}.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Cocinar {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}. Guardar media taza del agua antes de colar.",
+    "Dorar 4 dientes de ajo y {el soja-texturizada} con {el aceite-girasol}, 5 minutos. Sumar {el acelga} en tiras y sal, tapar y cocinar 5 minutos.",
+    "Añadir {el porotos-alubia}, aplastando algunas, {el fideos-integrales} y el agua guardada. Mezclar 2 minutos a fuego fuerte."
+   ]
+  },
+  "cazuela-cerdo-garbanzos-repollo": {
+   "descripcion": "De olla y cuchara, con 65 g de cerdo por persona. Cuatro raciones.",
+   "pasos": [
+    "Usar {el garbanzos} {garbanzos:hervido}: de una tanda del congelador, o remojados la noche anterior y hervidos {tiempo garbanzos=60 minutos}.",
+    "{si lomo-cerdo:pieza} Cortar {el lomo-cerdo} en trozos de 3 cm y {lomo-cerdo:dorarlo} en una olla ancha con la mitad {del aceite-girasol}, 5 minutos. Retirar.",
+    "{si lomo-cerdo:picada} Dorar {el lomo-cerdo} en una olla ancha con la mitad {del aceite-girasol}, {lomo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "Rehogar {el cebolla picado}, {el zanahoria} en rodajas y {el repollo} en tiras con el resto {del aceite-girasol}, 10 minutos.",
+    "Sumar {el tomate-lata} {tomate-lata:triturado}, {el garbanzos}, {el arroz-blanco}, pimentón, laurel y un litro de agua. Cocinar tapado {tiempo arroz-blanco=15 minutos}.",
+    "Volver {el lomo-cerdo} a la olla 5 minutos, salar y servir."
+   ]
+  },
+  "berenjenas-rellenas-soja-arroz": {
+   "descripcion": "La pulpa de la berenjena va en el relleno: no se tira nada. Cuatro raciones.",
+   "pasos": [
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Precalentar el horno a 200 °C. Cortar {el berenjena} en el centro a lo largo, salar y hornear boca abajo con un tercio {del aceite-girasol}, 25 minutos. Ahuecar y picar lo de adentro.",
+    "Rehogar {el cebolla picado} con el resto {del aceite-girasol}, 5 minutos. Sumar {el soja-texturizada}, ajo, orégano y pimentón, dorar 5 minutos, y añadir {el tomate-lata} {tomate-lata:triturado} y lo picado. Cocinar 8 minutos.",
+    "Mezclar con {el arroz-integral}, rellenar y gratinar 10 minutos."
+   ]
+  },
+  "ensalada-porotos-colorados-arroz-huevo": {
+   "titulo": "Ensalada de alubias rojas, arroz y repollo",
+   "descripcion": "Aguanta tres días en la nevera: sirve para llevar al trabajo. Cuatro raciones.",
+   "pasos": [
+    "Usar {el porotos-colorados} {porotos-colorados:hervido}: de una tanda del congelador, o remojadas la noche anterior y hervidas {tiempo porotos-colorados=60 minutos}.",
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "Hervir {el huevos} 10 minutos, enfriar, pelar y cortar en cuartos.",
+    "Cortar {el repollo} bien fino, masajear con sal 1 minuto para ablandar y sumar {el zanahoria rallado}.",
+    "Mezclar todo con {el porotos-colorados}, {el arroz-integral}, {el aceite-girasol}, vinagre y comino. Servir con {el huevos} arriba."
+   ]
+  },
+  "fideos-bolonesa-porotos-soja": {
+   "titulo": "Pasta con boloñesa de habas de soja",
+   "descripcion": "Las alubias picadas quedan con textura de carne. La salsa se congela. Cuatro raciones.",
+   "pasos": [
+    "Usar {el porotos-soja} {porotos-soja:remojado} toda la noche y {porotos-soja:hervido} 2 horas, o 40 minutos en olla a presión. Conviene hacer de más y frizar.",
+    "Picar {el porotos-soja} con cuchillo o con unos toques de picadora, sin hacer puré.",
+    "Rehogar {el cebolla picado} y {el zanahoria rallado} con {el aceite-girasol} y sal, 8 minutos. Sumar {el porotos-soja}, ajo y orégano y dorar 5 minutos.",
+    "Añadir {el tomate-lata} {tomate-lata:triturado}, laurel y media taza de agua, y cocinar 15 minutos.",
+    "Cocinar {el fideos-secos} en agua con sal {tiempo fideos-secos=9 minutos}. Guardar media taza del agua antes de colar.",
+    "Mezclar {el fideos-secos} con la salsa, aflojando con el agua guardada."
+   ]
+  },
+  "sopa-guisera-arvejas-fideos": {
+   "titulo": "Sopa guisera de guisantes partidos y fideos",
+   "descripcion": "Los guisantes se deshacen y espesan solas. No llevan remojo. Cuatro raciones.",
+   "pasos": [
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla picado} y {el zanahoria} en cubos con {el aceite-girasol}, 6 minutos. Sumar {el soja-texturizada}, ajo y pimentón y dorar 4 minutos.",
+    "Añadir {el arvejas-partidas}, {el repollo} en tiras, laurel y 2 litros de agua. Cocinar tapado 40 minutos, hasta que se deshagan.",
+    "Salar, sumar {el fideos-secos} y cocinar {tiempo fideos-secos=9 minutos} más, revolviendo."
+   ]
+  },
+  "croquetas-soja-zanahoria-ensalada": {
+   "titulo": "Croquetas de habas de soja con ensalada de repollo",
+   "descripcion": "Crujientes al horno, con 25 g de proteína por plato. Cuatro raciones.",
+   "pasos": [
+    "Usar {el porotos-soja} {porotos-soja:remojado} toda la noche y {porotos-soja:hervido} 2 horas, o 40 minutos en olla a presión. Conviene hacer de más y frizar.",
+    "Procesar o aplastar bien {el porotos-soja} con {el avena}, {el cebolla} y un tercio {del zanahoria} {zanahoria:rallado}, ajo, comino y sal. Dejar 10 minutos.",
+    "Precalentar el horno a 200 °C. Formar 16 croquetas, pincelar con la mitad {del aceite-girasol} y hornear 25 minutos, dando la vuelta a la mitad.",
+    "Mezclar {el repollo} cortado fino y el resto {del zanahoria} con el resto {del aceite-girasol}, vinagre y sal, y servir al lado."
+   ]
+  },
+  "crema-arvejas-acelga-pan-sarten": {
+   "titulo": "Crema de guisantes partidos y acelga con pan de sartén",
+   "descripcion": "El pan se hace en la sartén mientras se cocina la sopa. Cuatro raciones.",
+   "pasos": [
+    "Rehogar {el cebolla picado} con la mitad {del aceite-girasol}, 5 minutos. Sumar {el arvejas-partidas}, laurel, comino y 1,5 litros de agua, y cocinar tapado 45 minutos.",
+    "Mientras, unir {el harina-integral} con sal, el resto {del aceite-girasol} y unos 100 ml de agua templada. Descansar 15 minutos, estirar 4 discos finos y cocinar en una sartén seca, 2 minutos por lado.",
+    "Sumar {el acelga} en tiras a la olla, cocinar 5 minutos, sacar el laurel y batir. Servir con los discos calientes."
+   ]
+  },
+  "empanadas-integrales-lentejas": {
+   "descripcion": "Masa casera de tres cosas y relleno que se hace con lentejas de ayer. Doce empanadas, cuatro raciones.",
+   "pasos": [
+    "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Unir {el harina-integral} con sal, la mitad {del aceite-girasol} y unos 140 ml de agua templada. Amasar 3 minutos y dejar descansar 20.",
+    "Rehogar {el cebolla picado} y {el zanahoria rallado} con el resto {del aceite-girasol}, 10 minutos. Sumar {el soja-texturizada}, comino, pimentón y guindilla molida, dorar 5 minutos y mezclar con {el lentejas}. Enfriar.",
+    "Precalentar el horno a 210 °C. Estirar la masa, cortar 12 discos, rellenar, cerrar y hornear 20 minutos."
+   ]
+  },
+  "higado-criolla-porotos-repollo": {
+   "titulo": "Hígado a la criolla con alubias",
+   "descripcion": "Tiras de hígado con cebolla, vinagre y alubias: hierro de sobra por poco dinero. Cuatro raciones.",
+   "pasos": [
+    "Usar {el porotos-colorados} {porotos-colorados:hervido}: de una tanda del congelador, o remojadas la noche anterior y hervidas {tiempo porotos-colorados=60 minutos}.",
+    "Cocinar {el arroz-blanco} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-blanco=15 minutos}.",
+    "Dorar {el cebolla} en juliana y {el repollo} en tiras con la mitad {del aceite-girasol} y sal, 10 minutos. Sumar {el porotos-colorados} y un chorro de vinagre, calentar y retirar.",
+    "Cortar {el higado-vacuno} en tiras, secar bien y dorar con el resto {del aceite-girasol} a fuego fuerte, 2 minutos por lado. Salar, mezclar todo y servir con {el arroz-blanco}."
+   ]
+  },
+  "minestrone-porotos-repollo": {
+   "titulo": "Minestrone de alubias y repollo",
+   "descripcion": "Sopa que es plato único. Al otro día está mejor. Cuatro raciones.",
+   "pasos": [
+    "Usar {el porotos-alubia} {porotos-alubia:hervido}: de una tanda del congelador, o remojadas la noche anterior y hervidas {tiempo porotos-alubia=50 minutos}.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el zanahoria} en cubos y {el repollo} en tiras con {el aceite-girasol}, 8 minutos. Sumar {el soja-texturizada}, ajo y orégano y dorar 4 minutos.",
+    "Añadir {el tomate-lata} {tomate-lata:triturado}, {el porotos-alubia} y 1,5 litros de agua. Cocinar 15 minutos.",
+    "Salar, sumar {el fideos-integrales} y cocinar {tiempo fideos-integrales=10 minutos}."
+   ]
+  },
+  "arroz-integral-cerdo-repollo-huevo": {
+   "descripcion": "Arroz de ayer, fuego fuerte y un par de huevos. Cuatro raciones."
+  },
+  "budin-lentejas-zanahoria-repollo": {
+   "titulo": "Pastel salado de lentejas y zanahoria",
+   "descripcion": "Se corta en rebanadas y al día siguiente va frío en un sándwich. Cuatro raciones.",
+   "pasos": [
+    "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+    "Rehogar {el cebolla picado}, {el zanahoria rallado} y {el repollo picado} con dos tercios {del aceite-girasol}, 10 minutos.",
+    "Aplastar la mitad {del lentejas} y mezclar con el resto, las verduras, {el avena}, {el huevos}, ajo, comino, mostaza y sal.",
+    "Precalentar el horno a 190 °C. Poner en un molde aceitado con lo que queda {del aceite-girasol}, aplastar bien y hornear 35 minutos. Dejar reposar 10 antes de cortar."
+   ]
+  },
+  "polenta-plancha-porotos-acelga": {
+   "titulo": "Polenta dorada con alubias blancas y acelga",
+   "descripcion": "La polenta que sobró, en tajadas crujientes. Cuatro raciones.",
+   "pasos": [
+    "Usar {el porotos-alubia} {porotos-alubia:hervido}: de una tanda del congelador, o remojadas la noche anterior y hervidas {tiempo porotos-alubia=50 minutos}.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Hervir 700 ml de agua con sal, echar {el polenta} en lluvia batiendo y cocinar 5 minutos. Extender en una fuente, enfriar y cortar en tajadas.",
+    "Dorar {el soja-texturizada} con ajo, romero y la mitad {del aceite-girasol}, 5 minutos. Sumar {el tomate-lata} {tomate-lata:triturado}, {el porotos-alubia} y media taza de agua, y cocinar 10 minutos. Añadir {el acelga} en tiras y tapar 5 minutos.",
+    "Dorar las tajadas en una sartén con el resto {del aceite-girasol}, 4 minutos por lado, y servir con el guiso arriba."
+   ]
+  },
+  "croquetas-garbanzos-ensalada-remolacha": {
+   "descripcion": "Los garbanzos van remojados y sin hervir: así quedan firmes y secas. Cuatro raciones.",
+   "pasos": [
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Remojar {el garbanzos} 12 horas, colar y secar bien. No hervir.",
+    "Procesar {el garbanzos} con {el soja-texturizada}, {el cebolla}, ajo, perejil, comino y sal, hasta que se pueda apretar. Formar 16 croquetas y aplastarlas un poco.",
+    "Precalentar el horno a 200 °C. Pincelar con dos tercios {del aceite-girasol} y hornear 25 minutos, dando la vuelta a la mitad.",
+    "Rallar {el zanahoria} y {el remolacha}, condimentar con limón, sal y el resto {del aceite-girasol}, y servir al lado."
+   ]
+  },
+  "sopa-pollo-arroz-integral-repollo": {
+   "descripcion": "Los huesos hacen el caldo, no hace falta cubito. Cuatro raciones.",
+   "pasos": [
+    "{si pollo-entero:con-hueso} Trocear {el pollo-entero}, sacar la piel y dorar en una olla con {el aceite-girasol}, 4 minutos por lado. Retirar.",
+    "{si pollo-entero:pieza} Cortar {el pollo-entero} en trozos de 3 cm y {pollo-entero:dorarlo} en una olla ancha con {el aceite-girasol}, 5 minutos. Retirar.",
+    "{si pollo-entero:picada} Dorar {el pollo-entero} en una olla ancha con {el aceite-girasol}, {pollo-entero:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "En la misma olla, ablandar {el cebolla picado} y {el zanahoria} en rodajas, 5 minutos. Sumar 2 litros de agua, laurel, sal, {el pollo-entero} y {el arroz-integral}, y cocinar tapado {tiempo arroz-integral=30 minutos}.",
+    "Añadir {el repollo} en tiras y cocinar 8 minutos más.",
+    "{si pollo-entero:con-hueso} Sacar los trozos, desmenuzar, tirar los huesos y volver lo desmenuzado a la olla.",
+    "Servir con limón y pimienta."
+   ]
+  },
+  "pastel-polenta-lentejas": {
+   "descripcion": "Dos capas de polenta con el relleno en el medio, al horno. Cuatro raciones.",
+   "pasos": [
+    "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla picado} y {el zanahoria rallado} con dos tercios {del aceite-girasol}, 8 minutos. Sumar {el soja-texturizada}, ajo, comino y pimentón y dorar 5 minutos. Añadir {el tomate-lata} {tomate-lata:triturado} y {el lentejas} y cocinar 8 minutos.",
+    "Hervir 800 ml de agua con sal, echar {el polenta} en lluvia batiendo y cocinar 5 minutos.",
+    "Precalentar el horno a 210 °C. Extender la mitad en una fuente aceitada con el resto {del aceite-girasol}, cubrir con el relleno, tapar con lo que queda y hornear 20 minutos. Reposar 5 antes de cortar."
+   ]
+  },
+  "fideos-crema-zanahoria-garbanzos": {
+   "titulo": "Pasta con crema de zanahoria y garbanzos",
+   "descripcion": "La mitad de los garbanzos se bate y queda cremosa sin nata. Cuatro raciones.",
+   "pasos": [
+    "Usar {el garbanzos} {garbanzos:hervido}: de una tanda del congelador, o remojados la noche anterior y hervidos {tiempo garbanzos=60 minutos}.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Hervir {el zanahoria} en rodajas 15 minutos. Rehogar {el cebolla picado} con {el aceite-girasol}, 6 minutos, sumar {el soja-texturizada}, ajo y pimentón y dorar 5 minutos.",
+    "Batir {el zanahoria} con la mitad {del garbanzos}, sal y una taza del agua de cocción.",
+    "Cocinar {el fideos-secos} en agua con sal {tiempo fideos-secos=9 minutos}. Guardar media taza del agua antes de colar.",
+    "Mezclar {el fideos-secos} con la crema, lo rehogado y el resto {del garbanzos}. Aflojar con el agua guardada."
+   ]
+  },
+  "tarta-integral-repollo-cebolla": {
+   "descripcion": "Con una masa que no se estira: se aprieta con los dedos en la tartera. Cuatro raciones."
+  },
+  "tortillas-caseras-cerdo-repollo": {
+   "descripcion": "Tortillas de harina integral, agua y sal. Dos por persona. Cuatro raciones.",
+   "pasos": [
+    "Unir {el harina-integral} con sal, un tercio {del aceite-girasol} y unos 140 ml de agua templada. Descansar 15 minutos, estirar 8 discos finos y cocinar en una sartén seca, 1 minuto por lado. Tapar con un trapo.",
+    "{si lomo-cerdo:pieza} Cortar {el lomo-cerdo} en tiras finas y {lomo-cerdo:dorarlo} en una sartén ancha con un tercio {del aceite-girasol}, comino y pimentón, 5 minutos. Retirar.",
+    "{si lomo-cerdo:picada} Dorar {el lomo-cerdo} en una olla ancha con un tercio {del aceite-girasol}, {lomo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "Saltear {el repollo} en tiras y {el zanahoria rallado} con el resto {del aceite-girasol} y sal, 6 minutos.",
+    "Mezclar con {el lomo-cerdo}, limón y guindilla molida, y repartir en los discos."
+   ]
+  },
+  "pan-sarten-integral-huevo": {
+   "descripcion": "Sin horno ni levado: de la harina a la mesa en 20 minutos. Dos raciones.",
+   "pasos": [
+    "Mezclar {el harina-integral}, {el proteina-soja-50}, una cucharadita de levadura química y sal con {el leche-descremada}, hasta unir. Si queda seca, sumar un chorrito de agua.",
+    "Formar 4 discos de 1 cm y cocinar tapados en una sartén a fuego bajo con la mitad {del aceite-girasol}, 4 minutos por lado.",
+    "Revolver {el huevos batido} en la misma sartén con el resto {del aceite-girasol}, 2 minutos, y servir encima."
+   ]
+  },
+  "panqueques-integrales-zanahoria": {
+   "titulo": "Tortitas integrales de zanahoria",
+   "descripcion": "Con sabor a tarta de zanahoria por la canela y la vainilla. Ocho tortitas, dos raciones.",
+   "pasos": [
+    "Batir {el huevos=huevo/m} con {el leche-descremada} y vainilla. Sumar {el harina-integral}, {el proteina-soja-50}, una cucharadita de levadura química, canela y {el zanahoria rallado} bien fina.",
+    "Cocinar a cucharones en una sartén con {el aceite-girasol}, 2 minutos por lado."
+   ]
+  },
+  "arroz-integral-leche-manzana": {
+   "descripcion": "Se hace la noche anterior y se come frío o templado. Endulza la manzana. Dos raciones."
+  },
+  "pan-integral-pate-lentejas": {
+   "descripcion": "El paté dura cuatro días en la nevera y la masa se puede dejar lista. Cuatro raciones.",
+   "pasos": [
+    "Unir {el harina-integral}, {el gluten-trigo}, sal, una cucharadita de levadura química y unos 190 ml de agua templada. Amasar 3 minutos y descansar 15.",
+    "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+    "Rehogar {el cebolla} y {el zanahoria} rallados con {el aceite-girasol}, 8 minutos. Procesar con {el lentejas}, ajo, limón, pimentón y sal.",
+    "Estirar 8 discos y cocinar en una sartén seca, 2 minutos por lado. Servir con el paté."
+   ]
+  },
+  "muffins-integrales-acelga-huevo": {
+   "pasos": [
+    "Precalentar el horno a 190 °C. Picar {el acelga} bien pequeña y saltear con un tercio {del aceite-girasol}, 4 minutos.",
+    "Batir {el huevos} con {el leche-descremada} y el resto {del aceite-girasol}. Sumar {el harina-integral}, {el harina-soja}, 2 cucharaditas de levadura química, sal y nuez moscada, y mezclar con {el acelga}.",
+    "Repartir en 8 moldes y hornear 20 minutos."
+   ]
+  },
+  "bollitos-integrales-naranja": {
+   "descripcion": "Una tanda para toda la semana: dieciséis bollitos, dos por ración. Se congelan bien.",
+   "pasos": [
+    "Rallar la cáscara {del naranja} y picar los gajos. Mezclar con {el harina-integral}, {el proteina-soja-50}, {el gluten-trigo}, {el pasas-uva}, 10 g de levadura seca, canela y sal.",
+    "Sumar {el leche-descremada} templada y {el aceite-girasol}, amasar 8 minutos y dejar levar tapado 45 minutos.",
+    "Formar 16 bollitos, dejar levar 15 minutos y hornear 18 minutos a 190 °C."
+   ]
+  },
+  "porotos-tomate-huevo-pan-sarten": {
+   "titulo": "Alubias al tomate con huevo y pan de sartén",
+   "descripcion": "Desayuno de cuchara para días de frío, con alubias del congelador. Cuatro raciones.",
+   "pasos": [
+    "Usar {el porotos-colorados} {porotos-colorados:hervido}: de una tanda del congelador, o remojadas la noche anterior y hervidas {tiempo porotos-colorados=60 minutos}.",
+    "Unir {el harina-integral}, {el gluten-trigo}, sal, la mitad {del aceite-girasol} y unos 130 ml de agua templada. Descansar 15 minutos, estirar 4 discos y cocinar en una sartén seca, 2 minutos por lado.",
+    "Calentar {el tomate-lata} {tomate-lata:triturado} con el resto {del aceite-girasol}, ajo y pimentón, 5 minutos. Sumar {el porotos-colorados} y cocinar 5 más.",
+    "Volcar {el huevos batido}, revolver hasta que cuajen y servir con los discos."
+   ]
+  },
+  "granola-girasol-leche": {
+   "descripcion": "Endulzada con plátano. Un frasco alcanza para ocho desayunos.",
+   "pasos": [
+    "Precalentar el horno a 160 °C. Aplastar {el banana} con {el aceite-girasol}, canela y una pizca de sal. Mezclar con {el avena}, {el proteina-soja-50}, {el semillas-girasol} y {el semillas-lino}.",
+    "Extender en una bandeja y hornear 25 minutos, revolviendo cada 8. Se pone crujiente al enfriar.",
+    "Guardar en un frasco. Servir cada ración con un vaso de 200 ml {del leche-descremada}."
+   ]
+  },
+  "trigo-leche-pasas-canela": {
+   "pasos": [
+    "Remojar {el trigo-grano} toda la noche, hervir en agua nueva 45 minutos y colar.",
+    "Disolver {el proteina-soja-50} en {el leche-descremada} fría. Sumar {el trigo-grano}, {el pasas-uva} y canela y cocinar 12 minutos a fuego bajo, revolviendo.",
+    "Servir con {el semillas-lino} {semillas-lino:molido}. Dura tres días en la nevera."
+   ]
+  },
+  "torta-sarten-manzana-integral": {
+   "titulo": "Tarta de manzana a la sartén",
+   "descripcion": "Integral, sin azúcar ni huevo, y sin encender el horno. Dos raciones.",
+   "pasos": [
+    "Mezclar {el harina-integral}, {el proteina-soja-50}, 1 cucharadita de levadura química y canela con {el leche-descremada} y vainilla.",
+    "Dorar {el manzana} en láminas con {el aceite-girasol} en una sartén pequeña, 3 minutos. Volcar la mezcla encima.",
+    "Tapar y cocinar a fuego mínimo 10 minutos. Dar la vuelta con un plato y cocinar 4 minutos más."
+   ]
+  },
+  "budin-integral-naranja-soja": {
+   "titulo": "Bizcocho integral de naranja",
+   "descripcion": "La naranja va entera, batida con cáscara. Doce rebanadas.",
+   "pasos": [
+    "Precalentar el horno a 180 °C. Lavar {el naranja}, sacar las semillas y batir con cáscara junto con {el huevos}, {el aceite-girasol} y {el pasas-uva}.",
+    "Mezclar con {el harina-integral}, {el proteina-soja-50} y 3 cucharaditas de levadura química. Si queda muy espeso, sumar un chorro de agua.",
+    "Hornear en un molde de bizcocho 40 minutos. Se congela en rebanadas."
+   ]
+  },
+  "galletas-avena-zanahoria-lino": {
+   "descripcion": "El lino molido con agua hace de huevo. Dos por ración, dieciséis galletas.",
+   "pasos": [
+    "Mezclar {el semillas-lino} {semillas-lino:molido} con 6 cucharadas de agua y dejar 10 minutos, hasta que se haga un gel.",
+    "Precalentar el horno a 180 °C. Aplastar {el banana} y mezclar con {el zanahoria rallado}, {el avena}, {el proteina-soja-50}, {el aceite-girasol}, canela y el gel.",
+    "Formar 16 galletas, aplastarlas y hornear 18 minutos."
+   ]
+  },
+  "scons-integrales-calabacin": {
+   "titulo": "Scons integrales de calabaza",
+   "pasos": [
+    "Precalentar el horno a 200 °C. Hervir {el calabaza} en cubos 12 minutos, colar muy bien y aplastar con {el aceite-girasol}.",
+    "Unir con {el harina-integral}, {el proteina-soja-50}, 3 cucharaditas de levadura química, sal y romero, sin amasar de más.",
+    "Aplastar a 2 cm, cortar 8 scons y hornear 18 minutos."
+   ]
+  },
+  "pan-molde-integral-pasta-porotos": {
+   "titulo": "Pan integral con pasta de alubias blancas",
+   "pasos": [
+    "Mezclar {el harina-integral}, {el gluten-trigo}, 7 g de levadura seca y sal con 260 ml de agua templada y un tercio {del aceite-girasol}. Amasar 8 minutos y dejar levar 45 minutos.",
+    "Pasar a un molde, levar 20 minutos más y hornear 30 minutos a 200 °C.",
+    "Procesar {el porotos-alubia}, {porotos-alubia:remojado} y {porotos-alubia:hervido} 50 minutos, con el resto {del aceite-girasol}, ajo, limón, comino y sal. Untar cada rebanada."
+   ]
+  },
+  "barritas-avena-mani-banana": {
+   "titulo": "Barritas de avena, cacahuete y plátano",
+   "pasos": [
+    "Precalentar el horno a 170 °C. Aplastar {el banana} bien {banana:maduro} con 4 cucharadas de agua, vainilla y sal. Sumar {el avena}, {el proteina-soja-50} y {el mani picado=cacahuete}.",
+    "Aplastar fuerte en una fuente con papel, de 1,5 cm de alto, y hornear 22 minutos.",
+    "Enfriar del todo antes de cortar en 8."
+   ]
+  },
+  "arvejas-partidas-crocantes": {
+   "titulo": "Guisantes partidos crujientes",
+   "descripcion": "Reemplazan a las patatas chip. Ocho puñados; duran una semana en un frasco.",
+   "pasos": [
+    "Remojar {el arvejas-partidas} 4 horas, colar y secar muy bien con un paño de cocina.",
+    "Precalentar el horno a 190 °C. Mezclar con {el aceite-girasol}, sal, pimentón y ajo en polvo, extender en una sola capa y hornear 35 minutos, sacudiendo la bandeja cada 10."
+   ]
+  },
+  "faina-cebolla": {
+   "descripcion": "Harina de garbanzo, agua y una cebolla bien dorada. Ocho raciones.",
+   "pasos": [
+    "Batir {el harina-garbanzo} y {el proteina-soja-50} con 900 ml de agua, sal y pimienta. Dejar reposar 30 minutos.",
+    "Dorar {el cebolla} en juliana con un tercio {del aceite-girasol}, 10 minutos.",
+    "Precalentar el horno a 240 °C. Calentar una pizzera con el resto {del aceite-girasol} 5 minutos en el horno, volcar la mezcla, repartir {el cebolla} arriba y hornear 20 minutos, hasta que se dore."
+   ]
+  },
+  "bastones-zanahoria-dip-lentejas": {
+   "descripcion": "Como un hummus, pero sin remojo y más barato. Cuatro raciones.",
+   "pasos": [
+    "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+    "Procesar {el lentejas} con {el aceite-girasol}, ajo, limón, comino y sal, sumando agua a cucharadas hasta que quede cremoso.",
+    "Servir con {el zanahoria} en bastones."
+   ]
+  },
+  "bunuelos-horno-acelga-integral": {
+   "descripcion": "Los de siempre, sin fritura. Dieciocho buñuelos, tres por ración.",
+   "pasos": [
+    "Hervir {el acelga} 3 minutos, escurrir apretando y picar.",
+    "Precalentar el horno a 200 °C. Mezclar con {el huevos=huevo/m}, {el harina-integral}, {el proteina-soja-50}, una cucharadita de levadura química, ajo, sal y unos 120 ml de agua.",
+    "Pincelar una bandeja con la mitad {del aceite-girasol}, poner cucharadas de mezcla, rociar con el resto y hornear 20 minutos, dando la vuelta a la mitad."
+   ]
+  },
+  "chips-tortilla-integral-garbanzos": {
+   "descripcion": "El hummus va sin tahini, que es lo caro. Ocho raciones."
   }
  }
 }

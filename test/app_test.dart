@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -118,6 +121,64 @@ void main() {
     await tester.scrollUntilVisible(find.text('En vez de leche descremada'), 200);
     expect(find.text('Bebida de almendras sin azúcar'), findsOneWidget);
     expect(find.text('En vez de leche descremada'), findsOneWidget);
+  });
+
+  testWidgets('elegir una necesidad en el perfil adapta Para vos y Explorar', (tester) async {
+    await _iniciar(tester, perfilEjemplo);
+    await tester.tap(find.text('Perfil'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Elegir'), 200, scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(find.text('Elegir'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Elegir'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Vegetariana'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Sin carne ni pescado.'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(InputChip, 'Vegetariana'), findsOneWidget);
+
+    await tester.tap(find.text('Para vos').first);
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ActionChip, 'Vegetariana'), findsOneWidget);
+    await tester.scrollUntilVisible(find.textContaining('Dejamos afuera'), 200);
+
+    await tester.tap(find.text('Explorar'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'bowl de pollo');
+    await tester.pumpAndSettle();
+    expect(find.text('Bowl de pollo con arroz integral'), findsNothing);
+    // Sacando el filtro se ve igual, con el aviso.
+    await tester.tap(find.text('Va conmigo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bowl de pollo con arroz integral'), findsOneWidget);
+    expect(find.textContaining('que no va con vos'), findsWidgets);
+  });
+
+  testWidgets('Explorar: los filtros se combinan y se limpian', (tester) async {
+    final total = (jsonDecode(File('assets/recetas.json').readAsStringSync()) as List).length;
+    await _iniciar(tester, perfilEjemplo);
+    await tester.tap(find.text('Explorar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Va conmigo'), findsNothing); // sin necesidades en el perfil
+    await tester.tap(find.text('Filtros'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ver $total recetas'), findsOneWidget);
+    await tester.tap(find.text('Para subir de peso'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sin gluten'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ver $total recetas'), findsNothing);
+    await tester.tap(find.textContaining(RegExp(r'^Ver \d+ recetas$')));
+    await tester.pumpAndSettle();
+    expect(find.text('Filtros (2)'), findsOneWidget);
+    await tester.tap(find.text('Filtros (2)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Limpiar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ver $total recetas'), findsOneWidget);
   });
 
   testWidgets('evitar un ingrediente necesario esconde la receta', (tester) async {
@@ -423,11 +484,12 @@ void main() {
     expect(find.text('Más barata'), findsNothing);
     await tester.tap(find.text('Sin límite de presupuesto'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('\$\u00A04.000'));
+    // Con $ 4.000 no hace falta abaratar: ya hay recetas que entran tal como están.
+    await tester.tap(find.text('\$\u00A06.000'));
     await tester.pumpAndSettle();
     Navigator.of(tester.element(find.text('Otro monto'))).pop();
     await tester.pumpAndSettle();
-    expect(find.textContaining('\$\u00A04.000 al mes'), findsOneWidget);
+    expect(find.textContaining('\$\u00A06.000 al mes'), findsOneWidget);
     expect(find.text('Más barata'), findsWidgets);
   });
 
@@ -437,12 +499,12 @@ void main() {
     await tester.pumpAndSettle();
     final campo = find.widgetWithText(TextFormField, 'Para comida, por mes (opcional)');
     await tester.scrollUntilVisible(campo, 200, scrollable: find.byType(Scrollable).first);
-    await tester.enterText(campo, '4000');
+    await tester.enterText(campo, '6000');
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Para vos'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('\$\u00A04.000 al mes'), findsOneWidget);
+    expect(find.textContaining('\$\u00A06.000 al mes'), findsOneWidget);
     expect(find.text('Más barata'), findsWidgets);
   });
 

@@ -193,6 +193,50 @@
   "pan-queso-boniato-avena": {
    "titulo": "Pan de queso de batata",
    "descripcion": "El pão de queijo de Minas con batata y avena: tierno, con queso y con fibra. Dieciséis bolitas, dos por porción."
+  },
+  "fideos-integrales-requeson-espinaca": {
+   "titulo": "Fideos integrales con espinaca y queso cottage"
+  },
+  "tostadas-requeson-durazno": {
+   "titulo": "Tostadas con queso cottage y durazno"
+  },
+  "tostadas-palta-requeson": {
+   "titulo": "Tostadas con palta y queso cottage",
+   "descripcion": "El queso cottage pone la proteína que a la palta le falta."
+  },
+  "manzana-requeson-canela": {
+   "titulo": "Manzana con queso cottage y canela"
+  },
+  "zanahoria-dip-requeson": {
+   "titulo": "Bastones de zanahoria con dip de queso cottage"
+  },
+  "berenjenas-rellenas-atun-requeson": {
+   "titulo": "Berenjenas rellenas de atún y queso cottage"
+  },
+  "fideos-integrales-zapallitos-requeson": {
+   "titulo": "Fideos integrales con zapallitos y queso cottage",
+   "descripcion": "El queso cottage se derrite apenas y hace la salsa."
+  },
+  "ensalada-lentejas-remolacha-requeson": {
+   "titulo": "Ensalada de lentejas, remolacha y queso cottage"
+  },
+  "tostadas-requeson-pepino": {
+   "titulo": "Tostadas con queso cottage y pepino"
+  },
+  "dip-espinaca-requeson": {
+   "titulo": "Dip de espinaca y queso cottage"
+  },
+  "duraznos-asados-requeson": {
+   "titulo": "Duraznos a la plancha con queso cottage"
+  },
+  "requeson-mango-chia": {
+   "titulo": "Queso cottage con mango y chía"
+  },
+  "porotos-soja-guisados-calabacin": {
+   "titulo": "Porotos de soja guisados con calabaza"
+  },
+  "scons-integrales-calabacin": {
+   "titulo": "Scons integrales de calabaza"
   }
  }
 }

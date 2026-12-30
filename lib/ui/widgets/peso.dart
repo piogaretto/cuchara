@@ -154,11 +154,14 @@ class EstadoAjuste extends ConsumerWidget {
     if (resumen == null || perfil == null) return const SizedBox.shrink();
 
     final buscado = switch (perfil.objetivo) {
+      _ when perfil.gestante => 'Mientras tanto no ajustamos tu meta con la balanza.'.tr,
       Objetivo.mantener => 'Para mantener, buscamos que se quede estable.'.tr,
       _ => 'Para tu objetivo buscamos ${cambioLegible(resumen.buscado ?? 0)} por semana.'.tr,
     };
     final String detalle;
-    if (!activo) {
+    if (perfil.gestante) {
+      detalle = '';
+    } else if (!activo) {
       detalle = 'Tu meta no se ajusta según el peso.'.tr;
     } else if (resumen.ritmo == null) {
       detalle = 'Con 6 pesadas en dos semanas empezamos a ajustar tu meta.'.tr;
@@ -169,7 +172,7 @@ class EstadoAjuste extends ConsumerWidget {
       detalle = 'Vas bien: tu meta no necesita ajuste. Se revisa cada semana.'.tr;
     }
     return Text(
-      '$buscado $detalle',
+      '$buscado $detalle'.trim(),
       style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant, fontFeatures: cifras),
     );
   }

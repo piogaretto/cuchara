@@ -68,11 +68,18 @@ double? ritmoSemanal(List<RegistroPeso> porDia, DateTime hoy) {
 
 /// El ritmo que se busca, en kg por semana, para el objetivo. Bajar: medio
 /// por ciento del peso por semana (cuida el músculo, Helms 2014). Subir: un
-/// cuarto, para que sea sobre todo músculo (Iraki 2019).
-double ritmoBuscado(Objetivo objetivo, double pesoKg) => switch (objetivo) {
-      Objetivo.bajar => -0.005 * pesoKg,
-      Objetivo.mantener => 0,
-      Objetivo.subir => 0.0025 * pesoKg,
+/// cuarto, para que sea sobre todo músculo (Iraki 2019). Con otro [ritmo],
+/// la mitad o más: hasta 0,75 % bajando y 0,5 % subiendo.
+double ritmoBuscado(Objetivo objetivo, double pesoKg, [Ritmo ritmo = Ritmo.normal]) =>
+    pesoKg *
+    switch ((objetivo, ritmo)) {
+      (Objetivo.mantener, _) => 0,
+      (Objetivo.bajar, Ritmo.tranquilo) => -0.0025,
+      (Objetivo.bajar, Ritmo.normal) => -0.005,
+      (Objetivo.bajar, Ritmo.rapido) => -0.0075,
+      (Objetivo.subir, Ritmo.tranquilo) => 0.00125,
+      (Objetivo.subir, Ritmo.normal) => 0.0025,
+      (Objetivo.subir, Ritmo.rapido) => 0.005,
     };
 
 /// kcal que hay entre un kilo de peso de más o de menos (Wishnofsky).
@@ -93,12 +100,12 @@ const metaMinima = 1200.0;
 /// sobrerreaccionar. Una diferencia chica (0,15 % del peso por semana) no
 /// mueve nada.
 double nuevoAjuste({required Perfil perfil, required double ritmo, required double pesoKg}) {
-  final buscado = ritmoBuscado(perfil.objetivo, pesoKg);
+  final buscado = ritmoBuscado(perfil.objetivo, pesoKg, perfil.ritmo);
   final diferencia = buscado - ritmo;
   final actual = perfil.ajusteKcal;
   if (diferencia.abs() < 0.0015 * pesoKg) return actual;
   final paso = (diferencia * kcalPorKilo / 7 / 2).clamp(-pasoMaximo, pasoMaximo);
-  final sinAjuste = perfil.gastoBase * perfil.objetivo.factor;
+  final sinAjuste = perfil.gastoBase * perfil.factor;
   final piso = min(0.0, metaMinima - sinAjuste);
   final nuevo = (actual + paso).clamp(max(-ajusteMaximo, piso), ajusteMaximo);
   return (nuevo / 10).round() * 10;

@@ -4,13 +4,14 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:recetas/models/necesidad.dart';
 import 'package:recetas/models/pais.dart';
 import 'package:recetas/models/perfil.dart';
 import 'package:recetas/models/peso.dart';
 import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/diario.dart';
 import 'package:recetas/models/preferencias.dart';
-import 'package:material_ui/material_ui.dart' show CustomScrollView, Image, Key, precacheImage, SearchBar, Scrollable, TextField, TextFormField, TextInputAction, Tooltip;
+import 'package:material_ui/material_ui.dart' show CustomScrollView, Image, Key, OutlinedButton, precacheImage, SearchBar, Scrollable, TextField, TextFormField, TextInputAction, Tooltip;
 
 import 'package:recetas/main.dart';
 import 'package:recetas/data/comunidad.dart';
@@ -748,6 +749,43 @@ void main() {
       await t.tap(find.text('Ver todo'));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/26_peso_$n.png'));
+    });
+    testWidgets('necesidades $n', (t) async {
+      const perfil = Perfil(
+        gastoBase: 2000,
+        objetivo: Objetivo.subir,
+        ritmo: Ritmo.rapido,
+        sexo: Sexo.mujer,
+        edad: 27,
+        pesoKg: 50,
+        alturaCm: 165,
+        actividad: Actividad.fuerza,
+        necesidades: {Necesidad.vegetariana, Necesidad.sinGluten, Necesidad.hierro},
+      );
+      await _app(t, perfil, b);
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/62_para_vos_necesidades_$n.png'));
+      await t.tap(find.text('Explorar'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/63_explorar_va_conmigo_$n.png'));
+      await t.tap(find.text('Filtros'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Para subir de peso'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/64_filtros_$n.png'));
+      await t.tap(find.textContaining(RegExp(r'^Ver \d+')));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Perfil'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Ritmo'));
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/65_perfil_ritmo_$n.png'));
+      await _ir(t, find.text('Vegetariana'));
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/66_perfil_necesidades_$n.png'));
+      final cambiar = find.widgetWithText(OutlinedButton, 'Cambiar');
+      await t.ensureVisible(cambiar);
+      await t.pumpAndSettle();
+      await t.tap(cambiar);
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/67_necesidades_$n.png'));
     });
     testWidgets('sin perfil $n', (t) async {
       await _app(t, null, b);

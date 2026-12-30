@@ -25,6 +25,7 @@ class RepositorioRecetasAsset implements RepositorioRecetas {
         await rootBundle.loadString(pais.archivoPrecios),
         await _contenido(pais),
         await rootBundle.loadString('assets/medidas.json'),
+        await rootBundle.loadString('assets/contiene.json'),
       );
 
   @override
@@ -41,8 +42,10 @@ class RepositorioRecetasAsset implements RepositorioRecetas {
 /// kg (o litro) de cada alimento en la moneda del país, con su fuente y
 /// fecha. [contenido] es el de [Pais.archivoContenido] (los nombres que en ese
 /// país cambian) o null para dejarlos como en Uruguay. [medidas] es el de
-/// `assets/medidas.json`: cuánto pesa cada medida casera.
-Catalogo parsearCatalogo(String texto, [String? precios, String? contenido, String? medidas]) {
+/// `assets/medidas.json`: cuánto pesa cada medida casera. [contiene] es el de
+/// `assets/contiene.json`: qué alimentos llevan gluten, leche, carne…
+Catalogo parsearCatalogo(String texto, [String? precios, String? contenido, String? medidas, String? contiene]) {
+  final contienePorId = contiene == null ? const <String, dynamic>{} : jsonDecode(contiene) as Map<String, dynamic>;
   final medidasPorId = medidas == null ? const <String, dynamic>{} : jsonDecode(medidas) as Map<String, dynamic>;
   final datos = precios == null ? const <String, dynamic>{} : jsonDecode(precios) as Map<String, dynamic>;
   final porId = datos['precios'] as Map<String, dynamic>? ?? const {};
@@ -66,6 +69,7 @@ Catalogo parsearCatalogo(String texto, [String? precios, String? contenido, Stri
         if (nombres[id] != null) 'nombre': nombres[id],
         if (generos[id] != null) 'genero': generos[id],
         if (medidasPorId[id] case final Map<String, dynamic> m) ...{'medidas': m['medidas'], 'medidaInicial': m['inicial']},
+        'contiene': ?contienePorId[id],
       });
       final p = porId[a.id] as Map<String, dynamic>?;
       return p == null ? a : a.conPrecio((p['porKg'] as num).toDouble(), fuente(p['fuente'] as String?));

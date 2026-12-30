@@ -11,6 +11,7 @@ import '../../logic/presupuesto.dart';
 import '../../logic/texto.dart';
 import '../../models/dia.dart';
 import '../../models/diario.dart';
+import '../../models/necesidad.dart';
 import '../../models/perfil.dart';
 import '../../models/receta.dart';
 import '../../state/juego.dart';
@@ -21,6 +22,7 @@ import '../widgets/animaciones.dart';
 import '../widgets/comunes.dart';
 import '../widgets/hoja_presupuesto.dart';
 import '../widgets/kcal_quemadas.dart';
+import '../widgets/necesidades.dart';
 import '../widgets/recordatorios.dart';
 import 'detalle_receta_page.dart';
 import 'logros_page.dart';
@@ -102,29 +104,29 @@ class _Lista extends ConsumerWidget {
         ),
     ];
 
-    if (resultado.ocultas.isNotEmpty) {
-      final n = resultado.ocultas.length;
+    // Las que no van con sus necesidades no se nombran una por una: para
+    // alguien vegetariano serían todas las carnes.
+    final porNecesidad = resultado.ocultas.where((o) => o.bloqueadaPorNecesidad).length;
+    final ocultas = resultado.ocultas.where((o) => !o.bloqueadaPorNecesidad).toList();
+    if (porNecesidad > 0) {
+      hijos.add(_AvisoOcultas(
+        porNecesidad == 1
+            ? 'Dejamos afuera una receta que no va con lo que necesitás.'.tr
+            : 'Dejamos afuera $porNecesidad recetas que no van con lo que necesitás.'.tr,
+        alVer: alIrAPerfil,
+      ));
+    }
+    if (ocultas.isNotEmpty) {
+      final n = ocultas.length;
       final alimentos = <String>{
-        for (final o in resultado.ocultas)
+        for (final o in ocultas)
           for (final i in o.bloqueantes) minuscula(i.nombre),
       }.toList();
-      hijos.add(Padding(
-        padding: const EdgeInsets.fromLTRB(20, 24, 8, 0),
-        child: Row(
-          children: [
-            Icon(Icons.visibility_off_outlined, size: 20, color: tema.colorScheme.onSurfaceVariant),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                n == 1
-                    ? 'Una receta no aparece: lleva ${enumerar(alimentos)}.'.tr
-                    : '$n recetas no aparecen: llevan ${enumerar(alimentos)}.'.tr,
-                style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant),
-              ),
-            ),
-            TextButton(onPressed: alIrAPerfil, child: Text('Ver'.tr)),
-          ],
-        ),
+      hijos.add(_AvisoOcultas(
+        n == 1
+            ? 'Una receta no aparece: lleva ${enumerar(alimentos)}.'.tr
+            : '$n recetas no aparecen: llevan ${enumerar(alimentos)}.'.tr,
+        alVer: alIrAPerfil,
       ));
     }
     if (resultado.recetas.isEmpty) {
@@ -135,6 +137,33 @@ class _Lista extends ConsumerWidget {
       ));
     }
     return SliverList.list(children: hijos);
+  }
+}
+
+/// Por qué faltan recetas, con el acceso al perfil.
+class _AvisoOcultas extends StatelessWidget {
+  const _AvisoOcultas(this.texto, {required this.alVer});
+
+  final String texto;
+  final VoidCallback alVer;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 24, 8, 0),
+      child: Row(
+        children: [
+          Icon(Icons.visibility_off_outlined, size: 20, color: tema.colorScheme.onSurfaceVariant),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(texto,
+                style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant)),
+          ),
+          TextButton(onPressed: alVer, child: Text('Ver'.tr)),
+        ],
+      ),
+    );
   }
 }
 
@@ -214,7 +243,12 @@ class _ResumenDia extends ConsumerWidget {
                       ),
                     Text(
                       [
-                        perfil.objetivo.etiqueta,
+                        if (perfil.embarazo)
+                          'Embarazo'.tr
+                        else if (perfil.lactancia)
+                          'Dando el pecho'.tr
+                        else
+                          perfil.objetivo.etiqueta,
                         if (entrenado != null)
                           entrenado.extra < 1 ? 'sin kcal extra aún'.tr : '+${entrenado.extra.round()} kcal extra'.tr,
                       ].join(' · '),
@@ -236,6 +270,16 @@ class _ResumenDia extends ConsumerWidget {
             runSpacing: 4,
             children: [
               const ChipKcalQuemadas(),
+              if (perfil.necesidades.isNotEmpty)
+                ActionChip(
+                  tooltip: 'Lo que necesitás'.tr,
+                  avatar: const Icon(Icons.check, size: 18),
+                  label: Text([
+                    nombreNecesidad(Necesidad.values.firstWhere(perfil.necesidades.contains)),
+                    if (perfil.necesidades.length > 1) '+${perfil.necesidades.length - 1}',
+                  ].join(' ')),
+                  onPressed: alIrAPerfil,
+                ),
               ActionChip(
                 tooltip: 'Racha'.tr,
                 avatar: Icon(

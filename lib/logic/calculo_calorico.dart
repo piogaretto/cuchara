@@ -14,9 +14,11 @@ const Map<TipoComida, double> repartoPorComida = {
 /// corrección según cómo viene el peso.
 ///
 /// Ej.: 2000 + 500 = 2500 kcal, bajar de peso (×0,8) → 2000 kcal; si se
-/// baja más lento de lo buscado, −100 → 1900 kcal.
+/// baja más lento de lo buscado, −100 → 1900 kcal. En el embarazo y la
+/// lactancia no se baja: es el gasto más lo que pide la etapa.
 double metaDiaria(Perfil perfil) =>
-    (perfil.gastoBase + perfil.gastoExtra) * perfil.objetivo.factor + perfil.ajusteKcal;
+    (perfil.gastoBase + perfil.gastoExtra) * perfil.factor +
+    (perfil.gestante ? perfil.kcalEtapa : perfil.ajusteKcal);
 
 /// kcal objetivo para una porción de una comida de ese tipo.
 double metaPorComida(Perfil perfil, TipoComida tipo) =>

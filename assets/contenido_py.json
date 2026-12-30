@@ -368,6 +368,84 @@
   "pan-queso-boniato-avena": {
    "titulo": "Pan de queso de batata",
    "descripcion": "El pão de queijo de Minas con batata y avena: tierno, con queso y con fibra. Dieciséis bolitas, dos por porción."
+  },
+  "carne-picada-porotos-negros-morron": {
+   "titulo": "Carne molida con porotos negros y locote"
+  },
+  "fideos-integrales-requeson-espinaca": {
+   "titulo": "Fideos integrales con espinaca y queso cottage"
+  },
+  "pita-pollo-morrones": {
+   "titulo": "Pita con pollo y locotes"
+  },
+  "tostadas-requeson-durazno": {
+   "titulo": "Tostadas con queso cottage y durazno"
+  },
+  "tostadas-palta-requeson": {
+   "titulo": "Tostadas con aguacate y queso cottage",
+   "descripcion": "El queso cottage pone la proteína que al aguacate le falta."
+  },
+  "manzana-requeson-canela": {
+   "titulo": "Manzana con queso cottage y canela"
+  },
+  "palta-rellena-atun": {
+   "titulo": "Aguacate relleno de atún"
+  },
+  "zanahoria-dip-requeson": {
+   "titulo": "Bastones de zanahoria con dip de queso cottage"
+  },
+  "carne-picada-repollo-arroz": {
+   "titulo": "Carne molida con repollo y arroz integral"
+  },
+  "pescadilla-morrones-papa": {
+   "titulo": "Pescadilla al horno con locotes y papa",
+   "descripcion": "Los locotes asados hacen de salsa."
+  },
+  "berenjenas-rellenas-atun-requeson": {
+   "titulo": "Berenjenas rellenas de atún y queso cottage"
+  },
+  "fideos-integrales-zapallitos-requeson": {
+   "titulo": "Fideos integrales con zapallitos y queso cottage",
+   "descripcion": "El queso cottage se derrite apenas y hace la salsa."
+  },
+  "fideos-integrales-cerdo-morron": {
+   "titulo": "Fideos integrales con cerdo y locote",
+   "descripcion": "Salteado, con el locote apenas crocante."
+  },
+  "quinoa-pollo-morron": {
+   "titulo": "Quinoa con pollo y locotes"
+  },
+  "ensalada-lentejas-remolacha-requeson": {
+   "titulo": "Ensalada de lentejas, remolacha y queso cottage"
+  },
+  "pan-sardinas-morrones": {
+   "titulo": "Pan integral con sardinas y locotes asados"
+  },
+  "requeson-mango-chia": {
+   "titulo": "Queso cottage con mango y chía"
+  },
+  "tostadas-requeson-pepino": {
+   "titulo": "Tostadas con queso cottage y pepino"
+  },
+  "morrones-rellenos-atun": {
+   "titulo": "Barquitos de locote con atún",
+   "descripcion": "Dos ingredientes: el locote hace de tostada."
+  },
+  "rollitos-lechuga-atun-palta": {
+   "titulo": "Rollitos de lechuga con atún y aguacate",
+   "descripcion": "El aguacate hace de mayonesa."
+  },
+  "dip-espinaca-requeson": {
+   "titulo": "Dip de espinaca y queso cottage"
+  },
+  "duraznos-asados-requeson": {
+   "titulo": "Duraznos a la plancha con queso cottage"
+  },
+  "porotos-soja-guisados-calabacin": {
+   "titulo": "Porotos de soja guisados con calabaza"
+  },
+  "scons-integrales-calabacin": {
+   "titulo": "Scons integrales de calabaza"
   }
  }
 }

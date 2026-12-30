@@ -1,11 +1,18 @@
 import '../l10n/traducir.dart';
 enum Motivo {
   noMeGusta('No me gusta'),
-  meCaeMal('Me cae mal');
+  meCaeMal('Me cae mal'),
+
+  /// No lo marcó la persona: sale de sus necesidades (ver
+  /// `logic/necesidades.dart`). No se guarda ni se ofrece para elegir.
+  necesidad('No va con lo que necesitás');
 
   const Motivo(this._etiqueta);
   final String _etiqueta;
   String get etiqueta => _etiqueta.tr;
+
+  /// Los que puede elegir la persona.
+  static const elegibles = [noMeGusta, meCaeMal];
 }
 
 /// Qué hacer con un alimento que la persona no quiere comer.
