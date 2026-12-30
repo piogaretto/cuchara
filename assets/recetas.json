@@ -6,9 +6,9 @@
     "tipoComida": "almuerzo",
     "tiempoMinutos": 35,
     "etiquetas": [
+      "pocos ingredientes",
       "alto en proteína",
-      "sin lactosa",
-      "pocos ingredientes"
+      "sin lactosa"
     ],
     "ingredientes": [
       {
@@ -49,9 +49,9 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 10,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariano",
-      "rápido",
-      "pocos ingredientes"
+      "rápido"
     ],
     "ingredientes": [
       {
@@ -151,9 +151,9 @@
     "tipoComida": "merienda",
     "tiempoMinutos": 2,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariano",
-      "rápido",
-      "pocos ingredientes"
+      "rápido"
     ],
     "ingredientes": [
       {
@@ -246,11 +246,11 @@
     "tiempoMinutos": 15,
     "rinde": 4,
     "etiquetas": [
+      "pocos ingredientes",
       "alto en proteína",
       "postre",
       "sin cocción",
-      "vegetariano",
-      "pocos ingredientes"
+      "vegetariano"
     ],
     "ingredientes": [
       {
@@ -341,10 +341,10 @@
     "tiempoMinutos": 15,
     "rinde": 4,
     "etiquetas": [
+      "pocos ingredientes",
       "alto en proteína",
       "postre",
-      "vegetariano",
-      "pocos ingredientes"
+      "vegetariano"
     ],
     "ingredientes": [
       {
@@ -536,8 +536,8 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 10,
     "etiquetas": [
-      "económica",
-      "pocos ingredientes"
+      "pocos ingredientes",
+      "económica"
     ],
     "ingredientes": [
       {
@@ -1252,9 +1252,9 @@
     "tiempoMinutos": 25,
     "rinde": 4,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
-      "vegana",
-      "pocos ingredientes"
+      "vegana"
     ],
     "ingredientes": [
       {
@@ -1521,10 +1521,10 @@
     "tiempoMinutos": 35,
     "rinde": 2,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
       "vegetariana",
-      "sin gluten",
-      "pocos ingredientes"
+      "sin gluten"
     ],
     "ingredientes": [
       {
@@ -1570,9 +1570,9 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 10,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
-      "vegetariana",
-      "pocos ingredientes"
+      "vegetariana"
     ],
     "ingredientes": [
       {
@@ -1617,9 +1617,9 @@
     "tiempoMinutos": 90,
     "rinde": 10,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
-      "vegana",
-      "pocos ingredientes"
+      "vegana"
     ],
     "ingredientes": [
       {
@@ -2628,9 +2628,9 @@
     "tiempoMinutos": 40,
     "rinde": 2,
     "etiquetas": [
+      "pocos ingredientes",
       "vegana",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -2913,9 +2913,9 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 10,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
-      "vegetariana",
-      "pocos ingredientes"
+      "vegetariana"
     ],
     "ingredientes": [
       {
@@ -3012,10 +3012,10 @@
     "tiempoMinutos": 40,
     "rinde": 4,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
       "vegana",
-      "sin gluten",
-      "pocos ingredientes"
+      "sin gluten"
     ],
     "ingredientes": [
       {
@@ -3808,9 +3808,9 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 10,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -3857,9 +3857,9 @@
     "tiempoMinutos": 20,
     "rinde": 4,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
-      "vegetariana",
-      "pocos ingredientes"
+      "vegetariana"
     ],
     "ingredientes": [
       {
@@ -3903,10 +3903,10 @@
     "tipoComida": "merienda",
     "tiempoMinutos": 3,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin cocción",
-      "rápido",
-      "pocos ingredientes"
+      "rápido"
     ],
     "ingredientes": [
       {
@@ -4471,10 +4471,10 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 10,
     "etiquetas": [
+      "pocos ingredientes",
       "alto en proteína",
       "vegetariana",
-      "rápido",
-      "pocos ingredientes"
+      "rápido"
     ],
     "ingredientes": [
       {
@@ -4669,10 +4669,10 @@
     "tiempoMinutos": 50,
     "rinde": 4,
     "etiquetas": [
+      "pocos ingredientes",
       "alto en proteína",
       "postre",
-      "vegetariano",
-      "pocos ingredientes"
+      "vegetariano"
     ],
     "ingredientes": [
       {
@@ -4765,11 +4765,11 @@
     "tipoComida": "merienda",
     "tiempoMinutos": 5,
     "etiquetas": [
+      "pocos ingredientes",
       "alto en proteína",
       "vegetariana",
       "sin cocción",
-      "rápido",
-      "pocos ingredientes"
+      "rápido"
     ],
     "ingredientes": [
       {
@@ -4803,10 +4803,10 @@
     "tipoComida": "merienda",
     "tiempoMinutos": 5,
     "etiquetas": [
+      "pocos ingredientes",
       "alto en proteína",
       "vegetariana",
-      "rápido",
-      "pocos ingredientes"
+      "rápido"
     ],
     "ingredientes": [
       {
@@ -4842,11 +4842,11 @@
     "tipoComida": "snack",
     "tiempoMinutos": 15,
     "etiquetas": [
+      "pocos ingredientes",
       "alto en proteína",
       "vegetariana",
       "sin gluten",
-      "económica",
-      "pocos ingredientes"
+      "económica"
     ],
     "ingredientes": [
       {
@@ -4931,10 +4931,10 @@
     "tipoComida": "snack",
     "tiempoMinutos": 5,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin gluten",
-      "rápido",
-      "pocos ingredientes"
+      "rápido"
     ],
     "ingredientes": [
       {
@@ -5644,11 +5644,11 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 10,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
       "vegetariana",
       "sin gluten",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -5684,12 +5684,12 @@
     "tipoComida": "merienda",
     "tiempoMinutos": 5,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
       "vegetariana",
       "alto en proteína",
       "rápido",
-      "sin cocción",
-      "pocos ingredientes"
+      "sin cocción"
     ],
     "ingredientes": [
       {
@@ -6696,10 +6696,10 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 20,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
       "vegetariana",
-      "sin gluten",
-      "pocos ingredientes"
+      "sin gluten"
     ],
     "ingredientes": [
       {
@@ -6741,10 +6741,10 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 10,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
       "vegetariana",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -7580,11 +7580,11 @@
     "tiempoMinutos": 10,
     "rinde": 2,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
       "vegetariana",
       "sin gluten",
-      "postre",
-      "pocos ingredientes"
+      "postre"
     ],
     "ingredientes": [
       {
@@ -7622,12 +7622,12 @@
     "tipoComida": "merienda",
     "tiempoMinutos": 5,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
       "vegetariana",
       "alto en proteína",
       "sin cocción",
-      "rápido",
-      "pocos ingredientes"
+      "rápido"
     ],
     "ingredientes": [
       {
@@ -7712,10 +7712,10 @@
     "tiempoMinutos": 35,
     "rinde": 2,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
       "vegetariana",
-      "postre",
-      "pocos ingredientes"
+      "postre"
     ],
     "ingredientes": [
       {
@@ -8462,11 +8462,11 @@
     "tiempoMinutos": 15,
     "rinde": 2,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
       "vegetariana",
       "sin gluten",
-      "postre",
-      "pocos ingredientes"
+      "postre"
     ],
     "ingredientes": [
       {
@@ -8667,12 +8667,12 @@
     "tipoComida": "merienda",
     "tiempoMinutos": 5,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
       "vegetariana",
       "alto en proteína",
       "sin cocción",
-      "rápido",
-      "pocos ingredientes"
+      "rápido"
     ],
     "ingredientes": [
       {
@@ -8706,9 +8706,9 @@
     "tiempoMinutos": 25,
     "rinde": 2,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
-      "vegetariana",
-      "pocos ingredientes"
+      "vegetariana"
     ],
     "ingredientes": [
       {
@@ -8917,11 +8917,11 @@
     "tiempoMinutos": 70,
     "rinde": 4,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -9324,10 +9324,10 @@
     "tiempoMinutos": 15,
     "rinde": 4,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
       "vegana",
-      "sin lactosa",
-      "pocos ingredientes"
+      "sin lactosa"
     ],
     "ingredientes": [
       {
@@ -9893,11 +9893,11 @@
     "tiempoMinutos": 60,
     "rinde": 8,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
       "vegana",
       "sin gluten",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -9927,13 +9927,13 @@
     "tipoComida": "merienda",
     "tiempoMinutos": 5,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "vegetariana",
       "alto en proteína",
       "sin gluten",
       "sin cocción",
-      "rápido",
-      "pocos ingredientes"
+      "rápido"
     ],
     "ingredientes": [
       {
@@ -10758,10 +10758,10 @@
     "tiempoMinutos": 30,
     "rinde": 4,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin gluten",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -15810,12 +15810,12 @@
     "tiempoMinutos": 10,
     "rinde": 2,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -15854,12 +15854,12 @@
     "tiempoMinutos": 10,
     "rinde": 2,
     "etiquetas": [
+      "pocos ingredientes",
       "vegana",
       "sin gluten",
       "sin lactosa",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -16117,12 +16117,12 @@
     "tipoComida": "snack",
     "tiempoMinutos": 5,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -16312,11 +16312,11 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 8,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "sin lactosa",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -16546,12 +16546,12 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 15,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "vegetariana",
       "sin lactosa",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -16866,13 +16866,13 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 7,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "vegetariana",
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -19557,10 +19557,10 @@
     "tiempoMinutos": 15,
     "rinde": 2,
     "etiquetas": [
+      "pocos ingredientes",
       "sin gluten",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -19592,12 +19592,12 @@
     "tipoComida": "snack",
     "tiempoMinutos": 5,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -19678,11 +19678,11 @@
     "tiempoMinutos": 20,
     "rinde": 2,
     "etiquetas": [
+      "pocos ingredientes",
       "vegana",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -19716,11 +19716,11 @@
     "tiempoMinutos": 10,
     "rinde": 2,
     "etiquetas": [
+      "pocos ingredientes",
       "vegana",
       "sin lactosa",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -19760,13 +19760,13 @@
     "tiempoMinutos": 10,
     "rinde": 2,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "vegetariana",
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -19845,12 +19845,12 @@
     "tipoComida": "snack",
     "tiempoMinutos": 5,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -20053,12 +20053,12 @@
     "tiempoMinutos": 20,
     "rinde": 3,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "vegetariana",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -20095,10 +20095,10 @@
     "tiempoMinutos": 25,
     "rinde": 2,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin gluten",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -20132,12 +20132,12 @@
     "tiempoMinutos": 10,
     "rinde": 4,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -20170,11 +20170,11 @@
     "tiempoMinutos": 45,
     "rinde": 3,
     "etiquetas": [
+      "pocos ingredientes",
       "vegana",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -20206,12 +20206,12 @@
     "tipoComida": "snack",
     "tiempoMinutos": 5,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "vegetariana",
       "sin cocción",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -20302,12 +20302,12 @@
     "tiempoMinutos": 10,
     "rinde": 2,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -21762,14 +21762,14 @@
     "tiempoMinutos": 10,
     "rinde": 3,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "vegetariana",
       "sin gluten",
       "sin cocción",
       "rápido",
       "postre",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -22299,12 +22299,12 @@
     "tiempoMinutos": 25,
     "rinde": 2,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin gluten",
       "postre",
       "alto en proteína",
-      "típica de Brasil",
-      "pocos ingredientes"
+      "típica de Brasil"
     ],
     "ingredientes": [
       {
@@ -22593,11 +22593,11 @@
     "tiempoMinutos": 35,
     "rinde": 6,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
       "vegetariana",
       "típica de Uruguay",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25222,6 +25222,7 @@
     "tiempoMinutos": 15,
     "rinde": 10,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
       "vegana",
       "sin lactosa",
@@ -25229,8 +25230,7 @@
       "sin cocción",
       "rápido",
       "postre",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25267,12 +25267,12 @@
     "tipoComida": "almuerzo",
     "tiempoMinutos": 10,
     "etiquetas": [
+      "pocos ingredientes",
       "sin gluten",
       "sin lactosa",
       "sin cocción",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25312,9 +25312,9 @@
     "tipoComida": "almuerzo",
     "tiempoMinutos": 20,
     "etiquetas": [
+      "pocos ingredientes",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25354,11 +25354,11 @@
     "tipoComida": "almuerzo",
     "tiempoMinutos": 15,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "sin lactosa",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25391,10 +25391,10 @@
     "tipoComida": "almuerzo",
     "tiempoMinutos": 40,
     "etiquetas": [
+      "pocos ingredientes",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25434,11 +25434,11 @@
     "tipoComida": "almuerzo",
     "tiempoMinutos": 25,
     "etiquetas": [
+      "pocos ingredientes",
       "vegana",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25477,13 +25477,13 @@
     "tipoComida": "almuerzo",
     "tiempoMinutos": 35,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "económica",
       "vegetariana",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25523,11 +25523,11 @@
     "tipoComida": "cena",
     "tiempoMinutos": 20,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25559,11 +25559,11 @@
     "tipoComida": "almuerzo",
     "tiempoMinutos": 30,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25604,11 +25604,11 @@
     "tipoComida": "almuerzo",
     "tiempoMinutos": 20,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25648,9 +25648,9 @@
     "tipoComida": "almuerzo",
     "tiempoMinutos": 20,
     "etiquetas": [
+      "pocos ingredientes",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25690,12 +25690,12 @@
     "tipoComida": "almuerzo",
     "tiempoMinutos": 20,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "vegetariana",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25735,11 +25735,11 @@
     "tipoComida": "almuerzo",
     "tiempoMinutos": 15,
     "etiquetas": [
+      "pocos ingredientes",
       "sin gluten",
       "sin lactosa",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25779,11 +25779,11 @@
     "tipoComida": "almuerzo",
     "tiempoMinutos": 35,
     "etiquetas": [
+      "pocos ingredientes",
       "vegana",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25815,11 +25815,11 @@
     "tipoComida": "almuerzo",
     "tiempoMinutos": 15,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "vegetariana",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25851,12 +25851,12 @@
     "tipoComida": "almuerzo",
     "tiempoMinutos": 35,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "vegetariana",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25896,12 +25896,12 @@
     "tipoComida": "cena",
     "tiempoMinutos": 20,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "vegetariana",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25941,10 +25941,10 @@
     "tipoComida": "cena",
     "tiempoMinutos": 25,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin gluten",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -25981,11 +25981,11 @@
     "tipoComida": "cena",
     "tiempoMinutos": 40,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26025,12 +26025,12 @@
     "tipoComida": "cena",
     "tiempoMinutos": 50,
     "etiquetas": [
+      "pocos ingredientes",
       "económica",
       "vegana",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26062,9 +26062,9 @@
     "tipoComida": "cena",
     "tiempoMinutos": 15,
     "etiquetas": [
+      "pocos ingredientes",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26101,13 +26101,13 @@
     "tipoComida": "cena",
     "tiempoMinutos": 10,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "sin gluten",
       "sin lactosa",
       "sin cocción",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26144,12 +26144,12 @@
     "tipoComida": "cena",
     "tiempoMinutos": 15,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin gluten",
       "sin lactosa",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26189,10 +26189,10 @@
     "tipoComida": "cena",
     "tiempoMinutos": 45,
     "etiquetas": [
+      "pocos ingredientes",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26232,10 +26232,10 @@
     "tipoComida": "cena",
     "tiempoMinutos": 25,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26275,9 +26275,9 @@
     "tipoComida": "cena",
     "tiempoMinutos": 20,
     "etiquetas": [
+      "pocos ingredientes",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26309,10 +26309,10 @@
     "tipoComida": "cena",
     "tiempoMinutos": 20,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26350,11 +26350,11 @@
     "tipoComida": "cena",
     "tiempoMinutos": 25,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26395,9 +26395,9 @@
     "tipoComida": "cena",
     "tiempoMinutos": 20,
     "etiquetas": [
+      "pocos ingredientes",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26437,10 +26437,10 @@
     "tipoComida": "cena",
     "tiempoMinutos": 35,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin gluten",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26480,10 +26480,10 @@
     "tipoComida": "cena",
     "tiempoMinutos": 30,
     "etiquetas": [
+      "pocos ingredientes",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26523,11 +26523,11 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 12,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin lactosa",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26567,11 +26567,11 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 8,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin lactosa",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26605,10 +26605,10 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 5,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26646,10 +26646,10 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 5,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26683,10 +26683,10 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 5,
     "etiquetas": [
+      "pocos ingredientes",
       "sin lactosa",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26725,12 +26725,12 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 6,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "vegetariana",
       "sin lactosa",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26768,11 +26768,11 @@
     "tipoComida": "desayuno",
     "tiempoMinutos": 3,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin cocción",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26810,12 +26810,12 @@
     "tipoComida": "snack",
     "tiempoMinutos": 3,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26839,12 +26839,12 @@
     "tipoComida": "snack",
     "tiempoMinutos": 5,
     "etiquetas": [
+      "pocos ingredientes",
       "sin gluten",
       "sin lactosa",
       "sin cocción",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26872,12 +26872,12 @@
     "tipoComida": "snack",
     "tiempoMinutos": 3,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26901,13 +26901,13 @@
     "tipoComida": "snack",
     "tiempoMinutos": 8,
     "etiquetas": [
+      "pocos ingredientes",
       "nutritiva",
       "vegetariana",
       "sin gluten",
       "sin cocción",
       "rápido",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26938,11 +26938,11 @@
     "tipoComida": "snack",
     "tiempoMinutos": 35,
     "etiquetas": [
+      "pocos ingredientes",
       "vegana",
       "sin gluten",
       "sin lactosa",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
@@ -26971,13 +26971,13 @@
     "tipoComida": "snack",
     "tiempoMinutos": 5,
     "etiquetas": [
+      "pocos ingredientes",
       "vegetariana",
       "sin gluten",
       "sin cocción",
       "rápido",
       "postre",
-      "alto en proteína",
-      "pocos ingredientes"
+      "alto en proteína"
     ],
     "ingredientes": [
       {
