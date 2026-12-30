@@ -3539,6 +3539,274 @@
   },
   "duraznos-asados-requeson": {
    "titulo": "Melocotones a la plancha con queso cottage"
+  },
+  "cerdo-porotos-negros-arroz-integral": {
+   "titulo": "Arroz integral con cerdo y frijoles negros",
+   "descripcion": "Un poco de cerdo da el gusto y los frijoles ponen el resto de la proteína. Cuatro porciones.",
+   "pasos": [
+    "Usar {el porotos-negros} {porotos-negros:hervido}: de una tanda del congelador, o remojados la noche anterior y hervidos {tiempo porotos-negros=60 minutos}.",
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "{si lomo-cerdo:pieza} Cortar {el lomo-cerdo} en trozos de 3 cm y {lomo-cerdo:dorarlo} en una olla ancha con la mitad {del aceite-girasol}, 5 minutos. Retirar.",
+    "{si lomo-cerdo:picada} Dorar {el lomo-cerdo} en una olla ancha con la mitad {del aceite-girasol}, {lomo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "Rehogar {el cebolla picado} y {el zanahoria} en cubos chicos con el resto {del aceite-girasol}, 8 minutos.",
+    "Sumar {el porotos-negros}, {el lomo-cerdo}, comino, paprika y media taza de agua. Cocinar 6 minutos y mezclar con {el arroz-integral}."
+   ]
+  },
+  "guiso-garbanzos-soja-acelga": {
+   "titulo": "Guiso de garbanzos, soya y acelga",
+   "pasos": [
+    "Usar {el garbanzos} {garbanzos:hervido}: de una tanda del congelador, o remojados la noche anterior y hervidos {tiempo garbanzos=60 minutos}.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla} y los tallos {del acelga} picados con {el aceite-girasol}, 6 minutos. Sumar {el soja-texturizada}, ajo, paprika y comino y dorar 5 minutos.",
+    "Agregar {el tomate-lata} {tomate-lata:triturado}, {el garbanzos}, {el arroz-blanco} y agua hasta cubrir dos dedos por encima. Cocinar tapado a fuego bajo {tiempo arroz-blanco=15 minutos}.",
+    "Sumar las hojas {del acelga} en tiras, tapar 3 minutos y servir."
+   ]
+  },
+  "fideos-lentejas-repollo-dorado": {
+   "pasos": [
+    "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Dorar {el cebolla} y {el repollo} en tiras finas con {el aceite-girasol} y sal en una sartén ancha, 12 minutos, revolviendo poco.",
+    "Sumar {el soja-texturizada}, ajo y paprika y cocinar 5 minutos.",
+    "Cocinar {el fideos-secos} en agua con sal {tiempo fideos-secos=9 minutos}. Guardar media taza del agua antes de colar.",
+    "Mezclar todo con {el lentejas} y un poco del agua guardada. Servir con mucha pimienta."
+   ]
+  },
+  "porotos-soja-guisados-calabacin": {
+   "titulo": "Frijoles de soya guisados con ayote butternut",
+   "descripcion": "El frijol de soya cuesta como el garbanzo y tiene casi el doble de proteína. Cuatro porciones.",
+   "pasos": [
+    "Usar {el porotos-soja} {porotos-soja:remojado} toda la noche y {porotos-soja:hervido} 2 horas, o 40 minutos en olla a presión. Conviene hacer de más y frizar.",
+    "Rehogar {el cebolla picado} con {el aceite-girasol} y sal, 5 minutos. Sumar {el zanahoria} y {el calabaza} en cubos, ajo, paprika y laurel.",
+    "Agregar {el tomate-lata} {tomate-lata:triturado}, {el porotos-soja}, {el arroz-integral} y un litro de agua. Cocinar tapado a fuego bajo {tiempo arroz-integral=30 minutos}, hasta que espese."
+   ]
+  },
+  "polenta-pollo-lentejas-repollo": {
+   "pasos": [
+    "{si pollo-entero:con-hueso} Trozar {el pollo-entero}, salar y dorar en una olla con {el aceite-girasol}, 4 minutos por lado. Retirar.",
+    "{si pollo-entero:pieza} Cortar {el pollo-entero} en trozos de 3 cm y {pollo-entero:dorarlo} en una olla ancha con {el aceite-girasol}, 5 minutos. Retirar.",
+    "{si pollo-entero:picada} Dorar {el pollo-entero} en una olla ancha con {el aceite-girasol}, {pollo-entero:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "En la misma olla, rehogar {el cebolla picado} y {el repollo} en tiras finas, 8 minutos. Sumar {el tomate-lata} {tomate-lata:triturado}, ajo, laurel y paprika.",
+    "Agregar {el lentejas}, {el pollo-entero} y 700 ml de agua. Cocinar tapado 25 minutos y salar.",
+    "Hervir 900 ml de agua con sal, echar {el polenta} en lluvia batiendo y cocinar 5 minutos. Servir con el guiso arriba."
+   ]
+  },
+  "albondigas-lentejas-avena-salsa": {
+   "pasos": [
+    "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Pisar {el lentejas} con {el soja-texturizada}, {el avena}, un cuarto {del cebolla} {cebolla:rallado}, ajo, comino y sal. Dejar 10 minutos y formar 20 bolitas.",
+    "Precalentar el horno a 200 °C. Hornear las albóndigas en una bandeja con la mitad {del aceite-girasol}, 20 minutos.",
+    "Rehogar el resto {del cebolla} y {el zanahoria} rallada con el resto {del aceite-girasol}, 8 minutos. Sumar {el tomate-lata} {tomate-lata:triturado}, laurel y una taza de agua, y cocinar 15 minutos.",
+    "Cocinar {el arroz-blanco} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-blanco=15 minutos}.",
+    "Pasar las albóndigas por la salsa y servir con {el arroz-blanco}."
+   ]
+  },
+  "fideos-integrales-porotos-acelga": {
+   "titulo": "Fideos integrales con frijoles blancos y acelga",
+   "pasos": [
+    "Usar {el porotos-alubia} {porotos-alubia:hervido}: de una tanda del congelador, o remojados la noche anterior y hervidos {tiempo porotos-alubia=50 minutos}.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Cocinar {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}. Guardar media taza del agua antes de colar.",
+    "Dorar 4 dientes de ajo y {el soja-texturizada} con {el aceite-girasol}, 5 minutos. Sumar {el acelga} en tiras y sal, tapar y cocinar 5 minutos.",
+    "Agregar {el porotos-alubia}, pisando algunos, {el fideos-integrales} y el agua guardada. Mezclar 2 minutos a fuego fuerte."
+   ]
+  },
+  "cazuela-cerdo-garbanzos-repollo": {
+   "pasos": [
+    "Usar {el garbanzos} {garbanzos:hervido}: de una tanda del congelador, o remojados la noche anterior y hervidos {tiempo garbanzos=60 minutos}.",
+    "{si lomo-cerdo:pieza} Cortar {el lomo-cerdo} en trozos de 3 cm y {lomo-cerdo:dorarlo} en una olla ancha con la mitad {del aceite-girasol}, 5 minutos. Retirar.",
+    "{si lomo-cerdo:picada} Dorar {el lomo-cerdo} en una olla ancha con la mitad {del aceite-girasol}, {lomo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "Rehogar {el cebolla picado}, {el zanahoria} en rodajas y {el repollo} en tiras con el resto {del aceite-girasol}, 10 minutos.",
+    "Sumar {el tomate-lata} {tomate-lata:triturado}, {el garbanzos}, {el arroz-blanco}, paprika, laurel y un litro de agua. Cocinar tapado {tiempo arroz-blanco=15 minutos}.",
+    "Volver {el lomo-cerdo} a la olla 5 minutos, salar y servir."
+   ]
+  },
+  "berenjenas-rellenas-soja-arroz": {
+   "titulo": "Berenjenas rellenas de soya y arroz integral",
+   "pasos": [
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Precalentar el horno a 200 °C. Cortar {el berenjena} al medio a lo largo, salar y hornear boca abajo con un tercio {del aceite-girasol}, 25 minutos. Ahuecar y picar lo de adentro.",
+    "Rehogar {el cebolla picado} con el resto {del aceite-girasol}, 5 minutos. Sumar {el soja-texturizada}, ajo, orégano y paprika, dorar 5 minutos, y agregar {el tomate-lata} {tomate-lata:triturado} y lo picado. Cocinar 8 minutos.",
+    "Mezclar con {el arroz-integral}, rellenar y gratinar 10 minutos."
+   ]
+  },
+  "ensalada-porotos-colorados-arroz-huevo": {
+   "titulo": "Ensalada de frijoles rojos, arroz y repollo",
+   "descripcion": "Aguanta tres días en la refrigeradora: sirve para llevar al trabajo. Cuatro porciones.",
+   "pasos": [
+    "Usar {el porotos-colorados} {porotos-colorados:hervido}: de una tanda del congelador, o remojados la noche anterior y hervidos {tiempo porotos-colorados=60 minutos}.",
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "Hervir {el huevos} 10 minutos, enfriar, pelar y cortar en cuartos.",
+    "Cortar {el repollo} bien fino, masajear con sal 1 minuto para ablandar y sumar {el zanahoria rallado}.",
+    "Mezclar todo con {el porotos-colorados}, {el arroz-integral}, {el aceite-girasol}, vinagre y comino. Servir con {el huevos} arriba."
+   ]
+  },
+  "fideos-bolonesa-porotos-soja": {
+   "titulo": "Fideos con boloñesa de frijoles de soya",
+   "descripcion": "Los frijoles picados quedan con textura de carne. La salsa se congela. Cuatro porciones."
+  },
+  "sopa-guisera-arvejas-fideos": {
+   "pasos": [
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla picado} y {el zanahoria} en cubos con {el aceite-girasol}, 6 minutos. Sumar {el soja-texturizada}, ajo y paprika y dorar 4 minutos.",
+    "Agregar {el arvejas-partidas}, {el repollo} en tiras, laurel y 2 litros de agua. Cocinar tapado 40 minutos, hasta que se deshagan.",
+    "Salar, sumar {el fideos-secos} y cocinar {tiempo fideos-secos=9 minutos} más, revolviendo."
+   ]
+  },
+  "croquetas-soja-zanahoria-ensalada": {
+   "titulo": "Croquetas de frijoles de soya con ensalada de repollo"
+  },
+  "crema-arvejas-acelga-pan-sarten": {
+   "pasos": [
+    "Rehogar {el cebolla picado} con la mitad {del aceite-girasol}, 5 minutos. Sumar {el arvejas-partidas}, laurel, comino y 1.5 litros de agua, y cocinar tapado 45 minutos.",
+    "Mientras, unir {el harina-integral} con sal, el resto {del aceite-girasol} y unos 100 ml de agua tibia. Descansar 15 minutos, estirar 4 discos finos y cocinar en una sartén seca, 2 minutos por lado.",
+    "Sumar {el acelga} en tiras a la olla, cocinar 5 minutos, sacar el laurel y licuar. Servir con los discos calientes."
+   ]
+  },
+  "empanadas-integrales-lentejas": {
+   "pasos": [
+    "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Unir {el harina-integral} con sal, la mitad {del aceite-girasol} y unos 140 ml de agua tibia. Amasar 3 minutos y dejar descansar 20.",
+    "Rehogar {el cebolla picado} y {el zanahoria rallado} con el resto {del aceite-girasol}, 10 minutos. Sumar {el soja-texturizada}, comino, paprika y chile molido, dorar 5 minutos y mezclar con {el lentejas}. Enfriar.",
+    "Precalentar el horno a 210 °C. Estirar la masa, cortar 12 discos, rellenar, cerrar y hornear 20 minutos."
+   ]
+  },
+  "higado-criolla-porotos-repollo": {
+   "titulo": "Hígado a la criolla con frijoles",
+   "descripcion": "Tiras de hígado con cebolla, vinagre y frijoles: hierro de sobra por poca plata. Cuatro porciones.",
+   "pasos": [
+    "Usar {el porotos-colorados} {porotos-colorados:hervido}: de una tanda del congelador, o remojados la noche anterior y hervidos {tiempo porotos-colorados=60 minutos}.",
+    "Cocinar {el arroz-blanco} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-blanco=15 minutos}.",
+    "Dorar {el cebolla} en pluma y {el repollo} en tiras con la mitad {del aceite-girasol} y sal, 10 minutos. Sumar {el porotos-colorados} y un chorro de vinagre, calentar y retirar.",
+    "Cortar {el higado-vacuno} en tiras, secar bien y dorar con el resto {del aceite-girasol} a fuego fuerte, 2 minutos por lado. Salar, mezclar todo y servir con {el arroz-blanco}."
+   ]
+  },
+  "minestrone-porotos-repollo": {
+   "titulo": "Minestrone de frijoles y repollo",
+   "pasos": [
+    "Usar {el porotos-alubia} {porotos-alubia:hervido}: de una tanda del congelador, o remojados la noche anterior y hervidos {tiempo porotos-alubia=50 minutos}.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el zanahoria} en cubos y {el repollo} en tiras con {el aceite-girasol}, 8 minutos. Sumar {el soja-texturizada}, ajo y orégano y dorar 4 minutos.",
+    "Agregar {el tomate-lata} {tomate-lata:triturado}, {el porotos-alubia} y 1.5 litros de agua. Cocinar 15 minutos.",
+    "Salar, sumar {el fideos-integrales} y cocinar {tiempo fideos-integrales=10 minutos}."
+   ]
+  },
+  "polenta-plancha-porotos-acelga": {
+   "titulo": "Polenta dorada con frijoles blancos y acelga",
+   "pasos": [
+    "Usar {el porotos-alubia} {porotos-alubia:hervido}: de una tanda del congelador, o remojados la noche anterior y hervidos {tiempo porotos-alubia=50 minutos}.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Hervir 700 ml de agua con sal, echar {el polenta} en lluvia batiendo y cocinar 5 minutos. Extender en una fuente, enfriar y cortar en tajadas.",
+    "Dorar {el soja-texturizada} con ajo, romero y la mitad {del aceite-girasol}, 5 minutos. Sumar {el tomate-lata} {tomate-lata:triturado}, {el porotos-alubia} y media taza de agua, y cocinar 10 minutos. Agregar {el acelga} en tiras y tapar 5 minutos.",
+    "Dorar las tajadas en una sartén con el resto {del aceite-girasol}, 4 minutos por lado, y servir con el guiso arriba."
+   ]
+  },
+  "croquetas-garbanzos-ensalada-remolacha": {
+   "pasos": [
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Remojar {el garbanzos} 12 horas, colar y secar bien. No hervir.",
+    "Procesar {el garbanzos} con {el soja-texturizada}, {el cebolla}, ajo, perejil, comino y sal, hasta que se pueda apretar. Formar 16 croquetas y aplastarlas un poco.",
+    "Precalentar el horno a 200 °C. Pincelar con dos tercios {del aceite-girasol} y hornear 25 minutos, dando vuelta a la mitad.",
+    "Rallar {el zanahoria} y {el remolacha}, condimentar con limón, sal y el resto {del aceite-girasol}, y servir al lado."
+   ]
+  },
+  "pastel-polenta-lentejas": {
+   "pasos": [
+    "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Rehogar {el cebolla picado} y {el zanahoria rallado} con dos tercios {del aceite-girasol}, 8 minutos. Sumar {el soja-texturizada}, ajo, comino y paprika y dorar 5 minutos. Agregar {el tomate-lata} {tomate-lata:triturado} y {el lentejas} y cocinar 8 minutos.",
+    "Hervir 800 ml de agua con sal, echar {el polenta} en lluvia batiendo y cocinar 5 minutos.",
+    "Precalentar el horno a 210 °C. Extender la mitad en una fuente aceitada con el resto {del aceite-girasol}, cubrir con el relleno, tapar con lo que queda y hornear 20 minutos. Reposar 5 antes de cortar."
+   ]
+  },
+  "fideos-crema-zanahoria-garbanzos": {
+   "pasos": [
+    "Usar {el garbanzos} {garbanzos:hervido}: de una tanda del congelador, o remojados la noche anterior y hervidos {tiempo garbanzos=60 minutos}.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Hervir {el zanahoria} en rodajas 15 minutos. Rehogar {el cebolla picado} con {el aceite-girasol}, 6 minutos, sumar {el soja-texturizada}, ajo y paprika y dorar 5 minutos.",
+    "Licuar {el zanahoria} con la mitad {del garbanzos}, sal y una taza del agua de cocción.",
+    "Cocinar {el fideos-secos} en agua con sal {tiempo fideos-secos=9 minutos}. Guardar media taza del agua antes de colar.",
+    "Mezclar {el fideos-secos} con la crema, lo rehogado y el resto {del garbanzos}. Aflojar con el agua guardada."
+   ]
+  },
+  "tortillas-caseras-cerdo-repollo": {
+   "pasos": [
+    "Unir {el harina-integral} con sal, un tercio {del aceite-girasol} y unos 140 ml de agua tibia. Descansar 15 minutos, estirar 8 discos finos y cocinar en una sartén seca, 1 minuto por lado. Tapar con un trapo.",
+    "{si lomo-cerdo:pieza} Cortar {el lomo-cerdo} en tiras finas y {lomo-cerdo:dorarlo} en una sartén ancha con un tercio {del aceite-girasol}, comino y paprika, 5 minutos. Retirar.",
+    "{si lomo-cerdo:picada} Dorar {el lomo-cerdo} en una olla ancha con un tercio {del aceite-girasol}, {lomo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "Saltear {el repollo} en tiras y {el zanahoria rallado} con el resto {del aceite-girasol} y sal, 6 minutos.",
+    "Mezclar con {el lomo-cerdo}, limón y chile molido, y repartir en los discos."
+   ]
+  },
+  "panqueques-integrales-zanahoria": {
+   "descripcion": "Con gusto a pastel de zanahoria por la canela y la vainilla. Ocho panqueques, dos porciones."
+  },
+  "pan-integral-pate-lentejas": {
+   "descripcion": "El paté dura cuatro días en la refrigeradora y la masa se puede dejar lista. Cuatro porciones.",
+   "pasos": [
+    "Unir {el harina-integral}, {el gluten-trigo}, sal, una cucharadita de polvo de hornear y unos 190 ml de agua tibia. Amasar 3 minutos y descansar 15.",
+    "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+    "Rehogar {el cebolla} y {el zanahoria} rallados con {el aceite-girasol}, 8 minutos. Procesar con {el lentejas}, ajo, limón, paprika y sal.",
+    "Estirar 8 discos y cocinar en una sartén seca, 2 minutos por lado. Servir con el paté."
+   ]
+  },
+  "porotos-tomate-huevo-pan-sarten": {
+   "titulo": "Frijoles al tomate con huevo y pan de sartén",
+   "descripcion": "Desayuno de cuchara para días de frío, con frijoles del congelador. Cuatro porciones.",
+   "pasos": [
+    "Usar {el porotos-colorados} {porotos-colorados:hervido}: de una tanda del congelador, o remojados la noche anterior y hervidos {tiempo porotos-colorados=60 minutos}.",
+    "Unir {el harina-integral}, {el gluten-trigo}, sal, la mitad {del aceite-girasol} y unos 130 ml de agua tibia. Descansar 15 minutos, estirar 4 discos y cocinar en una sartén seca, 2 minutos por lado.",
+    "Calentar {el tomate-lata} {tomate-lata:triturado} con el resto {del aceite-girasol}, ajo y paprika, 5 minutos. Sumar {el porotos-colorados} y cocinar 5 más.",
+    "Volcar {el huevos batido}, revolver hasta que cuajen y servir con los discos."
+   ]
+  },
+  "granola-girasol-leche": {
+   "descripcion": "Endulzada con banano. Un frasco alcanza para ocho desayunos.",
+   "pasos": [
+    "Precalentar el horno a 160 °C. Pisar {el banana} con {el aceite-girasol}, canela y una pizca de sal. Mezclar con {el avena}, {el proteina-soja-50}, {el semillas-girasol} y {el semillas-lino}.",
+    "Extender en una bandeja y hornear 25 minutos, revolviendo cada 8. Se pone crocante al enfriar.",
+    "Guardar en un frasco. Servir cada porción con un vaso de 200 ml {del leche-descremada}."
+   ]
+  },
+  "trigo-leche-pasas-canela": {
+   "pasos": [
+    "Remojar {el trigo-grano} toda la noche, hervir en agua nueva 45 minutos y colar.",
+    "Disolver {el proteina-soja-50} en {el leche-descremada} fría. Sumar {el trigo-grano}, {el pasas-uva} y canela y cocinar 12 minutos a fuego bajo, revolviendo.",
+    "Servir con {el semillas-lino} {semillas-lino:molido}. Dura tres días en la refrigeradora."
+   ]
+  },
+  "torta-sarten-manzana-integral": {
+   "titulo": "Pastel de manzana a la sartén"
+  },
+  "scons-integrales-calabacin": {
+   "titulo": "Scons integrales de ayote butternut"
+  },
+  "pan-molde-integral-pasta-porotos": {
+   "titulo": "Pan integral con pasta de frijoles blancos"
+  },
+  "barritas-avena-mani-banana": {
+   "titulo": "Barritas de avena, maní y banano",
+   "pasos": [
+    "Precalentar el horno a 170 °C. Pisar {el banana} bien {banana:maduro} con 4 cucharadas de agua, vainilla y sal. Sumar {el avena}, {el proteina-soja-50} y {el mani picado=maní}.",
+    "Aplastar fuerte en una fuente con papel, de 1.5 cm de alto, y hornear 22 minutos.",
+    "Enfriar del todo antes de cortar en 8."
+   ]
+  },
+  "arvejas-partidas-crocantes": {
+   "pasos": [
+    "Remojar {el arvejas-partidas} 4 horas, colar y secar muy bien con un paño de cocina.",
+    "Precalentar el horno a 190 °C. Mezclar con {el aceite-girasol}, sal, paprika y ajo en polvo, extender en una sola capa y hornear 35 minutos, sacudiendo la bandeja cada 10."
+   ]
+  },
+  "bunuelos-horno-acelga-integral": {
+   "pasos": [
+    "Hervir {el acelga} 3 minutos, escurrir apretando y picar.",
+    "Precalentar el horno a 200 °C. Mezclar con {el huevos=huevo/m}, {el harina-integral}, {el proteina-soja-50}, una cucharadita de polvo de hornear, ajo, sal y unos 120 ml de agua.",
+    "Pincelar una bandeja con la mitad {del aceite-girasol}, poner cucharadas de mezcla, rociar con el resto y hornear 20 minutos, dando vuelta a la mitad."
+   ]
   }
  }
 }

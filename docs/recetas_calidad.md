@@ -79,4 +79,11 @@ lata; por eso 120 g de legumbre ya cocida cuentan como 40 g de seca. La etiqueta
 `pocos ingredientes` va en toda receta con cuatro o menos y el test lo controla. Otras 70 del mismo tipo el mismo
 día (47 almuerzos y cenas, 11 desayunos, 12 snacks) llevan el total a 578.
 
+Las 50 de 2026-12-30 (628 en total) son para presupuestos bajos: 14 almuerzos, 14 cenas,
+12 desayunos, 5 meriendas y 5 snacks. Con $ 4.000 al mes para una persona, solo 38 de las 578
+anteriores entraban sin cambiar ingredientes, y 4 eran desayunos. Estas entran todas, a 1800 y a
+2200 kcal por día, y además pasan la vara; `test/presupuesto_test.dart` lo controla. Usan
+legumbres secas, hígado, cerdo y pollo en porciones de 55 a 75 g, masas integrales caseras,
+repollo, zanahoria y acelga.
+
 `sin gluten` no va si los pasos piden salsa de soja, que casi siempre lleva trigo.
