@@ -6,6 +6,7 @@ import '../../models/diario.dart';
 import '../../state/providers.dart';
 import 'informe_semanal_page.dart';
 import 'mi_dia_page.dart';
+import '../widgets/calendario.dart';
 import '../widgets/hoja.dart';
 import '../../l10n/traducir.dart';
 
@@ -33,6 +34,19 @@ class _DiarioPageState extends ConsumerState<DiarioPage> {
     final entradas = ref.watch(diarioProvider).value?[clave] ?? const <EntradaDia>[];
     final notifier = ref.read(diarioProvider.notifier);
 
+    Future<void> elegir() async {
+      final d = await elegirDia(
+        context,
+        elegido: _fecha,
+        hoy: hoy,
+        marcados: {
+          for (final e in (ref.read(diarioProvider).value ?? const <String, List<EntradaDia>>{}).entries)
+            if (e.value.isNotEmpty) e.key,
+        },
+      );
+      if (d != null && mounted) setState(() => _fecha = d);
+    }
+
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -59,10 +73,13 @@ class _DiarioPageState extends ConsumerState<DiarioPage> {
                     icon: const Icon(Icons.chevron_left),
                   ),
                   Expanded(
-                    child: Text(
-                      fechaLegible(_fecha, hoy),
-                      textAlign: TextAlign.center,
-                      style: tema.textTheme.titleLarge,
+                    child: Center(
+                      child: TextButton.icon(
+                        onPressed: elegir,
+                        iconAlignment: IconAlignment.end,
+                        icon: const Icon(Icons.calendar_month_outlined),
+                        label: Text(fechaLegible(_fecha, hoy), style: tema.textTheme.titleLarge),
+                      ),
                     ),
                   ),
                   IconButton(

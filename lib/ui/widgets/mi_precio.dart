@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../logic/presupuesto.dart';
 import '../../models/alimento.dart';
+import '../../models/pais.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import '../../l10n/traducir.dart';
@@ -77,12 +78,12 @@ class _DialogoMiPrecio extends ConsumerStatefulWidget {
 }
 
 class _DialogoMiPrecioState extends ConsumerState<_DialogoMiPrecio> {
-  late final _precio = TextEditingController(text: widget.mio?.round().toString() ?? '');
+  late final _precio = TextEditingController(text: widget.mio == null ? '' : precioEditable(widget.mio!));
   late final _cantidad = TextEditingController(text: '1000');
 
   double? get _porKg {
-    final p = double.tryParse(_precio.text.replaceAll(',', '.'));
-    final c = double.tryParse(_cantidad.text.replaceAll(',', '.'));
+    final p = leerMonto(_precio.text);
+    final c = leerMonto(_cantidad.text);
     if (p == null || c == null || p <= 0 || c <= 0) return null;
     return p * 1000 / c;
   }
@@ -116,7 +117,11 @@ class _DialogoMiPrecioState extends ConsumerState<_DialogoMiPrecio> {
                   autofocus: true,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   inputFormatters: numeros,
-                  decoration: InputDecoration(prefixText: '\$ ', labelText: 'Pagás'.tr),
+                  decoration: InputDecoration(
+                    prefixText: paisActual.simboloDespues ? null : '${paisActual.simbolo} ',
+                    suffixText: paisActual.simboloDespues ? paisActual.simbolo : null,
+                    labelText: 'Pagás'.tr,
+                  ),
                   onChanged: (_) => setState(() {}),
                 ),
               ),

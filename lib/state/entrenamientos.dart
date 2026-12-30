@@ -43,9 +43,6 @@ class HealthConnectActivoNotifier extends AsyncNotifier<bool> {
 final healthConnectActivoProvider =
     AsyncNotifierProvider<HealthConnectActivoNotifier, bool>(HealthConnectActivoNotifier.new);
 
-/// La hora. Se reemplaza en las pruebas.
-final relojProvider = Provider<DateTime Function()>((ref) => DateTime.now);
-
 /// Los entrenamientos y las calorías quemadas de un día (`aaaa-mm-dd`) según Health Connect. null si
 /// no está activado, no hay permiso o no se pudo leer: entonces vale el
 /// gasto extra que la persona puso a mano.

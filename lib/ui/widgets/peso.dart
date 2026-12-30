@@ -14,6 +14,7 @@ import '../../state/peso.dart';
 import '../../state/providers.dart';
 import '../pages/peso_page.dart';
 import '../tema/tema.dart';
+import 'calendario.dart';
 import 'comunes.dart';
 import 'hoja.dart';
 import '../../l10n/traducir.dart';
@@ -218,23 +219,52 @@ Future<void> activarPesoHealthConnect(BuildContext context, WidgetRef ref, bool 
   }
 }
 
-/// Hoja para anotar el peso de hoy.
+/// Hoja para anotar el peso de hoy, o de un día anterior.
 Future<void> mostrarAnotarPeso(BuildContext context, WidgetRef ref) async {
-  final ultimo = ref.read(pesosProvider).value?.lastOrNull?.kg ?? ref.read(perfilProvider).value?.pesoKg;
-  final kg = await mostrarHoja<double>(
+  final pesadas = ref.read(pesosProvider).value ?? const <RegistroPeso>[];
+  final r = await mostrarHoja<({DateTime fecha, double kg})>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (_) => _HojaAnotar(inicial: ultimo),
+    builder: (_) => _HojaAnotar(
+      inicial: pesadas.lastOrNull?.kg ?? ref.read(perfilProvider).value?.pesoKg,
+      hoy: ref.read(hoyProvider),
+      anotados: {for (final p in pesadas) claveFecha(p.fecha)},
+    ),
   );
-  if (kg == null) return;
-  await ref.read(pesosManualesProvider.notifier).anotar(ref.read(hoyProvider), kg);
+  if (r == null) return;
+  await ref.read(pesosManualesProvider.notifier).anotar(r.fecha, r.kg);
   await revisarPeso(ref);
 }
 
-class _HojaAnotar extends StatefulWidget {
-  const _HojaAnotar({this.inicial});
+/// Borra la pesada de un día, con "Deshacer".
+Future<void> borrarPeso(BuildContext context, WidgetRef ref, RegistroPeso r) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final contenedor = ProviderScope.containerOf(context, listen: false);
+  await contenedor.read(pesosManualesProvider.notifier).borrar(r.fecha);
+  await revisarPeso(ref);
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(
+      persist: false,
+      content: Text('Borraste ${kgLegible(r.kg)}.'.tr),
+      action: SnackBarAction(
+        label: 'Deshacer'.tr,
+        onPressed: () async {
+          await contenedor.read(pesosManualesProvider.notifier).anotar(r.fecha, r.kg);
+          if (context.mounted) await revisarPeso(ref);
+        },
+      ),
+    ));
+}
 
+class _HojaAnotar extends StatefulWidget {
+  const _HojaAnotar({this.inicial, required this.hoy, required this.anotados});
+
+  final DateTime hoy;
+
+  /// Los días con peso, para marcarlos en el calendario.
+  final Set<String> anotados;
   final double? inicial;
 
   @override
@@ -246,6 +276,7 @@ class _HojaAnotarState extends State<_HojaAnotar> {
     text: widget.inicial == null ? '' : widget.inicial!.toStringAsFixed(1).replaceAll('.', paisActual.decimal),
   );
   String? _error;
+  late DateTime _fecha = widget.hoy;
 
   @override
   void dispose() {
@@ -259,7 +290,7 @@ class _HojaAnotarState extends State<_HojaAnotar> {
       setState(() => _error = 'Tiene que estar entre 30 y 300 kg'.tr);
       return;
     }
-    Navigator.of(context).pop(n);
+    Navigator.of(context).pop((fecha: _fecha, kg: n));
   }
 
   @override
@@ -271,10 +302,10 @@ class _HojaAnotarState extends State<_HojaAnotar> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Tu peso de hoy'.tr, style: tema.textTheme.titleLarge),
+          Text(_fecha == widget.hoy ? 'Tu peso de hoy'.tr : 'Tu peso de otro día'.tr, style: tema.textTheme.titleLarge),
           const SizedBox(height: 4),
           Text(
-            'Mejor a la mañana, antes de comer. Si hoy ya lo anotaste, se reemplaza.'.tr,
+            'Mejor a la mañana, antes de comer. Si ese día ya lo anotaste, se reemplaza.'.tr,
             style: tema.textTheme.bodyMedium?.copyWith(color: tema.colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 16),
@@ -286,7 +317,19 @@ class _HojaAnotarState extends State<_HojaAnotar> {
             decoration: InputDecoration(labelText: 'Peso'.tr, suffixText: 'kg', errorText: _error),
             onSubmitted: (_) => _listo(),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 8),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: () async {
+                final f = await elegirDia(context, elegido: _fecha, hoy: widget.hoy, marcados: widget.anotados);
+                if (f != null && mounted) setState(() => _fecha = f);
+              },
+              icon: const Icon(Icons.calendar_today_outlined, size: 18),
+              label: Text(fechaLegible(_fecha, widget.hoy)),
+            ),
+          ),
+          const SizedBox(height: 8),
           FilledButton(onPressed: _listo, child: Text('Guardar'.tr)),
         ],
       ),

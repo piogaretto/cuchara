@@ -74,6 +74,10 @@ class Alimento {
   /// Sale de `assets/contiene.json` (ver `models/necesidad.dart`).
   final Set<String> contiene;
 
+  /// Lo cargó la persona, con los datos del paquete.
+  bool get esPropio => id.startsWith(prefijoPropio);
+  static const prefijoPropio = 'propio-';
+
   Medida? medida(String clave) => medidas.where((m) => m.clave == clave).firstOrNull;
 
   /// La que se usa normalmente: un huevo mediano, una rebanada de pan. null

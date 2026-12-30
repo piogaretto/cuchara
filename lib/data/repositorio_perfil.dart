@@ -99,6 +99,34 @@ class RepositorioPerfil {
   Future<void> guardarTengo(Set<String> ids) async =>
       (await SharedPreferences.getInstance()).setStringList(_claveTengo, ids.toList()..sort());
 
+  /// El último día que se tildó algo en la lista de compras (`aaaa-mm-dd`).
+  Future<String?> cargarFechaTengo() async => (await SharedPreferences.getInstance()).getString('${_claveTengo}_fecha');
+
+  Future<void> guardarFechaTengo(String fecha) async =>
+      (await SharedPreferences.getInstance()).setString('${_claveTengo}_fecha', fecha);
+
+  /// Los ids de las recetas marcadas como favoritas.
+  Future<Set<String>> cargarFavoritas() async =>
+      (await SharedPreferences.getInstance()).getStringList('favoritas')?.toSet() ?? {};
+
+  Future<void> guardarFavoritas(Set<String> ids) async =>
+      (await SharedPreferences.getInstance()).setStringList('favoritas', ids.toList()..sort());
+
+  /// Las recetas planificadas para los días que vienen, por fecha.
+  Future<Diario> cargarPlan() async => _diarioDe((await SharedPreferences.getInstance()).getString('plan'));
+
+  Future<void> guardarPlan(Diario plan) async =>
+      (await SharedPreferences.getInstance()).setString('plan', _textoDe(plan));
+
+  /// Los alimentos que cargó la persona (ver `state/alimentos_propios.dart`).
+  Future<List<Map<String, dynamic>>> cargarAlimentosPropios() async {
+    final texto = (await SharedPreferences.getInstance()).getString('alimentos_propios');
+    return texto == null ? [] : (jsonDecode(texto) as List).cast<Map<String, dynamic>>();
+  }
+
+  Future<void> guardarAlimentosPropios(List<Map<String, dynamic>> alimentos) async =>
+      (await SharedPreferences.getInstance()).setString('alimentos_propios', jsonEncode(alimentos));
+
   /// Los logros que ya se festejaron. null si nunca se guardó (la primera
   /// vez se marcan todos los que ya estaban, sin festejo).
   Future<Set<String>?> cargarLogrosVistos() async =>
@@ -182,22 +210,20 @@ class RepositorioPerfil {
     await prefs.setString(_claveDia, jsonEncode([for (final e in dia) e.toJson()]));
   }
 
-  Future<Diario> cargarDiario() async {
-    final prefs = await SharedPreferences.getInstance();
-    final texto = prefs.getString(_claveDiario);
-    if (texto == null) return {};
-    final json = jsonDecode(texto) as Map<String, dynamic>;
-    return {
-      for (final MapEntry(:key, :value) in json.entries)
-        key: [for (final e in value as List) EntradaDia.fromJson(e as Map<String, dynamic>)],
-    };
-  }
+  Future<Diario> cargarDiario() async => _diarioDe((await SharedPreferences.getInstance()).getString(_claveDiario));
 
-  Future<void> guardarDiario(Diario diario) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_claveDiario, jsonEncode({
-      for (final MapEntry(:key, :value) in diario.entries)
-        if (value.isNotEmpty) key: [for (final e in value) e.toJson()],
-    }));
-  }
+  Future<void> guardarDiario(Diario diario) async =>
+      (await SharedPreferences.getInstance()).setString(_claveDiario, _textoDe(diario));
+
+  static Diario _diarioDe(String? texto) => texto == null
+      ? {}
+      : {
+          for (final MapEntry(:key, :value) in (jsonDecode(texto) as Map<String, dynamic>).entries)
+            key: [for (final e in value as List) EntradaDia.fromJson(e as Map<String, dynamic>)],
+        };
+
+  static String _textoDe(Diario diario) => jsonEncode({
+        for (final MapEntry(:key, :value) in diario.entries)
+          if (value.isNotEmpty) key: [for (final e in value) e.toJson()],
+      });
 }

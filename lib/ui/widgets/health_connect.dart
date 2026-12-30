@@ -297,11 +297,16 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
   static const cadaCuanto = Duration(minutes: 3);
   Timer? _reloj;
   Timer? _relojHoy;
+
+  /// Mira cada minuto si cambió el día, con la app abierta.
+  Timer? _medianoche;
+  late DateTime _dia;
   final _escuchas = <ProviderSubscription<Object?>>[];
 
   @override
   void initState() {
     super.initState();
+    _dia = soloFecha(ref.read(relojProvider)());
     WidgetsBinding.instance.addObserver(this);
     _arrancar();
     // Con el contenedor y no con ref.listen: ese se pausa mientras hay otra
@@ -317,7 +322,19 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
       if (!mounted) return;
       revisarPeso(ref);
       _compartir();
+      ref.read(planProvider.notifier).traerHoy();
     });
+  }
+
+  /// Si la app quedó abierta de un día para el otro, pasa todo a hoy.
+  void _mirarDia() {
+    final dia = soloFecha(ref.read(relojProvider)());
+    if (dia == _dia) return;
+    _dia = dia;
+    ref.invalidate(hoyProvider);
+    ref.read(planProvider.notifier).traerHoy();
+    revisarPeso(ref);
+    refrescarEntrenamientos(ref);
   }
 
   /// Pasa a otras apps lo que cambió, si la persona lo activó.
@@ -328,6 +345,7 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
     WidgetsBinding.instance.removeObserver(this);
     _reloj?.cancel();
     _relojHoy?.cancel();
+    _medianoche?.cancel();
     for (final e in _escuchas) {
       e.close();
     }
@@ -342,11 +360,14 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
     _reloj = Timer.periodic(cadaCuanto, (_) {
       if (ref.read(healthConnectActivoProvider).value == true) refrescarEntrenamientos(ref);
     });
+    _medianoche?.cancel();
+    _medianoche = Timer.periodic(const Duration(minutes: 1), (_) => _mirarDia());
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
+      _mirarDia();
       refrescarEntrenamientos(ref);
       _arrancar();
       revisarPeso(ref);
@@ -354,6 +375,7 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
     } else if (state == AppLifecycleState.paused) {
       _reloj?.cancel();
       _relojHoy?.cancel();
+      _medianoche?.cancel();
     }
   }
 

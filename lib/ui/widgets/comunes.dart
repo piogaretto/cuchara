@@ -15,6 +15,7 @@ class FilaReceta extends StatelessWidget {
     required this.onTap,
     this.detalleDestacado = false,
     this.accion,
+    this.pie,
   });
 
   final String titulo;
@@ -27,6 +28,9 @@ class FilaReceta extends StatelessWidget {
 
   /// Un botón al final de la fila, aparte de tocarla.
   final Widget? accion;
+
+  /// Debajo del detalle.
+  final Widget? pie;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +57,7 @@ class FilaReceta extends StatelessWidget {
                       color: detalleDestacado ? esquema.primary : esquema.onSurfaceVariant,
                     ),
                   ),
+                  ?pie,
                 ],
               ),
             ),

@@ -37,6 +37,25 @@ String pesosDetalle(double valor) {
   return texto.endsWith('${paisActual.decimal}0') ? texto.substring(0, texto.length - 2) : texto;
 }
 
+/// Lo escrito en un campo de plata o de gramos, con la coma o el punto que
+/// use la persona. "1.500" son mil quinientos donde el punto separa miles.
+double? leerMonto(String texto) {
+  final t = texto.trim();
+  if (paisActual.miles != ',' && RegExp(r'^[1-9]\d{0,2}(\.\d{3})+$').hasMatch(t)) {
+    return double.parse(t.replaceAll('.', ''));
+  }
+  if (paisActual.decimal == '.' && RegExp(r'^[1-9]\d{0,2}(,\d{3})+$').hasMatch(t)) {
+    return double.parse(t.replaceAll(',', ''));
+  }
+  return double.tryParse(t.replaceAll(',', '.'));
+}
+
+/// Un precio para volver a editarlo: con centavos solo si los tiene.
+String precioEditable(double valor) {
+  final entero = (valor - valor.roundToDouble()).abs() < 0.005;
+  return entero ? valor.round().toString() : valor.toStringAsFixed(2).replaceAll('.', paisActual.decimal);
+}
+
 String _miles(String entero) => entero.replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => paisActual.miles);
 
 String _conDecimales(double valor, int decimales) {

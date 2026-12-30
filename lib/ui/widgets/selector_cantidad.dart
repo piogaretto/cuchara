@@ -2,12 +2,14 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/traducir.dart';
+import '../../logic/logros.dart' show comidasPrincipales;
 import '../../logic/medidas.dart';
 import '../../logic/texto.dart';
 import '../../models/alimento.dart';
 import '../../models/dia.dart';
 import '../../models/medida.dart';
 import '../../models/pais.dart';
+import '../../models/receta.dart' show TipoComida;
 
 /// Lo que se escribe para decir cuánto de un alimento: un número y en qué se
 /// mide (unidades medianas, tazas… o g/ml, con [medida] en null).
@@ -23,7 +25,7 @@ class ControlCantidad extends ChangeNotifier {
   }
 
   /// Con lo que ya estaba anotado.
-  ControlCantidad.de(this.alimento, EntradaAlimento e) {
+  ControlCantidad.de(this.alimento, EntradaAlimento e) : _comida = e.comida {
     final m = e.medida == null ? null : alimento.medida(e.medida!);
     _medida = e.unidades == null ? null : m;
     _iniciar(_medida == null ? cantidadLegible(e.cantidad) : _numero(e.unidades!));
@@ -39,6 +41,15 @@ class ControlCantidad extends ChangeNotifier {
 
   final Alimento alimento;
   late final TextEditingController texto;
+
+  /// En qué comida del día va. null: entre comidas.
+  TipoComida? get comida => _comida;
+  TipoComida? _comida;
+  set comida(TipoComida? c) {
+    if (c == _comida) return;
+    _comida = c;
+    notifyListeners();
+  }
 
   Medida? get medida => _medida;
   Medida? _medida;
@@ -66,6 +77,7 @@ class ControlCantidad extends ChangeNotifier {
         cantidad: cantidad,
         medida: _medida?.clave,
         unidades: _medida == null ? null : numero,
+        comida: _comida,
       );
 
   /// De una medida a otra queda el número (1 chica pasa a 1 grande). Al ir
@@ -166,6 +178,63 @@ class FilaMedidas extends StatelessWidget {
       ),
     );
   }
+}
+
+/// En qué comida del día va el alimento: así cuenta como esa comida hecha.
+class FilaComidas extends StatelessWidget {
+  const FilaComidas({super.key, required this.control, this.margen = EdgeInsets.zero});
+
+  final ControlCantidad control;
+  final EdgeInsets margen;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: control,
+        builder: (context, _) => ChipsComida(
+          elegida: control.comida,
+          entreComidas: true,
+          margen: margen,
+          alElegir: (c) => control.comida = c,
+        ),
+      );
+}
+
+/// Las comidas del día en una fila que se desliza. Con [entreComidas], al
+/// final va esa opción (null).
+class ChipsComida extends StatelessWidget {
+  const ChipsComida({
+    super.key,
+    required this.elegida,
+    required this.alElegir,
+    this.entreComidas = false,
+    this.margen = EdgeInsets.zero,
+  });
+
+  final TipoComida? elegida;
+  final ValueChanged<TipoComida?> alElegir;
+  final bool entreComidas;
+  final EdgeInsets margen;
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: margen,
+        child: Row(
+          children: [
+            for (final (i, c) in [...comidasPrincipales, if (entreComidas) null].indexed)
+              Padding(
+                padding: EdgeInsetsDirectional.only(start: i == 0 ? 0 : 8),
+                child: ChoiceChip(
+                  key: Key('comida-${c?.name ?? 'ninguna'}'),
+                  label: Text(c?.etiqueta ?? 'Entre comidas'.tr),
+                  showCheckmark: false,
+                  selected: elegida == c,
+                  onSelected: (_) => alElegir(c),
+                ),
+              ),
+          ],
+        ),
+      );
 }
 
 /// Lo mismo que [FilaMedidas] en un menú, para donde no entra la fila.

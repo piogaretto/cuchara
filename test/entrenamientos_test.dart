@@ -350,7 +350,7 @@ void main() {
     ]);
     await t.pumpWidget(ProviderScope(
       overrides: datosDePrueba(perfilEjemplo, null, null, null,
-          HealthConnectFalso(estadoInicial: EstadoHealthConnect.conPermiso), null, null, samsungHealth),
+          HealthConnectFalso(estadoInicial: EstadoHealthConnect.conPermiso), null, null, null, samsungHealth),
       child: const RecetasApp(),
     ));
     await t.pumpAndSettle();

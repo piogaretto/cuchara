@@ -98,6 +98,42 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
     super.dispose();
   }
 
+  /// Todo lo escrito, para saber si al salir se perdería algo.
+  String get _escrito => [
+        _titulo.text, _descripcion.text, _tiempo.text, _etiquetas.text, _rinde.text, _tipo.name, '$_compartir',
+        for (final i in _ingredientes) '${i.alimento.id} ${i.valor} ${i.ajustable} ${i.opcional}',
+        for (final p in _pasos) p.text,
+      ].join('\n');
+  late final String _alAbrir;
+  bool _guardada = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _alAbrir = _escrito;
+  }
+
+  /// Atrás con algo escrito pregunta antes de perderlo.
+  Future<void> _salir() async {
+    final navegador = Navigator.of(context);
+    final descartar = _escrito == _alAbrir ||
+        (await showDialog<bool>(
+              context: context,
+              builder: (context) => AlertDialog(
+                title: Text('¿Salir sin guardar?'.tr),
+                content: Text('Lo que escribiste en esta receta se pierde.'.tr),
+                actions: [
+                  TextButton(onPressed: () => Navigator.of(context).pop(true), child: Text('Salir sin guardar'.tr)),
+                  FilledButton(onPressed: () => Navigator.of(context).pop(false), child: Text('Seguir escribiendo'.tr)),
+                ],
+              ),
+            ) ??
+            false);
+    if (!descartar || !mounted) return;
+    setState(() => _guardada = true);
+    WidgetsBinding.instance.addPostFrameCallback((_) => navegador.pop());
+  }
+
   int get _porciones => (int.tryParse(_rinde.text) ?? 1).clamp(1, 50);
 
   /// Por porción, que es como se ve en el resto de la app.
@@ -158,7 +194,10 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
             ? 'Guardada. La revisamos y, cuando esté aprobada, aparece en Explorar.'.tr
             : 'Guardada solo para vos. Ya aparece en Para vos y en Mi día.'.tr),
       ));
-      Navigator.of(context).pop(true);
+      setState(() => _guardada = true);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) Navigator.of(context).pop(true);
+      });
     } catch (e) {
       if (mounted) avisar(context, e);
     } finally {
@@ -173,7 +212,12 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
     final secundario = tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant);
     final rechazo = widget.receta?.estado == EstadoReceta.rechazada ? widget.receta?.motivoRechazo : null;
 
-    return Scaffold(
+    return PopScope(
+      canPop: _guardada,
+      onPopInvokedWithResult: (salio, _) {
+        if (!salio) _salir();
+      },
+      child: Scaffold(
       body: Form(
         key: _form,
         child: CustomScrollView(
@@ -349,6 +393,7 @@ class _EditorRecetaPageState extends ConsumerState<EditorRecetaPage> {
           ],
         ),
       ),
+    ),
     );
   }
 

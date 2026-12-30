@@ -140,10 +140,13 @@ double redondearCompra(double cantidad) {
 /// días iguales. Lo que [yaComidas] tiene de hoy no se compra para hoy, pero
 /// sí para los días que siguen. Ordenada por pasillo y, dentro de cada uno,
 /// por nombre.
+/// Con [planificados], las [comidas] ya son las de todos esos días (lo que se
+/// planificó para cada uno) y no se repiten.
 List<ItemCompra> armarListaCompras(
   Iterable<List<Consumo>> comidas, {
   Iterable<List<Consumo>> yaComidas = const [],
   int dias = 1,
+  bool planificados = false,
 }) {
   final total = <String, double>{};
   final alimentos = <String, Alimento>{};
@@ -156,8 +159,8 @@ List<ItemCompra> armarListaCompras(
     }
   }
 
-  sumar(comidas, dias);
-  sumar(yaComidas, dias - 1);
+  sumar(comidas, planificados ? 1 : dias);
+  sumar(yaComidas, planificados ? 0 : dias - 1);
   final items = [
     for (final e in total.entries) ItemCompra(alimentos[e.key]!, redondearCompra(e.value), dias: dias),
   ];

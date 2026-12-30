@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../logic/logros.dart';
+import '../models/dia.dart';
 import '../models/diario.dart';
 import '../models/receta.dart';
 import 'comunidad.dart';
@@ -51,14 +52,25 @@ final juegoProvider = FutureProvider<Juego>((ref) async {
 
 /// Pasa una receta guardada al diario de hoy: "La comí", en Mi día.
 /// Devuelve cómo deshacerlo; null si no había nada que pasar.
-Future<Future<void> Function()?> comerGuardada(WidgetRef ref, int i) async {
+/// Con [porciones] menores a las guardadas, el resto queda para otro momento.
+Future<Future<void> Function()?> comerGuardada(WidgetRef ref, int i, {double? porciones}) async {
   final guardadas = await ref.read(diaProvider.future);
   if (i < 0 || i >= guardadas.length) return null;
   final entrada = guardadas[i];
   final hoy = claveFecha(ref.read(hoyProvider));
   final diario = ref.read(diarioProvider.notifier);
   final dia = ref.read(diaProvider.notifier);
-  final anotada = await diario.agregar(hoy, entrada);
+  if (entrada is EntradaReceta && porciones != null && porciones < entrada.porciones) {
+    final anotada = await diario.agregar(hoy, entrada.copyWith(porciones: porciones));
+    final resto = entrada.copyWith(porciones: entrada.porciones - porciones);
+    await dia.reemplazar(i, resto);
+    return () async {
+      await diario.quitarEntrada(hoy, anotada);
+      await dia.reemplazarEntrada(resto, entrada);
+    };
+  }
+  final aComer = entrada is EntradaReceta && porciones != null ? entrada.copyWith(porciones: porciones) : entrada;
+  final anotada = await diario.agregar(hoy, aComer);
   await dia.quitar(i);
   return () async {
     await diario.quitarEntrada(hoy, anotada);
