@@ -3240,6 +3240,152 @@
     "Precalentar el horno a 200 °C. Mezclar con {el huevos=huevo/m}, {el harina-integral}, {el proteina-soja-50}, una cucharadita de polvos de hornear, ajo, sal y unos 120 ml de agua.",
     "Pincelar una placa con la mitad {del aceite-girasol}, poner cucharadas de mezcla, rociar con el resto y hornear 20 minutos, dando vuelta a la mitad."
    ]
+  },
+  "polvo-proteina-soja-cacao": {
+   "titulo": "Polvo de proteína casero de soya y cacao",
+   "descripcion": "Soya texturizada tostada y molida fina: 14 g de proteína por medida de 30 g. Para uno de vainilla, cambiar el cacao por leche en polvo y vainilla en polvo. No usar porotos de soya sin cocinar: la texturizada ya viene cocida. Rinde 12 medidas."
+  },
+  "licuado-cafe-banana-proteico": {
+   "titulo": "Licuado de café y plátano",
+   "descripcion": "Frío, con espuma y 23 g de proteína. Sirve también el polvo casero de soya y cacao."
+  },
+  "yogur-crema-cacao-pera": {
+   "descripcion": "El yogur se vuelve una crema de chocolate espesa. Va bien con el polvo casero de soya."
+  },
+  "barritas-cacao-datiles-avena": {
+   "descripcion": "Endulzadas con dátiles. Ocho barritas que aguantan una semana en el refrigerador; son el mejor destino del polvo casero.",
+   "pasos": [
+    "Remojar {el datiles} sin carozo en 120 ml de agua caliente 10 minutos y procesar con el agua y {el mantequilla-mani} hasta que quede una pasta.",
+    "Unir con {el avena}, {el proteina-soja-50}, {el cacao-amargo} y sal. Si no se pega al apretar, sumar agua de a cucharadas.",
+    "Aplastar fuerte en un molde con papel, enfriar 2 horas en el refrigerador y cortar en 8."
+   ]
+  },
+  "budin-zapallito-cacao": {
+   "titulo": "Budín de cacao y zapallo italiano",
+   "descripcion": "El zapallo italiano no se siente: solo lo deja húmedo. Diez rebanadas.",
+   "pasos": [
+    "Batir {el huevos} con {el miel} y {el aceite-girasol}. Sumar {el zapallito rallado} con todo su jugo.",
+    "Precalentar el horno a 180 °C. Agregar {el harina-integral}, {el proteina-soja-50}, {el cacao-amargo}, 3 cucharaditas de polvos de hornear, canela y unos 120 ml de agua, hasta que caiga pesado de la cuchara.",
+    "Hornear en un molde alargado 40 minutos y enfriar antes de cortar."
+   ]
+  },
+  "galletas-jengibre-miel": {
+   "titulo": "Galletas de jengibre y miel",
+   "pasos": [
+    "Batir {el huevos=huevo/m} con {el miel} y {el aceite-girasol}. Unir con {el harina-integral}, {el proteina-soja-50}, 2 cucharaditas de jengibre en polvo, canela, una cucharadita de polvos de hornear y agua de a cucharadas hasta formar un bollo.",
+    "Precalentar el horno a 180 °C. Estirar a medio centímetro, cortar 24 galletas y hornear 14 minutos. Se endurecen al enfriar."
+   ]
+  },
+  "palitos-helados-chocolate-banana": {
+   "descripcion": "Sin azúcar: el plátano maduro alcanza. Cuatro grandes, más el tiempo de freezer."
+  },
+  "tostadas-crema-mani-cacao-banana": {
+   "titulo": "Tostadas con crema de maní, cacao y plátano",
+   "descripcion": "Un untable de chocolate en dos minutos, con el polvo casero o con proteína de soya."
+  },
+  "tostadas-porotos-negros-requeson": {
+   "titulo": "Tostadas con porotos negros y queso cottage"
+  },
+  "avena-remojada-moka": {
+   "descripcion": "Café y cacao en un frasco, lista desde la noche anterior. Se puede usar el polvo casero de soya.",
+   "pasos": [
+    "Disolver {el cafe-instantaneo} y {el cacao-amargo} en {el leche-descremada}. Mezclar en un frasco con {el avena}, {el yogur-descremado} y {el proteina-soja-50}.",
+    "Dejar en el refrigerador toda la noche y servir con {el banana} en rodajas."
+   ]
+  },
+  "tortilla-avena-zapallito-requeson": {
+   "titulo": "Tortilla de avena y zapallo italiano"
+  },
+  "mijo-cacao-banana": {
+   "titulo": "Mijo con cacao y plátano"
+  },
+  "avena-horneada-pera-cacao": {
+   "pasos": [
+    "Precalentar el horno a 180 °C. Batir {el huevos} con {el leche-descremada}, {el proteina-soja-50}, {el cacao-amargo} y canela. Sumar {el avena} y una cucharadita de polvos de hornear.",
+    "Volcar en una fuente, cubrir con {el pera} en láminas y hornear 35 minutos."
+   ]
+  },
+  "pancitos-zapallo-avena-requeson": {
+   "titulo": "Pancitos de zapallo y avena con queso cottage",
+   "pasos": [
+    "Hervir {el zapallo} en cubos 12 minutos, colar muy bien y pisar con {el huevos=huevo/m} y {el aceite-girasol}.",
+    "Precalentar el horno a 200 °C. Unir con {el harina-integral}, {el avena}, {el proteina-soja-50}, 3 cucharaditas de polvos de hornear y sal. Formar 12 bollitos con las manos mojadas y hornear 22 minutos.",
+    "Abrirlos y untar con {el requeson}."
+   ]
+  },
+  "cerdo-mostaza-boniato-chauchas": {
+   "titulo": "Cerdo a la mostaza con camote, garbanzos y porotos verdes",
+   "descripcion": "Casi todo se hace en una sola bandeja. Cuatro porciones.",
+   "pasos": [
+    "Precalentar el horno a 210 °C. Mezclar {el boniato} en cubos y {el garbanzos-lata} {garbanzos-lata:escurrido} con la mitad {del aceite-oliva}, sal y ají de color. Hornear 30 minutos.",
+    "Hervir {el chauchas} 7 minutos y colar.",
+    "{si solomillo-cerdo:pieza} Cortar {el solomillo-cerdo} en trozos de 3 cm y {solomillo-cerdo:dorarlo} en una olla ancha con el resto {del aceite-oliva}, 5 minutos. Retirar.",
+    "{si solomillo-cerdo:picada} Dorar {el solomillo-cerdo} en una olla ancha con el resto {del aceite-oliva}, {solomillo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "Volver {el solomillo-cerdo} a la olla con 2 cucharadas de mostaza y medio vaso de agua, 3 minutos. Servir con {el boniato}, {el garbanzos-lata} y {el chauchas}."
+   ]
+  },
+  "arroz-integral-atun-sarten": {
+   "titulo": "Arroz integral a la sartén con atún y pimentón",
+   "descripcion": "Al estilo de una paella de todos los días, con cúrcuma y ají de color. Cuatro porciones.",
+   "pasos": [
+    "Rehogar {el cebolla picado} y {el morron-rojo} en tiras con {el aceite-oliva} y sal en una sartén ancha, 8 minutos. Sumar ajo, ají de color y cúrcuma.",
+    "Agregar {el arroz-integral}, {el tomate-lata} {tomate-lata:triturado} y 900 ml de agua caliente. Cocinar a fuego bajo {tiempo arroz-integral=30 minutos}, sin revolver.",
+    "Repartir {el arvejas-congeladas} y {el atun-al-agua} {atun-al-agua:escurrido} arriba, tapar 5 minutos y servir con limón."
+   ]
+  },
+  "bife-quinoa-remolacha-rucula": {
+   "titulo": "Bistec con quinoa, betarraga y rúcula",
+   "descripcion": "La betarraga asada va tibia, con vinagre y mostaza. Cuatro porciones."
+  },
+  "fideos-crema-zapallo-pollo": {
+   "descripcion": "La crema es zapallo licuado con queso cottage, sin crema de leche. Cuatro porciones."
+  },
+  "bowl-soja-especiada-porotos-repollo": {
+   "titulo": "Bowl de soya especiada con porotos negros",
+   "descripcion": "Soya con ají de color ahumado y comino, repollo crocante y porotos. Cuatro porciones.",
+   "pasos": [
+    "Usar {el porotos-negros} {porotos-negros:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-negros=60 minutos}.",
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Dorar {el soja-texturizada} con la mitad {del aceite-girasol}, ají de color ahumado, comino y ajo, 6 minutos. Sumar {el tomate-lata} {tomate-lata:triturado} y cocinar 8 minutos.",
+    "Mezclar {el repollo} en tiras finas y {el zanahoria rallado} con limón, sal y el resto {del aceite-girasol}.",
+    "Armar cada bowl con {el arroz-integral}, {el porotos-negros}, {el soja-texturizada} y la ensalada."
+   ]
+  },
+  "pavo-salteado-repollo-arroz": {
+   "pasos": [
+    "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+    "{si pavo-picado:picada} Dorar {el pavo-picado} en una olla ancha con la mitad {del aceite-girasol}, {pavo-picado:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+    "Saltear {el repollo} en tiras finas y {el zanahoria rallado} con el resto {del aceite-girasol} a fuego fuerte, 6 minutos, con ajo y jengibre.",
+    "Volver {el pavo-picado}, sumar 2 cucharadas de salsa de soya y servir sobre {el arroz-integral} con {el semillas-sesamo}."
+   ]
+  },
+  "tortillas-lentejas-rojas-espinaca": {
+   "titulo": "Tortillas de lentejas rojas con espinaca y queso cottage"
+  },
+  "cazuela-sardinas-papa-morron": {
+   "titulo": "Cazuela de sardinas, papa y pimentón",
+   "pasos": [
+    "Rehogar {el cebolla} en pluma y {el morron-rojo} en tiras con {el aceite-oliva}, 8 minutos.",
+    "Sumar {el papa} en rodajas, {el tomate-lata} {tomate-lata:triturado}, laurel, ají de color y 500 ml de agua. Cocinar tapado 15 minutos.",
+    "Agregar {el porotos-blancos-lata}, {el espinaca} y {el sardinas-lata} {sardinas-lata:escurrido}, sin romperlas. 4 minutos más."
+   ]
+  },
+  "pizza-garbanzo-atun-morron": {
+   "titulo": "Pizza de garbanzo con atún y pimentón"
+  },
+  "hamburguesas-carne-remolacha": {
+   "titulo": "Hamburguesas de carne y betarraga con ensalada de porotos",
+   "descripcion": "La betarraga rallada las deja jugosas y rinden más. Cuatro porciones."
+  },
+  "guiso-cebada-champinones-soja": {
+   "titulo": "Guiso de cebada, champiñones y soya",
+   "pasos": [
+    "{si soja-texturizada} Hidratar {el soja-texturizada=soya} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+    "Dorar {el champinones} en láminas con la mitad {del aceite-girasol} a fuego fuerte, 6 minutos. Retirar.",
+    "Rehogar {el cebolla picado} y {el zanahoria} en cubos con el resto {del aceite-girasol}, 6 minutos. Sumar {el soja-texturizada}, tomillo y ají de color, 4 minutos.",
+    "Agregar {el cebada-integral}, {el tomate-lata} {tomate-lata:triturado} y 1,2 litros de agua. Cocinar tapado {tiempo cebada-integral=40 minutos}, sumar {el champinones} y servir."
+   ]
   }
  }
 }
