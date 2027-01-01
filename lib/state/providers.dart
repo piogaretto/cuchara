@@ -23,6 +23,7 @@ import '../models/receta.dart';
 import 'alimentos_propios.dart';
 import 'comunidad.dart';
 import 'entrenamientos.dart';
+import 'gasto_real.dart';
 import '../l10n/traducir.dart';
 
 final repositorioRecetasProvider =
@@ -385,7 +386,7 @@ class DiarioNotifier extends AsyncNotifier<Diario> {
 
   /// Devuelve la entrada como quedó anotada, con sus metas.
   Future<EntradaDia> agregar(String fecha, EntradaDia e) async {
-    final fijada = await _fijar(fecha, e);
+    final fijada = await _contar(fecha, await _fijar(fecha, e.conKcal(null)));
     await _poner(fecha, _de(fecha)..add(fijada));
     return fijada;
   }
@@ -423,7 +424,26 @@ class DiarioNotifier extends AsyncNotifier<Diario> {
     return e.conMetas(meta.kcal, meta.proteina);
   }
 
-  Future<void> reemplazar(String fecha, int i, EntradaDia e) => _poner(fecha, _de(fecha)..[i] = e);
+  /// La entrada con las kcal que suma (ver [EntradaDia.kcal]).
+  Future<EntradaDia> _contar(String fecha, EntradaDia e) async {
+    final catalogo = await ref.read(catalogoProvider.future);
+    final consumos = consumosDe(
+      e,
+      recetas: {for (final r in await ref.read(recetasDisponiblesProvider.future)) r.id: r},
+      catalogo: catalogo,
+      preferencias: await ref.read(preferenciasEfectivasProvider.future),
+      perfil: await ref.read(perfilDelDiaProvider(fecha).future),
+    );
+    if (consumos.isEmpty) return e;
+    return e.conKcal(consumos.fold<double>(0, (s, c) => s + c.alimento.kcalPor100 * c.cantidad / 100).roundToDouble());
+  }
+
+  /// Cambia la entrada [i]. Lo de antes de que se guardaran las kcal sigue
+  /// sin ellas: ese día ya no se sabe entero.
+  Future<void> reemplazar(String fecha, int i, EntradaDia e) async {
+    final nueva = e.kcal == null && _de(fecha)[i].kcal != null ? await _contar(fecha, e) : e;
+    await _poner(fecha, _de(fecha)..[i] = nueva);
+  }
 
   /// Vuelve a poner una entrada donde estaba (al deshacer).
   Future<void> insertar(String fecha, int i, EntradaDia e) {
@@ -444,6 +464,7 @@ class DiarioNotifier extends AsyncNotifier<Diario> {
     if (entradas.isEmpty) nuevo.remove(fecha);
     state = AsyncData(nuevo);
     await ref.read(repositorioPerfilProvider).guardarDiario(nuevo);
+    await ref.read(diasCompletosProvider.notifier).olvidar(fecha);
   }
 }
 

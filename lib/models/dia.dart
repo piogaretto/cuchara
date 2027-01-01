@@ -2,12 +2,21 @@ import 'receta.dart' show TipoComida;
 
 /// Algo que la persona come en el día: una receta o un alimento suelto.
 sealed class EntradaDia {
-  const EntradaDia({this.comida});
+  const EntradaDia({this.comida, this.kcal});
 
   /// En qué comida del día va, dicho por la persona. En un alimento, null es
   /// entre comidas (o anotado antes de que se pudiera decir). En una receta,
   /// null es la comida de la receta.
   final TipoComida? comida;
+
+  /// Las kcal que sumó al anotarla en el diario. Quedan fijas: las recetas de
+  /// días pasados se vuelven a armar con los gustos y el presupuesto de
+  /// ahora, y el gasto real (logic/gasto_real.dart) necesita lo que se comió.
+  /// null: sin comer todavía, o anotada antes de la 1.20.
+  final double? kcal;
+
+  /// La misma, con sus kcal.
+  EntradaDia conKcal(double? kcal);
 
   static TipoComida? _comidaDe(Map<String, dynamic> json) =>
       TipoComida.values.where((t) => t.name == json['comida']).firstOrNull;
@@ -22,6 +31,7 @@ sealed class EntradaDia {
             metaKcal: (json['metaKcal'] as num?)?.toDouble(),
             metaProteina: (json['metaProteina'] as num?)?.toDouble(),
             comida: _comidaDe(json),
+            kcal: (json['kcal'] as num?)?.toDouble(),
           ),
         _ => EntradaAlimento(
             alimentoId: json['alimento'] as String,
@@ -29,6 +39,7 @@ sealed class EntradaDia {
             medida: json['medida'] as String?,
             unidades: (json['unidades'] as num?)?.toDouble(),
             comida: _comidaDe(json),
+            kcal: (json['kcal'] as num?)?.toDouble(),
           ),
       };
 }
@@ -41,6 +52,7 @@ class EntradaReceta extends EntradaDia {
     this.metaKcal,
     this.metaProteina,
     super.comida,
+    super.kcal,
   });
 
   final String recetaId;
@@ -63,6 +75,21 @@ class EntradaReceta extends EntradaDia {
         metaKcal: metaKcal,
         metaProteina: metaProteina,
         comida: comida,
+        // Más o menos porciones de lo mismo. La otra versión se vuelve a contar.
+        kcal: kcal == null || this.porciones == 0 || (paraVos != null && paraVos != this.paraVos)
+            ? null
+            : kcal! * (porciones ?? this.porciones) / this.porciones,
+      );
+
+  @override
+  EntradaReceta conKcal(double? kcal) => EntradaReceta(
+        recetaId: recetaId,
+        porciones: porciones,
+        paraVos: paraVos,
+        metaKcal: metaKcal,
+        metaProteina: metaProteina,
+        comida: comida,
+        kcal: kcal,
       );
 
   /// La misma, en otra comida del día.
@@ -73,6 +100,7 @@ class EntradaReceta extends EntradaDia {
         metaKcal: metaKcal,
         metaProteina: metaProteina,
         comida: c,
+        kcal: kcal,
       );
 
   /// La misma entrada con las metas fijas.
@@ -94,11 +122,12 @@ class EntradaReceta extends EntradaDia {
         if (metaKcal != null) 'metaKcal': metaKcal,
         if (metaProteina != null) 'metaProteina': metaProteina,
         if (comida != null) 'comida': comida!.name,
+        if (kcal != null) 'kcal': kcal,
       };
 }
 
 class EntradaAlimento extends EntradaDia {
-  const EntradaAlimento({required this.alimentoId, required this.cantidad, this.medida, this.unidades, super.comida});
+  const EntradaAlimento({required this.alimentoId, required this.cantidad, this.medida, this.unidades, super.comida, super.kcal});
 
   final String alimentoId;
 
@@ -111,7 +140,11 @@ class EntradaAlimento extends EntradaDia {
   final double? unidades;
 
   EntradaAlimento conComida(TipoComida? c) =>
-      EntradaAlimento(alimentoId: alimentoId, cantidad: cantidad, medida: medida, unidades: unidades, comida: c);
+      EntradaAlimento(alimentoId: alimentoId, cantidad: cantidad, medida: medida, unidades: unidades, comida: c, kcal: kcal);
+
+  @override
+  EntradaAlimento conKcal(double? kcal) => EntradaAlimento(
+      alimentoId: alimentoId, cantidad: cantidad, medida: medida, unidades: unidades, comida: comida, kcal: kcal);
 
   @override
   Map<String, dynamic> toJson() => {
@@ -121,5 +154,6 @@ class EntradaAlimento extends EntradaDia {
         if (medida != null) 'medida': medida,
         if (unidades != null) 'unidades': unidades,
         if (comida != null) 'comida': comida!.name,
+        if (kcal != null) 'kcal': kcal,
       };
 }

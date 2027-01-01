@@ -190,7 +190,7 @@ void main() {
     // Terminan igual, pero no son voseo.
     const noSon = {
       'más', 'sé', 'está', 'así', 'acá', 'ahí', 'qué', 'país', 'además', 'después', 'demás', 'límite', 'comí', //
-      'olvidé', 'esté', 'mí', 'aquí', 'té', 'maní', 'café', 'ají', 'anís', 'estás',
+      'olvidé', 'esté', 'mí', 'aquí', 'té', 'maní', 'café', 'ají', 'anís', 'estás', 'sí',
     };
     final quedan = {
       for (final m in moldesMarcados())

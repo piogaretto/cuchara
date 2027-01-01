@@ -20,6 +20,7 @@ import '../../state/juego.dart';
 import '../../state/entrenamientos.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
+import '../widgets/gasto_real.dart';
 import '../widgets/animaciones.dart';
 import '../widgets/cambio_precio.dart';
 import '../widgets/campo_busqueda.dart';
@@ -100,6 +101,7 @@ class _Lista extends ConsumerWidget {
     final hijos = <Widget>[
       Entrada(child: _ResumenDia(perfil: perfil, comidas: {for (final t in grupos.keys) lugarDe(t)}, alIrAPerfil: alIrAPerfil)),
       if (perfil.bajarSiendoMenor) _AvisoMenor(perfil: perfil),
+      const AvisoMetaNueva(),
       if (!guiaVista && resultado.recetas.isNotEmpty)
         _Guia(onCerrar: () => ref.read(guiaParaVosVistaProvider.notifier).cerrar()),
       // Después de la guía, una vez: ofrecer los recordatorios.

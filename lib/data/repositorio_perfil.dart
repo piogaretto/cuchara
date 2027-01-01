@@ -46,6 +46,16 @@ class RepositorioPerfil {
 
   Future<void> guardarAjustePeso(AjustePeso a) async =>
       (await SharedPreferences.getInstance()).setString(_claveAjustePeso, jsonEncode(a.toJson()));
+
+  /// Lo que se respondió a "¿Anotaste todo?", por día.
+  Future<Map<String, bool>> cargarDiasCompletos() async {
+    final texto = (await SharedPreferences.getInstance()).getString('dias_completos');
+    return texto == null ? {} : (jsonDecode(texto) as Map<String, dynamic>).cast<String, bool>();
+  }
+
+  Future<void> guardarDiasCompletos(Map<String, bool> dias) async =>
+      (await SharedPreferences.getInstance()).setString('dias_completos', jsonEncode(dias));
+
   static const _claveTengo = 'lista_compras_tengo';
 
   /// El país que eligió la persona; null si nunca eligió (automático).

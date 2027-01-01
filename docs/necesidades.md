@@ -53,3 +53,18 @@ aparte.
   para 14 a 18 años, poco activos. Mifflin-St Jeor es de adultos y da entre
   400 y 700 kcal menos.
 - La balanza no corrige la meta: crecer también suma peso.
+
+## El gasto real
+
+`lib/logic/gasto_real.dart`: en las últimas tres semanas, las kcal comidas en
+promedio menos 7700 kcal por cada kilo que se subió (o más, por cada uno que se
+bajó). Hacen falta 12 días completos y 6 pesadas en dos semanas o más.
+
+- Un día es dudoso si le falta desayuno, almuerzo o cena, o si no llega a la
+  mitad de la meta. Se pregunta «¿Anotaste todo?» y sin respuesta no cuenta.
+- Cada entrada del diario guarda sus kcal al anotarla (`EntradaDia.kcal`). Los
+  días de antes de eso no cuentan.
+- Si da menos que el gasto en reposo o más de 2,5 veces, no se usa.
+- Con el gasto real, la meta es el gasto más o menos lo del ritmo buscado. Sin
+  él, se corrige solo con la balanza. En los dos casos, hasta 200 kcal por
+  semana y 500 en total, con un aviso en Para vos.
