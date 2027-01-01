@@ -32398,5 +32398,2121 @@
       "Precalentar el horno a 200 °C. Unir {el harina-integral} y {el proteina-soja-50} con sal, orégano, un tercio {del aceite-girasol} y unos 130 ml de agua. Estirar bien fino, cortar en triángulos y hornear 12 minutos.",
       "Procesar {el garbanzos} con el resto {del aceite-girasol}, ajo, limón, comino, sal y agua guardada hasta que quede liso. Servir con los triángulos."
     ]
+  },
+  {
+    "id": "polvo-proteina-soja-cacao",
+    "titulo": "Polvo de proteína casero de soja y cacao",
+    "descripcion": "Soja texturizada tostada y molida fina: 14 g de proteína por medida de 30 g. Para uno de vainilla, cambiar el cacao por leche en polvo y vainilla en polvo. No usar porotos de soja sin cocinar: la texturizada ya viene cocida. Rinde 12 medidas.",
+    "tipoComida": "snack",
+    "tiempoMinutos": 25,
+    "rinde": 12,
+    "etiquetas": [
+      "económica",
+      "pocos ingredientes",
+      "vegana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 300,
+        "fijo": true
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 48,
+        "fijo": true
+      },
+      {
+        "alimento": "canela",
+        "cantidad": 6,
+        "fijo": true
+      }
+    ],
+    "pasos": [
+      "Tostar {el soja-texturizada} en seco en una sartén ancha a fuego bajo 8 minutos, revolviendo siempre, hasta que huela a tostado y tome apenas color. Si se quema, amarga.",
+      "Extender en una placa y dejar enfriar del todo, 10 minutos. Tibia larga vapor y el polvo se apelmaza.",
+      "Moler {el soja-texturizada} de a tandas chicas en molinillo eléctrico o licuadora potente, 1 minuto por tanda, hasta que quede fino como talco. Pasar por un colador fino y volver a moler lo que no pasa.",
+      "Mezclar con {el cacao-amargo}, {el canela}, una pizca de sal y, si se quiere dulce, edulcorante en polvo a gusto. Tamizar todo junto una vez más.",
+      "Guardar en un frasco bien seco y cerrado, en un lugar fresco, hasta un mes.",
+      "Para tomarlo, licuar una medida (30 g, unas 3 cucharadas colmadas) con un vaso grande de líquido frío y dejar reposar 5 minutos, así se hidrata y queda menos arenoso. También va en masas, licuados y panqueques."
+    ]
+  },
+  {
+    "id": "licuado-cafe-banana-proteico",
+    "titulo": "Licuado de café y banana",
+    "descripcion": "Frío, con espuma y 23 g de proteína. Sirve también el polvo casero de soja y cacao.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "rápido",
+      "sin cocción",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 250
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 25,
+        "fijo": true
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 80,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 140
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 15,
+        "fijo": true
+      },
+      {
+        "alimento": "cafe-instantaneo",
+        "cantidad": 3,
+        "fijo": true
+      }
+    ],
+    "pasos": [
+      "Licuar {el leche-descremada} bien fría con {el cafe-instantaneo}, {el banana}, {el avena} y {el proteina-soja-50}, 1 minuto.",
+      "Dejar reposar 3 minutos, licuar unos segundos más y servir con hielo."
+    ]
+  },
+  {
+    "id": "yogur-crema-cacao-pera",
+    "titulo": "Yogur de cacao con pera y nueces",
+    "descripcion": "El yogur se vuelve una crema de chocolate espesa. Va bien con el polvo casero de soja.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "vegetariana",
+      "sin gluten",
+      "rápido",
+      "sin cocción",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 180
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 15,
+        "fijo": true
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 8,
+        "fijo": true
+      },
+      {
+        "alimento": "pera",
+        "cantidad": 130,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 200
+      },
+      {
+        "alimento": "nueces",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 20
+      }
+    ],
+    "pasos": [
+      "Batir {el yogur-descremado} con {el proteina-soja-50}, {el cacao-amargo} y canela hasta que no queden grumos. Dejar 5 minutos para que espese.",
+      "Servir con {el pera} en cubos y {el nueces picado} arriba."
+    ]
+  },
+  {
+    "id": "barritas-cacao-datiles-avena",
+    "titulo": "Barritas proteicas de cacao sin horno",
+    "descripcion": "Endulzadas con dátiles. Ocho barritas que aguantan una semana en la heladera; son el mejor destino del polvo casero.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 20,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin lactosa",
+      "sin cocción",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 110,
+        "maximo": 230,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 120,
+        "fijo": true
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 30,
+        "fijo": true
+      },
+      {
+        "alimento": "datiles",
+        "cantidad": 120,
+        "fijo": true
+      },
+      {
+        "alimento": "mantequilla-mani",
+        "cantidad": 60,
+        "fijo": true
+      }
+    ],
+    "pasos": [
+      "Remojar {el datiles} sin carozo en 120 ml de agua caliente 10 minutos y procesar con el agua y {el mantequilla-mani} hasta que quede una pasta.",
+      "Unir con {el avena}, {el proteina-soja-50}, {el cacao-amargo} y sal. Si no se pega al apretar, sumar agua de a cucharadas.",
+      "Aplastar fuerte en un molde con papel, enfriar 2 horas en la heladera y cortar en 8."
+    ]
+  },
+  {
+    "id": "budin-zapallito-cacao",
+    "titulo": "Budín de cacao y zapallito",
+    "descripcion": "El zapallito no se siente: solo lo deja húmedo. Diez rebanadas.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 55,
+    "rinde": 10,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 220,
+        "ajustable": true,
+        "minimo": 150,
+        "maximo": 320,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 100,
+        "fijo": true
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 40,
+        "fijo": true
+      },
+      {
+        "alimento": "zapallito",
+        "cantidad": 320,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 60,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 28,
+        "ajustable": true,
+        "minimo": 14,
+        "maximo": 50
+      }
+    ],
+    "pasos": [
+      "Batir {el huevos} con {el miel} y {el aceite-girasol}. Sumar {el zapallito rallado} con todo su jugo.",
+      "Precalentar el horno a 180 °C. Agregar {el harina-integral}, {el proteina-soja-50}, {el cacao-amargo}, 3 cucharaditas de polvo de hornear, canela y unos 120 ml de agua, hasta que caiga pesado de la cuchara.",
+      "Hornear en un molde alargado 40 minutos y enfriar antes de cortar."
+    ]
+  },
+  {
+    "id": "galletas-jengibre-miel",
+    "titulo": "Galletitas de jengibre y miel",
+    "descripcion": "Crocantes por fuera y especiadas. Veinticuatro, tres por porción.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 30,
+    "rinde": 8,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 180,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 270,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 70,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 28,
+        "ajustable": true,
+        "minimo": 14,
+        "maximo": 46
+      }
+    ],
+    "pasos": [
+      "Batir {el huevos=huevo/m} con {el miel} y {el aceite-girasol}. Unir con {el harina-integral}, {el proteina-soja-50}, 2 cucharaditas de jengibre en polvo, canela, una cucharadita de polvo de hornear y agua de a cucharadas hasta formar un bollo.",
+      "Precalentar el horno a 180 °C. Estirar a medio centímetro, cortar 24 galletitas y hornear 14 minutos. Se endurecen al enfriar."
+    ]
+  },
+  {
+    "id": "palitos-helados-chocolate-banana",
+    "titulo": "Palitos helados de chocolate",
+    "descripcion": "Sin azúcar: la banana madura alcanza. Cuatro grandes, más el tiempo de freezer.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 10,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "pocos ingredientes",
+      "vegetariana",
+      "sin gluten",
+      "rápido",
+      "sin cocción",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 400
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 240,
+        "ajustable": true,
+        "minimo": 140,
+        "maximo": 360,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 60,
+        "fijo": true
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 24,
+        "fijo": true
+      }
+    ],
+    "pasos": [
+      "Licuar {el leche-descremada}, {el banana} bien {banana:maduro}, {el proteina-soja-50} y {el cacao-amargo} 1 minuto. Dejar reposar 5 minutos y licuar otra vez.",
+      "Repartir en moldes, poner los palitos y congelar 5 horas."
+    ]
+  },
+  {
+    "id": "chocolate-caliente-espeso",
+    "titulo": "Chocolate caliente espeso",
+    "descripcion": "De cuchara, para el invierno, con 21 g de proteína.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "vegetariana",
+      "sin gluten",
+      "rápido",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 300
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 12,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 18,
+        "fijo": true
+      },
+      {
+        "alimento": "maicena",
+        "cantidad": 5,
+        "fijo": true
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 16
+      }
+    ],
+    "pasos": [
+      "Disolver {el cacao-amargo}, {el proteina-soja-50} y {el maicena} en un tercio {del leche-descremada} {leche-descremada:frío}, sin grumos.",
+      "Calentar el resto, volcar la mezcla y revolver a fuego bajo 5 minutos, hasta que espese. Endulzar con {el miel}."
+    ]
+  },
+  {
+    "id": "tostadas-crema-mani-cacao-banana",
+    "titulo": "Tostadas con crema de maní, cacao y banana",
+    "descripcion": "Un untable de chocolate en dos minutos, con el polvo casero o con proteína de soja.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "vegana",
+      "sin lactosa",
+      "rápido",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pan-integral",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 90
+      },
+      {
+        "alimento": "mantequilla-mani",
+        "cantidad": 10,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 15,
+        "fijo": true
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 5,
+        "fijo": true
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 120
+      }
+    ],
+    "pasos": [
+      "Mezclar {el mantequilla-mani}, {el proteina-soja-50} y {el cacao-amargo} con 3 o 4 cucharadas de agua caliente hasta que se pueda untar.",
+      "Tostar {el pan-integral}, untar y cubrir con {el banana} en rodajas."
+    ]
+  },
+  {
+    "id": "sandwich-atun-zanahoria-yogur",
+    "titulo": "Sándwich de atún, zanahoria y yogur",
+    "descripcion": "El yogur con mostaza hace de mayonesa.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "nutritiva",
+      "rápido",
+      "sin cocción",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pan-integral",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 100
+      },
+      {
+        "alimento": "atun-al-agua",
+        "cantidad": 50,
+        "fijo": true
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 30,
+        "fijo": true
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 50
+      },
+      {
+        "alimento": "lechuga",
+        "cantidad": 20
+      }
+    ],
+    "pasos": [
+      "Mezclar {el atun-al-agua} {atun-al-agua:escurrido} con {el yogur-descremado}, {el zanahoria rallado}, mostaza, limón y pimienta.",
+      "Rellenar {el pan-integral} con la mezcla y {el lechuga}."
+    ]
+  },
+  {
+    "id": "tostadas-porotos-negros-requeson",
+    "titulo": "Tostadas con porotos negros y requesón",
+    "descripcion": "Porotos pisados con comino y limón, listos en diez minutos.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "nutritiva",
+      "pocos ingredientes",
+      "vegetariana",
+      "rápido",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pan-integral",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 80
+      },
+      {
+        "alimento": "porotos-negros-lata",
+        "cantidad": 90
+      },
+      {
+        "alimento": "requeson",
+        "cantidad": 60
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 80
+      }
+    ],
+    "pasos": [
+      "Pisar {el porotos-negros-lata} {porotos-negros-lata:escurrido} con comino, limón y sal.",
+      "Tostar {el pan-integral}, untar y terminar con {el requeson} y {el tomate} en cubos."
+    ]
+  },
+  {
+    "id": "copa-kefir-durazno-salvado",
+    "titulo": "Copa de kéfir, durazno y salvado",
+    "descripcion": "Fresca y con mucha fibra, para el verano.",
+    "tipoComida": "merienda",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "nutritiva",
+      "pocos ingredientes",
+      "vegetariana",
+      "rápido",
+      "sin cocción",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "kefir",
+        "cantidad": 200
+      },
+      {
+        "alimento": "durazno",
+        "cantidad": 150,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 250
+      },
+      {
+        "alimento": "salvado-avena",
+        "cantidad": 20,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja",
+        "cantidad": 10,
+        "fijo": true
+      }
+    ],
+    "pasos": [
+      "Batir {el kefir} con {el proteina-soja} y vainilla hasta que no queden grumos.",
+      "Servir en capas con {el durazno} en cubos y {el salvado-avena}."
+    ]
+  },
+  {
+    "id": "avena-remojada-moka",
+    "titulo": "Avena remojada moka",
+    "descripcion": "Café y cacao en un frasco, lista desde la noche anterior. Se puede usar el polvo casero de soja.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 10,
+    "etiquetas": [
+      "vegetariana",
+      "rápido",
+      "sin cocción",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 85,
+        "fijo": true
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 120
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 120
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 15,
+        "fijo": true
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 6,
+        "fijo": true
+      },
+      {
+        "alimento": "cafe-instantaneo",
+        "cantidad": 2,
+        "fijo": true
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 60,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 120,
+        "fijo": true
+      }
+    ],
+    "pasos": [
+      "Disolver {el cafe-instantaneo} y {el cacao-amargo} en {el leche-descremada}. Mezclar en un frasco con {el avena}, {el yogur-descremado} y {el proteina-soja-50}.",
+      "Dejar en la heladera toda la noche y servir con {el banana} en rodajas."
+    ]
+  },
+  {
+    "id": "tortilla-avena-zapallito-requeson",
+    "titulo": "Tortilla de avena y zapallito",
+    "descripcion": "Salada, en una sola sartén, y llena hasta el mediodía.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 15,
+    "etiquetas": [
+      "vegetariana",
+      "rápido",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 45,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 80,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55,
+        "fijo": true
+      },
+      {
+        "alimento": "claras",
+        "cantidad": 90,
+        "fijo": true
+      },
+      {
+        "alimento": "zapallito",
+        "cantidad": 150
+      },
+      {
+        "alimento": "requeson",
+        "cantidad": 40
+      },
+      {
+        "alimento": "semillas-lino",
+        "cantidad": 5,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 3,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 8
+      }
+    ],
+    "pasos": [
+      "Batir {el huevos=huevo/m} y {el claras} con {el avena}, {el semillas-lino} {semillas-lino:molido}, sal y orégano. Sumar {el zapallito rallado} y {zapallito:escurrido}.",
+      "Cocinar en una sartén con {el aceite-girasol}, tapada, 4 minutos por lado. Servir con {el requeson}."
+    ]
+  },
+  {
+    "id": "mijo-cacao-banana",
+    "titulo": "Mijo con cacao y banana",
+    "descripcion": "Un cereal que no lleva gluten, cocido como arroz con leche.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 25,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "mijo",
+        "cantidad": 45,
+        "ajustable": true,
+        "minimo": 25,
+        "maximo": 80,
+        "fijo": true
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 250
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 20,
+        "fijo": true
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 6,
+        "fijo": true
+      },
+      {
+        "alimento": "banana",
+        "cantidad": 70,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 130
+      }
+    ],
+    "pasos": [
+      "Lavar {el mijo} y cocinar en 200 ml de agua, tapado, {tiempo mijo=15 minutos}.",
+      "Sumar {el leche-descremada}, {el proteina-soja-50} y {el cacao-amargo} disueltos juntos, y revolver 5 minutos a fuego bajo.",
+      "Servir con {el banana} en rodajas y canela."
+    ]
+  },
+  {
+    "id": "avena-horneada-pera-cacao",
+    "titulo": "Avena al horno con pera y cacao",
+    "descripcion": "Se hace el domingo y se calienta por porciones. Rinde 4.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "cantidad": 200,
+        "ajustable": true,
+        "minimo": 120,
+        "maximo": 320,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 90,
+        "fijo": true
+      },
+      {
+        "alimento": "cacao-amargo",
+        "cantidad": 24,
+        "fijo": true
+      },
+      {
+        "alimento": "leche-descremada",
+        "cantidad": 600
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 110,
+        "fijo": true
+      },
+      {
+        "alimento": "pera",
+        "cantidad": 480,
+        "ajustable": true,
+        "minimo": 300,
+        "maximo": 700
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 180 °C. Batir {el huevos} con {el leche-descremada}, {el proteina-soja-50}, {el cacao-amargo} y canela. Sumar {el avena} y una cucharadita de polvo de hornear.",
+      "Volcar en una fuente, cubrir con {el pera} en láminas y hornear 35 minutos."
+    ]
+  },
+  {
+    "id": "pita-huevo-porotos-negros",
+    "titulo": "Pita con huevo revuelto y porotos negros",
+    "descripcion": "Desayuno salado para los días largos.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 15,
+    "etiquetas": [
+      "vegetariana",
+      "sin lactosa",
+      "rápido",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pan-pita-integral",
+        "cantidad": 50,
+        "ajustable": true,
+        "minimo": 30,
+        "maximo": 90,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55,
+        "fijo": true
+      },
+      {
+        "alimento": "claras",
+        "cantidad": 70,
+        "fijo": true
+      },
+      {
+        "alimento": "porotos-negros-lata",
+        "cantidad": 80
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 100
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 3,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 10
+      }
+    ],
+    "pasos": [
+      "Calentar {el porotos-negros-lata} con {el tomate} en cubos, comino y sal, 4 minutos. Retirar.",
+      "Batir {el huevos=huevo/m} con {el claras} y cuajar en la misma sartén con {el aceite-girasol}, revolviendo.",
+      "Abrir {el pan-pita-integral} y rellenar."
+    ]
+  },
+  {
+    "id": "yogur-griego-naranja-salvado-nueces",
+    "titulo": "Yogur griego con naranja, salvado y nueces",
+    "descripcion": "Sin cocinar nada, con 28 g de proteína.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 5,
+    "etiquetas": [
+      "vegetariana",
+      "rápido",
+      "sin cocción",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "yogur-griego",
+        "cantidad": 220
+      },
+      {
+        "alimento": "naranja",
+        "cantidad": 180,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 280
+      },
+      {
+        "alimento": "salvado-avena",
+        "cantidad": 30,
+        "fijo": true
+      },
+      {
+        "alimento": "nueces",
+        "cantidad": 10,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 25
+      },
+      {
+        "alimento": "miel",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 16
+      }
+    ],
+    "pasos": [
+      "Mezclar {el yogur-griego} con {el salvado-avena} y dejar 3 minutos.",
+      "Cubrir con {el naranja} en gajos, {el nueces picado} y {el miel}."
+    ]
+  },
+  {
+    "id": "pancitos-zapallo-avena-requeson",
+    "titulo": "Pancitos de zapallo y avena con requesón",
+    "descripcion": "Sin levado: del bol al horno. Doce pancitos, dos por porción; se congelan.",
+    "tipoComida": "desayuno",
+    "tiempoMinutos": 45,
+    "rinde": 6,
+    "etiquetas": [
+      "vegetariana",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-integral",
+        "cantidad": 220,
+        "ajustable": true,
+        "minimo": 130,
+        "maximo": 350,
+        "fijo": true
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 80,
+        "fijo": true
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 300,
+        "fijo": true
+      },
+      {
+        "alimento": "proteina-soja-50",
+        "cantidad": 90,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 55,
+        "fijo": true
+      },
+      {
+        "alimento": "requeson",
+        "cantidad": 240
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 44
+      }
+    ],
+    "pasos": [
+      "Hervir {el zapallo} en cubos 12 minutos, colar muy bien y pisar con {el huevos=huevo/m} y {el aceite-girasol}.",
+      "Precalentar el horno a 200 °C. Unir con {el harina-integral}, {el avena}, {el proteina-soja-50}, 3 cucharaditas de polvo de hornear y sal. Formar 12 bollitos con las manos mojadas y hornear 22 minutos.",
+      "Abrirlos y untar con {el requeson}."
+    ]
+  },
+  {
+    "id": "curry-pollo-lentejas-rojas-zapallo",
+    "titulo": "Curry de pollo, lentejas rojas y zapallo",
+    "descripcion": "Las lentejas se deshacen y espesan la salsa solas. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pechuga-pollo",
+        "cantidad": 360
+      },
+      {
+        "alimento": "lentejas-rojas",
+        "cantidad": 200
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 500
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 200
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 150
+      },
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 160,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 400
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 56
+      }
+    ],
+    "pasos": [
+      "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+      "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en trozos de 3 cm y {pechuga-pollo:dorarlo} en una olla ancha con la mitad {del aceite-girasol}, 5 minutos. Retirar.",
+      "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una olla ancha con la mitad {del aceite-girasol}, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+      "Rehogar {el cebolla picado} con el resto {del aceite-girasol} y sal, 6 minutos. Sumar 2 cucharadas de curry y jengibre.",
+      "Agregar {el lentejas-rojas}, {el zapallo} en cubos, {el tomate-lata} {tomate-lata:triturado} y 700 ml de agua. Cocinar tapado 18 minutos.",
+      "Volver {el pechuga-pollo} a la olla con {el espinaca}, 4 minutos. Servir con {el arroz-integral}."
+    ]
+  },
+  {
+    "id": "albondigas-pavo-tabule",
+    "titulo": "Albóndigas de pavo con tabule y yogur",
+    "descripcion": "Con comino y perejil, doradas en la sartén. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 35,
+    "rinde": 4,
+    "etiquetas": [
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pavo-picado",
+        "cantidad": 420,
+        "fijo": true
+      },
+      {
+        "alimento": "burgol",
+        "cantidad": 220,
+        "ajustable": true,
+        "minimo": 110,
+        "maximo": 460,
+        "fijo": true
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 320
+      },
+      {
+        "alimento": "pepino",
+        "cantidad": 300
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 100
+      },
+      {
+        "alimento": "perejil",
+        "cantidad": 30
+      },
+      {
+        "alimento": "yogur-descremado",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 56
+      }
+    ],
+    "pasos": [
+      "Cubrir {el burgol} con agua hirviendo, tapar {tiempo burgol=15 minutos} y colar.",
+      "Mezclar {el pavo-picado} con {el cebolla rallado}, un tercio {del perejil}, comino, ajo y sal. Formar 20 bolitas y dorarlas con la mitad {del aceite-oliva}, 10 minutos, dándolas vuelta.",
+      "Mezclar {el burgol} con {el tomate} y {el pepino} en cubos chicos, el resto {del perejil}, limón y el resto {del aceite-oliva}. Servir con las albóndigas y {el yogur-descremado} con limón."
+    ]
+  },
+  {
+    "id": "ensalada-pollo-porotos-negros-choclo",
+    "titulo": "Ensalada de pollo, porotos negros y choclo",
+    "descripcion": "Colorida y completa, con limón y comino. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 25,
+    "rinde": 4,
+    "etiquetas": [
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pechuga-pollo",
+        "cantidad": 360
+      },
+      {
+        "alimento": "porotos-negros-lata",
+        "cantidad": 500
+      },
+      {
+        "alimento": "choclo",
+        "cantidad": 240,
+        "ajustable": true,
+        "minimo": 80,
+        "maximo": 500
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 240
+      },
+      {
+        "alimento": "lechuga",
+        "cantidad": 240,
+        "fijo": true
+      },
+      {
+        "alimento": "palta",
+        "cantidad": 120,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 280
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 12,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 44
+      }
+    ],
+    "pasos": [
+      "{si pechuga-pollo:pieza} Salar {el pechuga-pollo} y {pechuga-pollo:cocinarlo} en una plancha bien caliente con la mitad {del aceite-oliva}, 5 minutos por lado. Dejar reposar 3 minutos y cortar en tiras.",
+      "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una olla ancha con la mitad {del aceite-oliva}, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Salar.",
+      "Saltear {el choclo} en la misma sartén 4 minutos, hasta que se dore.",
+      "Mezclar {el porotos-negros-lata} {porotos-negros-lata:escurrido}, {el choclo}, {el morron-rojo} en cubos y {el lechuga} en tiras con limón, comino, sal y el resto {del aceite-oliva}.",
+      "Terminar con {el pechuga-pollo} y {el palta} en láminas."
+    ]
+  },
+  {
+    "id": "cerdo-mostaza-boniato-chauchas",
+    "titulo": "Cerdo a la mostaza con boniato, garbanzos y chauchas",
+    "descripcion": "Casi todo se hace en una sola asadera. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "solomillo-cerdo",
+        "cantidad": 480
+      },
+      {
+        "alimento": "boniato",
+        "cantidad": 520,
+        "ajustable": true,
+        "minimo": 200,
+        "maximo": 1000
+      },
+      {
+        "alimento": "garbanzos-lata",
+        "cantidad": 480
+      },
+      {
+        "alimento": "chauchas",
+        "cantidad": 640
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 56
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 210 °C. Mezclar {el boniato} en cubos y {el garbanzos-lata} {garbanzos-lata:escurrido} con la mitad {del aceite-oliva}, sal y pimentón. Hornear 30 minutos.",
+      "Hervir {el chauchas} 7 minutos y colar.",
+      "{si solomillo-cerdo:pieza} Cortar {el solomillo-cerdo} en trozos de 3 cm y {solomillo-cerdo:dorarlo} en una olla ancha con el resto {del aceite-oliva}, 5 minutos. Retirar.",
+      "{si solomillo-cerdo:picada} Dorar {el solomillo-cerdo} en una olla ancha con el resto {del aceite-oliva}, {solomillo-cerdo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+      "Volver {el solomillo-cerdo} a la olla con 2 cucharadas de mostaza y medio vaso de agua, 3 minutos. Servir con {el boniato}, {el garbanzos-lata} y {el chauchas}."
+    ]
+  },
+  {
+    "id": "arroz-integral-atun-sarten",
+    "titulo": "Arroz integral a la sartén con atún y morrón",
+    "descripcion": "Al estilo de una paella de todos los días, con cúrcuma y pimentón. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 260,
+        "ajustable": true,
+        "minimo": 130,
+        "maximo": 500
+      },
+      {
+        "alimento": "atun-al-agua",
+        "cantidad": 440,
+        "fijo": true
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 400
+      },
+      {
+        "alimento": "arvejas-congeladas",
+        "cantidad": 320
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 220
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 240
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 60
+      }
+    ],
+    "pasos": [
+      "Rehogar {el cebolla picado} y {el morron-rojo} en tiras con {el aceite-oliva} y sal en una sartén ancha, 8 minutos. Sumar ajo, pimentón y cúrcuma.",
+      "Agregar {el arroz-integral}, {el tomate-lata} {tomate-lata:triturado} y 900 ml de agua caliente. Cocinar a fuego bajo {tiempo arroz-integral=30 minutos}, sin revolver.",
+      "Repartir {el arvejas-congeladas} y {el atun-al-agua} {atun-al-agua:escurrido} arriba, tapar 5 minutos y servir con limón."
+    ]
+  },
+  {
+    "id": "merluza-sesamo-ensalada-lentejas",
+    "titulo": "Merluza con sésamo y ensalada de lentejas",
+    "descripcion": "La costra de semillas reemplaza al pan rallado. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "merluza",
+        "cantidad": 600,
+        "fijo": true
+      },
+      {
+        "alimento": "semillas-sesamo",
+        "cantidad": 32,
+        "fijo": true
+      },
+      {
+        "alimento": "lentejas",
+        "cantidad": 260,
+        "ajustable": true,
+        "minimo": 160,
+        "maximo": 460
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 320
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 240
+      },
+      {
+        "alimento": "rucula",
+        "cantidad": 120
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 32,
+        "ajustable": true,
+        "minimo": 14,
+        "maximo": 64
+      }
+    ],
+    "pasos": [
+      "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+      "Secar {el merluza}, salar y cubrir de un lado con {el semillas-sesamo}, apretando.",
+      "Mezclar {el lentejas} con {el tomate} en cubos, {el zanahoria rallado}, {el rucula}, vinagre, mostaza y la mitad {del aceite-oliva}.",
+      "Cocinar {el merluza} con el resto {del aceite-oliva}, 4 minutos del lado del sésamo y 2 del otro. Servir con la ensalada."
+    ]
+  },
+  {
+    "id": "bife-quinoa-remolacha-rucula",
+    "titulo": "Bife con quinoa, remolacha y rúcula",
+    "descripcion": "La remolacha asada va tibia, con vinagre y mostaza. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "nalga",
+        "cantidad": 440
+      },
+      {
+        "alimento": "quinoa",
+        "cantidad": 240,
+        "ajustable": true,
+        "minimo": 110,
+        "maximo": 460
+      },
+      {
+        "alimento": "remolacha",
+        "cantidad": 440
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 240
+      },
+      {
+        "alimento": "rucula",
+        "cantidad": 120
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 56
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 210 °C. Hornear {el remolacha} y {el zanahoria} en cubos chicos con un tercio {del aceite-oliva} y sal, 30 minutos.",
+      "Lavar {el quinoa} y cocinar en el doble de agua con sal, {tiempo quinoa=12 minutos}.",
+      "{si nalga:bife} Salar {el nalga} y {nalga:cocinarlo} en una plancha bien caliente con un tercio {del aceite-oliva}, 2 minutos por lado. Dejar reposar 3 minutos y cortar en tiras.",
+      "{si nalga:picada} Dorar {el nalga} en una olla ancha con un tercio {del aceite-oliva}, {nalga:desgranándolo} con una cuchara de madera, 6 minutos. Salar.",
+      "Mezclar {el quinoa}, {el remolacha}, {el zanahoria} y {el rucula} con vinagre, mostaza y el resto {del aceite-oliva}. Servir con {el nalga} arriba."
+    ]
+  },
+  {
+    "id": "tofu-garbanzos-coliflor-curcuma",
+    "titulo": "Tofu con garbanzos y coliflor a la cúrcuma",
+    "descripcion": "Un guiso amarillo y especiado, todo vegetal. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "vegana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "tofu-firme",
+        "cantidad": 520
+      },
+      {
+        "alimento": "garbanzos-lata",
+        "cantidad": 400
+      },
+      {
+        "alimento": "coliflor",
+        "cantidad": 600
+      },
+      {
+        "alimento": "arvejas-congeladas",
+        "cantidad": 240
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 240
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 120
+      },
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 130,
+        "ajustable": true,
+        "minimo": 40,
+        "maximo": 380
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 10,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 44
+      }
+    ],
+    "pasos": [
+      "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+      "{si tofu-firme:pieza} Cortar {el tofu-firme} en trozos de 3 cm y {tofu-firme:dorarlo} en una olla ancha con la mitad {del aceite-girasol}, 5 minutos. Retirar.",
+      "{si tofu-firme:picada} Dorar {el tofu-firme} en una olla ancha con la mitad {del aceite-girasol}, {tofu-firme:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+      "Rehogar {el cebolla picado} con el resto {del aceite-girasol} y sal, 6 minutos. Sumar ajo, cúrcuma y comino.",
+      "Agregar {el coliflor} en ramitos, {el garbanzos-lata}, {el tomate-lata} {tomate-lata:triturado} y 300 ml de agua. Cocinar tapado 12 minutos.",
+      "Sumar {el arvejas-congeladas} y {el tofu-firme}, 5 minutos más. Servir con {el arroz-integral}."
+    ]
+  },
+  {
+    "id": "fideos-crema-zapallo-pollo",
+    "titulo": "Fideos integrales con crema de zapallo y pollo",
+    "descripcion": "La crema es zapallo licuado con requesón, sin crema de leche. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 35,
+    "rinde": 4,
+    "etiquetas": [
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "fideos-integrales",
+        "cantidad": 280,
+        "ajustable": true,
+        "minimo": 140,
+        "maximo": 500
+      },
+      {
+        "alimento": "zapallo",
+        "cantidad": 640
+      },
+      {
+        "alimento": "pechuga-pollo",
+        "cantidad": 360
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 320
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 120
+      },
+      {
+        "alimento": "requeson",
+        "cantidad": 100
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 52
+      }
+    ],
+    "pasos": [
+      "Hervir {el zapallo} en cubos con {el cebolla} en trozos 15 minutos. Colar y licuar con {el requeson}, nuez moscada y sal.",
+      "Cocinar {el fideos-integrales} en agua con sal {tiempo fideos-integrales=10 minutos}. Guardar media taza del agua antes de colar.",
+      "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en trozos de 3 cm y {pechuga-pollo:dorarlo} en una olla ancha con {el aceite-oliva}, 5 minutos. Retirar.",
+      "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una olla ancha con {el aceite-oliva}, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+      "En la misma olla, ablandar {el espinaca} 2 minutos. Sumar la crema, {el pechuga-pollo} y {el fideos-integrales}, y aflojar con el agua guardada."
+    ]
+  },
+  {
+    "id": "bowl-soja-especiada-porotos-repollo",
+    "titulo": "Bowl de soja especiada con porotos negros",
+    "descripcion": "Soja con pimentón ahumado y comino, repollo crocante y porotos. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "económica",
+      "vegana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 120
+      },
+      {
+        "alimento": "porotos-negros",
+        "cantidad": 160
+      },
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 170,
+        "ajustable": true,
+        "minimo": 60,
+        "maximo": 400
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 400
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 240
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 240
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 32,
+        "ajustable": true,
+        "minimo": 14,
+        "maximo": 64
+      }
+    ],
+    "pasos": [
+      "Usar {el porotos-negros} {porotos-negros:hervido}: de una tanda del freezer, o remojados la noche anterior y hervidos {tiempo porotos-negros=60 minutos}.",
+      "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+      "Dorar {el soja-texturizada} con la mitad {del aceite-girasol}, pimentón ahumado, comino y ajo, 6 minutos. Sumar {el tomate-lata} {tomate-lata:triturado} y cocinar 8 minutos.",
+      "Mezclar {el repollo} en tiras finas y {el zanahoria rallado} con limón, sal y el resto {del aceite-girasol}.",
+      "Armar cada bowl con {el arroz-integral}, {el porotos-negros}, {el soja-texturizada} y la ensalada."
+    ]
+  },
+  {
+    "id": "lentejas-brocoli-huevo-mostaza",
+    "titulo": "Lentejas tibias con brócoli, huevo y mostaza",
+    "descripcion": "Una ensalada que se come tibia y también se lleva al trabajo. Cuatro porciones.",
+    "tipoComida": "almuerzo",
+    "tiempoMinutos": 35,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "vegetariana",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas",
+        "cantidad": 300,
+        "ajustable": true,
+        "minimo": 200,
+        "maximo": 480
+      },
+      {
+        "alimento": "brocoli",
+        "cantidad": 600
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 220,
+        "fijo": true
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 24,
+        "ajustable": true,
+        "minimo": 10,
+        "maximo": 60
+      }
+    ],
+    "pasos": [
+      "Hervir {el lentejas} en agua sin sal {tiempo lentejas=25 minutos}, sin que se deshagan, y colar.",
+      "Hervir {el huevos} 10 minutos, enfriar, pelar y cortar en cuartos.",
+      "Saltear {el brocoli} en ramitos chicos y {el morron-rojo} en tiras con la mitad {del aceite-oliva} y un chorro de agua, 7 minutos.",
+      "Mezclar con {el lentejas}, 2 cucharadas de mostaza, vinagre y el resto {del aceite-oliva}. Servir con {el huevos}."
+    ]
+  },
+  {
+    "id": "sopa-garbanzos-pollo-espinaca",
+    "titulo": "Sopa de garbanzos, pollo y espinaca",
+    "descripcion": "De plato hondo y cuchara, con limón al final. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 35,
+    "rinde": 4,
+    "etiquetas": [
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "muslo-pollo",
+        "cantidad": 320
+      },
+      {
+        "alimento": "garbanzos-lata",
+        "cantidad": 600
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 320
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 240
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 160
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 300,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 800
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 10,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 44
+      }
+    ],
+    "pasos": [
+      "{si muslo-pollo:pieza} Cortar {el muslo-pollo} en trozos de 3 cm y {muslo-pollo:dorarlo} en una olla ancha con la mitad {del aceite-oliva}, 5 minutos. Retirar.",
+      "{si muslo-pollo:picada} Dorar {el muslo-pollo} en una olla ancha con la mitad {del aceite-oliva}, {muslo-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+      "Rehogar {el cebolla picado} y {el zanahoria} en rodajas con el resto {del aceite-oliva}, 6 minutos.",
+      "Sumar {el papa} en cubos, {el garbanzos-lata}, {el muslo-pollo}, comino y 1,2 litros de agua. Cocinar 18 minutos y pisar algunos cubos para espesar.",
+      "Agregar {el espinaca}, 2 minutos más, y servir con limón."
+    ]
+  },
+  {
+    "id": "pavo-salteado-repollo-arroz",
+    "titulo": "Pavo salteado con repollo y arroz integral",
+    "descripcion": "Como el relleno de un arrollado primavera, pero en plato. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 35,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pavo-picado",
+        "cantidad": 400
+      },
+      {
+        "alimento": "repollo",
+        "cantidad": 600
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 240
+      },
+      {
+        "alimento": "arroz-integral",
+        "cantidad": 220,
+        "ajustable": true,
+        "minimo": 100,
+        "maximo": 440
+      },
+      {
+        "alimento": "semillas-sesamo",
+        "cantidad": 16,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 40
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 12,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 44
+      }
+    ],
+    "pasos": [
+      "Cocinar {el arroz-integral} en el doble de agua con sal, tapado y a fuego bajo, {tiempo arroz-integral=30 minutos}.",
+      "{si pavo-picado:picada} Dorar {el pavo-picado} en una olla ancha con la mitad {del aceite-girasol}, {pavo-picado:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+      "Saltear {el repollo} en tiras finas y {el zanahoria rallado} con el resto {del aceite-girasol} a fuego fuerte, 6 minutos, con ajo y jengibre.",
+      "Volver {el pavo-picado}, sumar 2 cucharadas de salsa de soja y servir sobre {el arroz-integral} con {el semillas-sesamo}."
+    ]
+  },
+  {
+    "id": "tilapia-berenjena-zapallito-porotos",
+    "titulo": "Tilapia sobre verduras guisadas y porotos blancos",
+    "descripcion": "El pescado se termina al vapor sobre la salsa, sin ensuciar nada más. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 45,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "tilapia",
+        "cantidad": 560,
+        "fijo": true
+      },
+      {
+        "alimento": "berenjena",
+        "cantidad": 400
+      },
+      {
+        "alimento": "zapallito",
+        "cantidad": 400
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 320
+      },
+      {
+        "alimento": "porotos-blancos-lata",
+        "cantidad": 480,
+        "ajustable": true,
+        "minimo": 240,
+        "maximo": 800
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 160
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 28,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 60
+      }
+    ],
+    "pasos": [
+      "Dorar {el berenjena} en cubos con la mitad {del aceite-oliva}, 7 minutos. Sumar {el cebolla picado}, {el zapallito} en cubos y el resto {del aceite-oliva}, 7 minutos más.",
+      "Agregar {el tomate-lata} {tomate-lata:triturado}, {el porotos-blancos-lata}, ajo, tomillo y sal. Cocinar 12 minutos.",
+      "Apoyar {el tilapia} arriba con sal y pimienta, tapar y cocinar 7 minutos."
+    ]
+  },
+  {
+    "id": "tortillas-lentejas-rojas-espinaca",
+    "titulo": "Tortillas de lentejas rojas con espinaca y requesón",
+    "descripcion": "La masa es lentejas remojadas y licuadas, sin harina. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "vegetariana",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "lentejas-rojas",
+        "cantidad": 300,
+        "fijo": true
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 240
+      },
+      {
+        "alimento": "requeson",
+        "cantidad": 280
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 320
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 160
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 20,
+        "ajustable": true,
+        "minimo": 8,
+        "maximo": 56
+      }
+    ],
+    "pasos": [
+      "Remojar {el lentejas-rojas} 3 horas, colar y licuar con 450 ml de agua, comino y sal hasta que quede liso.",
+      "Cocinar 8 tortillas finas en una sartén con dos tercios {del aceite-oliva}, 2 minutos por lado.",
+      "Ablandar {el espinaca} en la misma sartén con ajo, 2 minutos, y mezclar con {el requeson}. Rellenar.",
+      "Servir con {el tomate} y {el zanahoria rallado}, con limón y el resto {del aceite-oliva}."
+    ]
+  },
+  {
+    "id": "budin-brocoli-atun-papa",
+    "titulo": "Budín salado de brócoli, papa y atún",
+    "descripcion": "Como una tarta, pero sin masa. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 50,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "brocoli",
+        "cantidad": 640
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 560,
+        "ajustable": true,
+        "minimo": 240,
+        "maximo": 1000
+      },
+      {
+        "alimento": "atun-al-agua",
+        "cantidad": 360,
+        "fijo": true
+      },
+      {
+        "alimento": "huevos",
+        "cantidad": 165,
+        "fijo": true
+      },
+      {
+        "alimento": "claras",
+        "cantidad": 160,
+        "fijo": true
+      },
+      {
+        "alimento": "requeson",
+        "cantidad": 160
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 160
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 16,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 48
+      }
+    ],
+    "pasos": [
+      "Hervir {el papa} en rodajas finas 8 minutos, sumar {el brocoli} en ramitos 3 minutos más y colar.",
+      "Rehogar {el cebolla picado} con {el aceite-oliva} y sal, 6 minutos.",
+      "Precalentar el horno a 190 °C. Batir {el huevos} y {el claras} con {el requeson}, sal y nuez moscada. Mezclar con {el papa}, {el brocoli}, {el cebolla} y {el atun-al-agua} {atun-al-agua:escurrido}, y hornear en una fuente 30 minutos."
+    ]
+  },
+  {
+    "id": "cazuela-sardinas-papa-morron",
+    "titulo": "Cazuela de sardinas, papa y morrón",
+    "descripcion": "Casi todo sale de la alacena, y trae el omega 3 de las sardinas. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 35,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "sardinas-lata",
+        "cantidad": 320,
+        "fijo": true
+      },
+      {
+        "alimento": "papa",
+        "cantidad": 560,
+        "ajustable": true,
+        "minimo": 240,
+        "maximo": 1000
+      },
+      {
+        "alimento": "porotos-blancos-lata",
+        "cantidad": 400
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 320
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 320
+      },
+      {
+        "alimento": "espinaca",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 12,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 40
+      }
+    ],
+    "pasos": [
+      "Rehogar {el cebolla} en pluma y {el morron-rojo} en tiras con {el aceite-oliva}, 8 minutos.",
+      "Sumar {el papa} en rodajas, {el tomate-lata} {tomate-lata:triturado}, laurel, pimentón y 500 ml de agua. Cocinar tapado 15 minutos.",
+      "Agregar {el porotos-blancos-lata}, {el espinaca} y {el sardinas-lata} {sardinas-lata:escurrido}, sin romperlas. 4 minutos más."
+    ]
+  },
+  {
+    "id": "pollo-vinagre-berza-porotos",
+    "titulo": "Pollo al vinagre con berza y porotos",
+    "descripcion": "Cebolla dorada, un buen chorro de vinagre y laurel. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 35,
+    "rinde": 4,
+    "etiquetas": [
+      "nutritiva",
+      "sin gluten",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "pechuga-pollo",
+        "cantidad": 420
+      },
+      {
+        "alimento": "porotos-lata",
+        "cantidad": 600,
+        "ajustable": true,
+        "minimo": 320,
+        "maximo": 900
+      },
+      {
+        "alimento": "berza",
+        "cantidad": 480
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 240
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 200
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 28,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 60
+      }
+    ],
+    "pasos": [
+      "{si pechuga-pollo:pieza} Cortar {el pechuga-pollo} en trozos de 3 cm y {pechuga-pollo:dorarlo} en una olla ancha con la mitad {del aceite-oliva}, 5 minutos. Retirar.",
+      "{si pechuga-pollo:picada} Dorar {el pechuga-pollo} en una olla ancha con la mitad {del aceite-oliva}, {pechuga-pollo:desgranándolo} con una cuchara de madera, 6 minutos. Retirar.",
+      "Dorar {el cebolla} en pluma y {el zanahoria} en rodajas finas con el resto {del aceite-oliva}, 10 minutos. Echar 4 cucharadas de vinagre y laurel y dejar evaporar 1 minuto.",
+      "Sumar {el berza} en tiras finas, {el porotos-lata} y una taza de agua, 8 minutos. Volver {el pechuga-pollo} 3 minutos y servir."
+    ]
+  },
+  {
+    "id": "pizza-garbanzo-atun-morron",
+    "titulo": "Pizza de garbanzo con atún y morrón",
+    "descripcion": "La base es una fainá fina y crocante, sin gluten. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 40,
+    "rinde": 4,
+    "etiquetas": [
+      "sin gluten",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "harina-garbanzo",
+        "cantidad": 320,
+        "ajustable": true,
+        "minimo": 220,
+        "maximo": 480,
+        "fijo": true
+      },
+      {
+        "alimento": "atun-al-agua",
+        "cantidad": 320,
+        "fijo": true
+      },
+      {
+        "alimento": "morron-rojo",
+        "cantidad": 280
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 240
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 120
+      },
+      {
+        "alimento": "muzzarella",
+        "cantidad": 80,
+        "ajustable": true,
+        "minimo": 0,
+        "maximo": 140
+      },
+      {
+        "alimento": "rucula",
+        "cantidad": 80,
+        "fijo": true
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 16,
+        "ajustable": true,
+        "minimo": 6,
+        "maximo": 48
+      }
+    ],
+    "pasos": [
+      "Precalentar el horno a 230 °C. Batir {el harina-garbanzo} con 600 ml de agua, sal y la mitad {del aceite-oliva}. Dejar 15 minutos, volcar en dos pizzeras aceitadas y hornear 15 minutos.",
+      "Saltear {el cebolla} y {el morron-rojo} en tiras con el resto {del aceite-oliva}, 7 minutos.",
+      "Cubrir con las verduras, {el tomate} en rodajas, {el atun-al-agua} {atun-al-agua:escurrido}, {el muzzarella rallado} y orégano. Hornear 8 minutos y terminar con {el rucula}."
+    ]
+  },
+  {
+    "id": "hamburguesas-carne-remolacha",
+    "titulo": "Hamburguesas de carne y remolacha con ensalada de porotos",
+    "descripcion": "La remolacha rallada las deja jugosas y rinden más. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 35,
+    "rinde": 4,
+    "etiquetas": [
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "carne-picada-magra",
+        "cantidad": 360,
+        "fijo": true
+      },
+      {
+        "alimento": "remolacha",
+        "cantidad": 200,
+        "fijo": true
+      },
+      {
+        "alimento": "avena",
+        "cantidad": 60,
+        "fijo": true
+      },
+      {
+        "alimento": "porotos-lata",
+        "cantidad": 520,
+        "ajustable": true,
+        "minimo": 260,
+        "maximo": 800
+      },
+      {
+        "alimento": "lechuga",
+        "cantidad": 200,
+        "fijo": true
+      },
+      {
+        "alimento": "tomate",
+        "cantidad": 320
+      },
+      {
+        "alimento": "aceite-oliva",
+        "cantidad": 8,
+        "ajustable": true,
+        "minimo": 4,
+        "maximo": 44
+      }
+    ],
+    "pasos": [
+      "Mezclar {el carne-picada-magra} con {el remolacha rallado}, {el avena}, ajo, comino y sal. Dejar 10 minutos y formar 8 hamburguesas finas.",
+      "Cocinarlas en una plancha caliente con un tercio {del aceite-oliva}, 4 minutos por lado, hasta que no queden rosadas.",
+      "Mezclar {el porotos-lata} {porotos-lata:escurrido}, {el lechuga} y {el tomate} en cubos con vinagre y el resto {del aceite-oliva}. Servir juntos."
+    ]
+  },
+  {
+    "id": "guiso-cebada-champinones-soja",
+    "titulo": "Guiso de cebada, champiñones y soja",
+    "descripcion": "Espeso y otoñal, todo vegetal. Se congela bien. Cuatro porciones.",
+    "tipoComida": "cena",
+    "tiempoMinutos": 55,
+    "rinde": 4,
+    "etiquetas": [
+      "vegana",
+      "sin lactosa",
+      "alto en proteína"
+    ],
+    "ingredientes": [
+      {
+        "alimento": "cebada-integral",
+        "cantidad": 220,
+        "ajustable": true,
+        "minimo": 110,
+        "maximo": 420
+      },
+      {
+        "alimento": "soja-texturizada",
+        "cantidad": 140
+      },
+      {
+        "alimento": "champinones",
+        "cantidad": 480
+      },
+      {
+        "alimento": "zanahoria",
+        "cantidad": 240
+      },
+      {
+        "alimento": "cebolla",
+        "cantidad": 200
+      },
+      {
+        "alimento": "tomate-lata",
+        "cantidad": 240
+      },
+      {
+        "alimento": "aceite-girasol",
+        "cantidad": 28,
+        "ajustable": true,
+        "minimo": 12,
+        "maximo": 60
+      }
+    ],
+    "pasos": [
+      "{si soja-texturizada} Hidratar {el soja-texturizada=soja} 10 minutos en agua caliente con sal y {soja-texturizada:escurrirlo} apretando bien.",
+      "Dorar {el champinones} en láminas con la mitad {del aceite-girasol} a fuego fuerte, 6 minutos. Retirar.",
+      "Rehogar {el cebolla picado} y {el zanahoria} en cubos con el resto {del aceite-girasol}, 6 minutos. Sumar {el soja-texturizada}, tomillo y pimentón, 4 minutos.",
+      "Agregar {el cebada-integral}, {el tomate-lata} {tomate-lata:triturado} y 1,2 litros de agua. Cocinar tapado {tiempo cebada-integral=40 minutos}, sumar {el champinones} y servir."
+    ]
   }
 ]

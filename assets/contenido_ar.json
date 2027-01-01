@@ -237,6 +237,21 @@
   },
   "scons-integrales-calabacin": {
    "titulo": "Scons integrales de calabaza"
+  },
+  "tostadas-porotos-negros-requeson": {
+   "titulo": "Tostadas con porotos negros y queso cottage"
+  },
+  "pancitos-zapallo-avena-requeson": {
+   "titulo": "Pancitos de zapallo y avena con queso cottage"
+  },
+  "cerdo-mostaza-boniato-chauchas": {
+   "titulo": "Cerdo a la mostaza con batata, garbanzos y chauchas"
+  },
+  "fideos-crema-zapallo-pollo": {
+   "descripcion": "La crema es zapallo licuado con queso cottage, sin crema de leche. Cuatro porciones."
+  },
+  "tortillas-lentejas-rojas-espinaca": {
+   "titulo": "Tortillas de lentejas rojas con espinaca y queso cottage"
   }
  }
 }
