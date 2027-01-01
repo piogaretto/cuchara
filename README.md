@@ -5,6 +5,10 @@
 App Flutter (Android primero) de recetas saludables que se adaptan al objetivo
 calórico de cada persona.
 
+El código se puede ver, pero **todos los derechos están reservados** (ver [LICENSE](LICENSE)).
+La app se descarga desde las [Releases](https://github.com/piogaretto/cuchara/releases/latest)
+y está preparada para Google Play ([docs/PLAY_STORE.md](docs/PLAY_STORE.md)).
+
 ## Cómo correrla
 
 ```bash

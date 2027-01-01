@@ -59,6 +59,18 @@ android {
         }
     }
 
+    // Dos sabores de la misma app (mismo paquete y misma clave de firma):
+    //  - directo: el APK que se reparte por GitHub, con la actualización propia.
+    //  - play:    el AAB para Play Store, sin actualización propia
+    //             (src/play/AndroidManifest.xml saca el permiso de instalar).
+    // `flutter run` y `flutter build` sin --flavor usan "directo"
+    // (default-flavor en pubspec.yaml).
+    flavorDimensions += "canal"
+    productFlavors {
+        create("directo") { dimension = "canal" }
+        create("play") { dimension = "canal" }
+    }
+
     buildTypes {
         release {
             signingConfig = signingConfigs.findByName("release")

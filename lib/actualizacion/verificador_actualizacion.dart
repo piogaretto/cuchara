@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show appFlavor;
 import 'package:material_ui/material_ui.dart';
 import 'package:ota_update/ota_update.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -11,7 +12,9 @@ import '../l10n/traducir.dart';
 
 /// Al abrir la app se fija si hay una versión nueva publicada y, si la hay,
 /// ofrece instalarla. Solo corre en Android y en compilaciones release:
-/// en debug y en los tests no sale a la red.
+/// en debug y en los tests no sale a la red. Tampoco en la versión de
+/// Play Store (sabor `play`): ahí actualiza Play, y Play no permite que una
+/// app se instale versiones por su cuenta.
 class VerificadorActualizacion extends StatefulWidget {
   const VerificadorActualizacion({super.key, required this.child, this.activo});
 
@@ -28,7 +31,8 @@ class _VerificadorActualizacionState extends State<VerificadorActualizacion> {
   @override
   void initState() {
     super.initState();
-    final activo = widget.activo ?? (!kIsWeb && Platform.isAndroid && kReleaseMode);
+    final activo = widget.activo ??
+        (!kIsWeb && Platform.isAndroid && kReleaseMode && appFlavor != 'play');
     if (activo) unawaited(_verificar());
   }
 

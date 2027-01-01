@@ -29,4 +29,5 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test test/
-      - run: flutter build apk --debug
+      - run: flutter build apk --debug --flavor directo
+      - run: flutter build apk --debug --flavor play

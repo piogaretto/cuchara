@@ -1,0 +1,15 @@
+<!-- Versión de Play Store (sabor "play"): Play no deja que una app se baje e
+     instale versiones nuevas por su cuenta, así que acá se saca todo lo de
+     la actualización propia (permiso, ota_update). Las actualizaciones
+     llegan por Play. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove"/>
+    <application>
+        <provider
+            android:name="sk.fourq.otaupdate.OtaUpdateFileProvider"
+            android:authorities="${applicationId}.ota_update_provider"
+            tools:node="remove"/>
+        <receiver android:name="sk.fourq.otaupdate.InstallResultReceiver" tools:node="remove"/>
+    </application>
+</manifest>
