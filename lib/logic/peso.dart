@@ -3,7 +3,7 @@ import 'dart:math';
 import '../models/diario.dart';
 import '../models/perfil.dart';
 import '../models/peso.dart';
-import 'calculo_calorico.dart';
+import 'gasto_real.dart';
 
 /// Una pesada por día, de la más vieja a la más nueva. Si ese día hay una
 /// anotada a mano, vale esa; si no, la primera de Health Connect (la de la
@@ -103,7 +103,5 @@ double nuevoAjuste({required Perfil perfil, required double ritmo, required doub
   final actual = perfil.ajusteKcal;
   if (diferencia.abs() < 0.0015 * pesoKg) return actual;
   final paso = (diferencia * kcalPorKilo / 7 / 2).clamp(-pasoMaximo, pasoMaximo);
-  final piso = min(0.0, metaMinima(perfil) - metaSinAjuste(perfil));
-  final nuevo = (actual + paso).clamp(max(-ajusteMaximo, piso), ajusteMaximo);
-  return (nuevo / 10).round() * 10;
+  return limitarAjuste(perfil, actual + paso);
 }

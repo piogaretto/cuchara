@@ -768,6 +768,39 @@ void main() {
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/26_peso_$n.png'));
     });
+    testWidgets('gasto real $n', (t) async {
+      final hoy = DateTime(2026, 12, 17);
+      const ruido = [0.3, -0.2, 0.5, 0.1, -0.4, 0.2, 0.6, -0.1, 0.0, 0.4, -0.3];
+      DateTime hace(int i) => DateTime(hoy.year, hoy.month, hoy.day - i);
+      final repo = PerfilEnMemoria(_perfil, null, null, {
+        for (var i = 1; i <= 16; i++)
+          claveFecha(hace(i)): [
+            for (final c in [TipoComida.desayuno, TipoComida.almuerzo, if (i != 1) TipoComida.cena])
+              EntradaAlimento(alimentoId: 'arroz-blanco', cantidad: 200, comida: c, kcal: i == 1 ? 520 : 760 + i * 4),
+          ],
+      })
+        ..pesos = [for (var i = 21; i >= 0; i--) RegistroPeso(fecha: hace(i), kg: 75.6 - (21 - i) * 0.03 + ruido[i % 11])];
+      t.view.physicalSize = const Size(1080, 2340);
+      t.view.devicePixelRatio = 2.625;
+      t.platformDispatcher.platformBrightnessTestValue = b;
+      await t.pumpWidget(ProviderScope(
+        overrides: [
+          ...datosDePrueba(_perfil).skip(1),
+          repositorioPerfilProvider.overrideWithValue(repo),
+          hoyProvider.overrideWithValue(hoy),
+        ],
+        child: const RecetasApp(),
+      ));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/71_para_vos_meta_nueva_$n.png'));
+      await t.tap(find.text('Perfil'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Tu peso'));
+      await t.tap(find.text('Ver todo'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Tu gasto real'));
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/72_gasto_real_$n.png'));
+    });
     testWidgets('meta minima $n', (t) async {
       await _app(
           t,

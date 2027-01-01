@@ -78,6 +78,14 @@ class PerfilEnMemoria extends RepositorioPerfil {
   @override
   Future<void> guardarPesos(List<RegistroPeso> p) async => pesos = p;
 
+  Map<String, bool> diasCompletos = {};
+
+  @override
+  Future<Map<String, bool>> cargarDiasCompletos() async => diasCompletos;
+
+  @override
+  Future<void> guardarDiasCompletos(Map<String, bool> d) async => diasCompletos = d;
+
   AjustePeso ajustePeso = const AjustePeso();
 
   @override

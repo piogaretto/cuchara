@@ -2,10 +2,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/health_connect.dart';
+import '../logic/gasto_real.dart';
 import '../logic/peso.dart';
 import '../models/diario.dart';
+import '../models/perfil.dart';
 import '../models/peso.dart';
 import 'entrenamientos.dart';
+import 'gasto_real.dart';
 import 'providers.dart';
 import '../l10n/traducir.dart';
 
@@ -112,7 +115,8 @@ final resumenPesoProvider = FutureProvider<ResumenPeso?>((ref) async {
 
 /// Lleva al perfil lo que dice la balanza: el peso (la tendencia, que no
 /// salta con el agua del día) y, una vez por semana, la corrección de la
-/// meta según el ritmo al que se baja o sube. Se llama al abrir la app, al
+/// meta: con el gasto real si se anota lo que se come y, si no, según el
+/// ritmo al que se baja o sube. Se llama al abrir la app, al
 /// volver a ella y al anotar un peso.
 Future<void> revisarPeso(WidgetRef ref) async {
   try {
@@ -129,13 +133,27 @@ Future<void> revisarPeso(WidgetRef ref) async {
     }
     if (!ajuste.activo || perfil.menor) {
       if (nuevo.ajusteKcal != 0) nuevo = nuevo.conPeso(ajusteKcal: 0);
+      if (ajuste.aviso != 0) await ref.read(ajustePesoProvider.notifier).poner(ajuste.copiar(aviso: 0));
     } else if (!perfil.gestante) {
       final revisado = ajuste.revisado == null ? null : fechaDeClave(ajuste.revisado!);
       final toca = revisado == null || soloFecha(hoy).difference(revisado).inDays >= 7;
       final ritmo = ritmoSemanal(pesadas, hoy);
       if (toca && ritmo != null) {
-        nuevo = nuevo.conPeso(ajusteKcal: nuevoAjuste(perfil: nuevo, ritmo: ritmo, pesoKg: nuevo.pesoKg!));
-        await ref.read(ajustePesoProvider.notifier).poner(ajuste.copiar(revisado: claveFecha(hoy)));
+        final gasto = (await ref.read(gastoRealProvider.future))?.kcal;
+        nuevo = nuevo.conPeso(
+          ajusteKcal: gasto == null
+              ? nuevoAjuste(perfil: nuevo, ritmo: ritmo, pesoKg: nuevo.pesoKg!)
+              : ajusteConGasto(
+                  perfil: nuevo,
+                  gasto: gasto,
+                  gastoExtra: await _gastoExtraPromedio(ref, perfil, hoy),
+                  pesoKg: nuevo.pesoKg!,
+                ),
+        );
+        await ref.read(ajustePesoProvider.notifier).poner(ajuste.copiar(
+              revisado: claveFecha(hoy),
+              aviso: ajuste.aviso + nuevo.ajusteKcal - perfil.ajusteKcal,
+            ));
       }
     }
     if (nuevo.pesoKg != perfil.pesoKg || nuevo.ajusteKcal != perfil.ajusteKcal) {
@@ -144,4 +162,15 @@ Future<void> revisarPeso(WidgetRef ref) async {
   } catch (e) {
     debugPrint('Peso: $e');
   }
+}
+
+/// Lo entrenado por día en las tres semanas que mira el gasto real. Sin
+/// Health Connect es siempre el del perfil.
+Future<double> _gastoExtraPromedio(WidgetRef ref, Perfil perfil, DateTime hoy) async {
+  if (!await ref.read(healthConnectActivoProvider.future)) return perfil.gastoExtra;
+  final dias = await Future.wait([
+    for (var i = 1; i <= ventanaRitmo; i++)
+      ref.read(perfilDelDiaProvider(claveFecha(DateTime(hoy.year, hoy.month, hoy.day - i))).future),
+  ]);
+  return dias.fold<double>(0, (s, p) => s + (p ?? perfil).gastoExtra) / dias.length;
 }

@@ -5,10 +5,12 @@ import '../../data/health_connect.dart';
 import '../../logic/calculo_calorico.dart';
 import '../../models/diario.dart';
 import '../../state/entrenamientos.dart';
+import '../../state/gasto_real.dart';
 import '../../state/peso.dart';
 import '../../state/providers.dart';
 import '../tema/tema.dart';
 import '../widgets/comunes.dart';
+import '../widgets/gasto_real.dart';
 import '../widgets/hoja.dart';
 import '../widgets/peso.dart';
 import '../../l10n/traducir.dart';
@@ -91,6 +93,21 @@ class _PesoPageState extends ConsumerState<PesoPage> {
                       ),
                     ],
                   ),
+                if (ref.watch(gastoRealProvider).value case final gasto?)
+                  Bloque(
+                    titulo: 'Tu gasto real'.tr,
+                    icono: Icons.local_fire_department_outlined,
+                    children: [
+                      const EstadoGasto(),
+                      const SizedBox(height: 8),
+                      Text(
+                        'Comparamos lo que comiste con cómo cambió tu peso en tres semanas. Hoy no cuenta, porque no terminó.'.tr,
+                        style: secundario,
+                      ),
+                      for (final d in gasto.dudosos)
+                        PreguntaDia(d, key: ValueKey(d), padding: const EdgeInsets.only(top: 12)),
+                    ],
+                  ),
                 Bloque(
                   titulo: 'Tu meta según tu peso'.tr,
                   icono: Icons.tune,
@@ -98,7 +115,7 @@ class _PesoPageState extends ConsumerState<PesoPage> {
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text('Ajustar mi meta sola'.tr),
-                      subtitle: Text('Una vez por semana, según el ritmo al que bajás o subís.'.tr),
+                      subtitle: Text('Una vez por semana, según tu peso y lo que anotás que comés.'.tr),
                       value: ajuste?.activo ?? true,
                       onChanged: ajuste == null
                           ? null
@@ -110,8 +127,8 @@ class _PesoPageState extends ConsumerState<PesoPage> {
                     const EstadoAjuste(),
                     const SizedBox(height: 8),
                     Text(
-                      'Corregimos la mitad de la diferencia por semana, hasta 500 kcal en total. En un día sin entrenar '
-                      'tu meta nunca baja de ${piso.round()} kcal.'.tr,
+                      'Si sabemos tu gasto real, tu meta sale de ahí; si no, miramos solo la balanza. Cambia hasta 200 kcal '
+                      'por semana y 500 en total. En un día sin entrenar tu meta nunca baja de ${piso.round()} kcal.'.tr,
                       style: secundario,
                     ),
                   ],

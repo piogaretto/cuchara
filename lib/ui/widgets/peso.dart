@@ -17,6 +17,7 @@ import '../pages/peso_page.dart';
 import '../tema/tema.dart';
 import 'calendario.dart';
 import 'comunes.dart';
+import 'gasto_real.dart';
 import 'hoja.dart';
 import '../../l10n/traducir.dart';
 
@@ -76,6 +77,8 @@ class BloquePeso extends ConsumerWidget {
           child: GraficaPeso(resumen: resumen, desde: DateTime(hoy.year, hoy.month, hoy.day - 30), hasta: hoy),
         ),
         const SizedBox(height: 12),
+        const EstadoGasto(),
+        const SizedBox(height: 8),
         const EstadoAjuste(),
         const SizedBox(height: 8),
         Wrap(

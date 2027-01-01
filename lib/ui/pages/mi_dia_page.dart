@@ -19,6 +19,7 @@ import '../../state/juego.dart';
 import '../../state/providers.dart';
 import '../tema/colores_nutrientes.dart';
 import '../tema/tema.dart';
+import '../widgets/gasto_real.dart';
 import '../widgets/animaciones.dart';
 import '../widgets/cambio_precio.dart';
 import '../widgets/campo_busqueda.dart';
@@ -153,6 +154,7 @@ class MiDiaPage extends ConsumerWidget {
             ),
           ],
         ),
+        SliverToBoxAdapter(child: PreguntaDia(ayer, padding: const EdgeInsets.fromLTRB(16, 0, 16, 12))),
         const _Guardadas(),
         const SliverToBoxAdapter(child: _TuSemana()),
         if (comido.isNotEmpty || (ref.watch(diaProvider).value?.isNotEmpty ?? false))

@@ -6,6 +6,7 @@ import '../../models/diario.dart';
 import '../../state/providers.dart';
 import 'informe_semanal_page.dart';
 import 'mi_dia_page.dart';
+import '../widgets/gasto_real.dart';
 import '../widgets/calendario.dart';
 import '../widgets/hoja.dart';
 import '../../l10n/traducir.dart';
@@ -91,6 +92,7 @@ class _DiarioPageState extends ConsumerState<DiarioPage> {
               ),
             ),
           ),
+          SliverToBoxAdapter(child: PreguntaDia(_fecha, padding: const EdgeInsets.fromLTRB(16, 0, 16, 12))),
           ...contenidoDelDia(
             context,
             ref,

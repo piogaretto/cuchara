@@ -24,7 +24,7 @@ class RegistroPeso {
 /// Si la meta se corrige sola según cómo va el peso, y cuándo se miró por
 /// última vez (se corrige una vez por semana).
 class AjustePeso {
-  const AjustePeso({this.activo = true, this.revisado, this.healthConnect = false});
+  const AjustePeso({this.activo = true, this.revisado, this.healthConnect = false, this.aviso = 0});
 
   final bool activo;
 
@@ -34,21 +34,28 @@ class AjustePeso {
   /// Traer el peso de Health Connect (balanzas, Samsung Health…).
   final bool healthConnect;
 
-  AjustePeso copiar({bool? activo, String? revisado, bool? healthConnect}) => AjustePeso(
+  /// Cuánto cambió la meta (kcal por día) desde que la persona cerró el
+  /// último aviso; 0 si no hay nada que contarle.
+  final double aviso;
+
+  AjustePeso copiar({bool? activo, String? revisado, bool? healthConnect, double? aviso}) => AjustePeso(
         activo: activo ?? this.activo,
         revisado: revisado ?? this.revisado,
         healthConnect: healthConnect ?? this.healthConnect,
+        aviso: aviso ?? this.aviso,
       );
 
   factory AjustePeso.fromJson(Map<String, dynamic> json) => AjustePeso(
         activo: json['activo'] as bool? ?? true,
         revisado: json['revisado'] as String?,
         healthConnect: json['healthConnect'] as bool? ?? false,
+        aviso: (json['aviso'] as num?)?.toDouble() ?? 0,
       );
 
   Map<String, dynamic> toJson() => {
         'activo': activo,
         if (revisado != null) 'revisado': revisado,
         'healthConnect': healthConnect,
+        if (aviso != 0) 'aviso': aviso,
       };
 }
