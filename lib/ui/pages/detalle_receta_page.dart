@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/compartir.dart';
 import '../../logic/a_gusto.dart';
+import '../../logic/cantidades_pasos.dart';
 import '../../logic/medidas.dart';
 import '../../logic/ajustador_receta.dart';
 import '../../logic/analisis_dia.dart';
@@ -164,6 +165,13 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
       return _verParaVos && ajustada != null ? e.conMetas(ajustada.meta, ajustada.metaProteina) : e;
     }
 
+    // Lo que va en cada paso: lo de esta versión y para estas porciones.
+    final enReceta = {
+      for (final f in filas)
+        if (f.mostrado != null) f.mostrado!.origen.id: f.cantidad * _porciones,
+    };
+    double? cantidadDe(Ingrediente i) => enReceta[i.origen.id];
+
     void cocinar() => Navigator.of(context).push(MaterialPageRoute(
           builder: (_) => CocinaPage(
             id: '${receta.id}-$_porciones-$paraVos',
@@ -178,8 +186,8 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
               for (final a in aGusto) (cantidad: '', nombre: '${a[0].toUpperCase()}${a.substring(1)}'),
             ],
             pasos: [
-              for (final paso in _pasos(paraVos ? filas : null, receta, pasos))
-                [for (final t in paso) if (t.estado != EstadoTramo.quitado) t.texto].join(),
+              for (final paso in _pasos(paraVos ? filas : null, receta, pasos, cantidadDe: cantidadDe))
+                [for (final t in paso) if (t.estado != EstadoTramo.quitado) t],
             ],
           ),
         ));
@@ -402,7 +410,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                   Text(_notaPasos(ajustada.personalizacion!), style: secundario),
                 ],
                 const SizedBox(height: 12),
-                for (final (k, paso) in _pasos(paraVos ? filas : null, receta, pasos).indexed)
+                for (final (k, paso) in _pasos(paraVos ? filas : null, receta, pasos, cantidadDe: cantidadDe).indexed)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 16),
                     child: Row(
@@ -429,6 +437,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                                         color: esquema.onSurfaceVariant,
                                         decoration: TextDecoration.lineThrough,
                                       ),
+                                    EstadoTramo.cantidad => TextStyle(color: esquema.onSurfaceVariant, fontFeatures: cifras),
                                   },
                                 ),
                             ]),
@@ -499,12 +508,13 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
 
   /// Los pasos con los ingredientes que se van a usar: con [filas] (la
   /// versión para vos), los reemplazos ya escritos y lo que se sacó, tachado.
-  List<List<TramoPaso>> _pasos(List<_Fila>? filas, Receta receta, List<String> pasos) {
-    if (filas == null) return resolverPasos(pasos, receta.ingredientes);
+  List<List<TramoPaso>> _pasos(List<_Fila>? filas, Receta receta, List<String> pasos, {CantidadDe? cantidadDe}) {
+    if (filas == null) return resolverPasos(pasos, receta.ingredientes, cantidadDe: cantidadDe);
     return resolverPasos(
       pasos,
       [for (final f in filas) if (f.mostrado != null && f.cantidad > 0) f.mostrado!],
       quitados: [for (final f in filas) if (f.mostrado == null || f.cantidad <= 0) f.mostrado ?? f.original],
+      cantidadDe: cantidadDe,
     );
   }
 

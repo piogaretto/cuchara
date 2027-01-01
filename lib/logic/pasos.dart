@@ -1,6 +1,7 @@
 import '../models/alimento.dart';
 import '../models/ingrediente.dart';
 import '../models/pais.dart';
+import 'cantidades_pasos.dart';
 import 'texto.dart';
 
 /// Los pasos de una receta nombran sus ingredientes con referencias que se
@@ -73,6 +74,9 @@ enum EstadoTramo {
 
   /// Un ingrediente que se sacó: dice el original, para tacharlo.
   quitado,
+
+  /// Cuánto va de lo que se acaba de nombrar: " (80 g)".
+  cantidad,
 }
 
 const _articulos = {
@@ -233,6 +237,7 @@ List<TramoPaso>? resolverPaso(
   List<Ingrediente> ingredientes, {
   Iterable<Ingrediente> quitados = const [],
   String? idioma,
+  CantidadesEnPasos? cantidades,
 }) {
   final lengua = idioma ?? paisActual.idioma;
   final tramos = <TramoPaso>[];
@@ -251,6 +256,25 @@ List<TramoPaso>? resolverPaso(
       if (i.origen.id == id) return i;
     }
     return null;
+  }
+
+  // La cantidad espera a las palabras que siguen al nombre: "los garbanzos
+  // hervidos (80 g)".
+  (String, String)? pendiente;
+  void escribirPendiente() {
+    final c = pendiente?.$2;
+    pendiente = null;
+    if (c == null) return;
+    final sigue = _aclaracion.firstMatch(paso.substring(desde));
+    if (sigue == null) {
+      tramos.add(TramoPaso(' ($c)', EstadoTramo.cantidad));
+    } else if (!_conPeso.hasMatch(sigue.group(0)!)) {
+      // "El tomate (sin la piel)" → "el tomate (4 medianos, sin la piel)".
+      tramos.add(TramoPaso(' ($c', EstadoTramo.cantidad));
+      texto(', ');
+      desde += 2;
+    }
+    // Si no, el paso ya trae su cantidad: "(40 g por persona)".
   }
 
   for (final m in referenciaEnPaso.allMatches(paso)) {
@@ -287,6 +311,14 @@ List<TramoPaso>? resolverPaso(
       } else {
         texto(t);
       }
+      final despues = paso.substring(m.end);
+      // El seitán no pesa lo que el gluten con que se hace.
+      if (cantidades != null && ref.nombra && !_esPreparado(ref, ing)) {
+        final c = cantidades.para(ing,
+            antes: paso.substring(0, m.start), despues: despues, deParte: ref.articulo == 'del' || ref.articulo == 'do');
+        if (c != null) pendiente = (ref.id, c);
+      }
+      if (pendiente != null && !despues.startsWith(' {${pendiente!.$1}:')) escribirPendiente();
     } else {
       final t = ref.escribir(quitado!.origen, lengua);
       if (ref.nombra) {
@@ -303,6 +335,15 @@ List<TramoPaso>? resolverPaso(
   }
   return tramos.where((t) => t.texto.isNotEmpty).toList();
 }
+
+/// Un paréntesis pegado al ingrediente, y si dice cuánto pesa.
+final _aclaracion = RegExp(r'^ \([^)]*\)?');
+final _conPeso = RegExp(r'\d (g|ml)\b');
+
+/// Si el paso nombra lo que se hizo con el alimento y no el alimento.
+bool _esPreparado(ReferenciaPaso ref, Ingrediente ing) =>
+    _comoQueda.containsKey(ing.alimento.id) &&
+    (ing.reemplazado || _comoQueda[ing.alimento.id]!.values.any((n) => n.$1 == ref.nombre));
 
 /// Pasos que la app suma sola cuando un alimento entra en lugar de otro que
 /// se cocina distinto, por forma original y forma nueva: una pechuga en una
@@ -350,14 +391,17 @@ String tiempoPara(String tiempo, Ingrediente ing) {
 
 /// Los pasos de la receta, resueltos; sin los que no corresponden y con los
 /// que suma un cambio de forma ([_pasosDeCambio]) antes del primero que usa
-/// ese ingrediente.
+/// ese ingrediente. Con [cantidadDe], cada paso dice además cuánto va de cada
+/// ingrediente ([CantidadesEnPasos]).
 List<List<TramoPaso>> resolverPasos(
   List<String> pasos,
   List<Ingrediente> ingredientes, {
   Iterable<Ingrediente> quitados = const [],
   String? idioma,
+  CantidadDe? cantidadDe,
 }) {
   final lengua = idioma ?? paisActual.idioma;
+  final cantidades = cantidadDe == null ? null : CantidadesEnPasos(cantidadDe);
   final extra = <int, List<String>>{};
   for (final i in ingredientes) {
     if (!i.reemplazado) continue;
@@ -374,8 +418,9 @@ List<List<TramoPaso>> resolverPasos(
   }
   return [
     for (final (k, p) in pasos.indexed) ...[
-      for (final e in extra[k] ?? const <String>[]) ?resolverPaso(e, ingredientes, idioma: lengua),
-      ?resolverPaso(p, ingredientes, quitados: quitados, idioma: lengua),
+      for (final e in extra[k] ?? const <String>[]) 
+        ?resolverPaso(e, ingredientes, idioma: lengua, cantidades: cantidades),
+      ?resolverPaso(p, ingredientes, quitados: quitados, idioma: lengua, cantidades: cantidades),
     ],
   ];
 }
