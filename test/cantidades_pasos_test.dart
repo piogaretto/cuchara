@@ -37,6 +37,17 @@ void main() {
     );
   });
 
+  test('lo escrito en el paso va a las mismas porciones que los ingredientes', () {
+    final p = resolverPasos(
+      ['Hervir {el lentejas} en 1 litro de agua.'],
+      [ing('lentejas', 80)],
+      idioma: 'es',
+      cantidadDe: (i) => i.cantidad * 2,
+      factor: 2 / 4,
+    );
+    expect(textoDePaso(p.single), 'Hervir las lentejas (160 g) en 500 ml de agua.');
+  });
+
   test('donde no se sabe cuánto va, no hay número', () {
     final ings = [ing('lentejas', 80)];
     expect(pasos(['Un poco {del lentejas}.', 'El resto {del lentejas}.', 'Servir {el lentejas}.'], ings),

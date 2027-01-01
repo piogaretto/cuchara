@@ -514,13 +514,17 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
 
   /// Los pasos con los ingredientes que se van a usar: con [filas] (la
   /// versión para vos), los reemplazos ya escritos y lo que se sacó, tachado.
+  /// Las medidas del texto van para las porciones elegidas.
   List<List<TramoPaso>> _pasos(List<_Fila>? filas, Receta receta, List<String> pasos, {CantidadDe? cantidadDe}) {
-    if (filas == null) return resolverPasos(pasos, receta.ingredientes, cantidadDe: cantidadDe);
+    // Los pasos de la gente son texto libre: no se sabe para cuántos están escritos.
+    final factor = receta.esDeComunidad ? 1.0 : _porciones / receta.rinde;
+    if (filas == null) return resolverPasos(pasos, receta.ingredientes, cantidadDe: cantidadDe, factor: factor);
     return resolverPasos(
       pasos,
       [for (final f in filas) if (f.mostrado != null && f.cantidad > 0) f.mostrado!],
       quitados: [for (final f in filas) if (f.mostrado == null || f.cantidad <= 0) f.mostrado ?? f.original],
       cantidadDe: cantidadDe,
+      factor: factor,
     );
   }
 

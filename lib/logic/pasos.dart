@@ -2,6 +2,7 @@ import '../models/alimento.dart';
 import '../models/ingrediente.dart';
 import '../models/pais.dart';
 import 'cantidades_pasos.dart';
+import 'escalar_pasos.dart';
 import 'texto.dart';
 
 /// Los pasos de una receta nombran sus ingredientes con referencias que se
@@ -392,13 +393,16 @@ String tiempoPara(String tiempo, Ingrediente ing) {
 /// Los pasos de la receta, resueltos; sin los que no corresponden y con los
 /// que suma un cambio de forma ([_pasosDeCambio]) antes del primero que usa
 /// ese ingrediente. Con [cantidadDe], cada paso dice además cuánto va de cada
-/// ingrediente ([CantidadesEnPasos]).
+/// ingrediente ([CantidadesEnPasos]). [factor], las porciones que se cocinan
+/// sobre las que rinde la receta, lleva a esa medida lo que el texto dice
+/// para la receta entera ([escalarPaso]).
 List<List<TramoPaso>> resolverPasos(
   List<String> pasos,
   List<Ingrediente> ingredientes, {
   Iterable<Ingrediente> quitados = const [],
   String? idioma,
   CantidadDe? cantidadDe,
+  double factor = 1,
 }) {
   final lengua = idioma ?? paisActual.idioma;
   final cantidades = cantidadDe == null ? null : CantidadesEnPasos(cantidadDe);
@@ -420,7 +424,13 @@ List<List<TramoPaso>> resolverPasos(
     for (final (k, p) in pasos.indexed) ...[
       for (final e in extra[k] ?? const <String>[]) 
         ?resolverPaso(e, ingredientes, idioma: lengua, cantidades: cantidades),
-      ?resolverPaso(p, ingredientes, quitados: quitados, idioma: lengua, cantidades: cantidades),
+      ?resolverPaso(
+        escalarPaso(p, factor, idioma: lengua),
+        ingredientes,
+        quitados: quitados,
+        idioma: lengua,
+        cantidades: cantidades,
+      ),
     ],
   ];
 }
