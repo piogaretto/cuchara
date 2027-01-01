@@ -28,10 +28,13 @@ class AccionesComunidad extends ConsumerWidget {
     final tema = Theme.of(context);
     final esquema = tema.colorScheme;
     final cuenta = ref.watch(cuentaProvider).value;
-    final inter = ref.watch(interaccionesProvider).value ?? const Interacciones();
+    final inter = ref.watch(interaccionesProvider).value;
     final mia = cuenta?.id == receta.autorId;
     final publicada = receta.estado == EstadoReceta.publicada;
-    final guardada = inter.guardadas.contains(receta.id);
+    // Sin conexión no se sabe qué guardó: lo dice la copia del teléfono.
+    final guardada = inter?.guardadas.contains(receta.id) ??
+        ref.watch(guardadasProvider).value?.recetas.any((r) => r.id == receta.id) ??
+        false;
 
     Future<void> conCuenta(String motivo, Future<void> Function() accion) async {
       if (!await asegurarCuenta(context, ref, motivo: motivo)) return;

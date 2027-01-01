@@ -1,6 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/comunidad.dart';
+import '../data/repositorio_perfil.dart';
+import '../models/alimento.dart';
 import '../models/receta.dart';
 import 'providers.dart';
 
@@ -28,12 +32,82 @@ final puntajesServidorProvider = FutureProvider<Map<String, Puntaje>>((ref) asyn
   }
 });
 
-final misRecetasProvider = FutureProvider<List<Receta>>((ref) async {
-  final cuenta = await ref.watch(cuentaProvider.future);
-  if (cuenta == null) return const [];
+/// Recetas de la comunidad que también quedan copiadas en el teléfono.
+class RecetasConCopia {
+  const RecetasConCopia(this.recetas, {this.sinConexion = false, this.hayCopia = true});
+
+  final List<Receta> recetas;
+
+  /// No se pudo hablar con el servidor: [recetas] es la última copia.
+  final bool sinConexion;
+
+  /// false si todavía no se habían bajado nunca: no es que no tenga recetas.
+  final bool hayCopia;
+}
+
+/// Las dos listas que se copian (ver `RepositorioPerfil.cargarCopiaRecetas`).
+const _mias = 'mias';
+const _guardadas = 'guardadas';
+
+/// Primero la copia del teléfono, para no esperar a la red, y después lo que
+/// diga el servidor, que pasa a ser la copia nueva. Nunca falla.
+///
+/// Sin sesión muestra la copia, si hay: es la de un respaldo recuperado (al
+/// cerrar sesión se borra, ver [borrarCopias]).
+Stream<RecetasConCopia> _conCopia(
+  Ref ref,
+  String lista,
+  Future<List<Receta>> Function(RepositorioComunidad repo, Catalogo catalogo) bajar,
+) async* {
+  // Al entrar o salir se arma de nuevo. No se espera: pide el nombre al servidor.
+  ref.watch(cuentaProvider.future).ignore();
+  final repo = ref.watch(repositorioComunidadProvider);
+  final perfil = ref.watch(repositorioPerfilProvider);
   final catalogo = await ref.watch(catalogoProvider.future);
-  return ref.watch(repositorioComunidadProvider).mias(catalogo);
-});
+  final usuario = repo.usuarioId;
+
+  CopiaRecetas? copia;
+  try {
+    copia = await perfil.cargarCopiaRecetas(lista);
+  } catch (_) {
+    // Ilegible: como si no estuviera.
+  }
+  if (usuario != null && copia?.cuenta != usuario) copia = null;
+  final copiadas = [for (final f in copia?.filas ?? const <Map<String, dynamic>>[]) ?recetaDeFila(f, catalogo)];
+  if (usuario == null || copia != null) yield RecetasConCopia(copiadas);
+  if (usuario == null) return;
+
+  final List<Receta> bajadas;
+  try {
+    bajadas = await bajar(repo, catalogo).timeout(const Duration(seconds: 15));
+  } catch (_) {
+    yield RecetasConCopia(copiadas, sinConexion: true, hayCopia: copia != null);
+    return;
+  }
+  // Mientras bajaba pudo cerrar sesión: no dejar sus recetas en el teléfono.
+  if (repo.usuarioId != usuario) return;
+  final filas = [for (final r in bajadas) filaCompletaDeReceta(r)];
+  if (copia != null && jsonEncode(copia.filas) == jsonEncode(filas)) return;
+  await perfil.guardarCopiaRecetas(lista, (cuenta: usuario, filas: filas));
+  yield RecetasConCopia(bajadas);
+}
+
+/// Las recetas propias: privadas, en revisión o publicadas.
+final misRecetasProvider = StreamProvider<RecetasConCopia>((ref) => _conCopia(ref, _mias, (r, c) => r.mias(c)));
+
+/// Borra las copias del teléfono, al cerrar sesión o borrar la cuenta.
+Future<void> borrarCopias(WidgetRef ref) async {
+  final perfil = ref.read(repositorioPerfilProvider);
+  await perfil.guardarCopiaRecetas(_mias, null);
+  await perfil.guardarCopiaRecetas(_guardadas, null);
+}
+
+/// Al volver a la app: si la última vez no hubo conexión, prueba de nuevo.
+void reintentarSinConexion(WidgetRef ref) {
+  for (final p in [misRecetasProvider, guardadasProvider]) {
+    if (ref.read(p).value?.sinConexion ?? false) ref.invalidate(p);
+  }
+}
 
 final pendientesProvider = FutureProvider<List<Receta>>((ref) async {
   final cuenta = await ref.watch(cuentaProvider.future);
@@ -43,24 +117,9 @@ final pendientesProvider = FutureProvider<List<Receta>>((ref) async {
 });
 
 /// Recetas de la comunidad que la persona guardó. Se suman a Para vos.
-final guardadasProvider = FutureProvider<List<Receta>>((ref) async {
-  final cuenta = await ref.watch(cuentaProvider.future);
-  if (cuenta == null) return const [];
+final guardadasProvider = StreamProvider<RecetasConCopia>((ref) {
   ref.watch(interaccionesProvider.select((i) => i.value?.guardadas.length));
-  final catalogo = await ref.watch(catalogoProvider.future);
-  return ref.watch(repositorioComunidadProvider).guardadas(catalogo);
-});
-
-/// Lo mismo que [guardadasProvider] pero sin fallar nunca: si no hay
-/// conexión, Para vos sigue andando con las oficiales.
-/// Las recetas propias (privadas, en revisión o publicadas), o ninguna si no
-/// hay conexión: no tienen que tirar abajo Para vos ni Mi día.
-final misRecetasSegurasProvider = FutureProvider<List<Receta>>((ref) async {
-  try {
-    return await ref.watch(misRecetasProvider.future);
-  } catch (_) {
-    return const [];
-  }
+  return _conCopia(ref, _guardadas, (r, c) => r.guardadas(c));
 });
 
 /// Todo lo que la persona puede cocinar y anotar: las oficiales, las suyas y
@@ -70,19 +129,11 @@ final recetasDisponiblesProvider = FutureProvider<List<Receta>>((ref) async {
   return [
     for (final r in [
       ...await ref.watch(recetasProvider.future),
-      ...await ref.watch(misRecetasSegurasProvider.future),
-      ...await ref.watch(guardadasSegurasProvider.future),
+      ...(await ref.watch(misRecetasProvider.future)).recetas,
+      ...(await ref.watch(guardadasProvider.future)).recetas,
     ])
       if (vistas.add(r.id)) r,
   ];
-});
-
-final guardadasSegurasProvider = FutureProvider<List<Receta>>((ref) async {
-  try {
-    return await ref.watch(guardadasProvider.future);
-  } catch (_) {
-    return const [];
-  }
 });
 
 class Interacciones {

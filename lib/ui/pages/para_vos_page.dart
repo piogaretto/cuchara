@@ -29,6 +29,7 @@ import '../widgets/hoja_presupuesto.dart';
 import '../widgets/necesidades.dart';
 import '../widgets/pasos_hoy.dart';
 import '../widgets/recordatorios.dart';
+import '../widgets/respaldo.dart';
 import 'bienvenida_page.dart';
 import 'detalle_receta_page.dart';
 import 'logros_page.dart';
@@ -842,13 +843,13 @@ class _Marca extends StatelessWidget {
   }
 }
 
-class _SinPerfil extends StatelessWidget {
+class _SinPerfil extends ConsumerWidget {
   const _SinPerfil({required this.alIrAPerfil});
 
   final VoidCallback alIrAPerfil;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final tema = Theme.of(context);
     final esquema = tema.colorScheme;
     Widget paso(int n, String texto) => Padding(
@@ -880,6 +881,10 @@ class _SinPerfil extends StatelessWidget {
           FilledButton(onPressed: () => abrirBienvenida(context), child: Text('Empezar'.tr)),
           const SizedBox(height: 4),
           TextButton(onPressed: alIrAPerfil, child: Text('Prefiero cargar todo a mano'.tr)),
+          TextButton(
+            onPressed: () => recuperarCopia(context, ref),
+            child: Text('Ya usaba Cuchara: recuperar una copia'.tr),
+          ),
         ],
       ),
     );

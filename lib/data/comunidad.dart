@@ -66,6 +66,10 @@ abstract class RepositorioComunidad {
 
   Cuenta? get cuentaActual;
 
+  /// Quién tiene la sesión abierta en este teléfono, sin preguntarle al
+  /// servidor: se sabe también sin conexión. null si nadie entró.
+  String? get usuarioId;
+
   /// Emite cada vez que alguien entra o sale.
   Stream<Cuenta?> cambiosDeCuenta();
 
@@ -124,6 +128,8 @@ class ComunidadDesactivada implements RepositorioComunidad {
   bool get disponible => false;
   @override
   Cuenta? get cuentaActual => null;
+  @override
+  String? get usuarioId => null;
   @override
   Stream<Cuenta?> cambiosDeCuenta() => Stream.value(null);
 
@@ -223,6 +229,16 @@ Map<String, dynamic> filaDeReceta(Receta r, {required bool enviar}) => {
       'estado': enviar ? EstadoReceta.pendiente.name : EstadoReceta.borrador.name,
     };
 
+/// La fila entera, como la devuelve la base: para la copia del teléfono.
+Map<String, dynamic> filaCompletaDeReceta(Receta r) => {
+      ...filaDeReceta(r, enviar: false),
+      'id': r.id,
+      'autor_id': r.autorId,
+      'estado': r.estado.name,
+      if (r.autorNombre != null) 'autor': {'nombre': r.autorNombre},
+      'motivo_rechazo': ?r.motivoRechazo,
+    };
+
 List<Receta> _convertir(List<dynamic> filas, Catalogo catalogo) => [
       for (final f in filas) ?recetaDeFila(f as Map<String, dynamic>, catalogo),
     ];
@@ -240,6 +256,9 @@ class ComunidadSupabase implements RepositorioComunidad {
 
   @override
   Cuenta? get cuentaActual => _cuenta;
+
+  @override
+  String? get usuarioId => _db.auth.currentUser?.id;
 
   String get _uid {
     final id = _db.auth.currentUser?.id;
@@ -266,7 +285,9 @@ class ComunidadSupabase implements RepositorioComunidad {
   @override
   Stream<Cuenta?> cambiosDeCuenta() async* {
     yield await _cargarCuenta(_db.auth.currentUser);
-    await for (final evento in _db.auth.onAuthStateChange) {
+    // Sin conexión, renovar la sesión falla y el error llega por acá: la
+    // persona sigue adentro.
+    await for (final evento in _db.auth.onAuthStateChange.handleError((_) {})) {
       if (evento.event case AuthChangeEvent.signedIn || AuthChangeEvent.signedOut || AuthChangeEvent.userUpdated) {
         yield await _cargarCuenta(evento.session?.user);
       }

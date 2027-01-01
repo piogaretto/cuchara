@@ -19,7 +19,7 @@ pasás pasas|pedí pide|pegala pégala|permití permite|pesés peses|podés pued
 preparás preparas|probá prueba|quedás quedas|querés quieres|repartí reparte|revisá revisa|revolvé revuelve
 revolvés revuelves|sabés sabes|serví sirve|sos eres|subís subes|sumá suma|tenés tienes|tildá marca|tocá toca
 copiá copia|copialo cópialo|cargalo cárgalo|fijate fíjate|cocinás cocinas
-buscás buscas|cambiás cambias|condimentá condimenta|dejás dejas|movés mueves|seguí sigue|usá usa|usás usas|venís vienes|volvés vuelves|volvé vuelve
+actualizá actualiza|buscás buscas|cambiás cambias|condimentá condimenta|dejás dejas|movés mueves|seguí sigue|usá usa|usás usas|venís vienes|volvés vuelves|volvé vuelve
 """
 VERBOS = dict(par.rsplit(" ", 1) for par in re.split(r"[|\n]", _VERBOS) if par.strip())
 

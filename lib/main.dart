@@ -14,6 +14,7 @@ import 'ui/pages/logros_page.dart';
 import 'ui/pages/mi_dia_page.dart';
 import 'ui/pages/para_vos_page.dart';
 import 'ui/pages/perfil_page.dart';
+import 'ui/raiz.dart';
 import 'ui/tema/tema.dart';
 import 'ui/widgets/animaciones.dart';
 import 'ui/widgets/festejo_logros.dart';
@@ -28,7 +29,7 @@ Future<void> main() async {
     await Supabase.initialize(url: supabaseUrl, publishableKey: supabaseClave);
     overrides.add(repositorioComunidadProvider.overrideWithValue(ComunidadSupabase(Supabase.instance.client)));
   }
-  runApp(ProviderScope(overrides: overrides, child: const RecetasApp()));
+  runApp(Raiz(overrides: overrides, child: const RecetasApp()));
 }
 
 class RecetasApp extends ConsumerStatefulWidget {
@@ -77,6 +78,23 @@ class Inicio extends StatefulWidget {
 
 class _InicioState extends State<Inicio> {
   late int _indice = widget.pestanaInicial;
+
+  @override
+  void initState() {
+    super.initState();
+    // Después de recuperar una copia la app se arma de nuevo: acá lo cuenta.
+    if (Raiz.hayAviso(context)) _avisar();
+  }
+
+  Future<void> _avisar() async {
+    // Si la copia es de otro país, la app se arma otra vez al leerlo: el
+    // aviso lo da la que queda.
+    await ProviderScope.containerOf(context, listen: false).read(paisProvider.future);
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
+    final aviso = Raiz.tomarAviso(context);
+    if (aviso != null) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(aviso)));
+  }
 
   void _irA(int indice) {
     setState(() => _indice = indice);

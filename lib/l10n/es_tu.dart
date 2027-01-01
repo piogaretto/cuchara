@@ -185,4 +185,9 @@ const textosDeTu = <String, String>{
   'Comés un poco más de lo que gastás.': 'Comes un poco más de lo que gastas.',
   'Elegí una opción: las cuentas cambian según el sexo.': 'Elige una opción: las cuentas cambian según el sexo.',
   'La calculamos con tus datos. Si sabés la tuya, la cambiás en Perfil.': 'La calculamos con tus datos. Si sabes la tuya, la cambias en Perfil.',
+  'Guardá en un archivo tu perfil, tu diario, tu peso y lo demás, para no perderlos si cambiás de teléfono. Tiene datos de tu salud: no lo compartas.': 'Guarda en un archivo tu perfil, tu diario, tu peso y lo demás, para no perderlos si cambias de teléfono. Tiene datos de tu salud: no lo compartas.',
+  'No pudimos guardar la copia. Probá en otra carpeta.': 'No pudimos guardar la copia. Prueba en otra carpeta.',
+  'Reemplaza lo que hay ahora en este teléfono. Lo podés deshacer desde Ajustes durante 7 días.': 'Reemplaza lo que hay ahora en este teléfono. Lo puedes deshacer desde Ajustes durante 7 días.',
+  'Esa copia es de una versión más nueva de Cuchara. Actualizá la app y probá de nuevo.': 'Esa copia es de una versión más nueva de Cuchara. Actualiza la app y prueba de nuevo.',
+  'No pudimos leer esa copia. Si la hiciste con una versión más nueva, actualizá Cuchara y probá de nuevo. Tus datos quedaron como estaban.': 'No pudimos leer esa copia. Si la hiciste con una versión más nueva, actualiza Cuchara y prueba de nuevo. Tus datos quedaron como estaban.',
 };

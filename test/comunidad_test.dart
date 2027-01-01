@@ -273,4 +273,98 @@ void main() {
     await tester.pumpAndSettle();
     expect(comunidad.reportes.single.$2, MotivoReporte.peligrosa);
   });
+
+  group('sin conexión', () {
+    const yo = Cuenta(id: 'yo', nombre: 'Juan');
+    final mia = recetaDeFila({
+      ...filaCompletaDeReceta(tostadas(estado: EstadoReceta.borrador)),
+      'id': 'mia',
+      'autor_id': 'yo',
+      'titulo': 'Mi guiso',
+    }, catalogoDelArchivo())!;
+
+    ProviderContainer abrir(ComunidadEnMemoria c, PerfilEnMemoria perfil) {
+      final contenedor = ProviderContainer(overrides: [
+        ...datosDePrueba(perfilEjemplo, null, null, null, null, null, null, perfil),
+        repositorioComunidadProvider.overrideWithValue(c),
+      ]);
+      addTearDown(contenedor.dispose);
+      contenedor.listen(recetasDisponiblesProvider, (_, _) {});
+      return contenedor;
+    }
+
+    Future<Set<String>> disponibles(ProviderContainer c) async {
+      await c.read(recetasDisponiblesProvider.future);
+      await pumpEventQueue();
+      return {for (final r in await c.read(recetasDisponiblesProvider.future)) r.id};
+    }
+
+    test('las propias y las guardadas siguen estando, con la última copia', () async {
+      final perfil = PerfilEnMemoria(perfilEjemplo);
+      final c = ComunidadEnMemoria(cuenta: yo)
+        ..sembrar([tostadas(), mia])
+        ..guardadasIds.add('tostadas');
+      expect(await disponibles(abrir(c, perfil)), containsAll(['mia', 'tostadas']));
+
+      c.sinConexion = true;
+      final sinRed = abrir(c, perfil);
+      expect(await disponibles(sinRed), containsAll(['mia', 'tostadas']));
+      final copia = sinRed.read(misRecetasProvider).value!;
+      expect((copia.sinConexion, copia.hayCopia), (true, true));
+      expect(copia.recetas.single.kcal, closeTo(mia.kcal, 0.001));
+      expect(copia.recetas.single.estado, EstadoReceta.borrador);
+
+      // Vuelve la conexión y desde otro teléfono se borró una.
+      c
+        ..sinConexion = false
+        ..recetas.remove('mia');
+      expect(await disponibles(abrir(c, perfil)), isNot(contains('mia')));
+      c.sinConexion = true;
+      expect(await disponibles(abrir(c, perfil)), isNot(contains('mia')));
+    });
+
+    test('si nunca se bajaron no dice que no tiene recetas, y Para vos anda igual', () async {
+      final c = ComunidadEnMemoria(cuenta: yo)..sinConexion = true;
+      final contenedor = abrir(c, PerfilEnMemoria(perfilEjemplo));
+      expect(await disponibles(contenedor), isNotEmpty);
+      expect(contenedor.read(misRecetasProvider).value!.hayCopia, isFalse);
+    });
+
+    test('la copia de una cuenta no se ve con otra', () async {
+      final perfil = PerfilEnMemoria(perfilEjemplo);
+      await disponibles(abrir(ComunidadEnMemoria(cuenta: yo)..sembrar([mia]), perfil));
+      final otra = ComunidadEnMemoria(cuenta: const Cuenta(id: 'otra', nombre: 'Ana'))..sinConexion = true;
+      expect(await disponibles(abrir(otra, perfil)), isNot(contains('mia')));
+    });
+
+    testWidgets('Mis recetas avisa que es la copia, y cerrar sesión la borra', (tester) async {
+      tester.view.physicalSize = const Size(1080, 5000);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.reset);
+      final perfil = PerfilEnMemoria(perfilEjemplo)
+        ..copias['mias'] = (cuenta: 'yo', filas: [filaCompletaDeReceta(mia)]);
+      final c = ComunidadEnMemoria(cuenta: yo)..sinConexion = true;
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          ...datosDePrueba(perfilEjemplo, null, null, null, null, null, null, perfil),
+          repositorioComunidadProvider.overrideWithValue(c),
+        ],
+        child: const RecetasApp(),
+      ));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Perfil'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Mis recetas'));
+      await tester.pumpAndSettle();
+      expect(find.text('Mi guiso'), findsOneWidget);
+      expect(find.text('Sin conexión: estás viendo la última copia.'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Ajustes'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cerrar sesión'));
+      await tester.pumpAndSettle();
+      expect(perfil.copias, isEmpty);
+    });
+  });
 }

@@ -11,6 +11,9 @@ import '../models/perfil.dart';
 import '../models/peso.dart';
 import '../models/preferencias.dart';
 
+/// Recetas bajadas del servidor, como filas de la base, y de qué cuenta son.
+typedef CopiaRecetas = ({String cuenta, List<Map<String, dynamic>> filas});
+
 /// Lo que la persona carga sobre sí misma, guardado en el teléfono.
 class RepositorioPerfil {
   static const _clavePerfil = 'perfil';
@@ -223,6 +226,25 @@ class RepositorioPerfil {
 
   Future<void> guardarDiario(Diario diario) async =>
       (await SharedPreferences.getInstance()).setString(_claveDiario, _textoDe(diario));
+
+  /// La última copia que se bajó de las recetas de la comunidad de [lista]
+  /// (`mias` o `guardadas`), para tenerlas sin conexión.
+  Future<CopiaRecetas?> cargarCopiaRecetas(String lista) async {
+    final texto = (await SharedPreferences.getInstance()).getString('copia_recetas_$lista');
+    if (texto == null) return null;
+    final m = jsonDecode(texto) as Map<String, dynamic>;
+    return (cuenta: m['cuenta'] as String, filas: (m['filas'] as List).cast<Map<String, dynamic>>());
+  }
+
+  /// null la borra.
+  Future<void> guardarCopiaRecetas(String lista, CopiaRecetas? copia) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (copia == null) {
+      await prefs.remove('copia_recetas_$lista');
+    } else {
+      await prefs.setString('copia_recetas_$lista', jsonEncode({'cuenta': copia.cuenta, 'filas': copia.filas}));
+    }
+  }
 
   static Diario _diarioDe(String? texto) => texto == null
       ? {}
