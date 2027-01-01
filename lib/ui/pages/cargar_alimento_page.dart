@@ -4,20 +4,24 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/traducir.dart';
 import '../../logic/presupuesto.dart';
+import '../../logic/producto.dart';
 import '../../logic/texto.dart';
 import '../../models/alimento.dart';
 import '../../models/pais.dart';
 import '../../state/alimentos_propios.dart';
+import '../widgets/aviso_datos.dart';
 import '../widgets/hoja.dart';
 
 /// Cargar un alimento que no está, copiando la tabla del paquete. Al guardar
-/// cierra la página y devuelve el [Alimento]. Con [propio], corrige uno.
+/// cierra la página y devuelve el [Alimento]. Con [propio], corrige uno. Con
+/// [producto], arranca con lo que se sabe de un paquete escaneado.
 class CargarAlimentoPage extends ConsumerStatefulWidget {
-  const CargarAlimentoPage({super.key, this.nombre = '', this.propio});
+  const CargarAlimentoPage({super.key, this.nombre = '', this.propio, this.producto});
 
   /// Lo que se estaba buscando.
   final String nombre;
   final AlimentoPropio? propio;
+  final Producto? producto;
 
   @override
   ConsumerState<CargarAlimentoPage> createState() => _CargarAlimentoPageState();
@@ -26,21 +30,22 @@ class CargarAlimentoPage extends ConsumerStatefulWidget {
 class _CargarAlimentoPageState extends ConsumerState<CargarAlimentoPage> {
   final _form = GlobalKey<FormState>();
   late final Alimento? _a = widget.propio?.alimento;
-  late String _unidad = _a?.unidad ?? 'g';
+  late final Producto? _p = widget.producto;
+  late String _unidad = _a?.unidad ?? _p?.unidad ?? 'g';
 
   static String _texto(double? v) => v == null
       ? ''
       : v.toStringAsFixed(2).replaceAll(RegExp(r'\.?0+$'), '').replaceAll('.', paisActual.decimal);
 
   late final _nombre = TextEditingController(
-    text: _a?.nombre ?? (widget.nombre.isEmpty ? '' : widget.nombre[0].toUpperCase() + widget.nombre.substring(1)),
+    text: _a?.nombre ?? _p?.nombre ?? (widget.nombre.isEmpty ? '' : widget.nombre[0].toUpperCase() + widget.nombre.substring(1)),
   );
   late final _para = TextEditingController(text: '100');
-  late final _porcion = TextEditingController(text: _texto(_a?.medida('porcion')?.gramos));
+  late final _porcion = TextEditingController(text: _texto(_a?.medida('porcion')?.gramos ?? _p?.porcion));
   late final _valores = {
-    'energia': TextEditingController(text: _texto(_a?.kcalPor100)),
+    'energia': TextEditingController(text: _texto(_a?.kcalPor100 ?? _p?.nutrientes['energia'])),
     for (final k in const ['proteina', 'carbohidratos', 'grasa', 'fibra', 'azucares', 'saturadas', 'sodio'])
-      k: TextEditingController(text: _texto(_a?.nutrientes[k])),
+      k: TextEditingController(text: _texto(_a?.nutrientes[k] ?? _p?.nutrientes[k])),
   };
 
   @override
@@ -62,14 +67,15 @@ class _CargarAlimentoPageState extends ConsumerState<CargarAlimentoPage> {
     return v == null || para == null || para <= 0 ? null : v * 100 / para;
   }
 
-  /// Las kcal que darían los macros, si están muy lejos de las escritas: casi
-  /// siempre es un número mal copiado (o los kJ en lugar de las kcal).
+  /// Las kcal que darían los macros, si están muy lejos de las escritas.
   int? get _kcalQueDarian {
     final [kcal, p, c, g] = [for (final k in const ['energia', 'proteina', 'carbohidratos', 'grasa']) _num(_valores[k]!)];
     if (kcal == null || p == null || c == null || g == null) return null;
-    final cuenta = 4 * p + 4 * c + 9 * g;
     final para = _num(_para) ?? 100;
-    return (cuenta - kcal).abs() > 20 * para / 100 && (cuenta - kcal).abs() > 0.25 * kcal ? cuenta.round() : null;
+    if (para <= 0) return null;
+    final v = 100 / para;
+    final cuenta = kcalQueDarian(kcal * v, p * v, c * v, g * v, alcohol: _p?.alcohol ?? 0);
+    return cuenta == null ? null : (cuenta / v).round();
   }
 
   Future<void> _guardar() async {
@@ -90,6 +96,11 @@ class _CargarAlimentoPageState extends ConsumerState<CargarAlimentoPage> {
       sodio: _por100('sodio'),
       // Si la etiqueta es por porción, esa es la porción.
       porcion: _num(_porcion) ?? (para == 100 ? null : para),
+      codigo: widget.propio?.codigo ?? _p?.codigo,
+      // Lo que vino de la base y se guarda desde acá ya lo miró la persona.
+      fuente: widget.propio?.fuente != null || (_p?.nutrientes.isNotEmpty ?? false)
+          ? FuenteAlimento.openFoodFactsRevisado
+          : null,
     );
     await ref.read(alimentosPropiosProvider.notifier).guardar(nuevo);
     navigator.pop(nuevo.alimento);
@@ -99,12 +110,12 @@ class _CargarAlimentoPageState extends ConsumerState<CargarAlimentoPage> {
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
     final n = ref.read(alimentosPropiosProvider.notifier);
-    await n.guardar(AlimentoPropio(_a!, oculto: true));
+    await n.guardar(widget.propio!.conOculto(true));
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(
-        content: Text('Borraste ${minuscula(_a.nombre)}. Lo que ya anotaste queda igual.'.tr),
-        action: SnackBarAction(label: 'Deshacer'.tr, onPressed: () => n.guardar(AlimentoPropio(_a))),
+        content: Text('Borraste ${minuscula(_a!.nombre)}. Lo que ya anotaste queda igual.'.tr),
+        action: SnackBarAction(label: 'Deshacer'.tr, onPressed: () => n.guardar(widget.propio!.conOculto(false))),
         persist: false,
       ));
     navigator.pop();
@@ -159,7 +170,22 @@ class _CargarAlimentoPageState extends ConsumerState<CargarAlimentoPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Copiá los números de la tabla del paquete. Queda guardado para la próxima.'.tr, style: secundario),
+              if (_p case final p?) ...[
+                AvisoDatos(
+                  p.dudoso
+                      ? 'Los números que encontramos no cierran. Comparalos con la tabla del paquete antes de guardar.'.tr
+                      : p.nombre.isEmpty && p.nutrientes.isEmpty
+                          ? 'Este producto todavía no lo conocemos. Copiá la tabla del paquete una vez y la próxima lo reconocemos al escanearlo.'
+                              .tr
+                          : 'De este producto faltan datos. Completalos con la tabla del paquete y la próxima lo reconocemos al escanearlo.'
+                              .tr,
+                ),
+                if (p.nutrientes.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text('Datos de Open Food Facts (openfoodfacts.org, licencia ODbL).'.tr, style: tema.textTheme.bodySmall),
+                ],
+              ] else
+                Text('Copiá los números de la tabla del paquete. Queda guardado para la próxima.'.tr, style: secundario),
               const SizedBox(height: 16),
               TextFormField(
                 key: const Key('propio-nombre'),
@@ -167,7 +193,7 @@ class _CargarAlimentoPageState extends ConsumerState<CargarAlimentoPage> {
                 autofocus: _nombre.text.isEmpty,
                 textCapitalization: TextCapitalization.sentences,
                 textInputAction: TextInputAction.next,
-                maxLength: 60,
+                maxLength: Producto.largoMaximo,
                 decoration: InputDecoration(labelText: 'Nombre'.tr, counterText: ''),
                 validator: (t) => t!.trim().isEmpty ? 'Poné cómo se llama'.tr : null,
               ),

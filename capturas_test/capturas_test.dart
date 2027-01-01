@@ -11,7 +11,7 @@ import 'package:recetas/models/peso.dart';
 import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/diario.dart';
 import 'package:recetas/models/preferencias.dart';
-import 'package:material_ui/material_ui.dart' show CustomScrollView, Image, Key, OutlinedButton, precacheImage, SearchBar, Scrollable, TextField, TextFormField, TextInputAction;
+import 'package:material_ui/material_ui.dart' show CustomScrollView, Image, Key, OutlinedButton, precacheImage, SearchBar, SizedBox, Scrollable, TextField, TextFormField, TextInputAction;
 
 import 'package:recetas/main.dart';
 import 'package:recetas/data/comunidad.dart';
@@ -23,6 +23,9 @@ import 'package:recetas/state/providers.dart';
 import 'package:recetas/state/entrenamientos.dart';
 import 'package:recetas/state/pasos_hoy.dart';
 import 'package:recetas/data/health_connect.dart';
+import 'package:recetas/data/productos.dart';
+import 'package:recetas/logic/producto.dart';
+import 'package:recetas/ui/widgets/lector_codigos.dart';
 import 'package:recetas/logic/entrenamientos.dart';
 
 import '../test/ayuda.dart';
@@ -45,6 +48,12 @@ Future<void> _fuentes() async {
     ..addFont(Future.value(ByteData.sublistView(
         File('$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf').readAsBytesSync())));
   await iconos.load();
+  final paquetes = '${Platform.environment['PUB_CACHE'] ?? '${Platform.environment['HOME']}/.pub-cache'}/hosted/pub.dev';
+  for (final d in Directory(paquetes).listSync().where((d) => d.path.contains('/cupertino_icons-'))) {
+    final cupertino = FontLoader('packages/cupertino_icons/CupertinoIcons')
+      ..addFont(Future.value(ByteData.sublistView(File('${d.path}/assets/CupertinoIcons.ttf').readAsBytesSync())));
+    await cupertino.load();
+  }
 }
 
 Future<void> _app(WidgetTester t, Perfil? p, Brightness b,
@@ -767,6 +776,50 @@ void main() {
       await t.tap(find.text('Ver todo'));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/26_peso_$n.png'));
+    });
+    testWidgets('escanear $n', (t) async {
+      const bien = '7730000000016', dudoso = '7730000000023';
+      late void Function(String) leer;
+      t.view.physicalSize = const Size(1080, 2340);
+      t.view.devicePixelRatio = 2.625;
+      t.platformDispatcher.platformBrightnessTestValue = b;
+      await t.pumpWidget(ProviderScope(
+        overrides: [
+          ...datosDePrueba(_perfil)..removeLast(),
+          hoyProvider.overrideWithValue(DateTime(2026, 12, 17)),
+          buscadorProductosProvider.overrideWithValue(ProductosFalsos({
+            bien: const Producto(codigo: bien, nombre: 'Galletitas de avena', porcion: 30, nutrientes: {
+              'energia': 430, 'proteina': 8.5, 'carbohidratos': 62, 'grasa': 16, 'fibra': 7, 'sodio': 310,
+            }),
+            dudoso: const Producto(codigo: dudoso, nombre: 'Barrita de cereal', nutrientes: {
+              'energia': 160, 'proteina': 6, 'carbohidratos': 68, 'grasa': 11,
+            }),
+          })),
+          lectorCodigosProvider.overrideWithValue(({required alLeer, required alFallar}) {
+            leer = alLeer;
+            return const SizedBox.shrink();
+          }),
+        ],
+        child: const RecetasApp(),
+      ));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Mi día'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Agregar alimento'));
+      await t.tap(find.text('Agregar alimento'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/73_boton_escanear_$n.png'));
+      await t.tap(find.text('Escanear'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/73b_escanear_$n.png'));
+      leer(dudoso);
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/73d_producto_dudoso_$n.png'));
+      await t.pageBack();
+      await t.pumpAndSettle();
+      leer(bien);
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/73c_producto_escaneado_$n.png'));
     });
     testWidgets('meta minima $n', (t) async {
       await _app(

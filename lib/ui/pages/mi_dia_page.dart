@@ -26,8 +26,10 @@ import '../widgets/comunes.dart';
 import '../widgets/aporte_al_dia.dart';
 import '../widgets/buscador_alimentos.dart';
 import '../widgets/hoja_sugerencias.dart';
+import '../widgets/lector_codigos.dart';
 import 'bienvenida_page.dart';
 import 'cargar_alimento_page.dart';
+import 'escanear_page.dart';
 import 'detalle_alimento_page.dart';
 import 'detalle_receta_page.dart';
 import 'diario_page.dart';
@@ -605,6 +607,14 @@ Future<void> _agregarAlimento(BuildContext context, EditorDia editor) async {
           );
           if (a != null && hoja.mounted) await ver(a);
         },
+        alEscanear: c.read(lectorCodigosProvider) == null
+            ? null
+            : () async {
+                final a = await Navigator.of(hoja).push<Alimento>(
+                  MaterialPageRoute(builder: (_) => const EscanearPage()),
+                );
+                if (a != null && hoja.mounted) await ver(a);
+              },
       );
     },
   );

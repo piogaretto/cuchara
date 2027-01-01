@@ -20,6 +20,8 @@ import 'package:recetas/logic/compartir_salud.dart';
 import 'package:recetas/logic/entrenamientos.dart';
 import 'package:recetas/logic/recordatorios.dart';
 import 'package:recetas/data/notificaciones.dart';
+import 'package:recetas/data/productos.dart';
+import 'package:recetas/logic/producto.dart';
 import 'package:recetas/state/recordatorios.dart';
 
 /// Lee los JSON de verdad, pero desde disco (rootBundle cachea entre tests).
@@ -226,7 +228,24 @@ List<Override> datosDePrueba(Perfil? perfil,
       fuenteEntrenamientosProvider.overrideWithValue(healthConnect ?? const SinHealthConnect()),
       appsTelefonoProvider.overrideWithValue(AppsFalsas({'com.hevy', 'com.strava'})),
       notificadorProvider.overrideWithValue(notificador ?? const SinNotificaciones()),
+      buscadorProductosProvider.overrideWithValue(ProductosFalsos()),
     ];
+
+/// Open Food Facts de mentira. Con [sinConexion], no contesta.
+class ProductosFalsos implements BuscadorProductos {
+  ProductosFalsos([this.productos = const {}]);
+
+  final Map<String, Producto> productos;
+  bool sinConexion = false;
+  final pedidos = <String>[];
+
+  @override
+  Future<Producto?> buscar(String codigo) async {
+    pedidos.add(codigo);
+    if (sinConexion) throw const SinRespuesta();
+    return productos[codigo];
+  }
+}
 
 /// Notificaciones de mentira: guarda lo que se programó.
 class NotificadorFalso implements Notificador {

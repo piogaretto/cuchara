@@ -17,6 +17,10 @@
          pide permiso) y volver a programarlas al reiniciar el teléfono. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- Escanear códigos de barras (opcional): se pide al abrir el escáner.
+         Un teléfono sin cámara también puede instalar la app. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <application
         android:label="Cuchara"
         android:name="${applicationName}"
