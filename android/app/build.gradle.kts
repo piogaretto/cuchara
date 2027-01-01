@@ -67,6 +67,15 @@ android {
     }
 }
 
+// El APK que se reparte lleva solo las librerías para ARM, lo que usan los
+// teléfonos; las de x86_64 son para emuladores y pesan unos 28 MB. En debug
+// quedan, para poder probar en un emulador.
+androidComponents {
+    onVariants(selector().withBuildType("release")) {
+        it.packaging.jniLibs.excludes.add("lib/x86_64/**")
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
