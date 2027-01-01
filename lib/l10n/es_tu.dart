@@ -147,6 +147,7 @@ const textosDeTu = <String, String>{
   'Lleva {}, que no va con lo que necesitás. Por eso no aparece en Para vos.': 'Lleva {}, que no va con lo que necesitas. Por eso no aparece en Para ti.',
   'Dejamos afuera una receta que no va con lo que necesitás.': 'Dejamos afuera una receta que no va con lo que necesitas.',
   'Dejamos afuera {} recetas que no van con lo que necesitás.': 'Dejamos afuera {} recetas que no van con lo que necesitas.',
+  'Poné tu edad': 'Pon tu edad',
   'En el embarazo y dando el pecho no buscamos bajar ni subir: tu meta es lo que gastás más lo que pide esta etapa.': 'En el embarazo y dando el pecho no buscamos bajar ni subir: tu meta es lo que gastas más lo que pide esta etapa.',
   'Completá tu cuerpo o poné cuántas kcal gastás en un día normal': 'Completa tu cuerpo o pon cuántas kcal gastas en un día normal',
   'Si lo dejás vacío usamos {} kcal, según tu cuerpo.': 'Si lo dejas vacío usamos {} kcal, según tu cuerpo.',

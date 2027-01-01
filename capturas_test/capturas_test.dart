@@ -768,6 +768,27 @@ void main() {
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/26_peso_$n.png'));
     });
+    testWidgets('meta minima $n', (t) async {
+      await _app(
+          t,
+          const Perfil(
+              gastoBase: 1209, objetivo: Objetivo.bajar, sexo: Sexo.mujer, edad: 60, pesoKg: 50, alturaCm: 155),
+          b);
+      await t.tap(find.text('Perfil'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Objetivo y actividad'));
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/68_perfil_meta_minima_$n.png'));
+    });
+    testWidgets('menor de 18 $n', (t) async {
+      const perfil = Perfil(
+          gastoBase: 2046, objetivo: Objetivo.bajar, sexo: Sexo.mujer, edad: 15, pesoKg: 55, alturaCm: 162);
+      await _app(t, perfil, b);
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/69_para_vos_menor_$n.png'));
+      await t.tap(find.text('Perfil'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Objetivo y actividad'));
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/70_perfil_menor_$n.png'));
+    });
     testWidgets('necesidades $n', (t) async {
       const perfil = Perfil(
         gastoBase: 2000,

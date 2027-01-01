@@ -84,7 +84,7 @@ class Perfil {
   const Perfil({
     required this.gastoBase,
     this.gastoExtraPuesto,
-    this.objetivo = Objetivo.mantener,
+    Objetivo objetivo = Objetivo.mantener,
     this.sexo,
     this.edad,
     this.pesoKg,
@@ -95,7 +95,7 @@ class Perfil {
     this.ajusteKcal = 0,
     this.ritmo = Ritmo.normal,
     this.necesidades = const {},
-  });
+  }) : objetivoElegido = objetivo;
 
   /// Lo que la persona gasta en un día normal (metabolismo + vida diaria), en kcal.
   final double gastoBase;
@@ -112,7 +112,19 @@ class Perfil {
   /// lo que se gastaría igual en reposo, que ya está en el gasto base.
   double get gastoPorActividad =>
       (actividad.horas / 7 * (actividad.met - 1) * reposoPorHora / 10).roundToDouble() * 10;
-  final Objetivo objetivo;
+
+  /// Lo que la persona eligió. Para las cuentas vale [objetivo].
+  final Objetivo objetivoElegido;
+
+  /// El objetivo que se usa. Antes de los 18 no se busca bajar de peso: se
+  /// está creciendo, y restringir sin un profesional tiene riesgos (ver
+  /// docs/necesidades.md).
+  Objetivo get objetivo => bajarSiendoMenor ? Objetivo.mantener : objetivoElegido;
+
+  bool get menor => edad != null && edad! < 18;
+
+  /// Eligió bajar de peso y es menor (de antes de que no se pudiera).
+  bool get bajarSiendoMenor => menor && objetivoElegido == Objetivo.bajar;
 
   // Datos del cuerpo: opcionales para las recetas, necesarios para "Mi día".
   final Sexo? sexo;
@@ -147,6 +159,10 @@ class Perfil {
   /// es el gasto más lo que pide la etapa, y la balanza no la corrige.
   bool get gestante => embarazo || lactancia;
 
+  /// La balanza no corrige la meta: en estas etapas el peso cambia por otras
+  /// razones (el embarazo, crecer).
+  bool get sinBalanza => gestante || menor;
+
   /// kcal por día que suma la etapa (DRI, IOM 2005): nada en el primer
   /// trimestre, 340 en el segundo, 452 en el tercero y 330 dando el pecho.
   double get kcalEtapa => necesidades.contains(Necesidad.embarazo2)
@@ -178,10 +194,10 @@ class Perfil {
   /// La proteína por kilo que se usa para las metas.
   double get proteinaGPorKg => proteinaPorKg ?? proteinaSugerida;
 
-  Perfil _copiar({double? gastoExtra, double? pesoKg, double? ajusteKcal, double? Function()? presupuesto}) => Perfil(
-        gastoBase: gastoBase,
+  Perfil _copiar({double? gastoBase, Objetivo? objetivo, double? gastoExtra, double? pesoKg, double? ajusteKcal, double? Function()? presupuesto}) => Perfil(
+        gastoBase: gastoBase ?? this.gastoBase,
         gastoExtraPuesto: gastoExtra ?? gastoExtraPuesto,
-        objetivo: objetivo,
+        objetivo: objetivo ?? objetivoElegido,
         sexo: sexo,
         edad: edad,
         pesoKg: pesoKg ?? this.pesoKg,
@@ -196,6 +212,10 @@ class Perfil {
 
   /// El mismo perfil con otro presupuesto (null: sin límite).
   Perfil conPresupuesto(double? mensual) => _copiar(presupuesto: () => mensual);
+
+  /// El mismo perfil con el objetivo que se usa como elegido: la persona ya
+  /// vio que no se busca bajar de peso antes de los 18.
+  Perfil get conObjetivoDeSuEdad => _copiar(objetivo: objetivo);
 
   /// El mismo perfil con otro gasto extra (ej.: lo entrenado hoy según
   /// Health Connect).
@@ -229,7 +249,23 @@ class Perfil {
 
   /// Lo que se gasta en un día sin entrenar, según el cuerpo: Mifflin-St Jeor
   /// × 1,2 (actividad baja; el entrenamiento va aparte, en el gasto extra).
-  double? get gastoBaseEstimado => metabolismoBasal == null ? null : metabolismoBasal! * 1.2;
+  /// Esa fórmula es de adultos y se queda corta en quien crece: antes de los
+  /// 18 va la de las DRI de energía 2023 para 14 a 18 años con poca actividad.
+  double? get gastoBaseEstimado {
+    if (metabolismoBasal == null) return null;
+    if (!menor) return metabolismoBasal! * 1.2;
+    return sexo == Sexo.hombre
+        ? -447.51 + 3.68 * edad! + 13.01 * alturaCm! + 13.15 * pesoKg! + 20
+        : 55.59 - 22.25 * edad! + 8.43 * alturaCm! + 17.07 * pesoKg! + 20;
+  }
+
+  /// Hasta la 1.19 el gasto de un menor se calculaba con la fórmula de
+  /// adultos. Si el guardado es ese (o casi, por el peso que cambió desde
+  /// entonces) y no uno puesto a mano, pasa a ser el de su edad.
+  Perfil get _conGastoDeSuEdad =>
+      menor && metabolismoBasal != null && (gastoBase - metabolismoBasal! * 1.2).abs() <= 50
+          ? _copiar(gastoBase: gastoBaseEstimado!.roundToDouble())
+          : this;
 
   factory Perfil.fromJson(Map<String, dynamic> json) => Perfil(
         gastoBase: (json['gastoBase'] as num).toDouble(),
@@ -247,12 +283,12 @@ class Perfil {
         necesidades: {
           for (final n in json['necesidades'] as List? ?? const []) ?Necesidad.values.asNameMap()[n],
         },
-      );
+      )._conGastoDeSuEdad;
 
   Map<String, dynamic> toJson() => {
         'gastoBase': gastoBase,
         if (gastoExtraPuesto != null) ...{'gastoExtra': gastoExtraPuesto, 'extraPuesto': true},
-        'objetivo': objetivo.name,
+        'objetivo': objetivoElegido.name,
         if (sexo != null) 'sexo': sexo!.name,
         if (edad != null) 'edad': edad,
         if (pesoKg != null) 'pesoKg': pesoKg,

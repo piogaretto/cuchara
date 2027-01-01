@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/health_connect.dart';
+import '../../logic/calculo_calorico.dart';
 import '../../models/diario.dart';
 import '../../state/entrenamientos.dart';
 import '../../state/peso.dart';
@@ -42,6 +43,8 @@ class _PesoPageState extends ConsumerState<PesoPage> {
     final resumen = ref.watch(resumenPesoProvider).value;
     final ajuste = ref.watch(ajustePesoProvider).value;
     final hoy = ref.watch(hoyProvider);
+    final perfil = ref.watch(perfilProvider).value;
+    final piso = perfil == null ? 1200 : metaMinima(perfil);
     final estadoHc = ref.watch(estadoHealthConnectProvider).value;
     final hayHc = estadoHc == EstadoHealthConnect.sinPermiso || estadoHc == EstadoHealthConnect.conPermiso;
     final hcListo = ref.watch(pesoHealthConnectListoProvider).value ?? false;
@@ -107,8 +110,8 @@ class _PesoPageState extends ConsumerState<PesoPage> {
                     const EstadoAjuste(),
                     const SizedBox(height: 8),
                     Text(
-                      'Corregimos la mitad de la diferencia por semana, hasta 500 kcal en total, y nunca te '
-                      'dejamos por debajo de 1200 kcal en un día sin entrenar.'.tr,
+                      'Corregimos la mitad de la diferencia por semana, hasta 500 kcal en total. En un día sin entrenar '
+                      'tu meta nunca baja de ${piso.round()} kcal.'.tr,
                       style: secundario,
                     ),
                   ],

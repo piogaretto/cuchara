@@ -99,6 +99,7 @@ class _Lista extends ConsumerWidget {
 
     final hijos = <Widget>[
       Entrada(child: _ResumenDia(perfil: perfil, comidas: {for (final t in grupos.keys) lugarDe(t)}, alIrAPerfil: alIrAPerfil)),
+      if (perfil.bajarSiendoMenor) _AvisoMenor(perfil: perfil),
       if (!guiaVista && resultado.recetas.isNotEmpty)
         _Guia(onCerrar: () => ref.read(guiaParaVosVistaProvider.notifier).cerrar()),
       // Después de la guía, una vez: ofrecer los recordatorios.
@@ -143,6 +144,48 @@ class _Lista extends ConsumerWidget {
       ));
     }
     return SliverList.list(children: hijos);
+  }
+}
+
+/// Un menor que había elegido bajar de peso antes de que no se pudiera: se le
+/// cuenta una vez el cambio. Al cerrarlo queda guardado el objetivo nuevo.
+class _AvisoMenor extends ConsumerWidget {
+  const _AvisoMenor({required this.perfil});
+
+  final Perfil perfil;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tema = Theme.of(context);
+    final color = tema.colorScheme.onSecondaryContainer;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      child: Material(
+        color: tema.colorScheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(20),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 8, 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Tu objetivo ahora es mantener'.tr, style: tema.textTheme.titleMedium?.copyWith(color: color)),
+              const SizedBox(height: 4),
+              Text(
+                'Hasta los 18 no buscamos bajar de peso: todavía estás creciendo. Si te preocupa tu peso, hablalo con un médico o nutricionista.'.tr,
+                style: tema.textTheme.bodyMedium?.copyWith(color: color),
+              ),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () => ref.read(perfilProvider.notifier).guardar(perfil.conObjetivoDeSuEdad),
+                  child: Text('Entendido'.tr),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 

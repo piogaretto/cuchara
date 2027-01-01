@@ -3,6 +3,7 @@ import 'dart:math';
 import '../models/diario.dart';
 import '../models/perfil.dart';
 import '../models/peso.dart';
+import 'calculo_calorico.dart';
 
 /// Una pesada por día, de la más vieja a la más nueva. Si ese día hay una
 /// anotada a mano, vale esa; si no, la primera de Health Connect (la de la
@@ -89,24 +90,20 @@ const kcalPorKilo = 7700;
 const ajusteMaximo = 500.0;
 const pasoMaximo = 200.0;
 
-/// Por debajo de esto no se baja la meta de un día sin entrenar.
-const metaMinima = 1200.0;
-
 /// El ajuste nuevo de la meta (kcal por día) después de una semana más.
 ///
 /// Si se baja (o sube) más lento de lo buscado, la meta baja (o sube); si
 /// va más rápido, al revés. Se corrige la mitad de la diferencia por
 /// semana, que la balanza tarda en mostrar los cambios y no conviene
 /// sobrerreaccionar. Una diferencia chica (0,15 % del peso por semana) no
-/// mueve nada.
+/// mueve nada. La meta de un día sin entrenar no baja de [metaMinima].
 double nuevoAjuste({required Perfil perfil, required double ritmo, required double pesoKg}) {
   final buscado = ritmoBuscado(perfil.objetivo, pesoKg, perfil.ritmo);
   final diferencia = buscado - ritmo;
   final actual = perfil.ajusteKcal;
   if (diferencia.abs() < 0.0015 * pesoKg) return actual;
   final paso = (diferencia * kcalPorKilo / 7 / 2).clamp(-pasoMaximo, pasoMaximo);
-  final sinAjuste = perfil.gastoBase * perfil.factor;
-  final piso = min(0.0, metaMinima - sinAjuste);
+  final piso = min(0.0, metaMinima(perfil) - metaSinAjuste(perfil));
   final nuevo = (actual + paso).clamp(max(-ajusteMaximo, piso), ajusteMaximo);
   return (nuevo / 10).round() * 10;
 }

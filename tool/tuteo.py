@@ -25,7 +25,7 @@ VERBOS = dict(par.rsplit(" ", 1) for par in re.split(r"[|\n]", _VERBOS) if par.s
 
 # Terminan como una forma de vos, pero no lo son.
 _NO_SON = set("""
-más sé está así acá allá ahí qué país además después demás límite comí olvidé esté maní puré ají té bebé fainá
+más sé está así acá allá ahí qué país además después demás límite comí estás olvidé esté maní puré ají té bebé fainá
 açaí ananá marroquí paté maracuyá glasé francés chajá chipá goiás paraná ceará fubá anís café mí sí día dé será
 habrá va podrá porqué inglés aquí detrás atrás jamás quizás mburucuyá pororó kuratú papá mamá acarajé tupí japonés
 toné baião holandés portugués través interés revés estrés irá tendrá

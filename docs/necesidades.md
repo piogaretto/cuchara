@@ -35,3 +35,21 @@ El ritmo (tranquilo, normal, rápido) va de −10 a −25 % bajando y de +6 a +2
 subiendo. El [NHS](https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/healthy-ways-to-gain-weight/)
 recomienda sumar de 300 a 500 kcal por día, de a poco. Con un IMC menor a 18,5
 el perfil avisa que no conviene bajar.
+
+La meta de un día sin entrenar no baja de 1200 kcal en mujeres y 1500 en
+hombres, lo mínimo que indica la guía
+[AHA/ACC/TOS 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC5819889/table/T4).
+Si alguien gasta menos que eso, su meta es lo que gasta. Lo entrenado se suma
+aparte.
+
+## Antes de los 18
+
+- No se puede elegir «Bajar»: la
+  [Canadian Paediatric Society](https://cps.ca/en/documents/position/dieting-in-adolescence)
+  desaconseja restringir la comida en la adolescencia. Quien lo tenía elegido
+  pasa a mantener, con un aviso en Para vos.
+- El gasto sale de las
+  [DRI de energía 2023](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html)
+  para 14 a 18 años, poco activos. Mifflin-St Jeor es de adultos y da entre
+  400 y 700 kcal menos.
+- La balanza no corrige la meta: crecer también suma peso.
