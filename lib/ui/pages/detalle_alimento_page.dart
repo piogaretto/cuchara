@@ -5,6 +5,8 @@ import '../../l10n/traducir.dart';
 import '../../logic/analisis_dia.dart';
 import '../../logic/nutrientes.dart';
 import '../../logic/presupuesto.dart';
+import '../../logic/producto.dart';
+import '../../logic/texto.dart';
 import '../../models/alimento.dart';
 import '../../models/dia.dart';
 import '../../models/receta.dart' show TipoComida;
@@ -144,6 +146,10 @@ class _DetalleAlimentoPageState extends ConsumerState<DetalleAlimentoPage> {
                   textAlign: TextAlign.center,
                   style: tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.onSurfaceVariant),
                 ),
+                if (propio != null && propio.fuente != null) ...[
+                  const SizedBox(height: 16),
+                  _DatosDelPaquete(propio, alCorregir: () => _editar(propio)),
+                ],
                 const SizedBox(height: 28),
                 Text(
                   conMetas ? 'Cuánto de tu día cubre'.tr : 'Todos los nutrientes'.tr,
@@ -178,6 +184,47 @@ class _DetalleAlimentoPageState extends ConsumerState<DetalleAlimentoPage> {
           const SliverPadding(padding: EdgeInsets.only(bottom: 32)),
           const FinSeguro(),
         ],
+      ),
+    );
+  }
+}
+
+/// La tabla cada 100 g, como en la etiqueta, y de dónde salió: lo que vino de
+/// una base hecha por la gente se tiene que poder comparar con el paquete.
+class _DatosDelPaquete extends StatelessWidget {
+  const _DatosDelPaquete(this.propio, {required this.alCorregir});
+
+  final AlimentoPropio propio;
+  final VoidCallback alCorregir;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final secundario = tema.textTheme.bodySmall?.copyWith(color: tema.colorScheme.onSurfaceVariant);
+    final a = propio.alimento;
+    return Card.filled(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Comparalo con el paquete'.tr, style: tema.textTheme.titleMedium),
+            const SizedBox(height: 4),
+            Text(
+              'Cada 100 ${a.unidad}: ${a.kcalPor100.round()} kcal, ${cantidadLegible(a.proteinaPor100)} g de proteína, ${cantidadLegible(a.carbohidratosPor100)} g de carbohidratos y ${cantidadLegible(a.grasaPor100)} g de grasa.'
+                  .tr,
+            ),
+            const SizedBox(height: 8),
+            Text(textoDeFuente(propio)!, style: secundario),
+            const SizedBox(height: 4),
+            Text('No avisamos de alergias en este producto: mirá los ingredientes en el paquete.'.tr, style: secundario),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton(onPressed: alCorregir, child: Text('Corregir los datos'.tr)),
+            ),
+          ],
+        ),
       ),
     );
   }

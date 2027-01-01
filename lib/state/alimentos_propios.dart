@@ -3,14 +3,32 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/alimento.dart';
 import 'providers.dart';
 
-/// Un alimento que cargó la persona porque no estaba en el catálogo.
+/// De qué base salió un alimento que no copió la persona.
+enum FuenteAlimento {
+  openFoodFacts,
+
+  /// Salió de ahí, y la persona comparó o corrigió los números.
+  openFoodFactsRevisado,
+}
+
+/// Un alimento que no está en el catálogo: lo cargó la persona o lo trajo al
+/// escanear un paquete.
 class AlimentoPropio {
-  const AlimentoPropio(this.alimento, {this.oculto = false});
+  const AlimentoPropio(this.alimento, {this.oculto = false, this.codigo, this.fuente});
 
   final Alimento alimento;
 
   /// Borrado: no aparece al buscar, pero lo que ya se anotó con él sigue bien.
   final bool oculto;
+
+  /// El código de barras del paquete (ver `leerCodigo`), para reconocerlo la
+  /// próxima vez.
+  final String? codigo;
+
+  /// null si los números los copió la persona.
+  final FuenteAlimento? fuente;
+
+  AlimentoPropio conOculto(bool oculto) => AlimentoPropio(alimento, oculto: oculto, codigo: codigo, fuente: fuente);
 
   /// Los valores son cada 100 g o ml, como en las etiquetas. [porcion] es lo
   /// que pesa una porción, si el paquete lo dice.
@@ -27,6 +45,8 @@ class AlimentoPropio {
     double? saturadas,
     double? sodio,
     double? porcion,
+    String? codigo,
+    FuenteAlimento? fuente,
   }) =>
       AlimentoPropio.fromJson({
         'id': id,
@@ -52,10 +72,17 @@ class AlimentoPropio {
           'saturadas': ?saturadas,
           'sodio': ?sodio,
         },
+        'codigo': ?codigo,
+        'fuente': ?fuente?.name,
       });
 
   factory AlimentoPropio.fromJson(Map<String, dynamic> json) =>
-      AlimentoPropio(Alimento.fromJson(json), oculto: json['oculto'] == true);
+      AlimentoPropio(
+        Alimento.fromJson(json),
+        oculto: json['oculto'] == true,
+        codigo: json['codigo'] as String?,
+        fuente: FuenteAlimento.values.asNameMap()[json['fuente']],
+      );
 
   Map<String, dynamic> toJson() => {
         'id': alimento.id,
@@ -71,6 +98,8 @@ class AlimentoPropio {
           'medidaInicial': alimento.medidaInicial?.clave,
         },
         'nutrientes': alimento.nutrientes,
+        'codigo': ?codigo,
+        'fuente': ?fuente?.name,
         if (oculto) 'oculto': true,
       };
 }

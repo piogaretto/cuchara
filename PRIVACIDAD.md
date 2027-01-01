@@ -1,6 +1,6 @@
 # Política de privacidad de Cuchara
 
-_Última actualización: 22 de diciembre de 2026_
+_Última actualización: 1 de enero de 2027_
 
 Cuchara es una app de recetas saludables. Esta página explica qué datos usa y para qué.
 
@@ -34,6 +34,14 @@ En **Conectar tus apps**, Cuchara mira si tenés instaladas las apps de esa guí
 para mostrarlas primero. No se manda a ningún lado.
 
 Podés sacar los permisos cuando quieras desde los ajustes de Health Connect.
+
+## Escanear un código de barras (opcional)
+
+Si tocás **Escanear** al agregar un alimento, Cuchara pide permiso para usar la cámara.
+El código se lee en el teléfono: la imagen no se guarda ni se manda. Para encontrar el
+producto se consulta a [Open Food Facts](https://world.openfoodfacts.org), una base libre,
+y se le manda solo el número del código. Como en cualquier consulta por internet, ese
+sitio ve también tu dirección IP. El producto queda guardado en tu teléfono.
 
 ## Compartir recetas y listas
 

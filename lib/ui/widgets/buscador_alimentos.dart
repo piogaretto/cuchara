@@ -16,7 +16,7 @@ import 'comunes.dart';
 /// cierra la hoja y lo devuelve, salvo que se diga otra cosa con [alTocar].
 class BuscadorAlimentos extends ConsumerStatefulWidget {
   const BuscadorAlimentos({super.key, required this.pregunta, this.excluir = const {}, this.pie, this.alTocar, this.alSumar,
-      this.frecuentes = const [], this.alTocarFrecuente, this.alSumarFrecuente, this.alCargar});
+      this.frecuentes = const [], this.alTocarFrecuente, this.alSumarFrecuente, this.alCargar, this.alEscanear});
 
   final String pregunta;
 
@@ -42,6 +42,9 @@ class BuscadorAlimentos extends ConsumerStatefulWidget {
   /// Cargar a mano un alimento que no está, con lo que se buscó. Si está, la
   /// lista incluye los que ya cargó la persona.
   final void Function(String)? alCargar;
+
+  /// Buscar por el código de barras. Si está, lleva un botón al lado.
+  final VoidCallback? alEscanear;
 
   @override
   ConsumerState<BuscadorAlimentos> createState() => _BuscadorAlimentosState();
@@ -123,10 +126,20 @@ class _BuscadorAlimentosState extends ConsumerState<BuscadorAlimentos> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: CampoBusqueda(
-              autofoco: true,
-              pregunta: widget.pregunta,
-              alCambiar: (v) => _cambiar(() => _q = v),
+            child: Row(
+              children: [
+                Expanded(
+                  child: CampoBusqueda(
+                    autofoco: true,
+                    pregunta: widget.pregunta,
+                    alCambiar: (v) => _cambiar(() => _q = v),
+                  ),
+                ),
+                if (widget.alEscanear case final escanear?) ...[
+                  const SizedBox(width: 8),
+                  _BotonEscanear(escanear),
+                ],
+              ],
             ),
           ),
           SizedBox(
@@ -201,3 +214,41 @@ class _BuscadorAlimentosState extends ConsumerState<BuscadorAlimentos> {
     );
   }
 }
+
+/// Icono y palabra, uno arriba del otro: entra al lado del buscador también
+/// en un teléfono angosto.
+class _BotonEscanear extends StatelessWidget {
+  const _BotonEscanear(this.alTocar);
+
+  final VoidCallback alTocar;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    return Material(
+      color: tema.colorScheme.secondaryContainer,
+      borderRadius: BorderRadius.circular(16),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: alTocar,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(_codigoDeBarras, size: 22, color: tema.colorScheme.onSecondaryContainer),
+              Text(
+                'Escanear'.tr,
+                style: tema.textTheme.labelMedium?.copyWith(color: tema.colorScheme.onSecondaryContainer),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// El `barcode_viewfinder` de Cupertino: los iconos de Material no traen un
+/// código de barras.
+const _codigoDeBarras = IconData(0xf587, fontFamily: 'CupertinoIcons', fontPackage: 'cupertino_icons');
