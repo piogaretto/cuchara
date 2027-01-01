@@ -105,8 +105,8 @@ final resumenPesoProvider = FutureProvider<ResumenPeso?>((ref) async {
     pesadas: pesadas,
     tendencia: t,
     ritmo: ritmoSemanal(pesadas, ref.watch(hoyProvider)),
-    // En el embarazo y la lactancia el peso cambia por otras razones.
-    buscado: perfil == null || perfil.gestante ? null : ritmoBuscado(perfil.objetivo, t.last.$2, perfil.ritmo),
+    // En el embarazo, la lactancia y al crecer el peso cambia por otras razones.
+    buscado: perfil == null || perfil.sinBalanza ? null : ritmoBuscado(perfil.objetivo, t.last.$2, perfil.ritmo),
   );
 });
 
@@ -127,7 +127,7 @@ Future<void> revisarPeso(WidgetRef ref) async {
       final actual = (tendencia(pesadas).last.$2 * 10).round() / 10;
       if (perfil.pesoKg == null || (perfil.pesoKg! - actual).abs() >= 0.05) nuevo = nuevo.conPeso(pesoKg: actual);
     }
-    if (!ajuste.activo) {
+    if (!ajuste.activo || perfil.menor) {
       if (nuevo.ajusteKcal != 0) nuevo = nuevo.conPeso(ajusteKcal: 0);
     } else if (!perfil.gestante) {
       final revisado = ajuste.revisado == null ? null : fechaDeClave(ajuste.revisado!);

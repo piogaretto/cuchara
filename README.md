@@ -25,6 +25,8 @@ reemplaza a `package:flutter/material.dart` desde Flutter 3.47.
 1. **Meta diaria** = (gasto diario + gasto extra) × factor del objetivo
    (bajar ×0,80 · mantener ×1,00 · subir ×1,12).
    Ej.: 2000 + 500 = 2500, bajando de peso → 2000 kcal.
+   En un día sin entrenar no baja de 1200 kcal (mujeres) o 1500 (hombres), o
+   de lo que se gasta si es menos. Ver [docs/necesidades.md](docs/necesidades.md).
    El gasto diario se calcula con el cuerpo (Mifflin-St Jeor × 1,2) si no se
    escribe. El gasto extra es, en este orden: lo entrenado hoy según Health
    Connect, el número que puso la persona, o una estimación por la actividad

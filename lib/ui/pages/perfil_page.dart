@@ -114,6 +114,15 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
         alturaCm: _numero(_altura),
       );
 
+  /// Bajar de peso depende de la edad: para elegirlo hace falta saberla. A
+  /// quien ya lo tenía sin edad no se le traba el resto del perfil.
+  String? _validarEdad(String? v) {
+    final guardado = ref.read(perfilProvider).value;
+    final yaEstaba = guardado?.objetivo == Objetivo.bajar && guardado?.edad == null;
+    if ((v ?? '').isEmpty && _objetivo == Objetivo.bajar && !yaEstaba) return 'Poné tu edad'.tr;
+    return _rango(14, 100, 'años'.tr)(v);
+  }
+
   String? _validarBase(String? v) {
     // Vacío vale si se puede calcular con los datos del cuerpo.
     if ((v ?? '').isEmpty && _gastoEstimado != null) return null;
@@ -137,7 +146,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
     return Perfil(
       gastoBase: base.toDouble(),
       gastoExtraPuesto: int.tryParse(_extra.text)?.toDouble(),
-      objetivo: _objetivo,
+      objetivo: cuerpo.objetivo,
       sexo: cuerpo.sexo,
       edad: cuerpo.edad,
       pesoKg: cuerpo.pesoKg,
@@ -162,7 +171,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
   /// Los campos con problemas, de arriba a abajo. Se valida sin mostrar
   /// errores: el formulario los muestra recién al tocar el botón.
   List<GlobalKey> get _conError => [
-        if (_rango(14, 100, '')(_edad.text) != null) _claveEdad,
+        if (_validarEdad(_edad.text) != null) _claveEdad,
         if (_rango(30, 300, '')(_peso.text) != null) _clavePeso,
         if (_rango(120, 230, '')(_altura.text) != null) _claveAltura,
         if (_validarBase(_base.text) != null) _claveBase,
@@ -308,7 +317,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                               keyboardType: TextInputType.number,
                               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                               decoration: InputDecoration(labelText: 'Edad'.tr, suffixText: 'años'.tr),
-                              validator: _rango(14, 100, 'años'.tr),
+                              validator: _validarEdad,
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -400,18 +409,36 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                         showSelectedIcon: false,
                         segments: [
                           for (final o in Objetivo.values)
-                            ButtonSegment(value: o, label: Text(_corto(o))),
+                            ButtonSegment(
+                              value: o,
+                              label: Text(_corto(o)),
+                              enabled: o != Objetivo.bajar || !_cuerpo.menor,
+                            ),
                         ],
-                        selected: {_objetivo},
+                        selected: {_cuerpo.objetivo},
                         onSelectionChanged: (s) => _cambio(() => _objetivo = s.first),
                       ),
-                      if (_cuerpo.gestante && _objetivo != Objetivo.mantener) ...[
+                      if (_cuerpo.menor && !_cuerpo.gestante) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          'Hasta los 18 no buscamos bajar de peso: todavía estás creciendo. Si te preocupa tu peso, hablalo con un médico o nutricionista.'.tr,
+                          style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
+                        ),
+                      ],
+                      if (_objetivo == Objetivo.bajar && _edad.text.isEmpty) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          'Para bajar de peso necesitamos tu edad: completala en Tu cuerpo.'.tr,
+                          style: tema.textTheme.bodyMedium?.copyWith(color: esquema.error),
+                        ),
+                      ],
+                      if (_cuerpo.gestante && _cuerpo.objetivo != Objetivo.mantener) ...[
                         const SizedBox(height: 8),
                         Text(
                           'En el embarazo y dando el pecho no buscamos bajar ni subir: tu meta es lo que gastás más lo que pide esta etapa.'.tr,
                           style: tema.textTheme.bodySmall?.copyWith(color: esquema.onSurfaceVariant),
                         ),
-                      ] else if (_objetivo != Objetivo.mantener) ...[
+                      ] else if (_cuerpo.objetivo != Objetivo.mantener) ...[
                         const SizedBox(height: 16),
                         Text('Ritmo'.tr, style: tema.textTheme.titleSmall),
                         const SizedBox(height: 8),
@@ -427,7 +454,13 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                               ),
                           ],
                         ),
-                        if (_numero(_peso) case final kg? when kg > 0) ...[
+                        if (_perfilActual() case final p? when p.objetivo == Objetivo.bajar && metaEnElMinimo(p)) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            'Tu meta no baja de ${metaMinima(p).round()} kcal en un día sin entrenar: con menos es difícil cubrir lo que tu cuerpo necesita. Vas a bajar más despacio.'.tr,
+                            style: tema.textTheme.bodyMedium,
+                          ),
+                        ] else if (_numero(_peso) case final kg? when kg > 0) ...[
                           const SizedBox(height: 8),
                           Text(
                             'Unos ${cambioLegible(ritmoBuscado(_objetivo, kg, _ritmo))} por semana.'.tr,
@@ -554,15 +587,18 @@ class _Resumen extends StatelessWidget {
     final tema = Theme.of(context);
     final esquema = tema.colorScheme;
     final total = perfil.gastoBase + perfil.gastoExtra;
-    final parte = ((perfil.factor - 1).abs() * 100).round();
+    // Lo que se resta de verdad: menos que lo del ritmo si frena el mínimo.
+    final parte = ((metaSinAjuste(perfil) / perfil.gastoBase - 1).abs() * 100).round();
     final ajuste = switch (perfil.objetivo) {
       _ when perfil.gestante =>
         perfil.kcalEtapa == 0 ? '' : ', más ${perfil.kcalEtapa.round()} kcal por esta etapa'.tr,
+      Objetivo.bajar when metaEnElMinimo(perfil) => '',
       Objetivo.bajar => ', menos $parte % para bajar de peso'.tr,
       Objetivo.mantener => '',
       Objetivo.subir => ', más $parte % para subir de peso'.tr,
     };
-    final porPeso = perfil.gestante ? 0 : perfil.ajusteKcal.round();
+    final enElMinimo = metaEnElMinimo(perfil);
+    final porPeso = perfil.sinBalanza || enElMinimo ? 0 : perfil.ajusteKcal.round();
     final ajustePeso = porPeso == 0 ? '' : ' ${porPeso > 0 ? '+' : '−'}${porPeso.abs()} kcal por cómo viene tu peso.'.tr;
     final numeros = tema.textTheme.bodyMedium?.copyWith(fontFeatures: cifras);
 
@@ -584,6 +620,7 @@ class _Resumen extends StatelessWidget {
           '${hoy ? 'Hoy gastás'.tr : 'Gastás'.tr} ${total.round()} kcal'
           '${hoy && perfil.gastoExtra >= 1 ? ' (${perfil.gastoExtra.round()} entrenando)'.tr : ''}$ajuste.'
           '$ajustePeso'
+          '${enElMinimo ? ' Tu meta está en el mínimo.'.tr : ''}'
           '${presupuestoDiario(perfil) == null ? '' : ' Para comer, ${pesos(presupuestoDiario(perfil)!)} por día.'.tr}'.tr,
           style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSurfaceVariant, fontFeatures: cifras),
         ),

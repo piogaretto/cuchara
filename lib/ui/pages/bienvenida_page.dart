@@ -52,6 +52,7 @@ class _BienvenidaPageState extends ConsumerState<BienvenidaPage> {
   Perfil get _perfil {
     final cuerpo = Perfil(
       gastoBase: 0,
+      objetivo: _objetivo ?? Objetivo.mantener,
       sexo: _sexo,
       edad: _numero(_edad)?.round(),
       pesoKg: _numero(_peso),
@@ -59,7 +60,8 @@ class _BienvenidaPageState extends ConsumerState<BienvenidaPage> {
     );
     return Perfil(
       gastoBase: (cuerpo.gastoBaseEstimado ?? 0).roundToDouble().clamp(800, 6000),
-      objetivo: _objetivo ?? Objetivo.mantener,
+      // Un menor no baja de peso: se le explica al poner la edad.
+      objetivo: cuerpo.objetivo,
       actividad: _actividad ?? Actividad.sedentaria,
       sexo: cuerpo.sexo,
       edad: cuerpo.edad,
@@ -235,6 +237,15 @@ class _BienvenidaPageState extends ConsumerState<BienvenidaPage> {
           ],
         ),
       ),
+      if (_objetivo == Objetivo.bajar && _perfil.menor && (_numero(_edad) ?? 0) >= 14) ...[
+        const SizedBox(height: 16),
+        Text(
+          'Hasta los 18 no buscamos bajar de peso: todavía estás creciendo. Si te preocupa tu peso, hablalo con un médico o nutricionista.'.tr,
+          style: tema.textTheme.bodyMedium,
+        ),
+        const SizedBox(height: 4),
+        Text('Armamos tus recetas para mantenerte.'.tr, style: tema.textTheme.bodyMedium),
+      ],
       if (_perfil.noConvieneBajar && (_numero(_altura) ?? 0) >= 120 && (_numero(_peso) ?? 0) >= 30) ...[
         const SizedBox(height: 16),
         Text(
@@ -320,6 +331,13 @@ class _BienvenidaPageState extends ConsumerState<BienvenidaPage> {
                 'Tu meta: ${metaDiaria(perfil).round()} kcal por día'.tr,
                 style: tema.textTheme.titleLarge?.copyWith(color: esquema.onSecondaryContainer, fontFeatures: cifras),
               ),
+              if (perfil.objetivo == Objetivo.bajar && metaEnElMinimo(perfil)) ...[
+                const SizedBox(height: 4),
+                Text(
+                  'Tu meta no baja de ${metaMinima(perfil).round()} kcal en un día sin entrenar: con menos es difícil cubrir lo que tu cuerpo necesita. Vas a bajar más despacio.'.tr,
+                  style: tema.textTheme.bodyMedium?.copyWith(color: esquema.onSecondaryContainer),
+                ),
+              ],
               const SizedBox(height: 4),
               Text(
                 'La calculamos con tus datos. Si sabés la tuya, la cambiás en Perfil.'.tr,

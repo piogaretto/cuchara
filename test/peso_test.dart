@@ -128,15 +128,16 @@ void main() {
 
     testWidgets('tres semanas sin bajar: la meta se corrige sola al abrir', (tester) async {
       await iniciar(tester, perfilEjemplo, pesos: serie(21, 75, 0));
-      // 75 kg: buscado −0,375 kg/sem → −206, tope de 200 por semana.
-      expect(repo.perfil!.ajusteKcal, -200);
+      // 75 kg: buscado −0,375 kg/sem → −206, pero sin entrenar la meta
+      // (1600) no baja de 1500.
+      expect(repo.perfil!.ajusteKcal, -100);
       expect(repo.ajustePeso.revisado, '2026-12-21');
-      expect(find.text('1800 kcal'), findsOneWidget); // antes 2000
+      expect(find.text('1900 kcal'), findsOneWidget); // antes 2000
 
       // Al otro día no se vuelve a corregir: una vez por semana.
       final c = ProviderScope.containerOf(tester.element(find.byType(RecetasApp)));
       await c.read(pesosManualesProvider.notifier).anotar(hoy, 75);
-      expect(repo.perfil!.ajusteKcal, -200);
+      expect(repo.perfil!.ajusteKcal, -100);
     });
 
     testWidgets('anotar el peso en el perfil lo lleva al perfil', (tester) async {

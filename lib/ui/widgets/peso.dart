@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/health_connect.dart';
+import '../../logic/calculo_calorico.dart';
 import '../../models/diario.dart';
 import '../../models/pais.dart';
 import '../../models/perfil.dart';
@@ -154,13 +155,16 @@ class EstadoAjuste extends ConsumerWidget {
     final activo = ref.watch(ajustePesoProvider).value?.activo ?? true;
     if (resumen == null || perfil == null) return const SizedBox.shrink();
 
+    final enElMinimo = perfil.objetivo == Objetivo.bajar && metaEnElMinimo(perfil);
     final buscado = switch (perfil.objetivo) {
       _ when perfil.gestante => 'Mientras tanto no ajustamos tu meta con la balanza.'.tr,
+      _ when perfil.menor => 'Hasta los 18 no ajustamos tu meta con la balanza: todavía estás creciendo.'.tr,
+      _ when enElMinimo => 'Tu meta ya está en el mínimo, ${metaMinima(perfil).round()} kcal: vas a bajar más despacio.'.tr,
       Objetivo.mantener => 'Para mantener, buscamos que se quede estable.'.tr,
       _ => 'Para tu objetivo buscamos ${cambioLegible(resumen.buscado ?? 0)} por semana.'.tr,
     };
     final String detalle;
-    if (perfil.gestante) {
+    if (perfil.sinBalanza || (enElMinimo && activo)) {
       detalle = '';
     } else if (!activo) {
       detalle = 'Tu meta no se ajusta según el peso.'.tr;
