@@ -56,9 +56,6 @@ String precioEditable(double valor) {
   return entero ? valor.round().toString() : valor.toStringAsFixed(2).replaceAll('.', paisActual.decimal);
 }
 
-/// Un número con punto de miles: "3.412".
-String conMiles(int n) => _miles('$n');
-
 String _miles(String entero) => entero.replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => paisActual.miles);
 
 String _conDecimales(double valor, int decimales) {

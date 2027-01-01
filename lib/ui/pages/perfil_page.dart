@@ -252,10 +252,10 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
 
     if (perfil.isLoading) return const Center(child: CircularProgressIndicator());
     _completarDesde(perfil.value);
-    // Con Health Connect, el gasto extra de hoy es lo entrenado hoy.
+    // Con Health Connect, el gasto extra de hoy es lo que se quemó de más hoy.
     final conHealthConnect = ref.watch(entrenamientosProvider(claveFecha(ref.watch(hoyProvider)))).value;
     final vista = switch ((_perfilActual(), conHealthConnect)) {
-      (final p?, final e?) => p.conGastoExtra(e.kcal),
+      (final p?, final e?) => p.conGastoExtra(e.extra),
       (final p, _) => p,
     };
 
@@ -389,7 +389,7 @@ class _PerfilPageState extends ConsumerState<PerfilPage> {
                           labelText: 'Gasto extra (opcional)'.tr,
                           suffixText: 'kcal',
                           helperText: conHealthConnect != null
-                              ? 'Ahora sale de tus entrenamientos de cada día.'.tr
+                              ? 'Ahora sale de lo que quemás cada día.'.tr
                               : _extra.text.isEmpty && (_perfilActual()?.gastoPorActividad ?? 0) > 0
                                   ? 'Si lo dejás vacío sumamos ${_perfilActual()!.gastoPorActividad.round()} kcal por tu actividad.'.tr
                                   : 'Entrenamiento o deporte, en promedio por día.'.tr,
@@ -618,7 +618,7 @@ class _Resumen extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           '${hoy ? 'Hoy gastás'.tr : 'Gastás'.tr} ${total.round()} kcal'
-          '${hoy && perfil.gastoExtra >= 1 ? ' (${perfil.gastoExtra.round()} entrenando)'.tr : ''}$ajuste.'
+          '${hoy && perfil.gastoExtra >= 1 ? ' (${perfil.gastoExtra.round()} de más por moverte)'.tr : ''}$ajuste.'
           '$ajustePeso'
           '${enElMinimo ? ' Tu meta está en el mínimo.'.tr : ''}'
           '${presupuestoDiario(perfil) == null ? '' : ' Para comer, ${pesos(presupuestoDiario(perfil)!)} por día.'.tr}'.tr,

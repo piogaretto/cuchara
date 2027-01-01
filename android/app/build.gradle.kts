@@ -6,6 +6,12 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Leer directo de Samsung Health: solo si está su SDK en android/app/libs/.
+// No va en el repo porque su licencia no deja redistribuirlo; sin él, la app
+// compila igual y usa Health Connect.
+val sdkSamsung = fileTree("libs") { include("samsung-health-data-api-*.aar") }
+val conSamsung = !sdkSamsung.isEmpty
+
 android {
     namespace = "uy.recetas.recetas"
     // Health Connect (paquete health) pide compilar contra Android 37.
@@ -19,13 +25,16 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    sourceSets.getByName("main").kotlin.srcDir(if (conSamsung) "src/samsung/kotlin" else "src/sinSamsung/kotlin")
+
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "uy.recetas.recetas"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         // Health Connect necesita Android 8 o más (lo usa desde Android 9).
-        minSdk = 26
+        // El SDK de Samsung pide Android 10.
+        minSdk = if (conSamsung) 29 else 26
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
@@ -63,6 +72,7 @@ android {
         release {
             signingConfig = signingConfigs.findByName("release")
                 ?: signingConfigs.getByName("debug")
+            if (conSamsung) proguardFile("samsung.pro")
         }
     }
 }
@@ -79,4 +89,10 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    if (conSamsung) {
+        implementation(sdkSamsung)
+        implementation("com.google.code.gson:gson:2.13.2")
+        implementation("org.jetbrains.kotlin:kotlin-parcelize-runtime:2.4.20")
+        implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+    }
 }

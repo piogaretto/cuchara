@@ -31,13 +31,13 @@ List<_AppConectable> get _apps => [
         'com.sec.android.app.shealth',
         'Samsung Health',
         'Trae entrenamientos y peso. Recibe tus comidas y tu peso.'.tr,
-        'En Samsung Health: Ajustes → Health Connect. Permití pasos, ejercicio, calorías, peso y nutrición. '
+        'En Samsung Health: Ajustes → Health Connect. Permití ejercicio, calorías, peso y nutrición. '
             'Después abrila una vez para que sincronice.'.tr,
       ),
       _AppConectable(
         'com.fitbit.FitbitMobile',
         'Google Health (antes Fitbit)'.tr,
-        'Trae entrenamientos y peso. Recibe tus comidas y tu peso.'.tr,
+        'Trae las kcal de todo el día, entrenamientos y peso. Recibe tus comidas y tu peso.'.tr,
         'En Google Health: Conexiones (arriba a la izquierda) → Apps y servicios → Health Connect.'.tr,
       ),
       _AppConectable(

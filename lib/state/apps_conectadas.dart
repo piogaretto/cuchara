@@ -40,9 +40,12 @@ final appsConectadasProvider = FutureProvider.autoDispose<AppsConectadas>((ref) 
   final peso = await fuente.permisoPeso();
   try {
     if (entrenamientos) {
-      final (sesiones, _) = await fuente.leer(desde, hasta);
-      for (final s in sesiones) {
+      final leido = await fuente.leer(desde, hasta);
+      for (final s in leido.sesiones) {
         anotar(s.origen, s.inicio);
+      }
+      for (final r in [...leido.activas, ...leido.totales]) {
+        anotar(r.origen, r.inicio);
       }
     }
     if (peso) {

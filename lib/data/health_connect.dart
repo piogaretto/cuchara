@@ -24,6 +24,19 @@ enum EstadoHealthConnect {
   conPermiso,
 }
 
+/// Lo que las apps anotaron en Health Connect en un rato.
+class ActividadLeida {
+  const ActividadLeida({this.sesiones = const [], this.activas = const [], this.totales = const []});
+
+  final List<SesionEjercicio> sesiones;
+
+  /// Calorías por encima del reposo.
+  final List<RegistroCalorias> activas;
+
+  /// Calorías con el reposo incluido.
+  final List<RegistroCalorias> totales;
+}
+
 /// Lee de Health Connect lo que anotaron otras apps y, si la persona quiere,
 /// les pasa sus comidas y su peso.
 abstract class FuenteEntrenamientos {
@@ -36,7 +49,7 @@ abstract class FuenteEntrenamientos {
   Future<void> instalar();
 
   /// Lo que se anotó entre [desde] y [hasta].
-  Future<(List<SesionEjercicio>, List<RegistroCalorias>)> leer(DateTime desde, DateTime hasta);
+  Future<ActividadLeida> leer(DateTime desde, DateTime hasta);
 
   /// Si hay permiso para leer el peso (se pide aparte de los entrenamientos).
   Future<bool> permisoPeso();
@@ -46,14 +59,6 @@ abstract class FuenteEntrenamientos {
 
   /// Las pesadas anotadas entre [desde] y [hasta] (balanzas, Samsung Health…).
   Future<List<RegistroPeso>> leerPesos(DateTime desde, DateTime hasta);
-
-  /// Permiso para leer los pasos, aparte de lo demás.
-  Future<bool> permisoPasos();
-  Future<bool> pedirPermisoPasos();
-
-  /// Los pasos entre [desde] y [hasta], de todas las apps y sin repetir.
-  /// null si no se pudo leer.
-  Future<int?> leerPasos(DateTime desde, DateTime hasta);
 
   /// Permisos para escribir, cada uno aparte.
   Future<bool> permisoEscribirComidas();
@@ -87,8 +92,8 @@ class SinHealthConnect implements FuenteEntrenamientos {
   Future<void> instalar() async {}
 
   @override
-  Future<(List<SesionEjercicio>, List<RegistroCalorias>)> leer(DateTime desde, DateTime hasta) async =>
-      (const <SesionEjercicio>[], const <RegistroCalorias>[]);
+  Future<ActividadLeida> leer(DateTime desde, DateTime hasta) async =>
+      const ActividadLeida();
 
   @override
   Future<bool> permisoPeso() async => false;
@@ -98,15 +103,6 @@ class SinHealthConnect implements FuenteEntrenamientos {
 
   @override
   Future<List<RegistroPeso>> leerPesos(DateTime desde, DateTime hasta) async => const [];
-
-  @override
-  Future<bool> permisoPasos() async => false;
-
-  @override
-  Future<bool> pedirPermisoPasos() async => false;
-
-  @override
-  Future<int?> leerPasos(DateTime desde, DateTime hasta) async => null;
 
   @override
   Future<bool> permisoEscribirComidas() async => false;
@@ -137,8 +133,8 @@ class HealthConnectReal implements FuenteEntrenamientos {
   final _health = Health();
   bool _configurado = false;
 
-  /// Solo lectura: entrenamientos, sus calorías totales (Hevy anota esas) y
-  /// las calorías activas (Samsung Health y relojes).
+  /// Solo lectura: entrenamientos y calorías quemadas. Cada app anota las
+  /// suyas a su manera: Hevy y Google Health, totales; otras, activas.
   static const _tipos = [
     HealthDataType.WORKOUT,
     HealthDataType.TOTAL_CALORIES_BURNED,
@@ -211,25 +207,6 @@ class HealthConnectReal implements FuenteEntrenamientos {
     } catch (e) {
       debugPrint('Health Connect: $e'.tr);
       return false;
-    }
-  }
-
-  static const _pasos = [HealthDataType.STEPS];
-
-  @override
-  Future<bool> permisoPasos() => _tiene(_pasos, const [HealthDataAccess.READ]);
-
-  @override
-  Future<bool> pedirPermisoPasos() => _pedir(_pasos, const [HealthDataAccess.READ]);
-
-  @override
-  Future<int?> leerPasos(DateTime desde, DateTime hasta) async {
-    try {
-      await _configurar();
-      return await _health.getTotalStepsInInterval(desde, hasta);
-    } catch (e) {
-      debugPrint('Health Connect: $e'.tr);
-      return null;
     }
   }
 
@@ -360,15 +337,16 @@ class HealthConnectReal implements FuenteEntrenamientos {
   }
 
   @override
-  Future<(List<SesionEjercicio>, List<RegistroCalorias>)> leer(DateTime desde, DateTime hasta) async {
+  Future<ActividadLeida> leer(DateTime desde, DateTime hasta) async {
     await _configurar();
     final puntos = await _health.getHealthDataFromTypes(
-      types: const [HealthDataType.WORKOUT, HealthDataType.ACTIVE_ENERGY_BURNED],
+      types: _tipos,
       startTime: desde,
       endTime: hasta,
     );
     final sesiones = <SesionEjercicio>[];
     final activas = <RegistroCalorias>[];
+    final totales = <RegistroCalorias>[];
     for (final p in puntos) {
       final v = p.value;
       if (p.type == HealthDataType.WORKOUT && v is WorkoutHealthValue) {
@@ -381,8 +359,8 @@ class HealthConnectReal implements FuenteEntrenamientos {
           met: met,
           kcalTotales: v.totalEnergyBurned?.toDouble(),
         ));
-      } else if (p.type == HealthDataType.ACTIVE_ENERGY_BURNED && v is NumericHealthValue) {
-        activas.add(RegistroCalorias(
+      } else if (v is NumericHealthValue) {
+        (p.type == HealthDataType.ACTIVE_ENERGY_BURNED ? activas : totales).add(RegistroCalorias(
           inicio: p.dateFrom,
           fin: p.dateTo,
           origen: p.sourceId,
@@ -390,7 +368,7 @@ class HealthConnectReal implements FuenteEntrenamientos {
         ));
       }
     }
-    return (sesiones, activas);
+    return ActividadLeida(sesiones: sesiones, activas: activas, totales: totales);
   }
 }
 

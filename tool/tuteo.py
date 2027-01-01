@@ -16,7 +16,7 @@ escurrila escúrrela|esperá espera|freezá congela|gastás gastas|guardás guar
 hacé haz|leé lee|hervilo hiérvelo|hidratá hidrata|incorporala incorpórala|licuá licúa|llevá lleva|marcala márcala
 marcalas márcalas|marcá marca|merendás meriendas|mezclá mezcla|mirá mira|necesitás necesitas|pagás pagas
 pasás pasas|pedí pide|pegala pégala|permití permite|pesés peses|podés puedes|ponele ponle|poné pon|prendé activa
-preparás preparas|probá prueba|quedás quedas|querés quieres|repartí reparte|revisá revisa|revolvé revuelve
+preparás preparas|probá prueba|quedás quedas|quemás quemas|querés quieres|repartí reparte|revisá revisa|revolvé revuelve
 revolvés revuelves|sabés sabes|serví sirve|sos eres|subís subes|sumá suma|tenés tienes|tildá marca|tocá toca
 copiá copia|copialo cópialo|cargalo cárgalo|fijate fíjate|cocinás cocinas
 buscás buscas|cambiás cambias|condimentá condimenta|dejás dejas|movés mueves|seguí sigue|usá usa|usás usas|venís vienes|volvés vuelves|volvé vuelve
