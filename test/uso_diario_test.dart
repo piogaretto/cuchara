@@ -466,6 +466,8 @@ void main() {
     await tester.tap(find.text('Cocinar'));
     await tester.pumpAndSettle();
     expect(llamadas, [true]);
+    // Cada paso dice cuánto va, sin volver a la lista.
+    expect(find.textContaining(RegExp(r'^1\. Hervir el arroz integral \(\d+ g\)'), skipOffstage: false), findsOneWidget);
     await _tocar(tester, find.byKey(const Key('cocina-i0')));
     // Salir y volver no pierde lo tildado.
     await tester.pageBack();

@@ -11,7 +11,7 @@ import 'package:recetas/models/peso.dart';
 import 'package:recetas/models/dia.dart';
 import 'package:recetas/models/diario.dart';
 import 'package:recetas/models/preferencias.dart';
-import 'package:material_ui/material_ui.dart' show CustomScrollView, Image, Key, OutlinedButton, precacheImage, SearchBar, Scrollable, TextField, TextFormField, TextInputAction;
+import 'package:material_ui/material_ui.dart';
 
 import 'package:recetas/main.dart';
 import 'package:recetas/data/comunidad.dart';
@@ -195,6 +195,54 @@ void main() {
       await t.tap(find.text('Cuánto de tu día cubre'));
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/2b_detalle_nutricion_$n.png'));
+    });
+    testWidgets('cantidades en los pasos $n', (t) async {
+      await _app(t, _perfil, b);
+      await t.tap(find.text('Explorar'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(SearchBar), 'croquetas de papa y soja');
+      await t.pumpAndSettle();
+      await t.tap(find.textContaining('roquetas de papa').last);
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Preparación'));
+      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -450));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/2c_pasos_cantidades_$n.png'));
+      await t.tap(find.text('Cocinar'));
+      await t.pumpAndSettle();
+      await _ir(t, find.text('Preparación'));
+      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -350));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/2d_cocina_cantidades_$n.png'));
+    });
+    testWidgets('con lo que tengo $n', (t) async {
+      await _app(t, _perfil, b);
+      await t.tap(find.text('Explorar'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Con lo que tengo'));
+      await t.pumpAndSettle();
+      for (final busca in ['arroz blanco', 'lentejas']) {
+        await t.enterText(find.byType(SearchBar).last, busca);
+        await t.pumpAndSettle();
+        await t.tap(find.byType(ListTile).first);
+        await t.pumpAndSettle();
+      }
+      for (final id in ['huevos', 'cebolla', 'tomate', 'zanahoria', 'papa', 'avena', 'banana']) {
+        await t.ensureVisible(find.byKey(Key('en-casa-$id')));
+        await t.pumpAndSettle();
+        await t.tap(find.byKey(Key('en-casa-$id')));
+        await t.pumpAndSettle();
+      }
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/3a_con_lo_que_tengo_primera_vez_$n.png'));
+      // Al volver, lo marcado sigue y las recetas quedan más cerca.
+      await t.tap(find.byType(BackButton));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Con lo que tengo'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/3b_con_lo_que_tengo_$n.png'));
+      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -550));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/3c_con_lo_que_tengo_recetas_$n.png'));
     });
     testWidgets('explorar $n', (t) async {
       await _app(t, _perfil, b);

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/pantalla.dart';
 import '../../l10n/traducir.dart';
+import '../../logic/pasos.dart';
 import '../../models/receta.dart';
 import '../tema/tema.dart';
 import '../widgets/hoja.dart';
@@ -23,7 +24,7 @@ class CocinaPage extends ConsumerStatefulWidget {
   final String titulo;
   final int porciones;
   final List<({String cantidad, String nombre})> ingredientes;
-  final List<String> pasos;
+  final List<List<TramoPaso>> pasos;
 
   /// Para avisar si no va con lo que la persona necesita.
   final Receta? receta;
@@ -165,8 +166,21 @@ class _CocinaPageState extends ConsumerState<CocinaPage> {
                         type: MaterialType.transparency,
                         child: fila(
                           'p$i',
-                          hijo: Text(
-                            '${i + 1}. $paso',
+                          hijo: Text.rich(
+                            TextSpan(children: [
+                              TextSpan(text: '${i + 1}. '),
+                              for (final t in paso)
+                                TextSpan(
+                                  text: t.texto,
+                                  style: t.estado == EstadoTramo.cantidad
+                                      ? TextStyle(
+                                          fontWeight: FontWeight.w400,
+                                          color: i == siguiente ? null : esquema.onSurfaceVariant,
+                                          fontFeatures: cifras,
+                                        )
+                                      : null,
+                                ),
+                            ]),
                             style: tema.textTheme.headlineSmall?.copyWith(
                               fontWeight: FontWeight.w500,
                               height: 1.35,

@@ -31,12 +31,12 @@ List<Consumo> consumosDe(
     case EntradaAlimento(:final alimentoId, :final cantidad):
       final a = catalogo.buscar(alimentoId);
       return a == null ? const [] : [Consumo(a, cantidad)];
-    case EntradaReceta(:final recetaId, :final porciones, :final paraVos, :final metaKcal, :final metaProteina):
+    case EntradaReceta(:final recetaId, :final porciones, :final paraVos, :final metaKcal, :final metaProteina, :final enCasa):
       final receta = recetas[recetaId];
       if (receta == null) return const [];
       if (paraVos) {
         final p = personalizar(receta, preferencias, catalogo,
-            presupuesto: presupuestoPorComida(perfil, receta.tipoComida));
+            presupuesto: presupuestoPorComida(perfil, receta.tipoComida), enCasa: enCasa);
         if (p.disponible) {
           // Con metas fijas (ya se comió), las de ese momento; si no, la
           // meta de hoy de esa comida o, sin eso, la normal del perfil.
@@ -47,7 +47,7 @@ List<Consumo> consumosDe(
               ? ajustarReceta(p.receta, meta.kcal, metaProteina: meta.proteina)
               : perfil == null
                   ? null
-                  : adaptarParaPerfil(receta, perfil, preferencias: preferencias, catalogo: catalogo, meta: meta, comida: entrada.comida);
+                  : adaptarParaPerfil(receta, perfil, preferencias: preferencias, catalogo: catalogo, meta: meta, comida: entrada.comida, enCasa: enCasa);
           final ingredientes = ajustada == null
               ? [for (final i in p.receta.ingredientes) Consumo(i.alimento, i.cantidad)]
               : [for (final i in ajustada.ingredientes) Consumo(i.ingrediente.alimento, i.cantidad)];

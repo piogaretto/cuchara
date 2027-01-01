@@ -17,6 +17,7 @@ import '../widgets/estrellas.dart';
 import '../widgets/necesidades.dart';
 import 'comunidad/cuenta_page.dart';
 import 'comunidad/editor_receta_page.dart';
+import 'con_lo_que_tengo_page.dart';
 import 'detalle_receta_page.dart';
 import '../widgets/hoja.dart';
 import '../../l10n/traducir.dart';
@@ -233,6 +234,17 @@ class _ExplorarPageState extends ConsumerState<ExplorarPage> {
               child: CampoBusqueda(
                 pregunta: hayComunidad ? 'Receta, ingrediente o persona'.tr : 'Buscar receta o ingrediente'.tr,
                 alCambiar: (v) => setState(() => _busqueda = v),
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+              child: OutlinedButton.icon(
+                onPressed: () =>
+                    Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ConLoQueTengoPage())),
+                icon: const Icon(Icons.kitchen_outlined),
+                label: Text('Con lo que tengo'.tr),
               ),
             ),
           ),

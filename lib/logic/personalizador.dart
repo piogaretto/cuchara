@@ -12,23 +12,30 @@ import '../models/pais.dart';
 /// Un ingrediente que se cambió o se sacó por una preferencia, o que se
 /// cambió por otro más barato para entrar en el presupuesto.
 class CambioPorPreferencia {
-  const CambioPorPreferencia({required this.original, required this.nuevo, required this.motivo});
+  const CambioPorPreferencia({required this.original, required this.nuevo, required this.motivo}) : enCasa = false;
 
   /// Cambio por precio: [nuevo] es del mismo grupo, en la cantidad que da
   /// las mismas calorías.
   const CambioPorPreferencia.porPrecio({required this.original, required Ingrediente this.nuevo})
-      : motivo = null;
+      : motivo = null,
+        enCasa = false;
+
+  /// Cambio por lo que hay en casa ("Con lo que tengo").
+  const CambioPorPreferencia.enCasa({required this.original, required Ingrediente this.nuevo})
+      : motivo = null,
+        enCasa = true;
 
   final Ingrediente original;
 
   /// null: el ingrediente se sacó.
   final Ingrediente? nuevo;
 
-  /// null si el cambio fue por precio.
+  /// null si el cambio fue por precio o por lo que hay en casa.
   final Motivo? motivo;
+  final bool enCasa;
 
   bool get quitado => nuevo == null;
-  bool get porPrecio => motivo == null;
+  bool get porPrecio => motivo == null && !enCasa;
 
   /// Pesos que se ahorran por porción (solo tiene sentido si es por precio).
   double get ahorro => original.costo - (nuevo?.costo ?? 0);
@@ -103,19 +110,31 @@ class RecetaPersonalizada {
 /// [apuntarA] baja el precio al que se apunta al abaratar, sin cambiar el
 /// presupuesto de la comida: lo usa [adaptarParaPerfil] cuando la receta,
 /// una vez ajustada, sale más cara que la base.
+///
+/// [enCasa] son los cambios elegidos en "Con lo que tengo" (id original → id
+/// del que hay). Con eso no se abarata: lo más barato es lo que ya se tiene.
 RecetaPersonalizada personalizar(
   Receta receta,
   Preferencias preferencias,
   Catalogo catalogo, {
   double? presupuesto,
   double? apuntarA,
+  Map<String, String>? enCasa,
 }) {
+  if (enCasa != null) presupuesto = null;
   final ingredientes = <Ingrediente>[];
   final cambios = <CambioPorPreferencia>[];
   final bloqueantes = <Ingrediente>[];
   final lugar = LugarEnReceta(receta);
 
   for (final ing in receta.ingredientes) {
+    final tiene = enCasa == null ? null : catalogo.buscar(enCasa[ing.alimento.id] ?? '');
+    if (tiene != null && !ing.fijo && !preferencias.containsKey(tiene.id) && tiene.grupo == ing.alimento.grupo) {
+      final nuevo = ing.equivalenteCon(tiene);
+      ingredientes.add(nuevo);
+      cambios.add(CambioPorPreferencia.enCasa(original: ing, nuevo: nuevo));
+      continue;
+    }
     final pref = preferencias[ing.alimento.id];
     if (pref == null) {
       ingredientes.add(ing);
@@ -167,7 +186,7 @@ RecetaPersonalizada personalizar(
 }
 
 /// Palabras de un título, también en singular ("zapallitos" → "zapallito").
-Set<String> _palabrasDe(String titulo) => {
+Set<String> palabrasDe(String titulo) => {
       for (final p in normalizar(titulo).split(RegExp('[^a-z]+')))
         if (p.length > 2) ...[p, p.replaceFirst(RegExp(r'e?s$'), ''), p.replaceFirst(RegExp(r's$'), '')],
     };
@@ -178,7 +197,7 @@ String _primeraPalabra(Ingrediente i) => normalizar(i.alimento.nombre).split(Reg
 /// de arroz siguen siendo "Fideos con…", el queso crema de una "Tarta de
 /// ricota" no.
 bool _sigueSiendo(String titulo, Ingrediente ing, Ingrediente nuevo) =>
-    !_palabrasDe(titulo).contains(_primeraPalabra(ing)) || _primeraPalabra(ing) == _primeraPalabra(nuevo);
+    !palabrasDe(titulo).contains(_primeraPalabra(ing)) || _primeraPalabra(ing) == _primeraPalabra(nuevo);
 
 /// Ahorro mínimo por porción para que valga la pena cambiar: 2 pesos
 /// uruguayos, pasados a la moneda del país.
@@ -205,7 +224,7 @@ void _abaratar(
   LugarEnReceta lugar,
 ) {
   final tocados = {for (final c in cambios) c.nuevo?.alimento.id};
-  final enTitulo = _palabrasDe(titulo);
+  final enTitulo = palabrasDe(titulo);
   bool daNombre(Ingrediente i) =>
       !gruposProteicos.contains(i.alimento.grupo) &&
       enTitulo.contains(_primeraPalabra(i));

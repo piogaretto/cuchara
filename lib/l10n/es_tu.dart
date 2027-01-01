@@ -185,4 +185,10 @@ const textosDeTu = <String, String>{
   'Comés un poco más de lo que gastás.': 'Comes un poco más de lo que gastas.',
   'Elegí una opción: las cuentas cambian según el sexo.': 'Elige una opción: las cuentas cambian según el sexo.',
   'La calculamos con tus datos. Si sabés la tuya, la cambiás en Perfil.': 'La calculamos con tus datos. Si sabes la tuya, la cambias en Perfil.',
+  'Marcá lo que hay en casa. Queda guardado para la próxima. La sal y las especias no hace falta marcarlas.': 'Marca lo que hay en casa. Queda guardado para la próxima. La sal y las especias no hace falta marcarlas.',
+  'Ninguna receta usa eso. Probá con otro nombre.': 'Ninguna receta usa eso. Prueba con otro nombre.',
+  'Lo que tenés ({})': 'Lo que tienes ({})',
+  'Podés hacerla ya': 'Puedes hacerla ya',
+  'Todavía no alcanza para ninguna receta. Marcá alguna cosa más.': 'Todavía no alcanza para ninguna receta. Marca alguna cosa más.',
+  'Nada para esa comida. Probá con otra o marcá algo más.': 'Nada para esa comida. Prueba con otra o marca algo más.',
 };

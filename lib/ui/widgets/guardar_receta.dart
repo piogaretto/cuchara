@@ -24,6 +24,7 @@ Future<bool> guardarReceta(
   Receta receta, {
   required bool paraVos,
   EntradaReceta? mover,
+  Map<String, String>? enCasa,
 }) async {
   final messenger = ScaffoldMessenger.of(context);
   final dia = ref.read(diaProvider.notifier);
@@ -37,7 +38,7 @@ Future<bool> guardarReceta(
     showDragHandle: true,
     builder: (_) => _Guardar(
       receta: receta,
-      inicial: mover ?? EntradaReceta(recetaId: receta.id, paraVos: paraVos),
+      inicial: mover ?? EntradaReceta(recetaId: receta.id, paraVos: paraVos, enCasa: paraVos ? enCasa : null),
       moviendo: mover != null,
     ),
   );

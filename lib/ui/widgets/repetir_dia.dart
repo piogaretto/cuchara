@@ -34,7 +34,7 @@ Future<void> repetirDia(BuildContext context, WidgetRef ref, List<EntradaDia> en
     for (final e in elegidas)
       // Sin las metas de ayer: se ajusta a las de hoy.
       e is EntradaReceta
-          ? EntradaReceta(recetaId: e.recetaId, porciones: e.porciones, paraVos: e.paraVos, comida: e.comida)
+          ? EntradaReceta(recetaId: e.recetaId, porciones: e.porciones, paraVos: e.paraVos, enCasa: e.enCasa, comida: e.comida)
           : e,
   ]);
   messenger

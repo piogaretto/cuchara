@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/compartir.dart';
 import '../../logic/a_gusto.dart';
+import '../../logic/cantidades_pasos.dart';
 import '../../logic/medidas.dart';
 import '../../logic/ajustador_receta.dart';
 import '../../logic/analisis_dia.dart';
@@ -46,6 +47,7 @@ class DetalleRecetaPage extends ConsumerStatefulWidget {
     this.deHoy = true,
     this.porciones,
     this.comida,
+    this.enCasa,
   });
 
   /// La receta original, tal cual la escribió el autor.
@@ -68,6 +70,9 @@ class DetalleRecetaPage extends ConsumerStatefulWidget {
 
   /// En qué comida va, si no es la de la receta.
   final TipoComida? comida;
+
+  /// Lo que se usa de lo que hay en casa (ver [EntradaReceta.enCasa]).
+  final Map<String, String>? enCasa;
 
   @override
   ConsumerState<DetalleRecetaPage> createState() => _DetalleRecetaPageState();
@@ -117,14 +122,15 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
     final pers = catalogo == null
         ? null
         : personalizar(receta, preferencias, catalogo,
-            presupuesto: presupuestoPorComida(perfil, receta.tipoComida));
+            presupuesto: presupuestoPorComida(perfil, receta.tipoComida), enCasa: widget.enCasa);
     final ajustada = (pers != null && pers.disponible && perfil != null)
         // La misma meta que en Para vos (lo que falta del día).
         ? adaptarParaPerfil(receta, perfil,
             preferencias: preferencias,
             catalogo: catalogo!,
             meta: widget.deHoy ? (ref.watch(metasHoyProvider).value?[_comida ?? receta.tipoComida]) : null,
-            comida: _comida)
+            comida: _comida,
+            enCasa: widget.enCasa)
         : null;
     final hayVersionParaVos =
         ajustada != null && (ajustada.fueAjustada || ajustada.personalizacion!.fuePersonalizada);
@@ -159,10 +165,18 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
         .any((e) => e is EntradaReceta && e.recetaId == receta.id);
 
     EntradaReceta entrada() {
-      final e = EntradaReceta(recetaId: receta.id, porciones: _porciones.toDouble(), paraVos: _verParaVos, comida: _comida);
+      final e = EntradaReceta(recetaId: receta.id, porciones: _porciones.toDouble(), paraVos: _verParaVos,
+          enCasa: _verParaVos ? widget.enCasa : null, comida: _comida);
       // Con las metas de ahora, para que se anote lo mismo que se está viendo.
       return _verParaVos && ajustada != null ? e.conMetas(ajustada.meta, ajustada.metaProteina) : e;
     }
+
+    // Lo que va en cada paso: lo de esta versión y para estas porciones.
+    final enReceta = {
+      for (final f in filas)
+        if (f.mostrado != null) f.mostrado!.origen.id: f.cantidad * _porciones,
+    };
+    double? cantidadDe(Ingrediente i) => enReceta[i.origen.id];
 
     void cocinar() => Navigator.of(context).push(MaterialPageRoute(
           builder: (_) => CocinaPage(
@@ -178,8 +192,8 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
               for (final a in aGusto) (cantidad: '', nombre: '${a[0].toUpperCase()}${a.substring(1)}'),
             ],
             pasos: [
-              for (final paso in _pasos(paraVos ? filas : null, receta, pasos))
-                [for (final t in paso) if (t.estado != EstadoTramo.quitado) t.texto].join(),
+              for (final paso in _pasos(paraVos ? filas : null, receta, pasos, cantidadDe: cantidadDe))
+                [for (final t in paso) if (t.estado != EstadoTramo.quitado) t],
             ],
           ),
         ));
@@ -246,7 +260,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                   isSelected: guardada,
                   icon: const Icon(Icons.bookmark_add_outlined),
                   selectedIcon: const Icon(Icons.bookmark_added),
-                  onPressed: () => guardarReceta(context, ref, receta, paraVos: paraVos),
+                  onPressed: () => guardarReceta(context, ref, receta, paraVos: paraVos, enCasa: widget.enCasa),
                 ),
             ],
           ),
@@ -402,7 +416,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                   Text(_notaPasos(ajustada.personalizacion!), style: secundario),
                 ],
                 const SizedBox(height: 12),
-                for (final (k, paso) in _pasos(paraVos ? filas : null, receta, pasos).indexed)
+                for (final (k, paso) in _pasos(paraVos ? filas : null, receta, pasos, cantidadDe: cantidadDe).indexed)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 16),
                     child: Row(
@@ -429,6 +443,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                                         color: esquema.onSurfaceVariant,
                                         decoration: TextDecoration.lineThrough,
                                       ),
+                                    EstadoTramo.cantidad => TextStyle(color: esquema.onSurfaceVariant, fontFeatures: cifras),
                                   },
                                 ),
                             ]),
@@ -499,12 +514,17 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
 
   /// Los pasos con los ingredientes que se van a usar: con [filas] (la
   /// versión para vos), los reemplazos ya escritos y lo que se sacó, tachado.
-  List<List<TramoPaso>> _pasos(List<_Fila>? filas, Receta receta, List<String> pasos) {
-    if (filas == null) return resolverPasos(pasos, receta.ingredientes);
+  /// Las medidas del texto van para las porciones elegidas.
+  List<List<TramoPaso>> _pasos(List<_Fila>? filas, Receta receta, List<String> pasos, {CantidadDe? cantidadDe}) {
+    // Los pasos de la gente son texto libre: no se sabe para cuántos están escritos.
+    final factor = receta.esDeComunidad ? 1.0 : _porciones / receta.rinde;
+    if (filas == null) return resolverPasos(pasos, receta.ingredientes, cantidadDe: cantidadDe, factor: factor);
     return resolverPasos(
       pasos,
       [for (final f in filas) if (f.mostrado != null && f.cantidad > 0) f.mostrado!],
       quitados: [for (final f in filas) if (f.mostrado == null || f.cantidad <= 0) f.mostrado ?? f.original],
+      cantidadDe: cantidadDe,
+      factor: factor,
     );
   }
 
