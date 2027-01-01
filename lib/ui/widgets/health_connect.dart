@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/health_connect.dart';
 import '../../logic/entrenamientos.dart';
 import '../../models/diario.dart';
+import '../../state/comunidad.dart';
 import '../../state/compartir_salud.dart';
 import '../../state/entrenamientos.dart';
 import '../../state/pasos_hoy.dart';
@@ -299,6 +300,7 @@ class _RefrescarAlVolverState extends ConsumerState<RefrescarAlVolver> with Widg
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       _mirarDia();
+      reintentarSinConexion(ref);
       refrescarEntrenamientos(ref);
       _arrancar();
       revisarPeso(ref);

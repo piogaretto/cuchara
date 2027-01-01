@@ -117,7 +117,11 @@ class AjustesCuenta extends ConsumerWidget {
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.logout),
           title: Text('Cerrar sesión'.tr),
-          onTap: () => ref.read(repositorioComunidadProvider).salir(),
+          onTap: () async {
+            // Las copias primero: al salir se vuelven a leer.
+            await borrarCopias(ref);
+            await ref.read(repositorioComunidadProvider).salir();
+          },
         ),
         ListTile(
           contentPadding: EdgeInsets.zero,
@@ -149,6 +153,7 @@ class AjustesCuenta extends ConsumerWidget {
     if (ok != true) return;
     try {
       await ref.read(repositorioComunidadProvider).borrarCuenta();
+      await borrarCopias(ref);
       refrescarComunidad(ref);
     } catch (e) {
       if (context.mounted) avisar(context, e);

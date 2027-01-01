@@ -1,15 +1,26 @@
 # Política de privacidad de Cuchara
 
-_Última actualización: 22 de diciembre de 2026_
+_Última actualización: 1 de enero de 2027_
 
 Cuchara es una app de recetas saludables. Esta página explica qué datos usa y para qué.
 
-## Lo que queda solo en tu teléfono
+## Lo que queda en tu teléfono
 
 Tu perfil (edad, peso, altura, actividad, objetivo, presupuesto), lo que marcás en
 **Lo que necesitás** (dieta, alergias, salud, embarazo), tus preferencias
-de alimentos y lo que anotás en Mi día se guardan en el teléfono. No se mandan a
-ningún servidor.
+de alimentos y lo que anotás en Mi día se guardan en el teléfono. No los mandamos a
+ningún servidor nuestro.
+
+Si en tu teléfono está activada la copia de seguridad de Google, Android puede
+incluir los datos de Cuchara en la copia que guarda en tu cuenta de Google. Nosotros no
+tenemos acceso a esa copia, y la podés apagar en los ajustes del teléfono.
+
+En Ajustes, **Guardar una copia** escribe esos datos en un archivo, donde vos elijas.
+El archivo no tiene contraseña y trae datos de tu salud: guardalo en un lugar tuyo y
+no lo compartas. No incluye tu sesión.
+
+Si tenés cuenta, las recetas que creaste y las que guardaste también se copian al
+teléfono, para verlas sin conexión. Esa copia se borra al cerrar sesión.
 
 ## Health Connect (opcional)
 

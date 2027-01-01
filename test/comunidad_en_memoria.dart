@@ -31,6 +31,14 @@ class ComunidadEnMemoria implements RepositorioComunidad {
   bool get disponible => true;
   @override
   Cuenta? get cuentaActual => cuenta;
+  @override
+  String? get usuarioId => cuenta?.id;
+
+  /// Como sin señal: lo que va al servidor falla.
+  bool sinConexion = false;
+  void _red() {
+    if (sinConexion) throw const ErrorComunidad('No hay conexión.');
+  }
 
   @override
   Stream<Cuenta?> cambiosDeCuenta() async* {
@@ -78,14 +86,19 @@ class ComunidadEnMemoria implements RepositorioComunidad {
       recetas.values.where((r) => r.estado == EstadoReceta.publicada).toList();
 
   @override
-  Future<List<Receta>> mias(Catalogo catalogo) async =>
-      recetas.values.where((r) => r.autorId == cuenta?.id).toList();
+  Future<List<Receta>> mias(Catalogo catalogo) async {
+    _red();
+    return recetas.values.where((r) => r.autorId == cuenta?.id).toList();
+  }
 
   @override
-  Future<List<Receta>> guardadas(Catalogo catalogo) async => [
-        for (final id in guardadasIds)
-          if (recetas[id] case final r? when r.estado == EstadoReceta.publicada) r,
-      ];
+  Future<List<Receta>> guardadas(Catalogo catalogo) async {
+    _red();
+    return [
+      for (final id in guardadasIds)
+        if (recetas[id] case final r? when r.estado == EstadoReceta.publicada) r,
+    ];
+  }
 
   @override
   Future<List<Receta>> pendientes(Catalogo catalogo) async =>

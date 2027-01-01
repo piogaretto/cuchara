@@ -218,6 +218,16 @@ reglas en `supabase/migrations/`). Las pantallas hablan con
 - **Perfil → Comunidad**: entrar o crear cuenta, mis recetas, guardadas,
   para revisar (solo moderación), cerrar sesión y borrar cuenta.
 
+## Sin conexión y respaldo
+
+- Las recetas propias y las guardadas de la comunidad quedan copiadas en el
+  teléfono (`lib/state/comunidad.dart`, `_conCopia`): se muestra la copia al
+  abrir y después lo que diga el servidor. Al cerrar sesión se borran.
+- **Ajustes → Tus datos** guarda y recupera un archivo con todo lo que hay en
+  `shared_preferences`, salvo lo que lista `_queda` en `lib/data/respaldo.dart`
+  (la sesión, sobre todo). Un dato nuevo entra solo; si tiene su propio formato,
+  sumar su lectura a `_probar`, que controla la copia antes de darla por buena.
+
 ## Diseño
 
 Pensado para usarse en la cocina, con el celular apoyado en la mesada:

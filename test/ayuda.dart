@@ -135,6 +135,15 @@ class PerfilEnMemoria extends RepositorioPerfil {
   @override
   Future<void> guardarFavoritas(Set<String> ids) async => favoritas = ids;
 
+  Map<String, CopiaRecetas> copias = {};
+
+  @override
+  Future<CopiaRecetas?> cargarCopiaRecetas(String lista) async => copias[lista];
+
+  @override
+  Future<void> guardarCopiaRecetas(String lista, CopiaRecetas? copia) async =>
+      copia == null ? copias.remove(lista) : copias[lista] = copia;
+
   Diario plan = {};
 
   @override

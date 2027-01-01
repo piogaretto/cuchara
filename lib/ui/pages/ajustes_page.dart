@@ -17,6 +17,7 @@ import '../widgets/hoja_alimento.dart';
 import '../widgets/mi_precio.dart';
 import '../widgets/pasos_hoy.dart';
 import '../widgets/recordatorios.dart';
+import '../widgets/respaldo.dart';
 import 'comunidad/seccion_cuenta.dart';
 import '../../l10n/traducir.dart';
 
@@ -41,6 +42,7 @@ class AjustesPage extends StatelessWidget {
                   _Entrenamientos(),
                   BloquePasos(),
                   BloqueTusApps(),
+                  BloqueTusDatos(),
                   AjustesCuenta(),
                   _Version(),
                 ]),

@@ -14,6 +14,7 @@ import 'package:recetas/models/preferencias.dart';
 import 'package:material_ui/material_ui.dart' show CustomScrollView, Image, Key, OutlinedButton, precacheImage, SearchBar, Scrollable, TextField, TextFormField, TextInputAction;
 
 import 'package:recetas/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:recetas/data/comunidad.dart';
 
 import 'package:recetas/models/ingrediente.dart';
@@ -825,6 +826,27 @@ void main() {
       await t.tap(cambiar);
       await t.pumpAndSettle();
       await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/67_necesidades_$n.png'));
+    });
+    testWidgets('sin conexion y respaldo $n', (t) async {
+      // ignore: invalid_use_of_visible_for_testing_member
+      SharedPreferences.setMockInitialValues({'respaldo_fecha': '2026-12-10T10:00:00'});
+      final c = _comunidad(cuenta: const Cuenta(id: 'sofía', nombre: 'Sofía', email: 'hola@ejemplo.com'));
+      await _app(t, _perfil, b, null, null, c);
+      c.sinConexion = true;
+      await t.tap(find.text('Perfil'));
+      await t.pumpAndSettle();
+      final cont = ProviderScope.containerOf(t.element(find.byType(RecetasApp)));
+      cont.invalidate(misRecetasProvider);
+      await t.tap(find.text('Mis recetas'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/68_mis_recetas_sin_conexion_$n.png'));
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await t.tap(find.byTooltip('Ajustes'));
+      await t.pumpAndSettle();
+      await t.scrollUntilVisible(find.text('Cerrar sesión'), 200, scrollable: find.byType(Scrollable).last);
+      await t.pumpAndSettle();
+      await expectLater(find.byType(RecetasApp), matchesGoldenFile('png/69_ajustes_tus_datos_$n.png'));
     });
     testWidgets('sin perfil $n', (t) async {
       await _app(t, null, b);
