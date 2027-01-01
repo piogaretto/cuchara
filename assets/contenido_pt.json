@@ -8826,6 +8826,381 @@
     "Preaqueça o forno a 200 °C. Misture {o harina-integral} e {o proteina-soja-50} com sal, orégano, um terço {do aceite-girasol} e uns 130 ml de água. Abra bem fino, corte em triângulos e asse por 12 minutos.",
     "Processe {o garbanzos} com o resto {do aceite-girasol}, alho, limão, cominho, sal e a água reservada até ficar liso. Sirva com os triângulos."
    ]
+  },
+  "polvo-proteina-soja-cacao": {
+   "titulo": "Proteína em pó caseira de soja e cacau",
+   "descripcion": "Proteína de soja texturizada tostada e bem moída: 14 g de proteína por medida de 30 g. Para uma de baunilha, troque o cacau por leite em pó e baunilha em pó. Não use soja em grão crua moída: a texturizada já vem cozida. Rende 12 medidas.",
+   "pasos": [
+    "Toste {o soja-texturizada} a seco numa frigideira larga em fogo baixo por 8 minutos, mexendo sempre, até cheirar a tostado e pegar só um pouco de cor. Se queimar, amarga.",
+    "Espalhe numa assadeira e deixe esfriar completamente, 10 minutos. Ainda morna, solta vapor e o pó empelota.",
+    "Moa {o soja-texturizada} aos poucos num moedor elétrico ou liquidificador potente, 1 minuto por vez, até ficar fino como talco. Passe por uma peneira fina e moa de novo o que não passar.",
+    "Misture com {o cacao-amargo}, {o canela}, uma pitada de sal e, se quiser doce, adoçante em pó a gosto. Peneire tudo junto mais uma vez.",
+    "Guarde num pote bem seco e fechado, em lugar fresco, por até um mês.",
+    "Para tomar, bata uma medida (30 g, umas 3 colheres cheias) com um copo grande de líquido frio e deixe descansar por 5 minutos, assim hidrata e fica menos arenoso. Também vai em massas, vitaminas e panquecas."
+   ]
+  },
+  "licuado-cafe-banana-proteico": {
+   "titulo": "Vitamina de café e banana",
+   "descripcion": "Gelada, com espuma e 23 g de proteína. Também serve a proteína em pó caseira de soja e cacau.",
+   "pasos": [
+    "Bata {o leche-descremada} bem gelada com {o cafe-instantaneo}, {o banana}, {o avena} e {o proteina-soja-50}, 1 minuto.",
+    "Deixe descansar por 3 minutos, bata por mais alguns segundos e sirva com gelo."
+   ]
+  },
+  "yogur-crema-cacao-pera": {
+   "titulo": "Iogurte de cacau com pera e nozes",
+   "descripcion": "O iogurte vira um creme de chocolate grosso. Combina com a proteína em pó caseira de soja.",
+   "pasos": [
+    "Bata {o yogur-descremado} com {o proteina-soja-50}, {o cacao-amargo} e canela até não ter grumos. Deixe por 5 minutos para engrossar.",
+    "Sirva com {o pera} em cubos e {o nueces picado} por cima."
+   ]
+  },
+  "barritas-cacao-datiles-avena": {
+   "titulo": "Barrinhas proteicas de cacau sem forno",
+   "descripcion": "Adoçadas com tâmaras. Oito barrinhas que duram uma semana na geladeira; são o melhor destino da proteína em pó caseira.",
+   "pasos": [
+    "Deixe {o datiles} sem caroço de molho em 120 ml de água quente por 10 minutos e processe com a água e {o mantequilla-mani} até virar uma pasta.",
+    "Misture com {o avena}, {o proteina-soja-50}, {o cacao-amargo} e sal. Se não grudar ao apertar, junte água às colheradas.",
+    "Aperte bem numa forma com papel, leve à geladeira por 2 horas e corte em 8."
+   ]
+  },
+  "budin-zapallito-cacao": {
+   "titulo": "Bolo de cacau e abobrinha",
+   "descripcion": "A abobrinha não se percebe: só deixa o bolo úmido. Dez fatias.",
+   "pasos": [
+    "Bata {o huevos} com {o miel} e {o aceite-girasol}. Junte {o zapallito ralado} com todo o suco.",
+    "Preaqueça o forno a 180 °C. Acrescente {o harina-integral}, {o proteina-soja-50}, {o cacao-amargo}, 3 colheres de chá de fermento químico, canela e uns 120 ml de água, até cair pesado da colher.",
+    "Asse numa forma alongada por 40 minutos e esfrie antes de cortar."
+   ]
+  },
+  "galletas-jengibre-miel": {
+   "titulo": "Biscoitos de gengibre e mel",
+   "descripcion": "Crocantes por fora e com especiarias. Vinte e quatro, três por porção.",
+   "pasos": [
+    "Bata {o huevos=ovo/m} com {o miel} e {o aceite-girasol}. Misture com {o harina-integral}, {o proteina-soja-50}, 2 colheres de chá de gengibre em pó, canela, uma colher de chá de fermento químico e água às colheradas até formar uma bola.",
+    "Preaqueça o forno a 180 °C. Abra com meio centímetro, corte 24 biscoitos e asse por 14 minutos. Endurecem ao esfriar."
+   ]
+  },
+  "palitos-helados-chocolate-banana": {
+   "titulo": "Picolés de chocolate",
+   "descripcion": "Sem açúcar: a banana madura basta. Quatro grandes, mais o tempo de freezer.",
+   "pasos": [
+    "Bata {o leche-descremada}, {o banana} bem {banana:maduro}, {o proteina-soja-50} e {o cacao-amargo} por 1 minuto. Deixe descansar por 5 minutos e bata de novo.",
+    "Distribua nas forminhas, coloque os palitos e congele por 5 horas."
+   ]
+  },
+  "chocolate-caliente-espeso": {
+   "titulo": "Chocolate quente cremoso",
+   "descripcion": "De colher, para o inverno, com 21 g de proteína.",
+   "pasos": [
+    "Dissolva {o cacao-amargo}, {o proteina-soja-50} e {o maicena} em um terço {do leche-descremada}, sem grumos.",
+    "Aqueça o resto, despeje a mistura e mexa em fogo baixo por 5 minutos, até engrossar. Adoce com {o miel}."
+   ]
+  },
+  "tostadas-crema-mani-cacao-banana": {
+   "titulo": "Torradas com creme de amendoim, cacau e banana",
+   "descripcion": "Um creme de chocolate em dois minutos, com a proteína em pó caseira ou com proteína de soja.",
+   "pasos": [
+    "Misture {o mantequilla-mani}, {o proteina-soja-50} e {o cacao-amargo} com 3 ou 4 colheres de água quente até dar para passar.",
+    "Toste {o pan-integral}, passe o creme e cubra com {o banana} em rodelas."
+   ]
+  },
+  "sandwich-atun-zanahoria-yogur": {
+   "titulo": "Sanduíche de atum, cenoura e iogurte",
+   "descripcion": "O iogurte com mostarda faz as vezes de maionese.",
+   "pasos": [
+    "Misture {o atun-al-agua} {atun-al-agua:escorrido} com {o yogur-descremado}, {o zanahoria ralado}, mostarda, limão e pimenta.",
+    "Recheie {o pan-integral} com a mistura e {o lechuga}."
+   ]
+  },
+  "tostadas-porotos-negros-requeson": {
+   "titulo": "Torradas com feijão-preto e cottage",
+   "descripcion": "Feijão amassado com cominho e limão, pronto em dez minutos.",
+   "pasos": [
+    "Amasse {o porotos-negros-lata} {porotos-negros-lata:escorrido} com cominho, limão e sal.",
+    "Toste {o pan-integral}, cubra com a pasta e finalize com {o requeson} e {o tomate} em cubos."
+   ]
+  },
+  "copa-kefir-durazno-salvado": {
+   "titulo": "Taça de kefir, pêssego e farelo de aveia",
+   "descripcion": "Fresca e com muita fibra, para o verão.",
+   "pasos": [
+    "Bata {o kefir} com {o proteina-soja} e baunilha até não ter grumos.",
+    "Sirva em camadas com {o durazno} em cubos e {o salvado-avena}."
+   ]
+  },
+  "avena-remojada-moka": {
+   "titulo": "Aveia adormecida moka",
+   "descripcion": "Café e cacau num pote, pronta desde a noite anterior. Dá para usar a proteína em pó caseira de soja.",
+   "pasos": [
+    "Dissolva {o cafe-instantaneo} e {o cacao-amargo} {no leche-descremada}. Misture num pote com {o avena}, {o yogur-descremado} e {o proteina-soja-50}.",
+    "Deixe na geladeira a noite toda e sirva com {o banana} em rodelas."
+   ]
+  },
+  "tortilla-avena-zapallito-requeson": {
+   "titulo": "Omelete de aveia e abobrinha",
+   "descripcion": "Salgada, numa só frigideira, e sustenta até o meio-dia.",
+   "pasos": [
+    "Bata {o huevos=ovo/m} e {o claras} com {o avena}, {o semillas-lino} {semillas-lino:moído}, sal e orégano. Junte {o zapallito ralado} e {zapallito:escorrido}.",
+    "Cozinhe numa frigideira com {o aceite-girasol}, tampada, 4 minutos de cada lado. Sirva com {o requeson}."
+   ]
+  },
+  "mijo-cacao-banana": {
+   "titulo": "Painço com cacau e banana",
+   "descripcion": "Um cereal sem glúten, cozido como arroz-doce.",
+   "pasos": [
+    "Lave {o mijo} e cozinhe em 200 ml de água, tampado, por {tiempo mijo=15 minutos}.",
+    "Junte {o leche-descremada}, {o proteina-soja-50} e {o cacao-amargo} dissolvidos juntos, e mexa por 5 minutos em fogo baixo.",
+    "Sirva com {o banana} em rodelas e canela."
+   ]
+  },
+  "avena-horneada-pera-cacao": {
+   "titulo": "Aveia de forno com pera e cacau",
+   "descripcion": "Faz-se no domingo e esquenta-se por porções. Rende 4.",
+   "pasos": [
+    "Preaqueça o forno a 180 °C. Bata {o huevos} com {o leche-descremada}, {o proteina-soja-50}, {o cacao-amargo} e canela. Junte {o avena} e uma colher de chá de fermento químico.",
+    "Despeje numa travessa, cubra com {o pera} em fatias finas e asse por 35 minutos."
+   ]
+  },
+  "pita-huevo-porotos-negros": {
+   "titulo": "Pita com ovo mexido e feijão-preto",
+   "descripcion": "Café da manhã salgado para os dias longos.",
+   "pasos": [
+    "Aqueça {o porotos-negros-lata} com {o tomate} em cubos, cominho e sal, 4 minutos. Retire.",
+    "Bata {o huevos=ovo/m} com {o claras} e cozinhe na mesma frigideira com {o aceite-girasol}, mexendo.",
+    "Abra {o pan-pita-integral} e recheie."
+   ]
+  },
+  "yogur-griego-naranja-salvado-nueces": {
+   "titulo": "Iogurte grego com laranja, farelo de aveia e nozes",
+   "descripcion": "Sem cozinhar nada, com 28 g de proteína.",
+   "pasos": [
+    "Misture {o yogur-griego} com {o salvado-avena} e deixe por 3 minutos.",
+    "Cubra com {o naranja} em gomos, {o nueces picado} e {o miel}."
+   ]
+  },
+  "pancitos-zapallo-avena-requeson": {
+   "titulo": "Pãezinhos de abóbora e aveia com cottage",
+   "descripcion": "Sem tempo de descanso: da tigela ao forno. Doze pãezinhos, dois por porção; congelam bem.",
+   "pasos": [
+    "Cozinhe {o zapallo} em cubos por 12 minutos, escorra muito bem e amasse com {o huevos=ovo/m} e {o aceite-girasol}.",
+    "Preaqueça o forno a 200 °C. Misture com {o harina-integral}, {o avena}, {o proteina-soja-50}, 3 colheres de chá de fermento químico e sal. Forme 12 pãezinhos com as mãos molhadas e asse por 22 minutos.",
+    "Abra e passe {o requeson}."
+   ]
+  },
+  "curry-pollo-lentejas-rojas-zapallo": {
+   "titulo": "Curry de frango, lentilha vermelha e abóbora",
+   "descripcion": "A lentilha desmancha e engrossa o molho sozinha. Quatro porções.",
+   "pasos": [
+    "Cozinhe {o arroz-integral} no dobro de água com sal, tampado e em fogo baixo, por {tiempo arroz-integral=30 minutos}.",
+    "{si pechuga-pollo:pieza} Corte {o pechuga-pollo} em pedaços de 3 cm e doure numa panela larga com metade {do aceite-girasol}, 5 minutos. Retire.",
+    "{si pechuga-pollo:picada} Doure {o pechuga-pollo} numa panela larga com metade {do aceite-girasol}, soltando com uma colher de pau, 6 minutos. Retire.",
+    "Refogue {o cebolla picado} com o resto {do aceite-girasol} e sal, 6 minutos. Junte 2 colheres de curry e gengibre.",
+    "Acrescente {o lentejas-rojas}, {o zapallo} em cubos, {o tomate-lata} {tomate-lata:triturado} e 700 ml de água. Cozinhe tampado por 18 minutos.",
+    "Volte {o pechuga-pollo} para a panela com {o espinaca}, 4 minutos. Sirva com {o arroz-integral}."
+   ]
+  },
+  "albondigas-pavo-tabule": {
+   "titulo": "Almôndegas de peru com tabule e iogurte",
+   "descripcion": "Com cominho e salsinha, douradas na frigideira. Quatro porções.",
+   "pasos": [
+    "Cubra {o burgol} com água fervente, tampe por {tiempo burgol=15 minutos} e escorra.",
+    "Misture {o pavo-picado} com {o cebolla ralado}, um terço {do perejil}, cominho, alho e sal. Forme 20 bolinhas e doure com metade {do aceite-oliva}, 10 minutos, virando.",
+    "Misture {o burgol} com {o tomate} e {o pepino} em cubos pequenos, o resto {do perejil}, limão e o resto {do aceite-oliva}. Sirva com as almôndegas e {o yogur-descremado} com limão."
+   ]
+  },
+  "ensalada-pollo-porotos-negros-choclo": {
+   "titulo": "Salada de frango, feijão-preto e milho",
+   "descripcion": "Colorida e completa, com limão e cominho. Quatro porções.",
+   "pasos": [
+    "{si pechuga-pollo:pieza} Salgue {o pechuga-pollo} e grelhe numa chapa bem quente com metade {do aceite-oliva}, 5 minutos de cada lado. Deixe descansar 3 minutos e corte em tiras.",
+    "{si pechuga-pollo:picada} Doure {o pechuga-pollo} numa panela larga com metade {do aceite-oliva}, soltando com uma colher de pau, 6 minutos. Salgue.",
+    "Salteie {o choclo} na mesma frigideira por 4 minutos, até dourar.",
+    "Misture {o porotos-negros-lata} {porotos-negros-lata:escorrido}, {o choclo}, {o morron-rojo} em cubos e {o lechuga} em tiras com limão, cominho, sal e o resto {do aceite-oliva}.",
+    "Finalize com {o pechuga-pollo} e {o palta} em fatias."
+   ]
+  },
+  "cerdo-mostaza-boniato-chauchas": {
+   "titulo": "Porco à mostarda com batata-doce, grão-de-bico e vagem",
+   "descripcion": "Quase tudo se faz numa só assadeira. Quatro porções.",
+   "pasos": [
+    "Preaqueça o forno a 210 °C. Misture {o boniato} em cubos e {o garbanzos-lata} {garbanzos-lata:escorrido} com metade {do aceite-oliva}, sal e páprica. Asse por 30 minutos.",
+    "Cozinhe {o chauchas} por 7 minutos e escorra.",
+    "{si solomillo-cerdo:pieza} Corte {o solomillo-cerdo} em pedaços de 3 cm e doure numa panela larga com o resto {do aceite-oliva}, 5 minutos. Retire.",
+    "{si solomillo-cerdo:picada} Doure {o solomillo-cerdo} numa panela larga com o resto {do aceite-oliva}, soltando com uma colher de pau, 6 minutos. Retire.",
+    "Volte {o solomillo-cerdo} para a panela com 2 colheres de mostarda e meio copo de água, 3 minutos. Sirva com {o boniato}, {o garbanzos-lata} e {o chauchas}."
+   ]
+  },
+  "arroz-integral-atun-sarten": {
+   "titulo": "Arroz integral de frigideira com atum e pimentão",
+   "descripcion": "No estilo de uma paella do dia a dia, com cúrcuma e páprica. Quatro porções.",
+   "pasos": [
+    "Refogue {o cebolla picado} e {o morron-rojo} em tiras com {o aceite-oliva} e sal numa frigideira larga, 8 minutos. Junte alho, páprica e cúrcuma.",
+    "Acrescente {o arroz-integral}, {o tomate-lata} {tomate-lata:triturado} e 900 ml de água quente. Cozinhe em fogo baixo por {tiempo arroz-integral=30 minutos}, sem mexer.",
+    "Distribua {o arvejas-congeladas} e {o atun-al-agua} {atun-al-agua:escorrido} por cima, tampe por 5 minutos e sirva com limão."
+   ]
+  },
+  "merluza-sesamo-ensalada-lentejas": {
+   "titulo": "Merluza com gergelim e salada de lentilha",
+   "descripcion": "A crosta de sementes substitui a farinha de rosca. Quatro porções.",
+   "pasos": [
+    "Cozinhe {o lentejas} em água sem sal por {tiempo lentejas=25 minutos}, sem desmanchar, e escorra.",
+    "Seque {o merluza}, salgue e cubra um lado com {o semillas-sesamo}, apertando.",
+    "Misture {o lentejas} com {o tomate} em cubos, {o zanahoria ralado}, {o rucula}, vinagre, mostarda e metade {do aceite-oliva}.",
+    "Grelhe {o merluza} com o resto {do aceite-oliva}, 4 minutos do lado do gergelim e 2 do outro. Sirva com a salada."
+   ]
+  },
+  "bife-quinoa-remolacha-rucula": {
+   "titulo": "Bife com quinoa, beterraba e rúcula",
+   "descripcion": "A beterraba assada vai morna, com vinagre e mostarda. Quatro porções.",
+   "pasos": [
+    "Preaqueça o forno a 210 °C. Asse {o remolacha} e {o zanahoria} em cubos pequenos com um terço {do aceite-oliva} e sal, 30 minutos.",
+    "Lave {o quinoa} e cozinhe no dobro de água com sal por {tiempo quinoa=12 minutos}.",
+    "{si nalga:bife} Salgue {o nalga} e grelhe numa chapa bem quente com um terço {do aceite-oliva}, 2 minutos de cada lado. Deixe descansar 3 minutos e corte em tiras.",
+    "{si nalga:picada} Doure {o nalga} numa panela larga com um terço {do aceite-oliva}, soltando com uma colher de pau, 6 minutos. Salgue.",
+    "Misture {o quinoa}, {o remolacha}, {o zanahoria} e {o rucula} com vinagre, mostarda e o resto {do aceite-oliva}. Sirva com {o nalga} por cima."
+   ]
+  },
+  "tofu-garbanzos-coliflor-curcuma": {
+   "titulo": "Tofu com grão-de-bico e couve-flor à cúrcuma",
+   "descripcion": "Um ensopado amarelo e com especiarias, todo vegetal. Quatro porções.",
+   "pasos": [
+    "Cozinhe {o arroz-integral} no dobro de água com sal, tampado e em fogo baixo, por {tiempo arroz-integral=30 minutos}.",
+    "{si tofu-firme:pieza} Corte {o tofu-firme} em pedaços de 3 cm e doure numa panela larga com metade {do aceite-girasol}, 5 minutos. Retire.",
+    "{si tofu-firme:picada} Doure {o tofu-firme} numa panela larga com metade {do aceite-girasol}, soltando com uma colher de pau, 6 minutos. Retire.",
+    "Refogue {o cebolla picado} com o resto {do aceite-girasol} e sal, 6 minutos. Junte alho, cúrcuma e cominho.",
+    "Acrescente {o coliflor} em buquês, {o garbanzos-lata}, {o tomate-lata} {tomate-lata:triturado} e 300 ml de água. Cozinhe tampado por 12 minutos.",
+    "Junte {o arvejas-congeladas} e {o tofu-firme}, mais 5 minutos. Sirva com {o arroz-integral}."
+   ]
+  },
+  "fideos-crema-zapallo-pollo": {
+   "titulo": "Macarrão integral com creme de abóbora e frango",
+   "descripcion": "O creme é abóbora batida com cottage, sem creme de leite. Quatro porções.",
+   "pasos": [
+    "Cozinhe {o zapallo} em cubos com {o cebolla} em pedaços por 15 minutos. Escorra e bata com {o requeson}, noz-moscada e sal.",
+    "Cozinhe {o fideos-integrales} em água com sal por {tiempo fideos-integrales=10 minutos}. Reserve meia xícara da água antes de escorrer.",
+    "{si pechuga-pollo:pieza} Corte {o pechuga-pollo} em pedaços de 3 cm e doure numa panela larga com {o aceite-oliva}, 5 minutos. Retire.",
+    "{si pechuga-pollo:picada} Doure {o pechuga-pollo} numa panela larga com {o aceite-oliva}, soltando com uma colher de pau, 6 minutos. Retire.",
+    "Na mesma panela, murche {o espinaca} por 2 minutos. Junte o creme, {o pechuga-pollo} e {o fideos-integrales}, e solte com a água reservada."
+   ]
+  },
+  "bowl-soja-especiada-porotos-repollo": {
+   "titulo": "Bowl de soja temperada com feijão-preto",
+   "descripcion": "Soja com páprica defumada e cominho, repolho crocante e feijão. Quatro porções.",
+   "pasos": [
+    "Use {o porotos-negros} {porotos-negros:cozido}: de uma leva do freezer, ou de molho desde a noite anterior e cozido por {tiempo porotos-negros=60 minutos}.",
+    "Cozinhe {o arroz-integral} no dobro de água com sal, tampado e em fogo baixo, por {tiempo arroz-integral=30 minutos}.",
+    "{si soja-texturizada} Hidrate {o soja-texturizada} por 10 minutos em água quente com sal e escorra apertando bem.",
+    "Doure {o soja-texturizada} com metade {do aceite-girasol}, páprica defumada, cominho e alho, 6 minutos. Junte {o tomate-lata} {tomate-lata:triturado} e cozinhe por 8 minutos.",
+    "Misture {o repollo} em tiras finas e {o zanahoria ralado} com limão, sal e o resto {do aceite-girasol}.",
+    "Monte cada bowl com {o arroz-integral}, {o porotos-negros}, {o soja-texturizada} e a salada."
+   ]
+  },
+  "lentejas-brocoli-huevo-mostaza": {
+   "titulo": "Lentilha morna com brócolis, ovo e mostarda",
+   "descripcion": "Uma salada que se come morna e também vai para o trabalho. Quatro porções.",
+   "pasos": [
+    "Cozinhe {o lentejas} em água sem sal por {tiempo lentejas=25 minutos}, sem desmanchar, e escorra.",
+    "Cozinhe {o huevos} por 10 minutos, esfrie, descasque e corte em quatro.",
+    "Salteie {o brocoli} em buquês pequenos e {o morron-rojo} em tiras com metade {do aceite-oliva} e um fio de água, 7 minutos.",
+    "Misture com {o lentejas}, 2 colheres de mostarda, vinagre e o resto {do aceite-oliva}. Sirva com {o huevos}."
+   ]
+  },
+  "sopa-garbanzos-pollo-espinaca": {
+   "titulo": "Sopa de grão-de-bico, frango e espinafre",
+   "descripcion": "De prato fundo e colher, com limão no final. Quatro porções.",
+   "pasos": [
+    "{si muslo-pollo:pieza} Corte {o muslo-pollo} em pedaços de 3 cm e doure numa panela larga com metade {do aceite-oliva}, 5 minutos. Retire.",
+    "{si muslo-pollo:picada} Doure {o muslo-pollo} numa panela larga com metade {do aceite-oliva}, soltando com uma colher de pau, 6 minutos. Retire.",
+    "Refogue {o cebolla picado} e {o zanahoria} em rodelas com o resto {do aceite-oliva}, 6 minutos.",
+    "Junte {o papa} em cubos, {o garbanzos-lata}, {o muslo-pollo}, cominho e 1,2 litro de água. Cozinhe por 18 minutos e amasse alguns cubos para engrossar.",
+    "Acrescente {o espinaca}, mais 2 minutos, e sirva com limão."
+   ]
+  },
+  "pavo-salteado-repollo-arroz": {
+   "titulo": "Peru salteado com repolho e arroz integral",
+   "descripcion": "Como o recheio de um rolinho primavera, mas no prato. Quatro porções.",
+   "pasos": [
+    "Cozinhe {o arroz-integral} no dobro de água com sal, tampado e em fogo baixo, por {tiempo arroz-integral=30 minutos}.",
+    "{si pavo-picado:picada} Doure {o pavo-picado} numa panela larga com metade {do aceite-girasol}, soltando com uma colher de pau, 6 minutos. Retire.",
+    "Salteie {o repollo} em tiras finas e {o zanahoria ralado} com o resto {do aceite-girasol} em fogo alto, 6 minutos, com alho e gengibre.",
+    "Volte {o pavo-picado}, junte 2 colheres de molho de soja e sirva sobre {o arroz-integral} com {o semillas-sesamo}."
+   ]
+  },
+  "tilapia-berenjena-zapallito-porotos": {
+   "titulo": "Tilápia sobre legumes ensopados e feijão-branco",
+   "descripcion": "O peixe termina no vapor sobre o molho, sem sujar mais nada. Quatro porções.",
+   "pasos": [
+    "Doure {o berenjena} em cubos com metade {do aceite-oliva}, 7 minutos. Junte {o cebolla picado}, {o zapallito} em cubos e o resto {do aceite-oliva}, mais 7 minutos.",
+    "Acrescente {o tomate-lata} {tomate-lata:triturado}, {o porotos-blancos-lata}, alho, tomilho e sal. Cozinhe por 12 minutos.",
+    "Coloque {o tilapia} por cima com sal e pimenta, tampe e cozinhe por 7 minutos."
+   ]
+  },
+  "tortillas-lentejas-rojas-espinaca": {
+   "titulo": "Panquecas de lentilha vermelha com espinafre e cottage",
+   "descripcion": "A massa é lentilha demolhada e batida, sem farinha. Quatro porções.",
+   "pasos": [
+    "Deixe {o lentejas-rojas} de molho por 3 horas, escorra e bata com 450 ml de água, cominho e sal até ficar liso.",
+    "Faça 8 panquecas finas numa frigideira com dois terços {do aceite-oliva}, 2 minutos de cada lado.",
+    "Murche {o espinaca} na mesma frigideira com alho, 2 minutos, e misture com {o requeson}. Recheie.",
+    "Sirva com {o tomate} e {o zanahoria ralado}, com limão e o resto {do aceite-oliva}."
+   ]
+  },
+  "budin-brocoli-atun-papa": {
+   "titulo": "Torta salgada de brócolis, batata e atum",
+   "descripcion": "Como uma torta, mas sem massa. Quatro porções.",
+   "pasos": [
+    "Cozinhe {o papa} em rodelas finas por 8 minutos, junte {o brocoli} em buquês por mais 3 minutos e escorra.",
+    "Refogue {o cebolla picado} com {o aceite-oliva} e sal, 6 minutos.",
+    "Preaqueça o forno a 190 °C. Bata {o huevos} e {o claras} com {o requeson}, sal e noz-moscada. Misture com {o papa}, {o brocoli}, {o cebolla} e {o atun-al-agua} {atun-al-agua:escorrido}, e asse numa travessa por 30 minutos."
+   ]
+  },
+  "cazuela-sardinas-papa-morron": {
+   "titulo": "Caçarola de sardinha, batata e pimentão",
+   "descripcion": "Quase tudo sai da despensa, e traz o ômega 3 da sardinha. Quatro porções.",
+   "pasos": [
+    "Refogue {o cebolla} e {o morron-rojo} em tiras com {o aceite-oliva}, 8 minutos.",
+    "Junte {o papa} em rodelas, {o tomate-lata} {tomate-lata:triturado}, louro, páprica e 500 ml de água. Cozinhe tampado por 15 minutos.",
+    "Acrescente {o porotos-blancos-lata}, {o espinaca} e {o sardinas-lata} {sardinas-lata:escorrido}, sem quebrar. Mais 4 minutos."
+   ]
+  },
+  "pollo-vinagre-berza-porotos": {
+   "titulo": "Frango ao vinagre com couve e feijão",
+   "descripcion": "Cebola dourada, um bom fio de vinagre e louro. Quatro porções.",
+   "pasos": [
+    "{si pechuga-pollo:pieza} Corte {o pechuga-pollo} em pedaços de 3 cm e doure numa panela larga com metade {do aceite-oliva}, 5 minutos. Retire.",
+    "{si pechuga-pollo:picada} Doure {o pechuga-pollo} numa panela larga com metade {do aceite-oliva}, soltando com uma colher de pau, 6 minutos. Retire.",
+    "Doure {o cebolla} em tiras e {o zanahoria} em rodelas finas com o resto {do aceite-oliva}, 10 minutos. Junte 4 colheres de vinagre e louro e deixe evaporar por 1 minuto.",
+    "Junte {o berza} em tiras finas, {o porotos-lata} e uma xícara de água, 8 minutos. Volte {o pechuga-pollo} por 3 minutos e sirva."
+   ]
+  },
+  "pizza-garbanzo-atun-morron": {
+   "titulo": "Pizza de grão-de-bico com atum e pimentão",
+   "descripcion": "A base é uma fainá fina e crocante, sem glúten. Quatro porções.",
+   "pasos": [
+    "Preaqueça o forno a 230 °C. Bata {o harina-garbanzo} com 600 ml de água, sal e metade {do aceite-oliva}. Deixe por 15 minutos, despeje em duas formas de pizza untadas e asse por 15 minutos.",
+    "Salteie {o cebolla} e {o morron-rojo} em tiras com o resto {do aceite-oliva}, 7 minutos.",
+    "Cubra com as verduras, {o tomate} em rodelas, {o atun-al-agua} {atun-al-agua:escorrido}, {o muzzarella ralado} e orégano. Asse por 8 minutos e finalize com {o rucula}."
+   ]
+  },
+  "hamburguesas-carne-remolacha": {
+   "titulo": "Hambúrgueres de carne e beterraba com salada de feijão",
+   "descripcion": "A beterraba ralada deixa tudo suculento e rende mais. Quatro porções.",
+   "pasos": [
+    "Misture {o carne-picada-magra} com {o remolacha ralado}, {o avena}, alho, cominho e sal. Deixe por 10 minutos e forme 8 hambúrgueres finos.",
+    "Grelhe numa chapa quente com um terço {do aceite-oliva}, 4 minutos de cada lado, até não ficarem rosados por dentro.",
+    "Misture {o porotos-lata} {porotos-lata:escorrido}, {o lechuga} e {o tomate} em cubos com vinagre e o resto {do aceite-oliva}. Sirva juntos."
+   ]
+  },
+  "guiso-cebada-champinones-soja": {
+   "titulo": "Ensopado de cevada, cogumelos e soja",
+   "descripcion": "Encorpado e reconfortante, todo vegetal. Congela bem. Quatro porções.",
+   "pasos": [
+    "{si soja-texturizada} Hidrate {o soja-texturizada} por 10 minutos em água quente com sal e escorra apertando bem.",
+    "Doure {o champinones} em fatias com metade {do aceite-girasol} em fogo alto, 6 minutos. Retire.",
+    "Refogue {o cebolla picado} e {o zanahoria} em cubos com o resto {do aceite-girasol}, 6 minutos. Junte {o soja-texturizada}, tomilho e páprica, 4 minutos.",
+    "Acrescente {o cebada-integral}, {o tomate-lata} {tomate-lata:triturado} e 1,2 litro de água. Cozinhe tampado por {tiempo cebada-integral=40 minutos}, junte {o champinones} e sirva."
+   ]
   }
  }
 }

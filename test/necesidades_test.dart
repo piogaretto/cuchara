@@ -121,7 +121,7 @@ void main() {
 
     test('ninguna receta que la pide pasa, y son las que esperamos', () {
       final piden = recetas.where(nombraAlergenoAGusto).toList();
-      expect(piden, hasLength(17));
+      expect(piden, hasLength(18));
       final prefs = preferenciasCon(const {}, {Necesidad.sinSoja}, catalogo);
       for (final r in piden) {
         expect(personalizar(r, prefs, catalogo).disponible, isFalse, reason: r.id);
