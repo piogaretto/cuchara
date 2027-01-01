@@ -86,4 +86,10 @@ anteriores entraban sin cambiar ingredientes, y 4 eran desayunos. Estas entran t
 legumbres secas, hígado, cerdo y pollo en porciones de 55 a 75 g, masas integrales caseras,
 repollo, zanahoria y acelga.
 
+Las 40 de 2027-01-01 (668 en total) son un polvo de proteína casero de soja texturizada y
+cacao (pedido de j), 11 meriendas, 7 desayunos, 11 almuerzos y 10 cenas. El polvo se hace con
+la texturizada porque ya viene cocida: los porotos crudos molidos conservan inhibidores de
+tripsina. Las recetas que lo aprovechan llevan `proteina-soja-50`, que tiene los mismos
+nutrientes que la soja texturizada.
+
 `sin gluten` no va si los pasos piden salsa de soja, que casi siempre lleva trigo.
