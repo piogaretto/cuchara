@@ -633,6 +633,7 @@ void _abrirReceta(BuildContext context, Receta r, EntradaReceta e, {bool deHoy =
       builder: (_) => DetalleRecetaPage(
         receta: r,
         desdeParaVos: e.paraVos,
+        enCasa: e.enCasa,
         comida: e.comida,
         porciones: e.porciones.ceil(),
         deHoy: deHoy,

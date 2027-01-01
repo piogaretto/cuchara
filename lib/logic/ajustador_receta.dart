@@ -182,14 +182,15 @@ RecetaAjustada adaptarParaPerfil(
   required Catalogo catalogo,
   MetaComida? meta,
   TipoComida? comida,
+  Map<String, String>? enCasa,
 }) {
   final tipo = receta.tipoComida;
   // [comida]: si se va a comer en otra, apunta a la meta de esa.
   final va = comida ?? tipo;
   final m = meta ?? MetaComida(metaPorComida(perfil, va), metaProteinaPorComida(perfil, va));
-  final presupuesto = presupuestoPorComida(perfil, tipo);
+  final presupuesto = enCasa != null ? null : presupuestoPorComida(perfil, tipo);
   RecetaAjustada adaptar(double? apuntarA) {
-    final p = personalizar(receta, preferencias, catalogo, presupuesto: presupuesto, apuntarA: apuntarA);
+    final p = personalizar(receta, preferencias, catalogo, presupuesto: presupuesto, apuntarA: apuntarA, enCasa: enCasa);
     final a = ajustarReceta(p.receta, m.kcal, metaProteina: m.proteina, personalizacion: p);
     final d = desajusteNecesidades(receta, [for (final i in a.ingredientes) (i.ingrediente.alimento, i.cantidad)], perfil);
     return d == 0 ? a : a._conDesajuste(d);

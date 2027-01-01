@@ -7,10 +7,10 @@ import '../../logic/texto.dart';
 import '../../models/dia.dart';
 import '../../state/providers.dart';
 
-/// "Con carne picada en vez de pechuga de pollo", si el presupuesto cambió
-/// algo: el nombre de la receta sigue diciendo lo original. null si no.
+/// "Con carne picada en vez de pechuga de pollo", si el presupuesto o lo que
+/// hay en casa cambió algo: el nombre de la receta sigue diciendo lo original. null si no.
 String? textoCambioPorPrecio(Iterable<CambioPorPreferencia>? cambios) {
-  final porPrecio = [for (final c in cambios ?? const <CambioPorPreferencia>[]) if (c.porPrecio && !c.quitado) c];
+  final porPrecio = [for (final c in cambios ?? const <CambioPorPreferencia>[]) if ((c.porPrecio || c.enCasa) && !c.quitado) c];
   if (porPrecio.isEmpty) return null;
   final nuevos = enumerar([for (final c in porPrecio) minuscula(c.nuevo!.nombre)]);
   final originales = enumerar([for (final c in porPrecio) minuscula(c.original.nombre)]);
@@ -40,6 +40,7 @@ class AvisoCambioPrecio extends ConsumerWidget {
           comida: e.comida,
           metaKcal: e.metaKcal,
           metaProteina: e.metaProteina,
+          enCasa: e.enCasa,
           fecha: fecha,
           guardada: guardada,
         )))

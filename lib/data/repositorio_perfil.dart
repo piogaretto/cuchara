@@ -114,6 +114,12 @@ class RepositorioPerfil {
   Future<void> guardarFechaTengo(String fecha) async =>
       (await SharedPreferences.getInstance()).setString('${_claveTengo}_fecha', fecha);
 
+  /// Lo que hay en casa para cocinar. null si nunca se marcó nada.
+  Future<Set<String>?> cargarEnCasa() async => (await SharedPreferences.getInstance()).getStringList('en_casa')?.toSet();
+
+  Future<void> guardarEnCasa(Set<String> ids) async =>
+      (await SharedPreferences.getInstance()).setStringList('en_casa', ids.toList()..sort());
+
   /// Los ids de las recetas marcadas como favoritas.
   Future<Set<String>> cargarFavoritas() async =>
       (await SharedPreferences.getInstance()).getStringList('favoritas')?.toSet() ?? {};

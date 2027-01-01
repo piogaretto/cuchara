@@ -127,6 +127,14 @@ class PerfilEnMemoria extends RepositorioPerfil {
   @override
   Future<void> guardarFechaTengo(String fecha) async => fechaTengo = fecha;
 
+  Set<String>? enCasa;
+
+  @override
+  Future<Set<String>?> cargarEnCasa() async => enCasa;
+
+  @override
+  Future<void> guardarEnCasa(Set<String> ids) async => enCasa = ids;
+
   Set<String> favoritas = {};
 
   @override

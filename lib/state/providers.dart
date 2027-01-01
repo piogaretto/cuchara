@@ -7,6 +7,7 @@ import '../data/repositorio_recetas.dart';
 import '../logic/ajustador_receta.dart';
 import '../logic/analisis_dia.dart';
 import '../logic/calculo_calorico.dart';
+import '../logic/con_lo_que_tengo.dart';
 import '../logic/informe_semanal.dart';
 import '../logic/logros.dart';
 import '../logic/macros.dart';
@@ -539,6 +540,54 @@ final comidoHoyProvider = FutureProvider<({double kcal, double proteina})>((ref)
   );
 });
 
+/// Lo que hay en casa para cocinar ("Con lo que tengo"). Queda marcado hasta
+/// que la persona lo saque; es aparte de lo tildado en la lista de compras,
+/// que dura una semana.
+class EnCasaNotifier extends AsyncNotifier<Set<String>> {
+  @override
+  Future<Set<String>> build() async => await ref.read(repositorioPerfilProvider).cargarEnCasa() ?? enCasaDeEntrada;
+
+  Future<void> alternar(String alimentoId) async {
+    final actual = {...state.value ?? await future};
+    if (!actual.remove(alimentoId)) actual.add(alimentoId);
+    await _guardar(actual);
+  }
+
+  Future<void> vaciar() => _guardar({});
+
+  Future<void> _guardar(Set<String> nuevo) async {
+    state = AsyncData(nuevo);
+    await ref.read(repositorioPerfilProvider).guardarEnCasa(nuevo);
+  }
+}
+
+final enCasaProvider = AsyncNotifierProvider<EnCasaNotifier, Set<String>>(EnCasaNotifier.new);
+
+/// Las recetas para cocinar con lo que hay: las de siempre y las de la gente
+/// que ya se trajeron, con lo que la persona no come cambiado. Sin
+/// presupuesto: lo que ya se tiene no se compra.
+final _recetasParaEnCasaProvider = FutureProvider.autoDispose<List<RecetaPersonalizada>>((ref) async {
+  final catalogo = await ref.watch(catalogoProvider.future);
+  final preferencias = await ref.watch(preferenciasEfectivasProvider.future);
+  final deLaGente = ref.watch(comunidadDisponibleProvider) ? ref.watch(comunidadProvider).value : null;
+  final vistas = <String>{};
+  return [
+    for (final r in [...await ref.watch(recetasDisponiblesProvider.future), ...?deLaGente])
+      if (vistas.add(r.id)) personalizar(r, preferencias, catalogo),
+  ];
+});
+
+final alimentosParaMarcarProvider = FutureProvider.autoDispose<({List<Alimento> usados, List<Alimento> todos})>((ref) async {
+  return alimentosParaMarcar(await ref.watch(recetasProvider.future), await ref.watch(catalogoProvider.future));
+});
+
+final recetasConLoQueTengoProvider = FutureProvider.autoDispose<List<RecetaConLoQueTengo>>((ref) async => recetasConLoQueTengo(
+      await ref.watch(_recetasParaEnCasaProvider.future),
+      await ref.watch(enCasaProvider.future),
+      await ref.watch(preferenciasEfectivasProvider.future),
+      await ref.watch(catalogoProvider.future),
+    ));
+
 /// Las recetas favoritas, por id. Quedan en el teléfono.
 class FavoritasNotifier extends AsyncNotifier<Set<String>> {
   @override
@@ -644,6 +693,7 @@ final cambiosDeRecetaProvider = FutureProvider.autoDispose.family<
       TipoComida? comida,
       double? metaKcal,
       double? metaProteina,
+      Map<String, String>? enCasa,
       String? fecha,
       bool guardada,
     })>((ref, e) async {
@@ -659,6 +709,7 @@ final cambiosDeRecetaProvider = FutureProvider.autoDispose.family<
     catalogo: await ref.watch(catalogoProvider.future),
     meta: e.metaKcal != null ? MetaComida(e.metaKcal!, e.metaProteina) : metas?[e.comida ?? receta.tipoComida],
     comida: e.comida,
+    enCasa: e.enCasa,
   ).personalizacion!;
   return p.disponible ? p.cambios : const [];
 });

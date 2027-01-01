@@ -47,6 +47,7 @@ class DetalleRecetaPage extends ConsumerStatefulWidget {
     this.deHoy = true,
     this.porciones,
     this.comida,
+    this.enCasa,
   });
 
   /// La receta original, tal cual la escribió el autor.
@@ -69,6 +70,9 @@ class DetalleRecetaPage extends ConsumerStatefulWidget {
 
   /// En qué comida va, si no es la de la receta.
   final TipoComida? comida;
+
+  /// Lo que se usa de lo que hay en casa (ver [EntradaReceta.enCasa]).
+  final Map<String, String>? enCasa;
 
   @override
   ConsumerState<DetalleRecetaPage> createState() => _DetalleRecetaPageState();
@@ -118,14 +122,15 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
     final pers = catalogo == null
         ? null
         : personalizar(receta, preferencias, catalogo,
-            presupuesto: presupuestoPorComida(perfil, receta.tipoComida));
+            presupuesto: presupuestoPorComida(perfil, receta.tipoComida), enCasa: widget.enCasa);
     final ajustada = (pers != null && pers.disponible && perfil != null)
         // La misma meta que en Para vos (lo que falta del día).
         ? adaptarParaPerfil(receta, perfil,
             preferencias: preferencias,
             catalogo: catalogo!,
             meta: widget.deHoy ? (ref.watch(metasHoyProvider).value?[_comida ?? receta.tipoComida]) : null,
-            comida: _comida)
+            comida: _comida,
+            enCasa: widget.enCasa)
         : null;
     final hayVersionParaVos =
         ajustada != null && (ajustada.fueAjustada || ajustada.personalizacion!.fuePersonalizada);
@@ -160,7 +165,8 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
         .any((e) => e is EntradaReceta && e.recetaId == receta.id);
 
     EntradaReceta entrada() {
-      final e = EntradaReceta(recetaId: receta.id, porciones: _porciones.toDouble(), paraVos: _verParaVos, comida: _comida);
+      final e = EntradaReceta(recetaId: receta.id, porciones: _porciones.toDouble(), paraVos: _verParaVos,
+          enCasa: _verParaVos ? widget.enCasa : null, comida: _comida);
       // Con las metas de ahora, para que se anote lo mismo que se está viendo.
       return _verParaVos && ajustada != null ? e.conMetas(ajustada.meta, ajustada.metaProteina) : e;
     }
@@ -254,7 +260,7 @@ class _DetalleRecetaPageState extends ConsumerState<DetalleRecetaPage> {
                   isSelected: guardada,
                   icon: const Icon(Icons.bookmark_add_outlined),
                   selectedIcon: const Icon(Icons.bookmark_added),
-                  onPressed: () => guardarReceta(context, ref, receta, paraVos: paraVos),
+                  onPressed: () => guardarReceta(context, ref, receta, paraVos: paraVos, enCasa: widget.enCasa),
                 ),
             ],
           ),

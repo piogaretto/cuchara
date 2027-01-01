@@ -22,6 +22,7 @@ sealed class EntradaDia {
             metaKcal: (json['metaKcal'] as num?)?.toDouble(),
             metaProteina: (json['metaProteina'] as num?)?.toDouble(),
             comida: _comidaDe(json),
+            enCasa: (json['enCasa'] as Map<String, dynamic>?)?.cast<String, String>(),
           ),
         _ => EntradaAlimento(
             alimentoId: json['alimento'] as String,
@@ -40,6 +41,7 @@ class EntradaReceta extends EntradaDia {
     this.paraVos = true,
     this.metaKcal,
     this.metaProteina,
+    this.enCasa,
     super.comida,
   });
 
@@ -56,12 +58,18 @@ class EntradaReceta extends EntradaDia {
   final double? metaKcal;
   final double? metaProteina;
 
+  /// Si se eligió en "Con lo que tengo": lo que se usa de lo que hay en casa
+  /// en lugar de lo de la receta (id original → id del que entra). Vacío si
+  /// va con lo suyo. null: no se eligió ahí.
+  final Map<String, String>? enCasa;
+
   EntradaReceta copyWith({double? porciones, bool? paraVos}) => EntradaReceta(
         recetaId: recetaId,
         porciones: porciones ?? this.porciones,
         paraVos: paraVos ?? this.paraVos,
         metaKcal: metaKcal,
         metaProteina: metaProteina,
+        enCasa: enCasa,
         comida: comida,
       );
 
@@ -72,6 +80,7 @@ class EntradaReceta extends EntradaDia {
         paraVos: paraVos,
         metaKcal: metaKcal,
         metaProteina: metaProteina,
+        enCasa: enCasa,
         comida: c,
       );
 
@@ -82,6 +91,7 @@ class EntradaReceta extends EntradaDia {
         paraVos: paraVos,
         metaKcal: kcal,
         metaProteina: proteina,
+        enCasa: enCasa,
         comida: comida,
       );
 
@@ -93,6 +103,7 @@ class EntradaReceta extends EntradaDia {
         'paraVos': paraVos,
         if (metaKcal != null) 'metaKcal': metaKcal,
         if (metaProteina != null) 'metaProteina': metaProteina,
+        if (enCasa != null) 'enCasa': enCasa,
         if (comida != null) 'comida': comida!.name,
       };
 }
